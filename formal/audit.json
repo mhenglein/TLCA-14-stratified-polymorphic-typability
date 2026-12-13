@@ -12140,6 +12140,586 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.count",
+      "module": "FrontierResearch.MonadicLimit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.includeAll",
+      "module": "FrontierResearch.MonadicLimit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.allPoints",
+      "module": "FrontierResearch.MonadicLimit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.limit",
+      "module": "FrontierResearch.MonadicLimit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.noUnary",
+      "module": "FrontierResearch.MonadicLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.linkQuery",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.atVar",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.atLam",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.atApp",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.interval",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.positions",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.sameSize",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.rebuild",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.twoPoints",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.shadow",
+      "module": "FrontierResearch.MonadicPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.markTerm",
+      "module": "FrontierResearch.MonadicPoint",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.over",
+      "module": "FrontierResearch.MonadicPoint",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.together",
+      "module": "FrontierResearch.MonadicPoint",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.compatible",
+      "module": "FrontierResearch.MonadicPoint",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Monadic.marked",
+      "module": "FrontierResearch.MonadicPoint",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.strengthen",
+      "module": "FrontierResearch.MonadicPoint",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.booleans",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.propositions",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.product",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.listed",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.powerset",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.transport",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.project",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.profile",
+      "module": "FrontierResearch.MonadicProfile",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.forget",
+      "module": "FrontierResearch.MonadicTree",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.flip",
+      "module": "FrontierResearch.MonadicTree",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Monadic.refineMatch",
+      "module": "FrontierResearch.MonadicTree",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Monadic.localOnly",
+      "module": "FrontierResearch.MonadicTree",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Monadic.localMatch",
+      "module": "FrontierResearch.MonadicTree",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.giveStep",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Word.runBlock",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Word.giveMap",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Word.giveExt",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.fillApp",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Word.fillClosed",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.fillSlot",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.lookup",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.closedArrow",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.abstractAll",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.supply",
+      "module": "FrontierResearch.WordBlock",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.digits",
+      "module": "FrontierResearch.WordCount",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.capacity",
+      "module": "FrontierResearch.WordCount",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.impossible",
+      "module": "FrontierResearch.WordCount",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.separateUse",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.recover",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.onWords",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.gap",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.valid",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.injective",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.controls",
+      "module": "FrontierResearch.WordExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.answerClosed",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Word.dupAt",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.entryAt",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.tagClosed",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.tableClosed",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.wordAt",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.offerAt",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.miss",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.readExact",
+      "module": "FrontierResearch.WordMiss",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.wrapped",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.giveScoped",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.wordClosed",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.wordFinal",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.wordShape",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.wordSize",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.entryClosed",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.offerClosed",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.readClosed",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.query",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Word.hit",
+      "module": "FrontierResearch.WordRead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
