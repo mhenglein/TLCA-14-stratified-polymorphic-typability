@@ -3,3 +3,4 @@ import FrontierResearch.Controls
 import FrontierResearch.OneFree
 import FrontierResearch.Mixed
 import FrontierResearch.Hidden
+import FrontierResearch.Joint
