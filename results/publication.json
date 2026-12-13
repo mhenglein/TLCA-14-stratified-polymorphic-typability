@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "58a729f986d5d18a15b32c63000a443f490fcd97d6607c5b879da94ccc9007a2",
+  "archive_sha256": "5218d6079a2c7b72687d690d604ccdc7ce1ae6c36d3b86035e5c381cc161757f",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -100,6 +100,15 @@
       "tex_sha256": "9e162c888b1a9a177b6948adfc8dfce7dd316c68705170c6019bf79f9168f789",
       "pdf_sha256": "612988c68fc0e4050caac2a9f40066b75ab8fc1385c59682368402f15c765819",
       "ppm_72dpi_sha256": "c50b18d180b7e336615f6714f657394ea406c5e2f92a4f0025d9e4a43307ab0e"
+    },
+    {
+      "source": "paper/padding.tex",
+      "pdf": "output/pdf/padding.pdf",
+      "pages": 9,
+      "urls": 67,
+      "tex_sha256": "a8ab4b5dbe5354e730c326c193c77939a73384689d2acf2757610a5d7af67e7e",
+      "pdf_sha256": "c1f075f5b752194c62558bcabbeacc2c2ea1809408a8d970b4626594dcc32e39",
+      "ppm_72dpi_sha256": "9d3e211428842215b02942572fd4ebc2296e652db11ef1d09564589b885753df"
     },
     {
       "source": "paper/partners.tex",

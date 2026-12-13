@@ -1,0 +1,35 @@
+# Independent readings of Moving an unused parameter to its calls
+
+13 December 2026 · [Paper](../output/pdf/padding.pdf) · [LaTeX](../paper/padding.tex) · [Combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/9c18725566e59add98132fe8ff9630b24affc1c9/formal/FrontierResearch) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/162)
+
+All readers were separate Codex agents working read-only. They began with [the TLCA statement](https://tlca.di.unito.it/opltlca/opltlcasu21.html). The manuscript readers worked independently of Lean and prior reviews. The source readers checked formal definitions and proof dependencies. The integrator ran the builds.
+
+## First reading and revisions
+
+The [first manuscript reader](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/163) reconstructed both transformations and the threshold in the first draft (Git blob 1d32b707f5e9024c007fe35ddddbe6fc9ed32b4b). The reader checked the rigid domain conflict at one, the variable generalization needed at two, k = 1, the independent types after the first step and the restoration of open syntax. The reader called for explicit treatment of the discrepancy about normal forms, a proof of sufficiency and a clearer restriction on alarms. The family is insufficient to classify arbitrary inputs on its own.
+
+The [first source reader](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/161) read the proof at [the handoff](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/23b10a5ac2c10d176f225e0108f01cf3bafa815b) and compared the same draft with [the integrated proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/3406594fb60e35efa0bfcc067039942ca06d843e). No contrary theorem or missing side condition was found. In particular the induction moves the chosen binder under lambdas, keeps the argument proof and preserves generalization freshness. There is no rule for a bare p. Deleting the domain may leave a vacuous quantifier. The prefix must still be kept while replaying openings. The shared supplier is replaced once, and the step at one uses a separate argument.
+
+- Section 1 specifies fresh binders at each insertion. Section 2 explicitly identifies the contradiction with the normal-form assertion using I I. Lemma 2.3 now proves the sufficient direction. The volume correction comes from [journal metadata](../sources/README.md), with the full-text comparison still open.
+- Section 3 names the separate use of subject reduction after the first step. Section 4 restricts the alarm to the root of the current term, even though a move can act deeper. The test after an exit may be arbitrary if sound. The conditional implication assumes completeness only on this family. It supplies no procedure for a joint alarm.
+- The formal map identifies the two programs, the normal-form lemma and the additional reduction dependency. The first readers' concerns about scope are retained in [Q002](../research/questions/Q002.md).
+
+## Independent checks of the parity extension
+
+[Source audit](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/165) · [Manuscript reading](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/166). The expanded draft has Git blob a561e534ba33942c9fa8c0e3b8377218bd4a8c34. The targets of these readings are the universal quantifiers over sound alarms, the word and its alternatives after one-sided erasures, and the distinction between forcing an alarm and reading the input.
+
+The independent reader recovered the projection computation, the positive typing for odd parity and the lower bound by changing one unobserved bit. The reader questioned the type of V, the definition of ⊥, the use of a single marker, and the reduction's scope. The type is valid because V has **two** ignored arguments. The definition ⊥ = ∀a.a was present in Example 2.2, but easily missed. Section 3 now repeats it, derives V's type and states the exact shared marker, arity and scope hypotheses for the transfer. Subterm closure reopens slots. The abstract states the membership-preserving map directly.
+
+The second paper reader requested a journal comparison of the order-one wording. That full text remains unavailable. We can settle the mathematical ambiguity for the display. Section 2 now adds D I, which normalizes but fails at one, alongside the simply typable redex I I. Neither “normal forms” nor “normalizable terms” is exact for the displayed system. No assertion about which interpretation the journal authors intended follows.
+
+The [independent source reader](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/165) confirmed the direct positive derivation at odd parity, including argument order in the swapped case. For even parity the contradiction uses reduction to D D. The reader checked zero, one, two and mixed switches and the exact meaning of Near, Forces and Local. Every free variable and all references outside the nearest two are fixed. The proof mirrors erasures even if just one argument of a switch survives. The bound quantifies over every list that forces the alarm, with no uniform way of choosing lists and no restriction on inspection before choosing them. It does not concern the number of steps an arbitrary algorithm takes. The final manuscript's projection argument and Section 5 theorem use these same hypotheses.
+
+The second manuscript reader rechecked the revised passages at Git blob d953900049014bf419648c37e384ce49b886afc2. The reader found no remaining objection in those passages. The journal comparison and general direct decision remain open. Nothing here establishes an impossibility for unrestricted operations on full syntax.
+
+## Reproduction
+
+The first proof revision 3406594fb60e35efa0bfcc067039942ca06d843e passed clean checks on 241 modules and 1,794 audit entries. The extension added three modules and 21 entries. For the [combined revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/9c18725566e59add98132fe8ff9630b24affc1c9) a clean clone ran `python3 scripts/reproduce.py --formal --output <fresh-directory>` with one Lean worker.
+
+- [Source manifest](../results/padding-check.json) and [formal output](../results/padding-formal.txt). Lean 4.33.1 compiled the 244 modules, checked the 1,815 named exact axiom sets and replayed the aggregate in a fresh kernel. All 256 formal source and support files in that manifest other than the later documentation edit to formal/README.md still match by SHA-256.
+- All 45 infrastructure tests and the four E001 controls passed. E002 is an optional timing experiment and was not scheduled. These controls do not prove the general statements.
+- [Publication record](../notes/publication.md) and [article manifest](../results/publication.json). We checked the clean standalone build of the new article against the published file by image, text and link order and inspected every page. The other 21 pairs match their verified hashes.

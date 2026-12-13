@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Moving an unused parameter to its calls
+
+Run `(cd formal && lake build FrontierResearch.DistributeControls FrontierResearch.ParityLimit)`. [Paper](../output/pdf/padding.pdf) · [Review](../reviews/padding.md) · [Replay](../results/padding-formal.txt)
+
+- [Call relation](FrontierResearch/DistributeCall.lean#L8) · [Drop a domain](FrontierResearch/DistributeType.lean#L72) · [Both directions](FrontierResearch/DistributeExact.lean#L46) · [Sharp boundary](FrontierResearch/DistributeControls.lean#L73)
+- [Unpadding](FrontierResearch/PaddingExact.lean#L58) · [Spectrum](FrontierResearch/PaddingExact.lean#L63) · [First step](FrontierResearch/PaddingCollapse.lean#L44) · [Joint test](FrontierResearch/PaddingCollapse.lean#L64) · [Explicit exposure](FrontierResearch/PaddingRun.lean#L46) · [Controls](FrontierResearch/PaddingRun.lean#L66)
+- [Parity of the input](FrontierResearch/ParityWord.lean#L73) · [Certificate](FrontierResearch/ParityFamily.lean#L23) · [Parity of the image](FrontierResearch/ParityLimit.lean#L26) · [Lower bound](FrontierResearch/ParityLimit.lean#L53) · [Failure to detect](FrontierResearch/ParityLimit.lean#L69)
+
 ## Moving an argument between calls
 
 Run `(cd formal && lake build FrontierResearch.ComputedExact FrontierResearch.AdaptiveLogic)`. The [paper](../output/pdf/redirect.pdf) includes the declaration map. [Independent readings](../reviews/redirect.md) · [Provenance](../notes/computed.md)

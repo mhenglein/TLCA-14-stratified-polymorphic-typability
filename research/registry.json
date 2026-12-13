@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.",
+      "next_step": "Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.",
       "depends_on": [
         "C016",
         "C017",
@@ -1409,7 +1409,10 @@
         "research/claims/C052.md",
         "research/claims/C053.md",
         "research/claims/C054.md",
-        "research/claims/C055.md"
+        "research/claims/C055.md",
+        "research/claims/C056.md",
+        "research/claims/C057.md",
+        "research/claims/C058.md"
       ],
       "reviews": []
     },
@@ -2050,6 +2053,111 @@
       ],
       "reviews": [
         "reviews/redirect.md"
+      ]
+    },
+    {
+      "id": "A022",
+      "title": "Moving an unused parameter to its calls",
+      "status": "completed",
+      "path": "research/approaches/A022.md",
+      "owner": "Codex TLCA-14-padding-release",
+      "next_step": "Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.",
+      "depends_on": [
+        "C052",
+        "C053",
+        "C054",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/distribute.md",
+        "notes/padding.md",
+        "notes/parity.md",
+        "paper/padding.tex",
+        "output/pdf/padding.pdf",
+        "results/padding-check.json",
+        "results/padding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/padding.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "Distribution of an unused parameter",
+      "status": "established",
+      "path": "research/claims/C056.md",
+      "owner": "Codex TLCA-14-padding-release",
+      "next_step": "Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.",
+      "depends_on": [
+        "C003",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DistributeType.lean",
+        "formal/FrontierResearch/DistributeCall.lean",
+        "formal/FrontierResearch/DistributeExact.lean",
+        "formal/FrontierResearch/DistributeControls.lean",
+        "notes/distribute.md",
+        "paper/padding.tex",
+        "output/pdf/padding.pdf",
+        "results/padding-check.json",
+        "results/padding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/padding.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "The entire decision problem with one fixed supplier and a common first input",
+      "status": "established",
+      "path": "research/claims/C057.md",
+      "owner": "Codex TLCA-14-padding-release",
+      "next_step": "Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.",
+      "depends_on": [
+        "C052",
+        "C053",
+        "C054",
+        "C056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PaddingExact.lean",
+        "formal/FrontierResearch/PaddingCollapse.lean",
+        "formal/FrontierResearch/PaddingRun.lean",
+        "notes/padding.md",
+        "paper/padding.tex",
+        "output/pdf/padding.pdf",
+        "results/padding-check.json",
+        "results/padding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/padding.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "A joint rejection can require arbitrarily many binding links",
+      "status": "established",
+      "path": "research/claims/C058.md",
+      "owner": "Codex TLCA-14-padding-release",
+      "next_step": "Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.",
+      "depends_on": [
+        "C014",
+        "C054",
+        "C057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ParityWord.lean",
+        "formal/FrontierResearch/ParityFamily.lean",
+        "formal/FrontierResearch/ParityLimit.lean",
+        "notes/parity.md",
+        "paper/padding.tex",
+        "output/pdf/padding.pdf",
+        "results/padding-check.json",
+        "results/padding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/padding.md"
       ]
     }
   ]

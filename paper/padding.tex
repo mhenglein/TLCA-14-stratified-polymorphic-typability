@@ -1,0 +1,694 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/9c18725566e59add98132fe8ff9630b24affc1c9/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/9c18725566e59add98132fe8ff9630b24affc1c9/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\steps}{\longrightarrow_\beta^{*}}
+\newcommand{\spl}[1]{\langle #1\rangle_i}
+\newcommand{\thin}{\preccurlyeq}
+\newcommand{\padH}{\overline H}
+
+\title{Moving an unused parameter to its calls}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a reversible operation on untyped terms for the displayed
+Giannini--Ronchi Della Rocca stratification. Move an unused parameter
+from a shared function to each call, leaving the rest of the function
+shared. The operation preserves typability in every surrounding term
+at orders two and above. Order two is sharp. At each such order, we
+map every term to a single redex with the same membership answer,
+a fixed right operand and two calls with identical first inputs. Both operands
+are closed normal forms and the first reduct is typable at one. Earlier
+operations can only erase parts of these inputs. The new operation
+allows us to expose the original term by a finite sequence of steps,
+even when the original term diverges. A parity construction shows
+that a sound rejection after the earlier operations can require
+arbitrarily many binding links at once.
+\end{abstract}
+
+\section{A change before the first contraction}
+
+What can we learn about a shared function before substituting it?
+Consider a call $p\,A$ for which $p$ will be replaced by $\lam z.N$,
+with $z$ absent from $N$. Substitution makes a copy of $N$ at each
+use. Instead move just the abstraction over $z$. This keeps a single
+copy of $N$ and leaves $A$ available for inspection at its old position.
+
+Let $\T_n$ denote the finite lambda terms, open or closed, typable
+in some context at some type in the system of \cref{sec:rule}.
+Write $L\equiv_n R$ if $C[L]\in\T_n$ exactly when $C[R]\in\T_n$
+for every one-hole term context $C$. A binder in $C$ may bind a
+variable in the hole. All internal replacements respect these links.
+
+\begin{theorem}[Distribution]\label{th:law}
+In $(\lam p.M)(\lam z.N)$ suppose $z$ is unused and each occurrence
+bound by the displayed $\lam p$ is the left child of an application.
+For $n\ge2$,
+\begin{equation}\label{eq:law}
+    (\lam p.M)(\lam z.N)
+       \equiv_n
+    (\lam q.M[\lam z.q/p])\,N .
+\end{equation}
+Use a fresh $q$ and simultaneous capture-avoiding substitution,
+choosing a fresh binder for each inserted abstraction.
+The implication from left to right holds at every order.
+The converse fails in general at order one.
+\end{theorem}
+
+For example, inside the body, $\lam x.p\,(p\,x)$ becomes
+$\lam x.(\lam z.q)((\lam z'.q)\,x)$. The condition also permits
+zero uses and longer calls. It excludes a bare $p$, for instance
+the argument in $f\,p$. In particular we make no assumption that
+the arguments of different calls are independent.
+
+A consequence is that a restricted class of redexes still carries
+every instance of the problem. We give the explicit construction
+in \cref{sec:image}.
+
+\begin{theorem}[One fixed argument]\label{th:fixed}
+For each $n\ge2$ there is a closed normal form $X_n$ and a syntactic
+map $M\mapsto F_n(M)$ to closed normal forms such that
+\[
+        F_n(M)\,X_n\in\T_n\quad\Longleftrightarrow\quad M\in\T_n .
+\]
+The first parameter of $F_n(M)$ is called twice, each time with
+first argument $I=\lam x.x$. The only redex is at the root and
+its contractum belongs to $\T_1$.
+\end{theorem}
+
+The first input matters here. Previous operations that transfer it
+between calls cannot reveal the hidden term on this family.
+\Cref{sec:tests} makes this limit precise. The reduction does not
+give a direct test on arbitrary inputs. An earlier terminating test
+uses an auxiliary machine~\cite{local}.
+
+\section{The rule and the proof of distribution}\label{sec:rule}
+
+\subsection{The order of an opening}
+
+We follow the displayed rule in TLCA problem 14~\cite{tlca}.
+Use Curry-style System F with variables, arrows and universal types.
+Use lookup, arrow introduction and elimination, and generalization
+at an atom absent from the free atoms of the context. Opening a
+universal type is subject to
+\[
+ \frac{\Gamma\vdash_n L:\forall a.B\qquad\ell_a(B)\le n}
+      {\Gamma\vdash_n L:B[U/a]},
+\]
+where the level is
+\[
+ \ell_a(B)=\max\bigl(\{0\}\cup
+       \{1+h\mid a\text{ occurs free under }h\text{ arrows in }B\}\bigr).
+\]
+Count either branch of every arrow, skipping quantifiers and respecting
+shadowing. The replacement $U$ is any well-formed type. All substitutions
+avoid capture. In particular $\forall a.a$ can be opened at one and
+$\forall a.(a\arr a)$ at two. An unused binder costs zero.
+
+Giannini and Ronchi Della Rocca already discuss inference at fixed
+order~\cite[pp.~18--19]{tacs}. We cite the journal version~\cite{inco}
+from its metadata, which give volume 109 in place of the 110 in
+\cite{tlca}. We have not compared its full text with the display.
+We use the formal rule also at low orders. For example $I\,I$ admits
+a simple typing at zero. By monotonicity it passes at one. This
+contradicts the statement in~\cite{tlca} that only normal forms pass
+at one. Reading this assertion as a characterization of normalizable
+terms also fails. The term $(\lam x.x\,x)\,I$ reduces to $I\,I$ and
+then $I$, but fails at one. In the shape rules of \cref{ex:one} the
+supplied $I$ has a rigid arrow shape. It would have to equal its
+own proper domain.
+
+\begin{lemma}\label{lem:form}
+We may take a typing witness in which the rules above each lookup,
+abstraction or application consist of openings followed by
+generalizations. In such a witness an abstraction used at an arrow
+ends directly in arrow introduction. A variable used at an arrow
+reaches it from its assumption by openings alone.
+\end{lemma}
+\begin{proof}
+Cancel a generalization followed immediately by an opening by
+substituting the replacement throughout the premise. This leaves
+the context unchanged by freshness. Rename other generalization
+atoms and bound variables fresh first. Substitution then preserves
+each rule, since no new occurrence of a variable bound by another
+opening appears and none of its arrow paths changes. Each cancellation
+deletes two rules. In the resulting order an arrow conclusion admits
+no final generalization. Arrow introduction itself leaves no outer
+quantifier to open. The formal proof uses the stronger normalization
+of~\cite[Lemma~2.1]{redirect}.
+\end{proof}
+
+\subsection{The two local transformations}
+
+At the chosen redex in a witness given by \cref{lem:form}, the
+abstraction on the left consumes exactly the type of the right
+operand. It suffices to reproduce the type of the application
+before its final openings and generalizations. The enclosing
+derivation then stays unchanged.
+
+\begin{proof}[Proof of the forward implication of \cref{th:law}]
+Write the type of $\lam z.N$ assigned to $p$ as
+\[
+    S=\forall\vec a.(A\arr B),\qquad T=\forall\vec a.B .
+\]
+Such a prefix exists by \cref{lem:form}. Remove $z:A$ from the
+premise typing $N$ and repeat the generalizations to obtain $N:T$.
+Removing an unused assumption preserves lookups and freshness.
+Keep the whole prefix, even if some quantifiers are now vacuous.
+
+Use $q:T$ instead of $p:S$ in the body. An atom fresh for the old
+context stays fresh, since $T$ has no new free atoms. At any call
+$p\,L$ let the function use reach $D\arr E$. Perform the very same
+openings on $q:T$. Dropping the first domain under the prefix
+commutes with each substitution and cannot increase a level.
+Indeed it removes occurrences in the domain and shortens every
+remaining arrow path by one. Thus $q$ obtains type $E$.
+
+Induct on the body derivation. At a call, the induction hypothesis
+types the changed argument $L'$ at $D$. Weaken the proof of $q:E$
+under $z:D$ and type $(\lam z.q)\,L'$ at $E$. Freshen local
+generalizations before weakening. At other applications rebuild
+both premises. Under a lambda keep its assumption and follow the
+chosen binder one position farther out. Other lookups, openings
+and generalizations are unchanged. There is no bare lookup of $p$
+left to treat. This proves the implication for every $n$.
+\end{proof}
+
+\begin{proof}[Proof of the reverse implication of \cref{th:law}]
+Start afresh on the right of \eqref{eq:law}. Write $T$ for the
+type assigned to $q$ and to $N$. Give $\lam z.N$ and $p$ the type
+\[
+                     S=\forall b.(b\arr T)
+\]
+with $b$ fresh. Abstract the unused assumption $z:b$ and generalize.
+The free atoms of $S$ are exactly those of $T$.
+
+At a designated $(\lam z.q)\,L'$ the abstraction has some type
+$D\arr E$. By \cref{lem:form} its premise types $q:E$ under
+$z:D$. Remove this unused assumption. By induction the original
+argument $L$ has type $D$ in the changed context. Open $p:S$ at
+$D$, at cost two, and apply to $L$ to obtain $T$. Above this
+application repeat every generalization and opening in the proof
+from $q:T$ to $q:E$. Freshness is preserved. All other steps follow
+the same induction as in the forward direction. The inserted
+abstractions are identified by the original substitution, so unrelated
+occurrences with the same shape cause no ambiguity.
+\end{proof}
+
+\subsection{Why one is insufficient}
+
+\begin{example}\label{ex:one}
+Consider the closed pair
+\begin{align*}
+ L&=\lam f.(\lam x.(\lam p.(p\,x)(p\,(x\,I)))\,(\lam z.f))\,I,\\
+ R&=\lam f.(\lam x.(\lam q.((\lam z.q)\,x)
+                 ((\lam z'.q)\,(x\,I)))\,f)\,I .
+\end{align*}
+Then $L\notin\T_1$, $R\in\T_1$ and $L\in\T_2$.
+\end{example}
+\begin{proof}
+At one, erase quantifiers and replace type variables by a single
+leaf $\circ$. Use the ordinary arrow rules with the extra rule
+that a judgment of leaf shape may be enlarged to any shape. Indeed,
+an opening at one either has no effect or replaces an entire leaf.
+Conversely interpret each leaf as $\bot=\forall a.a$ and enlarge
+by opening it. In particular an arrow already obtained is rigid.
+
+In $L$, since $I$ supplies $x$, its shape is an arrow $B\arr C$.
+The use $x\,I$ forces $B$ to be an arrow. The variable in the body
+of the supplying $I$ now has rigid shape $B$, so $C=B$.
+Thus $x$ and $x\,I$ have rigid shapes $B\arr B$ and $B$.
+The supplier $\lam z.f$ gives $p$ a single rigid arrow. Its domain
+cannot equal both shapes, since $B$ is finite.
+
+For $R$ put $A=\circ\arr\circ$. Give $f$ and $q$ leaf shape and
+$x$ shape $A\arr A$. Assign the two ignored parameters the shapes
+$A\arr A$ and $A$, respectively. Enlarge the first occurrence of
+$q$ to $A$ and keep the second a leaf. The final application then
+has leaf shape. The remaining claim follows from monotonicity
+in $n$ and the reverse implication.
+\end{proof}
+
+\begin{lemma}\label{lem:normal}
+Every beta-normal form belongs to $\T_1$.
+\end{lemma}
+\begin{proof}
+Use the shape rules in \cref{ex:one}. Give every free or abstracted
+variable leaf shape. Abstract over a normal body by induction.
+For a variable applied to normal arguments, first obtain their shapes
+by induction, then enlarge the head leaf to an arrow chain accepting
+just those shapes and returning a leaf.
+\end{proof}
+
+\section{A fixed right operand}\label{sec:image}
+
+\subsection{Construction}
+
+Write $G\,A^k$ for $G$ applied to $k$ consecutive copies of $A$.
+Close $M$ by abstracting its free variables, giving $\widehat M$.
+With indices starting at zero, abstract through the highest free
+slot, including all skipped slots. Use one shared fresh variable $i$ at every split. Define
+\[
+ \spl{x}=x,\qquad
+ \spl{\lam x.L}=\lam x.\spl L,\qquad
+ \spl{L\,R}=i\,\spl L\,\spl R .
+\]
+Binders are always chosen to avoid capture. Each new application
+has a variable head. For $k\ge1$ put
+\begin{align*}
+ U_M&=\lam i\,w\,s.s\,\spl{\widehat M}, & V&=\lam i\,w.I,\\
+ J_M&=\lam b.U_M, & K&=\lam b.V,\\
+ S_k&=\lam a\,z_1\ldots z_k.a\,I, & W_k&=\lam z.S_k .
+\end{align*}
+We use the construction $H_k$ of~\cite[Theorem~3.1]{redirect}
+and insert a common first input.
+\begin{align*}
+       H_k(M)&=(\lam p.(p\,K\,I^k\,I)\,(p\,J_M))\,S_k,\\
+     \padH_k(M)&=(\lam p.(p\,I\,K\,I^k\,I)\,(p\,I\,J_M))\,W_k .
+\end{align*}
+In the second line both calls start with $p\,I$. Their next inputs
+are $K$ and $J_M$. Only the latter contains the split term.
+
+\begin{lemma}\label{lem:remove}
+For every $n$ and $t$, with $z$ fresh, $(\lam z.t)\,I\equiv_n t$.
+Consequently $\padH_k(M)\equiv_n H_k(M)$ for $n\ge2$.
+\end{lemma}
+\begin{proof}
+The contraction preserves membership by subject reduction
+\cite[Lemma~2.1]{redirect}. Conversely, at any occurrence of $t$
+weaken its proof under $z:P$, where $P=\forall a.(a\arr a)$.
+Abstract and supply $I:P$, which needs no opening. This restores
+the old result at that occurrence. For the second assertion,
+\cref{th:law} moves the first binder of $W_k$ to the two calls,
+leaving $S_k$ shared. Remove the two copies of $(\lam z.q)\,I$
+by the first assertion.
+\end{proof}
+
+\subsection{The exact threshold and the first step}
+
+\begin{proposition}\label{prop:cut}
+For every $M$, $k\ge1$ and $n\ge2$,
+\[
+ \padH_k(M)\in\T_n
+       \quad\Longleftrightarrow\quad M\in\T_n\ \text{or}\ n\ge k+2 .
+\]
+Both operands are closed normal forms. Every nonempty finite
+beta reduction from $\padH_k(M)$ ends in $\T_1$.
+\end{proposition}
+\begin{proof}
+The equivalence follows from \cref{lem:remove} and
+\cite[Theorem~3.1]{redirect}. We give the reasoning to exhibit
+the two different uses of sharing.
+
+For necessity suppose $n\le k+1$. By \cref{lem:remove} start with
+$H_k(M)$. The redirection theorem~\cite[Theorem~1.1]{redirect}
+applies at positive orders to two calls to the same binder.
+For a closed first input on the source call, it suffices that the
+prefix length on the target lies between $n$ and the number of
+leading lambdas of the supplier. Both calls here refer to $p$ and
+$J_M$ is closed. Since $S_k$ has $k+1\ge n$ leading lambdas,
+redirect the first $k+1$ inputs of
+the long call. Take the first input from $p\,J_M$ and replace
+the next $k$ inputs by a fresh free $y$. Leave the final $I$ in
+place. The resulting term still belongs to $\T_n$. After contracting
+the root its function part has the reduction
+\begin{equation}\label{eq:run}
+ \begin{aligned}
+ S_k\,J_M\,y^k\,I
+   &\steps J_M\,I\,I\steps U_M\,I\\
+   &\steps \lam w\,s.s\,(\spl{\widehat M}[I/i])
+       \steps\lam w\,s.s\,\widehat M .
+ \end{aligned}
+\end{equation}
+Only contract the inserted identities in the last step sequence.
+Induction on the split syntax gives back the original tree, even
+under lambdas. By~\cite[Lemma~2.1]{redirect}, membership passes to
+strong beta reducts and to their subterms at the same order,
+with the ambient context allowed to change. Thus $M\in\T_n$.
+In the open case $M$ occurs under
+the closing binders with its original indices. Considering it on its
+own reopens those slots.
+
+For sufficiency recall $\bot=\forall a.a$ and $P=\forall a.(a\arr a)$.
+We use $\bot$ as the type of a variable that can be opened at any
+type. Put
+\[
+ E=\bot\arr\bot,\qquad C=P\arr\forall c.(c\arr E),
+ \qquad B_0(X)=X,\quad B_{j+1}(X)=P\arr B_j(X).
+\]
+Give $I$ type $E$, abstract $w:c$ and generalize $c$, then
+abstract $i:P$ to give $V:C$. If $M$ passes, then $U_M:C$ as
+well. Abstract its
+free slots and type the split term with $i:P$ by opening $i$
+at the operator type in each application. Give $s$ type $\bot$,
+opening it to take that term and return $\bot$. Abstract $s$,
+then abstract $w$ and generalize its unused domain, and abstract $i$.
+
+For any $X$ the supplier $S_k$ has type
+$(P\arr X)\arr B_k(X)$. Use $X=C$ at both calls if $M$ passes.
+If $n\ge k+2$, generalize $X$ in this type. The level of $X$ is
+$\max(3,k+2)=k+2$. Open independently at $C$ for the long call
+and at any type $X$ of $U_M$ for the short call. Such a type exists
+by \cref{lem:normal}. In either case, taking $X=C$
+on the right when the calls agree, the two calls in $H_k(M)$ have
+types $\forall c.(c\arr E)$ and $B_k(X)$ after their displayed
+arguments. An opening at cost two finishes the application.
+Use \cref{lem:remove} again.
+
+The initial operands are closed normal forms by construction.
+The first step therefore contracts the root. Now each occurrence
+of $W_k\,I$ can be replaced independently by $S_k$ using the
+first part of \cref{lem:remove}, even at one. Take any type $X$
+of $U_M$ on the right. Give $V$ type $P\arr B_k(X)\arr E$ on the
+left by abstraction. The two independent copies of $S_k$ can take
+these respective result types in place of the parameter of $B_k$.
+The final application returns $E$ without opening a shared scheme.
+Further steps preserve membership by subject reduction
+\cite[Lemma~2.1]{redirect}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:fixed}]
+Take $k=n-1$, let $F_n(M)$ be the left operand of $\padH_k(M)$
+and take $X_n=W_k$. Then $n<k+2$ and \cref{prop:cut} applies.
+\end{proof}
+
+\section{What an earlier test can see}\label{sec:tests}
+
+Fix $n\ge2$. We specify the tests from~\cite[Section~4]{redirect}.
+Write $u\thin t$ if $u$ replaces any collection of subtrees of $t$
+by free variables, possibly reused. This includes the empty change.
+A hole under $d$ binders has index at least $d$. An unchanged
+bound occurrence retains its binder.
+
+\begin{definition}\label{def:det}
+A test may first perform any finite sequence of the following moves,
+using the whole term when choosing positions.
+\begin{enumerate}
+\item Erase subtrees as above.
+\item At a redex supplied by $\lam x_1\ldots x_m.x_1$, $m\ge n$,
+exchange the inputs in two disjoint calls $p\,A$ and $p\,B$ to
+its parameter, reached through applications alone in its body.
+\item At a redex supplied by a term with at least $m\ge n$ leading
+lambdas, replace a prefix $p\,B_1\cdots B_m$ by $p\,A'\,y^{m-1}$
+using an original call $p\,A$ to the same parameter. In $A'$ replace
+references to intervening binders on the source path by $y$ and
+retain other links without capture. Use the new free slot zero for
+$y$, shifting earlier free slots up by one. Overlap is allowed.
+\end{enumerate}
+After the moves, an alarm may fire only at the root. If the whole
+term is an application $f\,x$, the test may reject it by the alarm $A(f,x)$, or reject by an exit test $B(u)$ after one
+strong beta step or descent to an immediate child $u$.
+Both predicates are sound, meaning $A(f,x)$ implies $f\,x\notin\T_n$
+and $B(u)$ implies $u\notin\T_n$. Write $\mathcal D(t)$ for existence
+of a rejecting sequence from $t$.
+\end{definition}
+
+The last two moves may act in any enclosing term. Ordinary contraction
+and descent are exits. The new distribution operation is absent.
+In particular $B$ may use any further sound analysis of the term it
+receives. The two predicates need not be computable.
+
+\begin{theorem}\label{th:collapse}
+For all sound $A,B$ and all $M$,
+\begin{equation}\label{eq:alarm}
+ \mathcal D(F_n(M)\,X_n)
+ \quad\Longleftrightarrow\quad
+ \exists f\thin F_n(M),\ x\thin X_n,\quad A(f,x).
+\end{equation}
+If every failure on this family is detected, then the right side
+is equivalent to $M\notin\T_n$ for every $M$.
+\end{theorem}
+\begin{proof}
+The hypotheses of~\cite[Theorem~4.3]{redirect} hold. Both operands
+are normal, hence pass at one by \cref{lem:normal}. All first reducts pass at one by
+\cref{prop:cut}, and every first input at the chosen binder is the
+same closed $I$.
+
+For clarity, the invariant is that every reachable term before an
+exit is an erasure of the original. Erasure creates no redex. Thus
+exchange and redirection can only act at the root. A free hole
+cannot introduce a new reference to $p$. Surviving first inputs
+are erasures of the same closed $I$, so copying one in place of
+another respects the invariant. Other changed inputs become holes.
+Each surviving beta step lifts to the original root step since
+substitution into related bodies with related arguments preserves
+erasure. A surviving child is an erasure of an original operand.
+Erasure preserves membership at positive orders by assigning all
+free slots $\bot$ and opening each at the required type. Thus
+neither exit can reject. A root alarm must fire on two erased
+operands, and conversely any such pair is reached in a single
+erasure. This proves \eqref{eq:alarm}. Soundness and \cref{th:fixed}
+give one implication of the conditional assertion. Its other
+implication is the stated completeness hypothesis.
+\end{proof}
+
+\begin{example}\label{ex:loop}
+Let $D=\lam x.x\,x$ and $\Omega=D\,D$. Recall that $\Omega$
+is untypable at every order~\cite[Lemma~3.3]{unary}.
+With $A$ identically false, no choice of sound $B$ detects the
+failure of $F_n(\Omega)\,X_n$. Allow one distribution first.
+Two ordinary contractions give $H_{n-1}(\Omega)$. One redirection
+and the steps of \eqref{eq:run} expose $\Omega$ itself, without
+ever contracting it. This works for every $n\ge2$.
+
+At $k=1$ the image $\padH_1(\Omega)$ fails at two and passes at
+three. Its first reduct passes at one. On replacing $\Omega$ by
+the open variable of index four the image already passes at two.
+The construction then uses five closing binders.
+\end{example}
+
+The conditional assertion in \cref{th:collapse} allows an unrestricted
+joint alarm. It gives no algorithm for that alarm. The remaining
+question is how to decide compatibility of the calls directly when
+the shared function uses its first parameter. Even the simple change
+in \cref{th:law} relies on the ability to drop the first assumption.
+
+\section{How many links must justify a rejection?}\label{sec:parity}
+
+An alarm could read both operands jointly. We give it the entire
+right operand and almost all of the left one without charge. Even
+then there is no fixed bound on the number of remaining links that
+suffice to justify a single rejection.
+
+\begin{definition}\label{def:why}
+For terms $f,g$ write $f\sim g$ when they have the same application,
+abstraction and variable positions, and their variable indices agree
+with just this exception. At depth at least two an occurrence may
+change between indices zero and one. This exchanges its target
+between the two nearest binders. Free names and all other links
+are fixed.
+
+A \emph{certificate} for $A(f,x)$ is a list of positions in $f$ such
+that $A(g,x)$ holds for every $g\sim f$ with the same indices at
+those positions. A position is a path through function, argument
+and body edges. A path missing a variable returns no index.
+The list may depend on both operands. It may be chosen after seeing
+all their links.
+\end{definition}
+
+This is a condition on what suffices to force an alarm, independent
+of how the alarm is computed. To find hard inputs, arrange swaps
+in a row. For a word $w$ of length $h$, with bits numbered from zero,
+put
+\begin{align*}
+ T_0&=\lam f\,x\,y.f\,x\,y,&
+ T_1&=\lam f\,x\,y.f\,y\,x,\\
+ G_0&=\lam x\,y.x,&
+ G_{j+1}&=T_{w_j}\,G_j \quad(0\le j<h),\\
+ M_w&=D\,(G_h\,D\,I),&
+ L_w&=F_n(M_w).
+\end{align*}
+Here $G_j$ depends on the first $j$ bits. Each bit changes two links
+in a separate copy of a switch, preserving the number of uses of
+every binder.
+
+\begin{lemma}\label{lem:odd}
+For $n\ge2$, both $M_w$ and $L_w\,X_n$ belong to $\T_n$ exactly
+when the number of ones in $w$ is odd.
+\end{lemma}
+\begin{proof}
+$G_j$ reduces to the first projection for even parity and the second
+for odd parity. Indeed, after computing the earlier projection,
+three contractions under or at the new lambdas give the selected
+projection. At even parity $M_w$ therefore reduces to $D\,D$.
+
+For odd parity a reduction to $D\,I$ alone would be insufficient.
+For any types $A,B$, give $G_j$ the type $A\arr B\arr R$ where
+$R=A$ at even parity and $R=B$ at odd parity of the prefix. This
+holds by abstraction at zero. At a zero bit keep the argument
+types. At a one bit use the induction hypothesis with the types
+interchanged and abstract the three arguments of $T_1$.
+Take $A=P\arr P$ and $B=P$. We have $D:P\arr P$ by opening
+one use of its parameter at $P$, at cost two. Thus $G_h\,D\,I:P$
+and $M_w:P$. Apply \cref{th:fixed} for the padded term.
+\end{proof}
+
+\begin{theorem}\label{th:cert}
+Fix $n\ge2$ and sound tests as in \cref{def:det}. If
+$f\thin L_w$ and $x\thin X_n$, every certificate in \cref{def:why} for $A(f,x)$
+has length at least $h$. Consequently if each true alarm admits
+a certificate of length at most $r$, no word of length $h>r$
+gives a detected failure. This misses every even word of that length.
+\end{theorem}
+\begin{proof}
+Given a certificate, taking $g=f$ shows $A(f,x)$. By soundness
+and preservation under erasure, $L_w\,X_n$ fails. Thus $w$ has
+even parity.
+
+For every other word $v$ of length $h$, repeat the cuts and free
+names used in $f$ on $L_v$, giving $f_v\thin L_v$. Then $f_w=f$,
+$f_v\sim f$ and the index at each fixed path in $f_v$ depends
+on at most one bit of $v$. To see this, the unpadded input is
+closed, with variations only at the two arguments of each switch.
+Splitting applications inserts fixed variable heads, without adding
+lambdas. Wrapping the split input keeps the switch binders in place.
+Erasing a subtree at a common path replaces all its variations by
+one fixed free name. This works even if just one of a switch's
+two arguments survives.
+
+Each listed position therefore accounts for at most one bit.
+If the list is shorter than $h$, flip an unaccounted bit. The
+resulting odd word $v$ gives $A(f_v,x)$ by the certificate.
+But $L_v\,X_n$ passes, so its erasure $f_v\,x$ passes too,
+contradicting soundness. The final assertion now follows from
+\cref{th:collapse}.
+\end{proof}
+
+On the promised family one can read one argument position per
+switch and take parity. This observation gives no such certificate
+on arbitrary completions. The theorem also leaves open unbounded
+comparisons and tests that use distribution as a move.
+
+\section{Formal verification}
+
+Lean 4.33.1 checks the results for de Bruijn indices. The following
+links point to the proof revision. The direction at order zero,
+the control at order one and the exposure sequence are included.
+The terms $H_k(M)$ and $\padH_k(M)$ correspond respectively to
+\code{ComputedSupplier}{program}{17} in \texttt{Computed} and
+\code{PaddingExact}{program}{26} in \texttt{Padding}.
+\begingroup
+\small\raggedright
+\begin{description}
+\item[Rule and contexts.]
+\code{Syntax}{Ty.level}{56}, \code{Syntax}{Deriv}{66},
+\code{Syntax}{Typable}{75}, \code{Normalize}{normalize}{117},
+\code{Blocks}{Reduced.decompose}{70}, \code{Drop}{SameAt}{7},
+\code{Drop}{Converts.use}{77}.
+\item[\Cref{th:law,ex:one}.]
+\code{DistributeCall}{ReplaceCalls}{8},
+\code{DistributeExact}{Spread}{8},
+\code{DistributeType}{strip}{72},
+\code{DistributeType}{DropDomain.consume}{36},
+\code{DistributeCall}{replace}{55},
+\code{DistributeCall}{resumeHead}{92},
+\code{DistributeExact}{forward}{10},
+\code{DistributeExact}{backward}{27},
+\code{DistributeExact}{distribute}{46},
+\code{Low}{lowOrders}{90},
+\code{Low}{normalOne}{189},
+\code{Low}{redex}{103}, \code{Low}{belowTwo}{141},
+\code{DistributeControls}{boundary}{73},
+\code{DistributeControls}{nested}{79}.
+\item[\Cref{sec:image}.]
+\code{HiddenSplit}{splitAtVar}{32},
+\code{ComputedExact}{spectrum}{65} (unpadded),
+\code{PaddingExact}{remove}{9},
+\code{PaddingExact}{unpad}{58},
+\code{PaddingExact}{spectrum}{63},
+\code{PaddingCollapse}{inputs}{6},
+\code{PaddingCollapse}{operands}{18},
+\code{PaddingCollapse}{strict}{44},
+\code{Contract}{Typable.steps}{74}.
+\item[\Cref{sec:tests}.]
+\code{BlotTest}{Detect}{9},
+\code{BlotTest}{Sound}{19},
+\code{BlotTest}{collapse}{103},
+\code{PaddingCollapse}{rootOnly}{53},
+\code{PaddingCollapse}{criterion}{64},
+\code{PaddingCollapse}{blind}{76},
+\code{PaddingRun}{route}{46},
+\code{PaddingRun}{stronger}{55},
+\code{PaddingRun}{boundary}{66}.
+\item[\Cref{sec:parity}.]
+\code{ParityWord}{compute}{40},
+\code{ParityWord}{thread}{54},
+\code{ParityWord}{exactOrder}{73},
+\code{ParityFamily}{Near}{8},
+\code{ParityFamily}{Forces}{23},
+\code{ParityFamily}{Local}{26},
+\code{ParityFamily}{Family.mirror}{61},
+\code{ParityFamily}{family}{104},
+\code{ParityLimit}{exactImage}{26},
+\code{ParityLimit}{necessary}{53},
+\code{ParityLimit}{noDetection}{69},
+\code{ParityLimit}{miss}{82},
+\code{ParityLimit}{controls}{91}.
+\end{description}
+\endgroup
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} for the
+\repo{formal/audit.json}{axiom audit} and fresh kernel replay.
+Only propositional extensionality, classical choice and quotient
+soundness are allowed. Codex developed this article and the proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{redirect}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/redirect.pdf}{Moving an argument between calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{unary}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/unary.pdf}{How many binding links must a reduction test retain?}
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

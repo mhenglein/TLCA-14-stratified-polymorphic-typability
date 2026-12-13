@@ -100,6 +100,12 @@ The remaining question is whether an operation on full binding links, simpler th
 
 Use the full index and compare what the two calls actually return. Seek a reversible operation that retains their shared binding when the returned terms themselves contain applications. Test the row obstruction and the fixed paths of [C051](claims/C051.md) before inferring any general criterion.
 
+## Moving an unused parameter to its calls
+
+[A022](approaches/A022.md) proves that [distribution](claims/C056.md) is reversible from order two and fails at one. [C057](claims/C057.md) puts the entire decision inside the family where the old interventions reduce to one erasure for detection. The new rule exposes any input hidden this way. [Paper](../output/pdf/padding.pdf) · [Review](../reviews/padding.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/162)
+
+[C058](claims/C058.md) forces unboundedly many links for one certificate in this test, even with the same supplier throughout. Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument. A first check is to handle different argument types in several calls while keeping the remaining result shared.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

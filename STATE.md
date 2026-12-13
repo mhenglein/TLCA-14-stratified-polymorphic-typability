@@ -4,7 +4,13 @@
 
 ## Publication
 
-[All 21 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 22 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Moving an unused parameter to its calls
+
+[Paper](output/pdf/padding.pdf) · [LaTeX](paper/padding.tex) · [Proof map](formal/README.md#moving-an-unused-parameter-to-its-calls) · [Review](reviews/padding.md) · [Receipt](results/padding-check.json) · [Replay](results/padding-formal.txt)
+
+[A022](research/approaches/A022.md) proves a [reversible change](research/claims/C056.md) at every n ≥ 2 when a shared function ignores its first parameter and every use of the function is a call. [A fixed supplier](research/claims/C057.md) now hides any term where redirection, exchange and erasure can do only what one simultaneous erasure could do. The new operation exposes that term. A joint alarm could still read the entire syntax. [C058](research/claims/C058.md) shows why a bounded number of links cannot always justify it. It remains to decide compatibility directly for functions using their input. [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) stays open. [Integration and release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/162)
 
 ## Moving an argument between calls
 

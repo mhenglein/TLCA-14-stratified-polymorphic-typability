@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Moving an unused parameter to its calls
+
+[Paper](../output/pdf/padding.pdf) · [Source](../paper/padding.tex) · [Independent readings](../reviews/padding.md) · [A022](../research/approaches/A022.md) · [Release #162](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/162)
+
+The new article has nine pages. We inspected every page and compared the offline build from the extracted ZIP with the PDF by layout text, URL order and 72 dpi pixels. There were no missing glyphs, unresolved references or citations, or box warnings. The earlier 21 source and PDF pairs retain their checked hashes. The script, license and build instructions are unchanged. The extracted sources repack into the same ZIP byte for byte.
+
+The edition has 156 pages and 990 URL annotations, including 850 project links. All 725 linked declarations match their named lines across 353 file revisions. Counts include split links. We checked project targets locally. This does not certify the availability of external sites.
+
 ## Moving an argument between calls
 
 [Moving an argument between calls in stratified polymorphism](../output/pdf/redirect.pdf) is the 21st manuscript. [Source](../paper/redirect.tex) · [Independent review](../reviews/redirect.md) · [Research record](../research/approaches/A021.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/157)

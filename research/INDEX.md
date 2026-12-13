@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-transfer-release
   - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.
 
+- [A022: Moving an unused parameter to its calls](../research/approaches/A022.md) (completed)
+  - Owner: Codex TLCA-14-padding-release
+  - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -312,6 +316,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-transfer-release
   - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.
 
+- [C056: Distribution of an unused parameter](../research/claims/C056.md) (established)
+  - Owner: Codex TLCA-14-padding-release
+  - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
+
+- [C057: The entire decision problem with one fixed supplier and a common first input](../research/claims/C057.md) (established)
+  - Owner: Codex TLCA-14-padding-release
+  - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
+
+- [C058: A joint rejection can require arbitrarily many binding links](../research/claims/C058.md) (established)
+  - Owner: Codex TLCA-14-padding-release
+  - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -330,4 +346,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.
+  - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
