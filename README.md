@@ -4,6 +4,8 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
+**[A bound read directly from the term](output/pdf/descent.pdf).** When a parameter calls itself, follow the binder of the supplied lambda into any lambda it takes as its first argument. Each descent adds two orders. [The exact test](research/claims/C046.md) works for any two nested iterates. [Swapping two variables](research/claims/C045.md) shows why counting alone fails in general. [LaTeX](paper/descent.tex) · [Lean](formal/FrontierResearch/FirstExact.lean#L95) · [Review](reviews/descent.md)
+
 **A direct test for two shared calls.** Let one selector pick from two rows of identities and constants returning a fixed projection. For n ≥ 2 [compare the two answers](research/claims/C041.md). Accept if they agree or n is at least the number of trailing inputs plus two. If the projection is the identity, order three also suffices. [Paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/TailColumns.lean#L47) · [What changes when each binder is used](research/claims/C042.md)
 
 **[All closed normal partners of the identity at two and three](output/pdf/partners.pdf).** In the selector program of the paper, fix one entry to the identity. With at least one trailing input, only the identity can be the other entry at two. With at least two trailing inputs, the exact list at three is the identity and all Church numerals. [LaTeX](paper/partners.tex) · [Order two](formal/FrontierResearch/HeadBalance.lean#L91) · [Order three](formal/FrontierResearch/ThirdExact.lean#L31)
@@ -30,11 +32,11 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/partners-check.json) · [Fresh replay](results/partners-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/descent-check.json) · [Fresh replay](results/descent-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
-At order two, a contact has at most three replies. The [upper bound on search positions](research/claims/C035.md) is doubly exponential. The [examples](results/local-bench.csv) show why an interrupted search gives no verdict. The new lower bound counts input queries in a different model.
+At order two, a contact has at most three replies. The [upper bound on search positions](research/claims/C035.md) is doubly exponential. The [examples](results/local-bench.csv) show why an interrupted search gives no verdict. The [query lower bound](research/claims/C038.md) counts input queries in a different model.
 
 ## Papers
 
@@ -43,6 +45,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| Following the first argument in stratified self-application | [descent.tex](paper/descent.tex) | [Read](output/pdf/descent.pdf) |
 | Normal partners of the identity at orders two and three | [partners.tex](paper/partners.tex) | [Read](output/pdf/partners.pdf) |
 | Comparing two calls before they meet | [columns.tex](paper/columns.tex) | [Read](output/pdf/columns.pdf) |
 | What ordinary reduction misses | [binding.tex](paper/binding.tex) | [Read](output/pdf/binding.pdf) |

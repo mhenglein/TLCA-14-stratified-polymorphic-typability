@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-direct
   - Next: Study two arbitrary inputs and the first unrestricted internal subtrees at four.
 
+- [A017: Follow a supplied lambda into its first argument](../research/approaches/A017.md) (completed)
+  - Owner: Codex TLCA-14-descent-release
+  - Next: Seek direct joint tests for arbitrary entries, without a common family of arrow types.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -246,7 +250,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C044: At three the extra closed normal partners are exactly the Church numerals](../research/claims/C044.md) (established)
   - Owner: Codex TLCA-14-direct
-  - Next: Find a necessary and sufficient grammar at four, starting with swapped arguments.
+  - Next: Use C045 for the swapped case. A full characterization at four is still open.
+
+- [C045: Each entered first argument costs two orders under self-application](../research/claims/C045.md) (established)
+  - Owner: Codex TLCA-14-descent-release
+  - Next: Test what remains undetected when two binders make joint demands.
+
+- [C046: The exact cost of sharing two nested iterates](../research/claims/C046.md) (established)
+  - Owner: Codex TLCA-14-descent-release
+  - Next: Determine when the individual lower bounds suffice without the nested grammar.
 
 ## Experiments
 
@@ -266,4 +278,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Test the role of internal subtrees at four, then remove the fixed identity and address arbitrary shared calls.
+  - Next: Find an operation that preserves simultaneous requirements on arbitrary shared inputs, including terms whose first-argument costs agree.

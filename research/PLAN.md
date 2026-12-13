@@ -78,6 +78,10 @@ The remaining question is whether an operation on full binding links, simpler th
 
 [A016](approaches/A016.md) uses both extreme paths of one domain. At two [C043](claims/C043.md) leaves only the identity. At three [C044](claims/C044.md) adds exactly the Church numerals. See the [paper](../output/pdf/partners.pdf), [source](../paper/partners.tex) and [proof review](../reviews/partners.md). At four the interior branches are no longer determined by these paths. Check whether they can be handled by a direct operation on terms. Retain the general target of [Q002](questions/Q002.md), including pairs without a fixed identity and arbitrary receivers.
 
+## Following the first argument
+
+[A017](approaches/A017.md) charges two units for entering a lambda supplied to the distinguished variable. [C045](claims/C045.md) settles the swapped input at every order. [C046](claims/C046.md) matches the bound for two nested iterates. The count cannot distinguish the identity from the swapped term, so the next direct test must compare requirements on the same input. Preserve both directions for arbitrary open terms in [Q002](questions/Q002.md). The [paper](../output/pdf/descent.pdf) and [review](../reviews/descent.md) separate the unrestricted obstruction from the restricted converse.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

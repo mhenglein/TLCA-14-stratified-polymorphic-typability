@@ -2,6 +2,10 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Descent into first arguments
+
+Run `(cd formal && lake build FrontierResearch.FirstExact)` from the root. [A bound in any reduct](FrontierResearch/FirstDescent.lean#L130) · [Sharing with I](FrontierResearch/FirstBlock.lean#L58) · [Swapped argument](FrontierResearch/FirstBlock.lean#L82) · [Grammar](FrontierResearch/FirstExact.lean#L13) · [Exact selector threshold](FrontierResearch/FirstExact.lean#L95) · [Boundary controls](FrontierResearch/FirstExact.lean#L112) · [Paper](../output/pdf/descent.pdf)
+
 ## Closed normal partners of the identity
 
 Run `(cd formal && lake build FrontierResearch.ThirdExact)` from the root. The [balance equation](FrontierResearch/HeadBalance.lean#L53) applies at every order. [Order two](FrontierResearch/HeadBalance.lean#L91) and [order three](FrontierResearch/ThirdExact.lean#L31) quantify over all closed normal second entries. [Left path](FrontierResearch/ThirdLeft.lean#L90) · [Two possible shapes](FrontierResearch/ThirdShape.lean#L51) · [Grammar](FrontierResearch/ThirdNormal.lean#L76) · [First order for the numerals](FrontierResearch/ThirdExact.lean#L46) · [Controls](FrontierResearch/ThirdExact.lean#L56) · [Paper](../output/pdf/partners.pdf)

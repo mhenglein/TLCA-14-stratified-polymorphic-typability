@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Test the role of internal subtrees at four, then remove the fixed identity and address arbitrary shared calls.",
+      "next_step": "Find an operation that preserves simultaneous requirements on arbitrary shared inputs, including terms whose first-argument costs agree.",
       "depends_on": [
         "C016",
         "C017",
@@ -1398,7 +1398,9 @@
         "research/claims/C041.md",
         "research/claims/C042.md",
         "research/claims/C043.md",
-        "research/claims/C044.md"
+        "research/claims/C044.md",
+        "research/claims/C045.md",
+        "research/claims/C046.md"
       ],
       "reviews": []
     },
@@ -1606,7 +1608,7 @@
       "status": "established",
       "path": "research/claims/C044.md",
       "owner": "Codex TLCA-14-direct",
-      "next_step": "Find a necessary and sufficient grammar at four, starting with swapped arguments.",
+      "next_step": "Use C045 for the swapped case. A full characterization at four is still open.",
       "depends_on": [
         "C043"
       ],
@@ -1623,6 +1625,79 @@
       ],
       "reviews": [
         "reviews/partners.md"
+      ]
+    },
+    {
+      "id": "A017",
+      "title": "Follow a supplied lambda into its first argument",
+      "status": "completed",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex TLCA-14-descent-release",
+      "next_step": "Seek direct joint tests for arbitrary entries, without a common family of arrow types.",
+      "depends_on": [
+        "C019",
+        "C044",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/first-descent.md",
+        "notes/first-exact.md",
+        "paper/descent.tex",
+        "output/pdf/descent.pdf",
+        "results/descent-check.json",
+        "results/descent-formal.txt"
+      ],
+      "reviews": [
+        "reviews/descent.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Each entered first argument costs two orders under self-application",
+      "status": "established",
+      "path": "research/claims/C045.md",
+      "owner": "Codex TLCA-14-descent-release",
+      "next_step": "Test what remains undetected when two binders make joint demands.",
+      "depends_on": [
+        "C019",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FirstDescent.lean",
+        "formal/FrontierResearch/FirstBlock.lean",
+        "notes/first-descent.md",
+        "paper/descent.tex",
+        "output/pdf/descent.pdf",
+        "results/descent-check.json",
+        "results/descent-formal.txt"
+      ],
+      "reviews": [
+        "reviews/descent.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "The exact cost of sharing two nested iterates",
+      "status": "established",
+      "path": "research/claims/C046.md",
+      "owner": "Codex TLCA-14-descent-release",
+      "next_step": "Determine when the individual lower bounds suffice without the nested grammar.",
+      "depends_on": [
+        "C045",
+        "C016",
+        "C019",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FirstExact.lean",
+        "notes/first-exact.md",
+        "paper/descent.tex",
+        "output/pdf/descent.pdf",
+        "results/descent-check.json",
+        "results/descent-formal.txt"
+      ],
+      "reviews": [
+        "reviews/descent.md"
       ]
     }
   ]

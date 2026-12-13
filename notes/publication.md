@@ -2,7 +2,13 @@
 
 13 December 2026 · [Release record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) · [Previous edition](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/7cdc63be5e69ca6d84defa48c37153d9cece9a23/paper) · [All papers](../README.md#papers) · [Review](../reviews/publication.md) · [Checksums and render checks](../results/publication.json)
 
-All sixteen manuscripts are independent LaTeX articles. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. This edition adds no research claim.
+The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
+
+## First-argument descent
+
+The [new article](../output/pdf/descent.pdf) brings the package to seventeen papers. [Source](../paper/descent.tex) · [Independent review](../reviews/descent.md) · [Research record](../research/approaches/A017.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/134)
+
+We built it again from a clean extraction of the complete ZIP and compared the seven pages, layout text, URL sequence and 72 dpi page renders. We inspected all seven pages. The final TeX log had none of the warnings checked by the builder. The original sixteen source and PDF hashes, package script, instructions and license are unchanged. Repacking reproduced the new ZIP byte for byte. The catalogue now contains 113 pages, 695 URL annotations and 508 declaration links. We checked all 508 names against their pinned source lines, with 271 distinct file revisions.
 
 ## Build and compare
 
@@ -42,7 +48,7 @@ for entry in manifest["papers"]:
 PY
 ```
 
-## Checks for this edition
+## Checks for the initial sixteen articles
 
 - We built the complete catalogue from a clean package on macOS with Python 3.12.5 and Tectonic 0.17.0. Following the final edits to the columns and operations papers, we rebuilt those two again from a new extraction. The other fourteen sources, the script and their checked PDFs matched the previous build byte for byte. Repacking the extracted sources gave the same archive on this toolchain.
 - All 106 pages matched the distributed copies by text, external URL sequence and 72 dpi page renders with Poppler 26.11.0. We inspected the render of each page and rechecked changed pages. No final log reported an unresolved citation, reference, missing glyph, overfull box or underfull box.

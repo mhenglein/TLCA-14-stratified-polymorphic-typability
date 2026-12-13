@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/da500322ffd57cd92ec64dd769847148bdfec554/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/da500322ffd57cd92ec64dd769847148bdfec554/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\W}{W}
+\newcommand{\dpth}{\delta}
+\newcommand{\F}{\mathcal F}
+\title{Following the first argument in stratified self-application}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a lambda term is passed to a parameter that calls itself, we can
+read a lower bound on the order of typability from the binding links.
+Each time the parameter of the supplied abstraction takes another
+abstraction as its first argument, entering that argument costs two
+orders. The bound applies inside arbitrary reducts. We prove it sharp for
+nested iterates, including two unequal inputs to a shared projection.
+We also exhibit a failure of sharing at every order that a count of
+descents alone misses. These partial results leave the general direct
+test on arbitrary terms open.
+\end{abstract}
+
+\section{A test on arguments}\label{sec:test}
+
+Write $D=\lam p.p\,p$ and $I=\lam x.x$. Suppose that we find
+\begin{equation}\label{eq:pattern}
+  (\lam p.M)(\lam f.N) \qquad\text{with a subterm } p\,p \text{ in }M .
+\end{equation}
+Both occurrences must lead back to the indicated binder. What can $f$
+do in $N$? The following search needs no type information.
+
+\begin{definition}\label{def:follow}
+Start in $N$ with $f$ distinguished. At any stage with distinguished
+variable $v$ and current body $L$, one may
+\begin{enumerate}
+\item stop, adding zero,
+\item find a subterm $v\,Q$ of $L$ and stop, adding one, or
+\item find a subterm $v\,(\lam w.R)$ of $L$, add two, and continue in
+$R$ with $w$ distinguished.
+\end{enumerate}
+Write $\F(v,L)$ for the set of possible totals, starting from zero.
+Look anywhere in the current body, even below binders. Use the given
+binding links throughout. In $v\,Q\,S$ the first argument is $Q$.
+\end{definition}
+
+Let $\T_n$ be the finite pure lambda terms, open or closed, typable in
+some finite context at order $n$ under the rule in \cref{sec:system}.
+All indices and costs are natural numbers.
+
+\begin{theorem}\label{thm:lower}
+If $T\in\T_n$ and a finite sequence of beta steps from $T$ exposes
+\eqref{eq:pattern} as a subterm, then $j+2\le n$ for every $j\in\F(f,N)$.
+The sequence may be empty and steps may occur under abstractions.
+\end{theorem}
+
+The two units in a descent have distinct sources. The first is paid
+when $v$ is used as a function. The second is paid when the argument
+is itself a lambda. Both shorten the same path. We prove this in
+\cref{sec:bound} and give the following exact application.
+
+\begin{definition}\label{def:class}
+The nested iterates are the least class of terms in this table. Each
+row specifies a cost $\dpth$. Write $f^0X=X$ and $f^{r+1}X=f(f^rX)$.
+\[
+\begin{array}{lll}
+\toprule
+\text{Term} & \text{Condition} & \dpth\\
+\midrule
+I & & 0\\
+\lam f.\lam x.f^r x & r\ge1 & 1\\
+\lam f.\lam x.f^r U & r\ge1,\ U\text{ a nested iterate} & 2+\dpth(U)\\
+\bottomrule
+\end{array}
+\]
+All binders are fresh. The last row ignores $x$. These terms are closed
+normal forms. The rows are disjoint up to renaming, and stripping the
+outer calls of $f$ recovers their number and the seed uniquely.
+\end{definition}
+
+We use the two calls of~\cite{calls}. Put $P_{k+1}=\lam y z_1\ldots z_k.y$.
+Write $M\,I^k$ for $M$ followed by $k$ copies of $I$, associated to the
+left. With fresh binders, set
+\begin{equation}\label{eq:test}
+ B_k(U,V)=\lam s.(\lam e.I)
+     \big((\lam p.s\,(p\,U)\,(D\,(p\,V\,I^k)))\,P_{k+1}\big).
+\end{equation}
+The first call supplies only $U$. The other supplies all arguments and
+passes the result to $D$. Ordinary erasure can hide both calls.
+
+\begin{theorem}\label{thm:exact}
+For all $n,k\ge0$ and any two nested iterates $U,V$ of costs $j,l$, respectively,
+\begin{align*}
+  D\,V\in\T_n &\iff l+2\le n,\\
+  B_k(U,V)\in\T_n &\iff l+2\le n \ \land\
+                 (k+2\le n \ \lor\ j+2\le n).
+\end{align*}
+For $X=\lam f.\lam x.x\,f$ we have $D\,X\in\T_2$ and
+$B_k(I,X)\in\T_n$ if and only if $k+2\le n$.
+\end{theorem}
+
+\begin{example}\label{ex:boundary}
+Take $U=\lam f.\lam x.f\,I$ and $V=\lam f.\lam x.f^2(\lam g.\lam y.g^3y)$.
+Their costs are two and three. At order four, $B_0(V,U)$ succeeds,
+$B_0(U,V)$ fails and $B_3(V,U)$ fails. The last program succeeds at
+five. Changing any positive iteration count leaves these answers fixed.
+In contrast, $\lam f.\lam x.x$ works as an input to $D$ at two, since
+$f$ is never called. This explains the positivity condition.
+\end{example}
+
+\section{The order and the shared input}\label{sec:system}
+
+Giannini and Ronchi Della Rocca asked which terms have a typing at each
+order $n\ge2$~\cite{tlca}. Their inference work~\cite{tacs,inco}
+provides the historical context. We use the displayed TLCA rule. We
+have not checked the full journal text against this convention.
+The \repo{sources/README.md}{bibliographic records} give volume 109 for
+\cite{inco}, correcting 110 in the problem list.
+
+Use Curry-style System F with type variables, arrows and universal types.
+A context is a finite assignment of types to distinct variables. With
+fresh term binders, lookup, abstraction and application are
+\[
+ \frac{x:A\in\Gamma}{\Gamma\vdash_n x:A}
+ \qquad
+ \frac{\Gamma,x:A\vdash_n M:B}{\Gamma\vdash_n \lam x.M:A\to B}
+ \qquad
+ \frac{\Gamma\vdash_n M:A\to B\quad\Gamma\vdash_n N:A}
+      {\Gamma\vdash_n M\,N:B}.
+\]
+Generalization and elimination are
+\[
+ \frac{\Gamma\vdash_n M:A\quad a\notin\mathrm{FV}(\Gamma)}
+      {\Gamma\vdash_n M:\forall a.A}
+ \qquad
+ \frac{\Gamma\vdash_n M:\forall a.A\quad \ell_a(A)\le n}
+      {\Gamma\vdash_n M:A[H/a]}.
+\]
+The replacement $H$ is arbitrary. Measure the maximum of one plus the
+number of enclosing arrows over the free occurrences of $a$ in $A$.
+The empty maximum is zero. Count both arrow branches, skip quantifiers
+and respect shadowing. All substitutions avoid capture. Raising $n$ can
+only admit more derivations. We cannot infer failure at one simply from
+a redex. The order-one assertion in~\cite{tlca} is false for literal
+beta-normal forms under this rule. For example, at zero use
+$I:(a\to a)\to(a\to a)$ and $I:a\to a$ to type $I\,I$.
+
+\paragraph{Reduction of proofs.}
+We recall the joint reduction argument of~\cite{partners}.
+In a finite family of typings we may assume all quantifiers bind at
+positive level at most $n$, with no elimination immediately after a
+generalization. This changes types by the same map throughout, preserving
+equalities and arrows. Here are the details needed for the common input.
+
+First, weakening preserves a typing. Rename each generalization variable
+away from the added assumptions, then repeat the same rules. An unused
+term assumption can be removed, since no lookup needs it and every
+freshness test still holds. Next, type substitution $\theta$ preserves
+the order. We need only locally closed replacements with every binder at
+positive level at most $n$. Induct on the proof. Lookup and the arrow rules commute with
+$\theta$. At generalization rename the fresh atom away from the domain
+and images of $\theta$ and from the context. At elimination, with the
+binder freshened in the same way,
+\[
+ \theta(A[H/a])=(\theta A)[\theta H/a],
+ \qquad \ell_a(\theta A)=\ell_a(A).
+\]
+Indeed the images of $\theta$ contain no free $a$, and no arrow
+on a path to an old $a$ has changed. This argument preserves the
+sequence of rules, and preserves reducedness for reduced replacements.
+
+Now reserve a new atom $o$. Delete each offending binder and replace
+its bound occurrences by $o$. Paths to all other occurrences keep their
+arrow depths. This operation commutes with opening a retained binder
+when applied also to the replacement, by the same freshness argument.
+Induct on each proof. Rebuild lookups and arrow rules. At a deleted
+generalization substitute $o$ throughout the mapped premise for the
+fresh name. This leaves the context fixed. A deleted elimination had to
+be vacuous, so omit it. Keep each retained generalization. For a retained
+opening, append it unless the premise ends with a generalization.
+In that case substitute the mapped replacement throughout the proof
+just before generalization. This removes the detour without introducing
+another one. A detailed proof of this family construction and contraction
+is the joint reduction lemma in Section~2 of~\cite{partners}.
+
+In a reduced proof, above each term rule there are only openings and then
+generalizations, either group possibly empty. A lambda starts at an arrow,
+so only generalizations are possible. In particular, a lambda used at an
+arrow exposes its body proof at that very domain. Substitution of the
+argument proof for the discharged assumption then gives beta contraction.
+Induct on the body proof. Replace lookups of that parameter with the
+argument proof and retain all other lookups. Under a binder weaken the
+argument proof, freshening generalizations first. Rebuild applications
+from the two induction hypotheses. A generalization remains fresh in
+the smaller context, and an opening has the same level as before.
+Reattach the rules above the chosen position. Reduce the whole family
+again before the next contraction.
+Also, a proof contains typings of all subterms in their local contexts.
+
+\begin{definition}
+Write $\J_n(U,V)$ if for some $\Gamma,A,E$ we have
+\[
+ \Gamma\vdash_n U:A,\qquad \Gamma\vdash_n V:A,\qquad
+ \Gamma\vdash_n D:A\to E.
+\]
+\end{definition}
+
+The next transfer is a previously checked result. In the notation of
+\repo{research/claims/C019.md}{the arity law} take receiver $D$, arity
+$k+1$ and the two entries $U,V$. The three parts are precisely
+\code{Joint}{criterion}{101}, \code{Switch}{independent}{143} and
+\code{Joint}{common}{60} after
+\code{Switch}{withoutWrapper}{31}. We recall the argument since the
+partial call and the call to $D$ need not have the same result type.
+
+\begin{lemma}[Two calls, {\cite{calls,partners}}]\label{lem:calls}
+For $n\ge2$ we have
+\[
+ B_k(U,V)\in\T_n\iff
+ \begin{cases}
+ \J_n(U,V) & n\le k+1,\\
+ U\in\T_n\ \land\ D\,V\in\T_n & k+2\le n .
+ \end{cases}
+\]
+The implication to $\J_n$ in the first case also holds at $n=1$.
+\end{lemma}
+\begin{proof}
+In a reduced proof extract the typing of the erased argument and expose
+the assumption $p:S$ used for $P_{k+1}$. Before the outer generalizations
+on that projection let its first domain be $F$. Each free atom of $F$
+survives in the returned variable. An opening cannot remove a free
+occurrence and generalization cannot bind it while $y:F$ is in scope.
+Induct back out through the $k$ ignored arguments. Each abstraction
+adds one arrow above the occurrence and any intervening generalizations
+still have $y:F$ in scope. Abstracting $y$ adds one more arrow. If
+$n\le k+1$, binding the atom in the outer prefix would cost at least
+$k+2$, which is impossible in the reduced proof. The same conclusion
+is immediate if $F$ has no free atom. Thus removing each leading binder
+of $S$ by substitution leaves $F$ unchanged. A use of $p$ at an arrow can
+have no final generalizations and must remove that entire prefix.
+
+In the proof of the full call replace just its premise $V:F$ by the
+premise $U:F$ from the partial call. Both calls are under the same
+assumptions, including $p:S$ and $s$. Keep the function premise of
+$p\,V$ to obtain $p\,U$ at exactly the same result type. Induct up
+the rest of the call. At an opening the type and level test coincide,
+at generalization the context is unchanged, and at an application
+the next $I$ still supplies the same domain. Thus both full calls now
+have the actual input type $A$ of $D$. Substitute the projection
+for $p$ in these two proofs and the proof of $D$. Contract the $k+1$
+redexes on each side, reducing the entire family together so that
+the input types and the receiver domain change together. Drop the
+unused $s$ assumption. This gives $\J_n(U,V)$. At larger orders, extracting
+$U$ and contracting the full call still gives the two individual typings.
+
+Conversely put $R_0(A)=A$ and
+$R_{i+1}(A)=\forall b.(b\to R_i(A))$ with fresh $b$.
+The projection has type $A\to R_k(A)$ by ignoring the final inputs.
+At a shared input use this same arrow twice. For independent inputs
+give the projection type $\forall a.(a\to R_k(a))$ and open it separately
+at the type of $U$ and the domain used in $D\,V$. This costs $k+2$.
+The two derivations can use one context by assigning every free variable
+$\bot=\forall a.a$ and opening at each lookup. In either case each
+ignored input costs two to open. Give $s$ type $\bot$, open it to take
+the two results, and let the erasing lambda accept their actual combined
+type.
+\end{proof}
+
+\section{What the first argument preserves}\label{sec:bound}
+
+Put $L(A)$ equal to the number of arrows on the path to the leftmost
+leaf of $A$. At each arrow go to the domain and ignore quantifiers.
+Closing a name leaves $L$ unchanged. Opening a binder can only increase
+$L$, and can do so only if it replaces the terminal leaf.
+
+\begin{lemma}\label{lem:fixed}
+If the leftmost leaf of an assumption $v:B$ is a free atom $a$ in $B$,
+then every use of $v$ has that same terminal atom and length $L(B)$.
+If $v$ takes a variable $w:C$ as its first argument, then $L(C)<L(B)$.
+\end{lemma}
+\begin{proof}
+An opening cannot replace the free leaf. Generalization cannot bind $a$
+because it occurs in the context. At an application $v\,w$ the actual
+type of $w$ therefore has length $L(B)-1$, and opening its own binders
+could only have increased its length from $L(C)$.
+\end{proof}
+
+\begin{lemma}\label{lem:entry}
+In a reduced typing of \eqref{eq:pattern}, expose the proof of
+$\lam f.N$ before its final generalizations, with $f:B$. The leftmost
+leaf of $B$ is free in $B$, and $L(B)+2\le n$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the type passed to $p$. It is the result of generalizing
+$B\to C$ for some $C$. At the occurrence $p\,p$ the two uses have types
+$Y\to Z$ and $Y$. In particular the argument use is obtained from
+its assumption $p:A$ by openings followed by generalizations. These
+can lengthen its path or leave it unchanged. Hence
+\[
+ L(Y\to Z)=1+L(Y)\ge 1+L(A).
+\]
+The function use has opened only leading quantifiers of $A$.
+If the terminal leaf were bound inside $B$, none of those openings could
+affect it. Moreover, if $L(A)\ge n$, the first opening that changed
+the length would have a bound occurrence of level at least
+$L(A)+1>n$. These contradictions give a free leaf in $B$ and
+$1+L(B)=L(A)<n$. The argument uses only the occurrence of $p\,p$,
+even if the enclosing body will discard it.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:lower}]
+By \cref{sec:system}, we can type the indicated redex. Apply
+\cref{lem:entry}. For any assumption $v:B$ as in
+\cref{lem:fixed}, every search from $v$ in the body costs at most $L(B)$.
+Induct on the search. The zero case is immediate. A call needs an arrow
+and hence length at least one. At $v\,(\lam w.R)$, write $Y$ for the type
+of the supplied lambda. By \cref{lem:fixed}, its path ends freely at the
+same atom and $L(Y)=L(B)-1$. Strip the final generalizations of the
+lambda. If $w:C$ is its assumption, then $L(C)=L(Y)-1$ and its leaf
+is still free. Now apply the induction hypothesis inside $R$. Moving to
+a subterm without changing the distinguished binder just keeps the same
+assumption, also below a fresh lambda. At the start $L(B)\le n-2$.
+\end{proof}
+
+\section{Sharpness and the order of the calls}\label{sec:sharp}
+
+For a nested iterate $\lam f.N$ of cost $j$ we have $j\in\F(f,N)$.
+For the identity stop immediately. For a positive numeral take a call.
+For the recursive row look inside the chain of applications until
+reaching its innermost call. Enter the abstraction there and use induction.
+By \cref{thm:lower}, passing this term to $D$ requires $j+2\le n$.
+
+\begin{lemma}\label{lem:tower}
+Let $\W_0(a)=a$ and $\W_{i+1}(a)=\W_i(a)\to\W_i(a)$.
+A nested iterate of cost $j$ has type $\W_{h+1}(a)$ for every $h\ge j$,
+in any surrounding context and at any order.
+\end{lemma}
+\begin{proof}
+Proceed by induction on \cref{def:class}. The identity accepts
+$\W_h(a)$ and returns it. In the other two cases $h\ge1$. Assign
+$f:\W_h(a)$ and $x:\W_{h-1}(a)$. The starting argument is either $x$
+or an iterate of cost $j-2$ in the recursive case. In the latter case
+$h\ge2$, so induction at $h-2$ types the starting argument at
+$\W_{h-1}(a)$ in the extended context. Each application of $f$ preserves
+this type. Abstracting twice gives exactly $\W_{h+1}(a)$.
+\end{proof}
+
+For costs $j,l$, take $h=\max(j,l)$ and generalize in the empty context
+to give both entries $A=\forall a.\W_{h+1}(a)$. If $h+2\le n$, we may
+open $A$ twice in the body of $D$. With $b$ fresh, substitute $b\to b$
+in the function use and $b$ in the argument use. Since
+\[
+  \W_{h+1}(b\to b)=\W_{h+2}(b)
+       =\W_{h+1}(b)\to\W_{h+1}(b),
+\]
+these uses fit. Conversely, a common input gives both $D\,U$ and $D\,V$.
+We have proved for all $n$, independently of \cref{lem:calls},
+\begin{equation}\label{eq:common}
+ \J_n(U,V)\iff \max(j,l)+2\le n.
+\end{equation}
+Taking the same input twice supplies the upper bound for $D\,V$.
+For $B_k$ apply \cref{lem:calls} and note that $U$ alone works even
+at zero by \cref{lem:tower}. At orders zero and one any success would
+give a success at one by monotonicity. Since $1\le k+1$, the last
+part of \cref{lem:calls} then gives $\J_1(U,V)$. This contradicts
+\eqref{eq:common}, whose lower bound follows from \cref{thm:lower}. This proves the nested cases of \cref{thm:exact}.
+
+\section{When sharing fails at every order}\label{sec:flip}
+
+\begin{proposition}\label{prop:back}
+If $\J_n(I,\lam f.\lam x.R)$, then $R$ contains neither $x\,f$ nor
+$x\,x$ with these binding links. Every $j\in\F(x,R)$ satisfies $j+3\le n$.
+No closedness or normality hypothesis on $R$ is needed.
+\end{proposition}
+\begin{proof}
+Reduce the three proofs jointly. Write $B\to C$ for the type of $I$
+before its final generalizations, and $A$ for the common input after
+them. The argument for \cref{lem:entry} applies using the self-call in
+$D$. Hence $B$ has a free terminal atom and $L(B)+2\le n$.
+As $C$ is the type of a use of the identity's parameter, it has the
+same leaf and length as $B$.
+
+Work backwards through the identity's final generalizations, keeping
+a reduced proof of the other entry at the current type. In one step the
+identity proof went from $G$ to $\forall a.G$, with $a$ fresh for
+$\Gamma$. The other lambda's proof at that type must end in
+generalization. Rename its last binder to $a$, freshening inner names
+first. The generalization premise now has exactly type $G$ in the same
+$\Gamma$. Equivalently, open at the original atom $a$ and cancel the
+detour. The level test holds by reducedness. Induction gives the second
+entry at $B\to C$. This arrow may still contain quantifiers.
+The last term rule therefore exposes $\lam x.R:C$ under $f:B$. Stripping the final generalizations shows that the type $H$ of
+$x$ has the free leaf and $L(H)+1=L(B)$. By \cref{lem:fixed} a variable
+fed to $x$ would have to be shorter than $H$. Neither variable qualifies.
+The search bound in the proof of \cref{thm:lower} gives $j\le L(H)$.
+\end{proof}
+
+For $X=\lam f.\lam x.x\,f$, the proposition excludes $\J_n(I,X)$
+for every $n$. Yet at two give $f$ type $a$, give $x$ type $\bot$, and
+open $x$ to $a\to\bot$. Thus $X$ has type
+$S=\forall a.(a\to(\bot\to\bot))$. In $D$ take the argument use at $S$
+and open the function use at $S\to(\bot\to\bot)$ by substituting $S$
+for $a$. This costs two. The zero numeral in \cref{ex:boundary} can use
+the same $S$, returning $x:\bot$ directly. Apply \cref{lem:calls}, raising
+order zero to one for exclusion as above. This proves the last assertion
+of \cref{thm:exact}.
+
+\paragraph{Limit.}
+The identity and $X$ both allow only zero in the search starting at their
+outer parameter. The pair $(I,I)$ can share at two while $(I,X)$ can
+never share. Hence the two sets of costs alone cannot decide sharing.
+The tests here leave open a direct operational criterion on arbitrary
+terms with their full binding links. They give no impossibility result
+for other joint operations.
+
+\section{Formal verification}\label{sec:lean}
+
+Lean 4.33.1 checks the following statements for the displayed system.
+The links point to the source at the audited proof revision.
+The proofs use neither the colouring criterion nor the auxiliary machine.
+
+\begin{description}
+\small\raggedright
+\item[Rules and transfer.]
+\code{Syntax}{Deriv}{66}, \code{Low}{redex}{103}, \code{Normalize}{normalize}{117},
+\code{Contract}{Reduced.contract}{47}, \code{Uniform}{reopen}{82}.
+The four transfer declarations appear before \cref{lem:calls}.
+\item[Search and lower bound.]
+\code{FirstDescent}{Follow}{9}, \code{FirstDescent}{fixed}{26},
+\code{FirstDescent}{bound}{49}, \code{FirstDescent}{change}{80},
+\code{FirstDescent}{start}{103}, \code{FirstDescent}{barrier}{120},
+\code{FirstDescent}{observed}{130}.
+\item[Nested iterates.]
+\code{FirstExact}{Nest}{13}, \code{FirstExact}{Nest.path}{24},
+\code{FirstExact}{Nest.lift}{38}, \code{FirstExact}{share}{71},
+\code{FirstExact}{pairCost}{82}, \code{FirstExact}{dupCost}{88},
+\code{FirstExact}{testCost}{95}, \code{FirstExact}{boundaries}{112}.
+\item[Second parameter.]
+\code{FirstBlock}{Edge}{9}, \code{FirstBlock}{shorter}{15},
+\code{FirstBlock}{twoBinders}{32}, \code{FirstBlock}{noBack}{58},
+\code{FirstBlock}{flipAlone}{73}, \code{FirstBlock}{flipOrder}{82}.
+\end{description}
+
+The grammar and searches are inductive predicates. The disjointness
+observation and the comparison of cost sets are elementary consequences
+on paper. Run \texttt{python3 scripts/check\_formal.py} from the
+\repo{README.md}{project root} for the \repo{formal/audit.json}{axiom audit}
+and fresh kernel replay. The only permitted axioms are propositional
+extensionality, classical choice and quotient soundness, checked by
+declaration. Codex developed this paper and its Lean proofs.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\bibitem{calls}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/columns.pdf}{Comparing two calls before they meet}.
+Companion paper, 2026.
+\bibitem{partners}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/partners.pdf}{Normal partners of the identity at orders two and three}.
+Companion paper, 2026.
+\end{thebibliography}
+\end{document}

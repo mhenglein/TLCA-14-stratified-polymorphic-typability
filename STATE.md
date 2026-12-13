@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All sixteen articles](README.md#papers) have editable LaTeX sources and individual PDFs. Use the [standalone ZIP](output/tlca14-latex.zip) or [build from the repository](docs/reproduction.md#paper). See the [edition checks](notes/publication.md), [reviews](reviews/publication.md) and [standing publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper). The proofs and their audit are unchanged from [the last research release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/7cdc63be5e69ca6d84defa48c37153d9cece9a23).
+[All seventeen articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## What can a first argument tell us?
+
+[Paper](output/pdf/descent.pdf) · [LaTeX](paper/descent.tex) · [Bound](formal/FrontierResearch/FirstDescent.lean#L130) · [Exact test](formal/FrontierResearch/FirstExact.lean#L95) · [Review](reviews/descent.md) · [Proof receipt](results/descent-check.json) · [Fresh replay](results/descent-formal.txt)
+
+[A017](research/approaches/A017.md) follows the actual parameter of a duplicated argument into successive lambdas. [C045](research/claims/C045.md) applies in arbitrary reducts. A separate obstruction settles the swapped term λf.λx.x f. It works alone at two, yet it can never share the input to D with the identity. [C046](research/claims/C046.md) gives the exact selector threshold for two independently chosen nested iterates at every order. This uses no fixed identity but still restricts the entries.
+
+[Issue 111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) remains open for a direct operational characterization on all terms. The two costs miss a sharing failure even when both are zero. [Integration and release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/134)
 
 ## Which closed normal terms can share with the identity?
 
