@@ -343,3 +343,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Check.verify
 #print axioms FrontierResearch.Check.decideOrder
 #print axioms FrontierResearch.Check.compact
+#print axioms FrontierResearch.Chain.path
+#print axioms FrontierResearch.Chain.suffix
+#print axioms FrontierResearch.Chain.maximal
+#print axioms FrontierResearch.Chain.finite
+#print axioms FrontierResearch.everyEtaRun
+#print axioms FrontierResearch.divergentControl

@@ -2693,6 +2693,48 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Chain.path",
+      "module": "FrontierResearch.Maximal",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Chain.suffix",
+      "module": "FrontierResearch.Maximal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Chain.maximal",
+      "module": "FrontierResearch.Maximal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Chain.finite",
+      "module": "FrontierResearch.Maximal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.everyEtaRun",
+      "module": "FrontierResearch.Maximal",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.divergentControl",
+      "module": "FrontierResearch.Maximal",
+      "allowed_axioms": []
     }
   ]
 }
