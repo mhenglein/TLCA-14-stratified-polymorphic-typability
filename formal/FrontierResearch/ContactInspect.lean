@@ -86,7 +86,7 @@ theorem endsBound : ∀ n (s : Board), s.length = n → ∀ x, Acc (Next s) x �
       let t : Board := l ++ r
       have hst : s.length = t.length + 1 := by
         rw [e]
-        simp [t, Nat.add_assoc, Nat.add_left_comm]
+        simp [t, Nat.add_assoc]
       have hlt : t.length < n := by omega
       have tsub : ∀ {a b}, Next t a b → Next s a b := by
         intro a b z
