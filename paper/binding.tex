@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{pale}{HTML}{ECF6F4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What ordinary reduction misses}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Binding and reduction \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/ae4d748f4e7357f166052dbf28846bf088f17e29/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/ae4d748f4e7357f166052dbf28846bf088f17e29/#1}{#2}}
+\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\E}[1]{\mathcal E(#1)}
+\newcommand{\typ}[1]{\mathsf{T}_n(#1)}
+\newcommand{\ctx}{\simeq_\ell}
+\newcommand{\ii}[1]{\underbrace{I\ldots I}_{#1}}
+\raggedbottom
+\begin{document}
+{\fontsize{24}{28}\selectfont\bfseries\color{ink}What ordinary reduction misses\par}
+\medskip
+Consider two small functions
+\[
+ U=\lambda a b.\,b\,a\qquad\text{and}\qquad V=\lambda a b.\,a\,b.
+\]
+Each binder has exactly one use. Applying the functions can expose the swap.
+We put them inside larger programs where no reduction can supply arguments to the varying function.
+Swapping the two links still changes whether the program is typable.
+
+\sub{Question}
+Can we decide order $n$ in \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA problem 14} by watching ordinary $\beta$-reduction?
+We give the observer every choice of step, even under lambdas and inside discarded arguments. It can place the closed input in any untyped context, open or closed, with any finite number of holes filled by that same input.
+
+\sub{What the observer sees}
+Index a variable by the number of intervening lambdas, starting at zero for the nearest binder. Fix a function $\ell:\mathbb N\to A$. At every state, including the initial one, reveal
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{1pt}
+\item the whole syntax tree with each index $i$ labelled $\ell(i)$ and the address and exact index of each variable free in the \emph{whole} state,
+\item the number of uses of each binder, with all occurrence addresses for every binder used at least twice,
+\item each possible redex address and \emph{all} use addresses of its parameter, even if used just once,
+\item the exact term up to bound renaming whenever the whole state is normal.
+\end{itemize}
+Two inputs agree, written $s\ctx t$, if in each context their initial states are related by a relation matching this information and every step at the same address in both directions, with related successors. This is a bisimulation. Addresses follow body, function and argument edges.
+
+\boxline{\textbf{Theorem 1.} Fix any $n\ge2$. On closed terms, agreement forces the same answer to order-$n$ typability \emph{if and only if} $\ell$ is injective. Even one collision, say $\ell(0)=\ell(1)$ with all other indices distinct, defeats every decision based on these observations.}
+
+With injective labels the identity context already reveals the entire input. This direction gives no new algorithm. The content is necessity, even with all the extra observations above. Page 5 shows that adding a bounded number of exact input queries still fails. In particular, clipping all indices above some fixed depth or recording only their parity cannot suffice.
+
+{\small Lean \quad \code{BindingView}{View}{20} \quad \code{Silent}{Bisim}{185} \quad \code{BindingTest}{Tests}{19} \quad \code{BindingLimit}{boundary}{94} \quad \code{BindingLimit}{adjacent}{121}}
+
+\newpage
+\hd{1\quad A call that typing must check}
+Write $\typ{M}$ for existence of a type and a context in Curry-style System F at order $n$. Use the usual variable, abstraction, application and generalization rules, with freshness for the context. In the TLCA display, opening $\forall a.S$ permits any capture-free replacement if the level of $a$ in $S$ is at most $n$. Apply the absence clause first. No free occurrence gives zero. Otherwise take one plus the largest number of arrows on a path to such an occurrence. Quantifiers add no depth. Thus if $b$ is not free in $T$, its level in $T\to b$ is two, however deep $T$ is. Allow unused binders.
+
+Suppose $i<j$ and $\ell(i)=\ell(j)$. Write $x_j,\ldots,x_0$ for $j+1$ distinct binders, outermost first. Fix $m\ge1$ and put
+\[
+\begin{aligned}
+ U&=\lambda x_j\ldots x_0.\,x_i\,x_j, &
+ V&=\lambda x_j\ldots x_0.\,x_j\,x_i,\\
+ I&=\lambda z.z,\quad D=\lambda z.z\,z, &
+ P_m&=\lambda y_1\ldots y_m.y_1,\\
+ H&=\lambda g.g\,D\,\ii{j}\,P_m, &
+ \E{t}&=(\lambda w.I)\,t .
+\end{aligned}
+\]
+Application associates to the left. Use fresh names in each wrapper.
+
+\sub{The two calls}
+Reduce $H\,U$ first to $I\,D\,P_m$ and then to $D\,P_m$. The \repo{output/pdf/projections.pdf}{projection theorem} says $D\,P_m$ has least order $m+1$. We give both directions on page 3. By subject reduction, typing $H\,U$ requires $n\ge m+1$. Stop at $D\,P_m$. Its reduct $P_m\,P_m$ has a simple type. For example, at $m=2$ give the argument type $S=a\to b\to a$ and the function type $S\to d\to S$. The result has type $d\to S$.
+
+For $H\,V$ type the original term at two. Put $A=\forall a.a\to a$. Give $I$ type $A$ and $D$ type $A\to A$ by using $z:A$ once at $A\to A$ and once at $A$. Take
+\[
+ B=(A\to A)\to\underbrace{A\to\cdots\to A\to}_{j\ \text{domains}} A,\qquad
+ C=\forall a.a\to R_{m-1}(a),
+\]
+where $R_0(T)=T$ and $R_{s+1}(T)=\forall b.b\to R_s(T)$ with $b$ fresh. Give $x_j$ type $A\to A$ and each inner binder type $A$. This gives $V:B$. Give $g$ type $B$. After $D$ and the identities its result has type $A$. Open it at $C$ to consume $P_m:C$. Thus $H:B\to C$. Both openings of $A$ cost two. To derive $P_m:C$, generalize each ignored parameter immediately after abstracting it, then generalize the first type variable last.
+
+\sub{Two programs}
+Use $X=U$ or $V$ in
+\[
+ W(X)=\E{\lambda f.\E{(\lambda x.f\,(x\,X)\,(H\,(x\,V\,\ii{m-1})))\,P_m}} .
+\]
+Omit the final identities for $m=1$. For $i=0,j=1,m=2$ we get the two functions on page 1 and $H=\lambda g.g\,D\,I\,P_2$. At order two the program with $V$ passes. The one with $U$ fails because typing forces a check of $H\,U$, even though the program only calls $H$ on the other side.
+
+{\small Lean \quad \code{BindingReceiver}{bad}{81} \quad \code{BindingGood}{good}{41} \quad \code{Switch}{test}{20} \quad \code{BindingTest}{program}{62}. \quad Lean uses $k=m-1$.}
+
+\newpage
+\hd{2\quad Why the answers differ}
+For every $n\ge2$ we prove
+\[
+  \typ{W(V)}\qquad\text{and}\qquad
+  \big(\typ{W(U)}\ \Longleftrightarrow\ n>m\big).
+\]
+We can remove both erasers and the outer abstraction when testing membership. At positive order an erasing application requires and suffices to type both parts, and a free variable in a typable body may be abstracted. See \code{Composition}{erasing}{25} and \code{Composition}{abstractBody}{33}.
+
+\sub{First domain lemma}
+Let $n\le m$ and let $Q$ be \emph{any} type derived for $P_m$ in any well-scoped context. Strip leading quantifiers to find its first arrow domain $L$, retaining its binding information. If a use of $x:Q$ is assigned an arrow, its domain must be exactly $L$.
+
+Indeed, at the outer arrow introduction each free type variable of the domain occurs in the returned first parameter. It remains free while that assumption is present, since generalization requires freshness and opening replaces only bound occurrences. The $m$ abstractions put such an occurrence below at least $m$ arrows. Above the introduction, any generalization touching the domain therefore costs at least $m+1$ to open. Any legal opening misses the domain. These facts persist inductively because capture-free substitution neither removes an old free occurrence nor adds references to an existing binder. At lookup, further generalization cannot touch the free variables of $Q$. Thus no use can change $L$. See \code{Return}{firstLocked}{126} and \code{Exchange}{sameInput}{34}.
+
+\sub{Exchange}
+Use the \code{Normalize}{normalize}{117} lemma. Any typing admits a derivation at the same order without a generalization immediately followed by elimination. For this property alone, cancel each such pair by substituting the replacement throughout the premise, first freshening other binders. The context is fixed by freshness. Every remaining opening retains its cost. A replacement at a free leaf contributes zero to each pre-existing binder by capture avoidance. The other paths to its occurrences do not change. See \code{Replace}{subLevel}{69} for the substitutions in Lean. Each cancellation removes two rules. Lean also prunes types, preserving membership. A lambda used at an arrow then ends in arrow introduction by \code{Blocks}{Reduced.decompose}{70}. Thus the argument $P_m$ is typed at the very type $Q$ assumed for $x$.
+
+Both calls $x\,X,x\,V$ lie along application edges in one context. Each argument proof concludes at $L$. Exchange only these two proofs. The context, both application results and all freshness conditions above them are unchanged. Contract the redex with $P_m$ in the exchanged body and take the second argument of $f$. It is now $H\,(P_m\,X\,I\ldots I)$, which reduces to $H\,X$. Remove the unused fresh slot for $f$. By page 2, $X=U$ is impossible. See \code{Switch}{bothUses}{80}.
+
+\sub{The projection bound}
+For $n\le m$, normalize a hypothetical typing of $D\,P_m$ in the same way. Under $z:Q$, typing $z\,z$ forces the argument use of $z$ to have type $L$. Every use of $z$ has at least as many arrows as $Q$ by \code{Rigidity}{lockedUse}{145}. But $L$ has strictly fewer. Conversely give $z$ type $C$, opening the function occurrence at $C$ itself at cost $m+1$. The argument occurrence stays at $C$. This proves \code{Trees}{projectionOrder}{142}.
+
+\sub{Construction}
+For $X=V$ set $T=B$ and give $P_m$ and $x$ type $B\to R_{m-1}(B)$. For $X=U$ and $n>m$, type $U:T$ by interchanging the types assigned to $x_i,x_j$ in $V$. Give $P_m,x$ type $C$ and open it separately at $T$ and $B$, at cost $m+1$. In either case $x\,X:R_{m-1}(T)$ and $x\,V\,I\ldots I:B$ by openings costing two each. Give $f$ type $Z=\forall a.a$ and open it once at $R_{m-1}(T)\to C\to Z$, at cost one. Both applications now type. See \code{Switch}{twin}{131} and \code{Switch}{independent}{143}.
+
+\newpage
+\hd{3\quad What reductions actually do}
+A context is generated by
+\[
+   K ::= [\,]\mid y\mid K\,K\mid \lambda y.K.
+\]
+Fill all holes with the same closed input. Equivalently, replace one distinguished free slot everywhere, shifting other free slots down by one. A step contracts $(\lambda y.M)\,N$ to $M[N/y]$ without capture, at any address. No rule permits extracting a subterm and running it on a new argument.
+
+\sub{The state information}
+In $U,V$ the same two binders have one use each, with all others unused. Corresponding leaves have equal labels. There are no free variables. The data on labels, free occurrences and binders agree by \code{BindingView}{View.swapped}{50}. This agreement persists under common application and abstraction. When a free slot becomes bound, we already know all of its addresses.
+
+\sub{Before the erasures}
+Relate identical terms. For each $X$ compare the interiors of $W(X)$ behind their outer erasers. While the inner eraser remains, match the following three stages, where $R,S$ agree exactly on the two sides at each stage.
+\[
+\begin{aligned}
+ &(\lambda x.f\,(x\,X)\,R)\,P_m \\
+ &f\,(P_m\,X)\,S\\
+ &f\,(\lambda^{m-1}.X)\,S
+\end{aligned}
+\]
+The displayed parts sit inside $\lambda f.\E{\cdot}$, initially closed. All the new binders in the last line are unused. Initially $R=H\,(x\,V\,I\ldots I)$. A step within $R$ or $S$ is matched literally. The first displayed contraction gives $S=R[P_m/x]$. The use sites of $x$ match, since $X$ is closed. The next displayed change contracts $P_m\,X$. Neither $X$ nor $P_m$ has an internal redex. The variable $f$ cannot act. These are all cases apart from erasure itself, which removes the difference, and no such state is globally normal.
+
+\sub{Arbitrary contexts}
+Close this relation behind the outer eraser under common syntax. Each guarded piece is closed, so substitution leaves it fixed and it contributes no uses of an outside variable. Substitution of related arguments preserves the relation by induction through variables, application and abstraction, with these guarded pieces as an extra base case. An outside contraction therefore copies or discards related pieces at matching addresses. A guarded piece has an application at its root until erased, so it cannot supply a lambda across its boundary. An internal step is matched above, and outer erasure yields $I$ on both sides. Every surviving guard is a redex. Hence at a whole normal state only identical syntax remains. The argument works in both directions, without a termination assumption. The crucial detail is that the observer sees an exact normal form only when the \emph{whole} term is normal. Taken separately, $U$ and $V$ are already distinct normal forms.
+
+{\small Lean \quad \code{Silent}{pairedBisim}{278} \quad \code{BindingTest}{stages}{51} \quad \code{Contextual}{Bisim.surround}{132} \quad \code{BindingTest}{Protected.tests}{36}}
+
+\newpage
+\hd{4\quad How much more must a test read?}
+Take $m=n$. Then $W(U)\ctx W(V)$ but only $W(V)$ passes by \code{BindingLimit}{separate}{33}. This proves Theorem 1. The proof also applies to any reflexive comparison of intermediate states preserved under corresponding application and abstraction if it identifies $U,V$. See \code{BindingLimit}{necessary}{75}. Even if $\ell$ distinguishes arbitrarily many indices, a single collision suffices. Every fixed finite alphabet fails by \code{BindingLimit}{finiteLabels}{110}.
+
+\boxline{\textbf{Theorem 2.} Fix $n\ge2$ and a collision of $\ell$. In addition to all the observations, allow queries at individual addresses of the original input. Return the exact index at a variable, every use address at a binder, or the application or missing marker. For some constant $c>0$ and every $r\ge1$ a positive input of $2+cr$ nodes needs at least $r$ queries.}
+
+\sub{Proof}
+Put $B_+=W(V)$ and $B_-=W(U)$ with $m=n$. Let $C_0=I$ and $C_{r+1}=(\lambda z.B_+)\,C_r$, with $z$ fresh. Count one node for each variable, application and abstraction. Each copy adds $c=|B_+|+2$ nodes. An erasing application is typable exactly when both pieces are. The chain passes, but replacing any one copy of $B_+$ by $B_-$ makes it fail. All the contextual observations still match because the rest of the chain is itself a context.
+
+Take \emph{any} list of fewer than $r$ query addresses, even chosen with knowledge of the positive input. At most one copy is reached per address. A joining binder has no uses. Thus changing an untouched copy preserves every reply, including replies at invalid addresses. This proves the certificate bound in \code{BindingLimit}{queryLowerBound}{130}.
+
+For a deterministic test, each query or verdict is a function of the available observations and earlier queries and replies. Run it on the positive input. If it stops after fewer than $r$ queries, the changed input gives the same transcript by induction. One verdict must be wrong. \hfill$\square$
+
+\sub{Limits}
+Lean proves the certificate bound. The transcript argument is mathematical. This lower bound concerns single addresses in the initial term. It supplies no time bound for arbitrary decision procedures. It leaves open simpler tests that extract subterms or compute directly with exact binding links. The \repo{output/pdf/local.pdf}{terminating machine} reads binding information directly.
+
+{\small\sub{Sources}
+Giannini and Ronchi Della Rocca already reported fixed-order inference in \href{https://doi.org/10.1007/3-540-54415-1_39}{TACS 1991, pp.~18--19}. See also their \href{https://doi.org/10.1006/inco.1994.1015}{1994 article} and the \repo{sources/README.md}{scope notes}. We use the TLCA display. The journal comparison remains unverified. This note strengthens the \repo{output/pdf/observation.pdf}{earlier example}, which changed a binder's use count. No priority claim is made.}
+\end{document}
