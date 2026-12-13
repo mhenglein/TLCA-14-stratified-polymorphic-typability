@@ -47,7 +47,7 @@ Let $I=\lambda z.z$, $D=\lambda x.x\,x$ and $P_m=\lambda x_1\ldots x_m.x_1$. Bot
 \code{ContactDecision}{policyExact}{52}}
 
 \sub{The experiment}
-Start from the term. Give each call $B=2^{n-1}$ private keys. Use computed names, take jobs first and then the first enabled message. Try every legal reply to that message. All forward replies are forced. Only a copy with no posted source can branch. It can try ordinary copying and at most one redirect per listed key. Accept if a branch reaches silence safely. Check safety at every step. Budget $k$ bounds both steps and inspections (p.~8). No policy is needed to run this test. \textbf{This is a positive recognizer.} Increasing $k$ eventually finds every success. Failure at one budget is inconclusive. There is no rejection bound here.
+Start from the term. Give each call $B=2^{n-1}$ private keys. Use computed names, take jobs first and then the first enabled message. Try every legal reply to that message. All forward replies are forced. Only a copy with no posted source can branch. It can try ordinary copying and at most one redirect per listed key. Accept if a branch reaches silence safely. Check safety at every step. Budget $k$ bounds both steps and inspections (p.~8). A small budget can miss a success. The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/output/pdf/cutoff.pdf}{companion proof} computes a sufficient final budget from $n$ and the syntax size alone. At that budget failure proves rejection.
 
 In (3) an observer may interrupt at any job or enabled message, even in an uncalled body. The policy is a mathematical rule with lookahead. The quantifiers are one rule per order, one deadline per accepted input, then all observer choices.
 
