@@ -195,7 +195,8 @@ theorem ReturnCall.bound (s : ReturnCall i k p t) (h : Deriv n Γ t b) (e : Γ[i
       obtain ⟨v,w⟩ := l e eq
       exact ⟨Nat.le_trans v (Nat.add_le_add_right (lenOpen b) _),w⟩
 
-theorem ReturnCall.frame (s : ReturnCall 0 k k t) (h : Deriv (k+1) Γ (.lam t) b) : Frame k b := by
+theorem ReturnCall.frameLe (s : ReturnCall 0 k p t) (le : k ≤ p)
+    (h : Deriv (k+1) Γ (.lam t) b) : Frame k b := by
   generalize eq : Term.lam t = u at h
   induction h with
   | var | app => cases eq
@@ -208,6 +209,9 @@ theorem ReturnCall.frame (s : ReturnCall 0 k k t) (h : Deriv (k+1) Γ (.lam t) b
     · exact .inl (w _ p)
   | gen _ _ l => exact (Frame.close (l eq)).1
   | @inst _ _ b _ _ cost _ l => exact (Frame.opened (a := b) (l eq) cost).1
+
+theorem ReturnCall.frame (s : ReturnCall 0 k k t) (h : Deriv (k+1) Γ (.lam t) b) : Frame k b :=
+  s.frameLe (Nat.le_refl _) h
 
 theorem Ty.Frame.lengthGap (p : Frame k a) : a.face.rightLen < a.rightLen := by
   induction a with
@@ -250,9 +254,8 @@ theorem SelfCall.excludes (s : SelfCall i t) (h : Deriv (k+1) Γ t b)
     | right q => exact r q e
   | gen _ _ l | inst _ _ _ l => exact l s e
 
-/-- k lambdas returning a k-argument call are too expensive for
-any outer self-call at order k+1, even under other binders. -/
-theorem callBarrier (s : SelfCall 0 m) (u : ReturnCall 0 k k t) :
+/-- Extra lambdas can only increase the length gap. -/
+theorem callBarrierLe (s : SelfCall 0 m) (u : ReturnCall 0 k p t) (le : k ≤ p) :
     ¬ Typable (k+1) (.app (.lam m) (.lam t)) := by
   rintro ⟨Γ,_,c,h⟩
   obtain ⟨_,_,f,x⟩ := appParts h
@@ -264,6 +267,12 @@ theorem callBarrier (s : SelfCall 0 m) (u : ReturnCall 0 k k t) :
     cases o
     rw [Ty.prune] at g
     cases g
-    exact s.excludes d.forget rfl (u.frame v.forget)
+    exact s.excludes d.forget rfl (u.frameLe le v.forget)
+
+/-- k lambdas returning a k-argument call are too expensive for
+any outer self-call at order k+1, even under other binders. -/
+theorem callBarrier (s : SelfCall 0 m) (u : ReturnCall 0 k k t) :
+    ¬ Typable (k+1) (.app (.lam m) (.lam t)) :=
+  callBarrierLe s u (Nat.le_refl _)
 
 end FrontierResearch

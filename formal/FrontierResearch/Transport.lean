@@ -1,19 +1,9 @@
+import FrontierResearch.TermSubst
 import FrontierResearch.Trees
 import FrontierResearch.Replace
 
 namespace FrontierResearch
 namespace Term
-
-def liftIndex (ρ : Nat → Nat) : Nat → Nat
-  | 0 => 0
-  | i+1 => ρ i + 1
-
-def ren (ρ : Nat → Nat) : Term → Term
-  | .var i => .var (ρ i)
-  | .lam t => .lam (ren (liftIndex ρ) t)
-  | .app s t => .app (ren ρ s) (ren ρ t)
-
-abbrev shift := ren Nat.succ
 
 theorem renBack (t : Term) {σ ρ : Nat → Nat} (inv : ∀ i, σ (ρ i) = i) : ren σ (ren ρ t) = t := by
   induction t generalizing σ ρ with

@@ -2,19 +2,6 @@ import FrontierResearch.Transport
 namespace FrontierResearch
 namespace Term
 
-def liftTerms (σ : Nat → Term) : Nat → Term
-  | 0 => .var 0
-  | i+1 => (σ i).shift
-
-def subst (σ : Nat → Term) : Term → Term
-  | .var i => σ i
-  | .lam t => .lam (t.subst (liftTerms σ))
-  | .app s t => .app (s.subst σ) (t.subst σ)
-
-def single (u : Term) : Nat → Term
-  | 0 => u
-  | i+1 => .var i
-
 theorem undoRen (t : Term) {σ : Nat → Term} {ρ : Nat → Nat}
     (e : ∀ i, σ (ρ i) = .var i) : (t.ren ρ).subst σ = t := by
   induction t generalizing σ ρ with
