@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
   - Owner: Codex TLCA-14-origins
-  - Next: Track one choice through all uses of a value before duplication, including calls to a computed argument under a binder.
+  - Next: Give an untyped test for the image of the projection transformation, where all current redexes at n take Pₙ.
 
 ## Claims
 
@@ -111,6 +111,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C019: All four independent applications can pass at zero while sharing costs arbitrarily much](../research/claims/C019.md) (established)
   - Owner: Codex TLCA-14-origins
   - Next: Use this example to test whether a proposed operational account keeps a choice uniform through duplication.
+
+- [C020: The arity of a projection controls sharing at every beta redex](../research/claims/C020.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Retain the sharing requirement while testing how the substituted copies interact.
+
+- [C021: Every redex present can take the very same projection](../research/claims/C021.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Decide the image of this transformation by an independent operational property.
 
 ## Experiments
 

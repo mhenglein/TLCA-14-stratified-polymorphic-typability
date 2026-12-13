@@ -2,7 +2,13 @@
 
 From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Read the operational results
+## Start with the general reduction
+
+[Relay](FrontierResearch/Relay.lean#L15) defines the program and the two replacements. [RelayRun](FrontierResearch/RelayRun.lean#L130) gives its path to the ordinary result. [RelayProof](FrontierResearch/RelayProof.lean#L188) states the sharp threshold inside any context. Its parameter k is the arity minus one.
+
+[Drop](FrontierResearch/Drop.lean#L142) removes the erasing application. [Only](FrontierResearch/Only.lean#L164) states the reduction with all three conclusions. Here the compiler parameter is n−2 and first (n−1) is the first projection on n arguments.
+
+## Other operational results
 
 1. Compare [Deriv](FrontierResearch/Syntax.lean#L66) with the [displayed problem](../research/problem.md). [Beta](FrontierResearch/Beta.lean#L46) gives strong reduction with addresses. [Transport](FrontierResearch/Transport.lean) handles free assumptions.
 2. [Composition](FrontierResearch/Composition.lean) and [Traces](FrontierResearch/Traces.lean) prove the erasure laws and the limits of observing addresses. [Passive](FrontierResearch/Passive.lean#L99) and [Active](FrontierResearch/Active.lean#L138) prove the two-count test and its order-two converse.

@@ -1,8 +1,19 @@
 # TLCA 14. What determines a term’s least order?
 
-[What can a reduction observe?](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
+[Sharing a beta step](output/pdf/sharing.pdf) · [What can a reduction observe?](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
 
-**The general operational question remains open here.** The results below describe specific reductions. A separate [verified colouring test](research/claims/C010.md) decides membership for every order and term. Its colours retain information about quantifier operations.
+**The general operational question remains open here.** We have reduced it to the case where every current redex takes the same projection. A separate [verified colouring test](research/claims/C010.md) decides membership for every order and term. Its colours retain information about quantifier operations.
+
+## One argument for every redex
+
+At order two it suffices to handle programs in which every redex takes λa b.a. More generally let Pₙ = λx₁…xₙ.x₁. For each n ≥ 2, [a single transformation](formal/FrontierResearch/Only.lean#L164) sends any open or closed term to a beta-convertible program. Every redex present in the output takes Pₙ, even under binders. Membership at n agrees in every surrounding context. Further beta steps may create other redexes.
+
+The proof uses a [rule for an arbitrary beta step](research/claims/C020.md). Given (λx.M) A, replace each x in M by a call to a fresh p on A followed by m−1 identities. Keep one additional call p A in an erased argument. Supply Pₘ for p.
+
+- At m ≥ n the result has exactly the membership of the original redex.
+- At m < n it has exactly the membership of the ordinary result M[x := A] with A retained as an erased argument.
+
+The [four-page proof and appendix](output/pdf/sharing.pdf) give the complete construction. The outputs for D I and D Pₙ have the same restriction on redexes but differ in membership, where D = λx.x x and I = λz.z. The missing step is to test these [restricted programs](research/claims/C021.md) operationally.
 
 ## Even testing in every context can miss the order
 
@@ -59,7 +70,7 @@ With Python 3.11 or later, Lake and Lean 4.33.1, run this from the repository ro
 python3 scripts/check_formal.py
 ```
 
-For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/joint-check.json), [kernel log](results/joint-formal.txt), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
+For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/only-check.json), [kernel log](results/only-formal.txt), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
 
 All results use the [displayed TLCA rule](research/problem.md). The [source notes](sources/README.md) discuss the order-one discrepancy and the limits of comparison with the 1994 article. No priority or external endorsement is claimed.
 

@@ -294,7 +294,7 @@
       "status": "active",
       "path": "research/approaches/A007.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Track one choice through all uses of a value before duplication, including calls to a computed argument under a binder.",
+      "next_step": "Give an untyped test for the image of the projection transformation, where all current redexes at n take Pₙ.",
       "depends_on": [
         "C006",
         "C007"
@@ -312,7 +312,9 @@
         "notes/silent.md",
         "notes/contexts.md",
         "notes/observation.md",
-        "notes/uniform.md"
+        "notes/uniform.md",
+        "notes/relay.md",
+        "notes/only.md"
       ],
       "reviews": [
         "reviews/traces.md",
@@ -320,7 +322,8 @@
         "reviews/contractions.md",
         "reviews/exchange.md",
         "reviews/observation.md",
-        "reviews/uniform.md"
+        "reviews/uniform.md",
+        "reviews/relay.md"
       ]
     },
     {
@@ -599,6 +602,58 @@
       ],
       "reviews": [
         "reviews/uniform.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "The arity of a projection controls sharing at every beta redex",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Retain the sharing requirement while testing how the substituted copies interact.",
+      "depends_on": [
+        "C006",
+        "C014",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Relay.lean",
+        "formal/FrontierResearch/RelayRun.lean",
+        "formal/FrontierResearch/RelayProof.lean",
+        "notes/relay.md",
+        "notes/sharing.md",
+        "paper/sharing.tex",
+        "results/relay-check.json",
+        "results/relay-formal.txt",
+        "results/only-check.json",
+        "results/only-formal.txt"
+      ],
+      "reviews": [
+        "reviews/relay.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "Every redex present can take the very same projection",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Decide the image of this transformation by an independent operational property.",
+      "depends_on": [
+        "C020",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Drop.lean",
+        "formal/FrontierResearch/Only.lean",
+        "notes/only.md",
+        "notes/sharing.md",
+        "paper/sharing.tex",
+        "results/only-check.json",
+        "results/only-formal.txt"
+      ],
+      "reviews": [
+        "reviews/relay.md"
       ]
     }
   ]

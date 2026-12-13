@@ -17,9 +17,9 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-[Clean source receipt](../results/joint-check.json) · [Formal log](../results/joint-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/d698eaa6ced9fa1429285f28a6e112869558df82)
+[Clean source receipt](../results/only-check.json) · [Formal log](../results/only-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/adc07bd4213c232f0e2f297b18577d081a667f11)
 
-That revision has 45 infrastructure tests, one registered experiment, 499 exact axiom checks and 58 replayed proof modules. The later appendix and ledger updates are outside that manifest. The [contextual receipt](../results/observation-check.json) covers the first 467 audits. The [one-use receipt](../results/step-check.json) covers 374 declarations through the one-use example. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
+That revision has 45 infrastructure tests, one registered experiment, 574 exact axiom checks and 63 replayed proof modules. The later sharing paper and ledger updates are outside that manifest. The [local rule](../results/relay-check.json) passed with 539 audits and the [earlier joint test](../results/joint-check.json) with 499. The [contextual receipt](../results/observation-check.json) covers the first 467 audits. The [one-use receipt](../results/step-check.json) covers 374 declarations through the one-use example. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
 
 ## Compiled controls
 
@@ -34,13 +34,13 @@ Run `python3 experiments/order_two.py` with stock Python. Compare [the expected 
 With Tectonic 0.17.0 and Poppler, run
 
 ```sh
-for paper in observation operations single walks; do
+for paper in sharing observation operations single walks; do
   tectonic -o output/pdf "paper/$paper.tex"
   pdfinfo -url "output/pdf/$paper.pdf"
 done
 ```
 
-The [contextual](../output/pdf/observation.pdf), [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at their respective proof revisions. The formal check does not need TeX.
+The [sharing](../output/pdf/sharing.pdf), [contextual](../output/pdf/observation.pdf), [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at their respective proof revisions. The formal check does not need TeX.
 
 Earlier results have separate [path](../results/paths-check.json) and [table](../results/tables-check.json) receipts. Their source files are [paths.tex](../paper/paths.tex) and [tables.tex](../paper/tables.tex). Their experiment manifests were empty.
 
