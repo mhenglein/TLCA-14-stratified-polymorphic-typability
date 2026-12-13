@@ -21,3 +21,4 @@ import FrontierResearch.ContactReuse
 import FrontierResearch.ContactAddressExact
 import FrontierResearch.ContactCostBound
 import FrontierResearch.ContactCheckExact
+import FrontierResearch.ContactLocalTotal

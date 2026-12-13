@@ -1266,3 +1266,9 @@ import FrontierResearch
 #print axioms FrontierResearch.Contact.Local.nextWidth
 #print axioms FrontierResearch.Contact.Local.launchWidth
 #print axioms FrontierResearch.Contact.Local.nextWidthTwo
+#print axioms FrontierResearch.Contact.Local.enterTotal
+#print axioms FrontierResearch.Contact.Local.prepareTotal
+#print axioms FrontierResearch.Contact.Local.launchTotal
+#print axioms FrontierResearch.Contact.Local.rejectIff
+#print axioms FrontierResearch.Contact.Local.certificateExact
+#print axioms FrontierResearch.Contact.Local.slotControls

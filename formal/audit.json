@@ -10017,6 +10017,58 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Local.enterTotal",
+      "module": "FrontierResearch.ContactLocalTotal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Local.prepareTotal",
+      "module": "FrontierResearch.ContactLocalTotal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Local.launchTotal",
+      "module": "FrontierResearch.ContactLocalTotal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Local.rejectIff",
+      "module": "FrontierResearch.ContactLocalTotal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Local.certificateExact",
+      "module": "FrontierResearch.ContactLocalTotal",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Local.slotControls",
+      "module": "FrontierResearch.ContactLocalTotal",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
