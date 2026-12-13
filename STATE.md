@@ -8,7 +8,7 @@
 
 - [C024](research/claims/C024.md) reads a typing from even a loose successful trace and constructs replies from a reduced derivation. Every [successful prefix](formal/FrontierResearch/ContactWalkPrefix.lean#L45) is safe on any run ending in safe silence.
 - [C025](research/claims/C025.md) fixes the response except at a backward replay with a silent source. [C026](research/claims/C026.md) gives one policy and one finite deadline per accepted input against arbitrary interruption. The policy permits lookahead. [The executable](formal/FrontierResearch/ContactWalk.lean#L18) avoids it.
-- [A009](research/approaches/A009.md) records the repairs, [independent reviews](reviews/contact.md), [direct trace](results/contact-run.txt) and [isolated build](notes/walk.md). The operations can see inactive bindings. The exact theorem says nothing about an interpretation using ordinary beta steps alone. No bound for rejection by this search has been proved.
+- [A009](research/approaches/A009.md) records the repairs, [independent reviews](reviews/contact.md), [direct trace](results/contact-run.txt) and [isolated build](notes/walk.md). The operations can see inactive bindings. The exact theorem says nothing about an interpretation using ordinary beta steps alone. [C028](research/claims/C028.md) now gives a direct bound. Review and clean replay are in progress under [issue 71](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/71).
 
 ## Earlier results
 

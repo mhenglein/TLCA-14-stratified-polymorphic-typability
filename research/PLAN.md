@@ -44,4 +44,8 @@ See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths
 
 [A009](approaches/A009.md) fixes the number of private keys at each order and reserves a receiver before splitting any job. [C024](claims/C024.md) proves that one success implies robust service. [C025](claims/C025.md) proves that only a backwards replay at an idle source can need a choice. [C026](claims/C026.md) removes the nested budgets and gives a single history-free policy for all schedules.
 
-A reader objected to defining a policy by the continuations that win. [C027](claims/C027.md) removes this dependence. At a given step budget, execute one schedule and try the finite replies. The term belongs precisely when some budget succeeds. See the [paper](../output/pdf/contact.pdf), [isolated execution](../notes/walk.md), [disagreement record](../reviews/contact.md) and [receipt](../results/contact-check.json). A useful bound on negative searches within this machine would be a separate strengthening.
+A reader objected to defining a policy by the continuations that win. [C027](claims/C027.md) removes this dependence. At a given step budget, execute one schedule and try the finite replies. The term belongs precisely when some budget succeeds. See the [paper](../output/pdf/contact.pdf), [isolated execution](../notes/walk.md), [disagreement record](../reviews/contact.md) and [receipt](../results/contact-check.json). [A010](approaches/A010.md) asks when a negative search is conclusive.
+
+## Stopping without colouring
+
+[C028](claims/C028.md) bounds the charge at the one point where no jobs remain and no replay has started. [The proof](../formal/FrontierResearch/ContactCutExact.lean) gives an exact answer at every budget above the threshold, including the threshold itself. The [finite scan](../formal/FrontierResearch/ContactCutoff.lean) can stop on an earlier success.

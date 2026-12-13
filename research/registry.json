@@ -873,7 +873,7 @@
       "status": "established",
       "path": "research/claims/C027.md",
       "owner": "Codex TLCA-14-combined",
-      "next_step": "Seek a direct budget for rejection without appealing to the separate structural decision.",
+      "next_step": "C028 supplies a direct rejection bound without the structural decision.",
       "depends_on": [
         "C024",
         "C025",
@@ -902,6 +902,52 @@
       "reviews": [
         "reviews/contact.md"
       ]
+    },
+    {
+      "id": "A010",
+      "title": "A cutoff for the contact machine",
+      "status": "active",
+      "path": "research/approaches/A010.md",
+      "owner": "Codex TLCA-14-cutoff",
+      "next_step": "Check the independent reviews and clean kernel replay before integration.",
+      "depends_on": [
+        "A009"
+      ],
+      "evidence": [
+        "research/claims/C028.md",
+        "formal/FrontierResearch/ContactCutExact.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C028",
+      "title": "The contact machine has a computable rejection bound",
+      "status": "supported",
+      "path": "research/claims/C028.md",
+      "owner": "Codex TLCA-14-cutoff",
+      "next_step": "Check the independent reviews and clean kernel replay before integration.",
+      "depends_on": [
+        "C024",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactCutBoard.lean",
+        "formal/FrontierResearch/ContactCutChain.lean",
+        "formal/FrontierResearch/ContactCutControls.lean",
+        "formal/FrontierResearch/ContactCutExact.lean",
+        "formal/FrontierResearch/ContactCutJobs.lean",
+        "formal/FrontierResearch/ContactCutLayers.lean",
+        "formal/FrontierResearch/ContactCutMass.lean",
+        "formal/FrontierResearch/ContactCutRepair.lean",
+        "formal/FrontierResearch/ContactCutScan.lean",
+        "formal/FrontierResearch/ContactCutTests.lean",
+        "formal/FrontierResearch/ContactCutoff.lean",
+        "formal/FrontierResearch/ContactTiming.lean",
+        "formal/FrontierResearch/ContactExact.lean",
+        "formal/CutoffExamples.lean",
+        "results/cutoff-run.txt"
+      ],
+      "reviews": []
     }
   ]
 }
