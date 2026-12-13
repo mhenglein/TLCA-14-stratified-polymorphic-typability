@@ -96,7 +96,8 @@ Here $U$ is arbitrary and substitution avoids capture. The level is the
 maximum of one plus the number of enclosing arrows over free occurrences
 of $a$ in $A$, with empty maximum zero. Count both sides of an arrow and
 ignore quantifiers when counting depth. A quantifier shadows its own name.
-Vacuous binders are allowed.
+Vacuous binders are allowed. Increasing $n$ preserves every derivation,
+since it only relaxes the displayed inequality.
 
 \begin{definition}
 Write $\J_n(V)$ if some $\Gamma,A,E$ satisfy
@@ -108,30 +109,80 @@ This is an intermediate statement in the proof. Neither test in
 \cref{thm:both} guesses a type.
 \end{definition}
 
-We recall two facts from the companion paper~\cite{calls}. Prune unused
-or inaccessible type binders uniformly in a typing, replacing inaccessible
-bound occurrences by one reserved atom and renaming free atoms away from it.
-All surviving levels are unchanged. The operation commutes with permitted
-nonvacuous openings, since capture-free substitution places no new occurrence
-under an existing binder of that name. Cancel each generalization followed
-immediately by elimination by substituting in the premise. The resulting
-reduced proofs have only openings followed by generalizations above each
-term rule. A lambda can have no initial opening. Applied to the three
-judgments together, this process preserves one common type.
+We give the details of the transfer used in the companion paper~\cite{calls}.
+Call a proof \emph{reduced} if every quantifier has positive level at most
+$n$ and no generalization is immediately followed by elimination.
+At each term rule, the remaining steps up to the next term rule must then
+be openings followed by generalizations. A lambda starts with an arrow,
+so it allows only the latter steps.
+
+\begin{lemma}[Joint reduction]\label{lem:joint}
+A finite family of typings at order $n$ can be made reduced by the same
+map on its contexts and conclusion types. This map preserves arrows and
+equalities. After the change, a single beta contraction in any one term
+preserves its new judgment, possibly with a proof that needs reducing again.
+\end{lemma}
+\begin{proof}
+Reserve a fresh atom $o$ and rename free atoms away from it. Drop each
+quantifier of level zero or greater than $n$, replacing its bound occurrences
+by $o$. Keep the others. Bound names are chosen distinct. Dropping a binder
+changes no arrow on a path to a surviving occurrence. Opening a retained
+binder commutes with this map if we map the replacement as well. Indeed,
+old occurrences keep their arrow depths and no free name in the replacement
+is captured. Quantifiers within the replacement are measured locally.
+
+Induct on the derivation. Variable, abstraction and application commute
+with the map. For a dropped generalization, substitute $o$ for its fresh
+atom throughout the mapped premise. This leaves the context unchanged.
+For a retained one, generalize as before. A dropped binder that was opened
+must have been vacuous, so discard that step. For a retained opening, append
+the elimination unless the premise ends by generalizing its target. In
+that case use the proof just before generalization, substituting the mapped
+replacement for the fresh atom throughout. Such type substitution preserves
+the order, since bound names can be freshened and the levels of the old
+binders are unchanged. It changes no sequence of rules. This proves the
+first assertion, with a map independent of the individual proofs.
+
+At a redex, the function is a lambda used at an arrow. Its reduced proof
+must end at the abstraction rule, as any final generalization would give
+a quantifier. Substitute the argument derivation for the discharged variable
+in the body. Induction on that body proof justifies the substitution. At
+a generalization choose a name fresh for the enlarged context and argument
+proof. At an opening the type and level are unchanged. Reattach all rules
+above the redex, including any enclosing term rules. This proves the last
+assertion. To contract again, apply the map to the entire family, including
+the terms that did not move.
+\end{proof}
 
 \begin{lemma}[Shared selector]\label{lem:selector}
 If $2\le n\le k+1$, then $B_k(V)\in\T_n$ if and only if $\J_n(V)$.
 \end{lemma}
 \begin{proof}
-In a reduced typing of $P_{k+1}$, every free atom of its first input type
-persists in the returned variable. No generalization there can bind an atom
-of the assumption. It therefore occurs below $k+1$ arrows and cannot be
-bound by a retained outer quantifier. The two uses of $p$ take the same
-first input type. Replace $V$ by $I$ in the second use, keeping the
-argument type of $D$. Substitute the projection and contract its $k+1$
-applications in both versions. Before each contraction, normalize the
-receiver and both arguments together. Substituting into a reduced redex
-preserves its result type, giving $\J_n(V)$.
+Apply \cref{lem:joint} to a typing of \eqref{eq:program}. Look below
+the final quantifier rules at each application. The proof contains a typing
+of the argument of the erasing lambda, since application requires both
+premises. The lambda binding $p$ is used at an arrow, so its assumption
+$p:S$ has precisely the type assigned to $P_{k+1}$. Let $F$ be the first
+domain of $S$ below its leading quantifiers.
+
+Before generalizing $S$, every free atom of $F$ persists in the returned
+variable. Opening a binder within $F$ cannot remove a free occurrence,
+and generalization while the variable is in scope cannot bind it. The
+$k+1$ enclosing abstractions place that occurrence below at least $k+1$
+arrows. Binding it in the leading prefix would therefore cost at least
+$k+2>n$. No retained quantifier there can affect $F$. Consequently every
+use of $p$ as a function has first domain $F$, even when the uses open
+the prefix differently.
+
+In particular the first call supplies a proof of $I:F$. In the second
+call put this proof in place of the proof of $V:F$, retaining every rule
+above it. If the receiver $D$ has type $A\to E$, we now have derivations
+of $p\,I\,I^k:A$ and $p\,V\,I^k:A$ under the same assumptions. Substitute
+the projection for $p$ in these derivations and the receiver proof. Contract
+its $k+1$ applications in each call by \cref{lem:joint}. The common $A$ may
+change, but both results and the receiver domain change together. Drop
+the unused assumption for $f$ by induction on the proofs. This gives
+$\J_n(V)$.
 
 Conversely let the projection have first domain $A$ and return type
 $W_k(A)$ after its first input, where $W_0(A)=A$ and
@@ -147,7 +198,8 @@ Assume $\J_n(V)$ and take the three reduced proofs just described. Below
 the leading generalizations on the identity the type is $B\to C$, where
 a variable assumed at $B$ is used at $C$. Call the type after generalization
 $A$. Open that same prefix in the other entry proof at the original fresh
-names. This gives $V:B\to C$.
+names. Each such opening is allowed by reducedness. Cancelling any resulting
+detour as in \cref{lem:joint} gives a reduced proof of $V:B\to C$.
 
 For a type $T$, let $l(T)$ and $r(T)$ count the arrows on the leftmost
 and rightmost paths, respectively, ignoring all quantifiers. Closing
@@ -168,7 +220,10 @@ $l(B),r(B)\le n-2$ for $n\ge2$.
 The function use ends in an arrow, so no generalization follows its openings.
 Its first domain $X$ comes from $B$ by the openings at the top of $A$.
 Neither terminal leaf can be bound inside $B$, since then its path would
-be fixed, contradicting \eqref{eq:growth}. A path of length $d$ in $B$
+be fixed, contradicting \eqref{eq:growth}. Indeed an opening above the arrow substitutes only at leaves referring
+to its own binder. It leaves the internal binder and all arrows on the
+path to that leaf intact. Induction on the prefix gives the same conclusion
+for all the openings together. A path of length $d$ in $B$
 has its terminal leaf under $d+1$ arrows in $B\to C$. If $d+2>n$, the
 leading generalizations cannot bind that name in a reduced proof. Again
 that path cannot grow. This proves both claims.
@@ -236,7 +291,12 @@ Every numeral is closed and normal and has two initial lambdas. Apply
 At $k=0$ the selector is the identity. Its two uses may open separately
 at order two. The term $\Cl_0$ ignores its first input and returns $I$,
 so $D\,\Cl_0$ works by instantiating the ignored input at $\Cl_0$'s own
-type $W_1(\forall a.a\to a)$. This accounts for the last example.
+type $W_1(\forall a.a\to a)$. At $k=1$ the selector has type
+$\forall a.\forall b.a\to b\to a$, whose outer binder has level three.
+At three the calls may again open independently. In particular a second
+entry $\lam y.P_2$ now works, although it is neither $I$ nor a numeral.
+Give it type $W_1(b\to c\to b)$ and use the same self-application
+construction.
 For arbitrary inputs a necessary condition survives simultaneous reduction.
 Replace $D,I,V$ in \eqref{eq:program} by $H,U,T$ and take $k\ge1$.
 If this program passes at two and $H,U,T$ reduce respectively to $D,I$
@@ -255,9 +315,13 @@ as a mathematical predicate. There is no search bound on $j$.
 The declaration links below point to the checked source revision.
 
 \begin{description}
+\small\raggedright
 \item[Rules and reduction.]
 \code{Syntax}{Deriv}{66}, \code{Normalize}{normalize}{117},
-\code{Contract}{Reduced.contract}{47}, \code{Joint}{criterion}{101}.
+\code{Normalize}{Reduced.elim}{54}, \code{Contract}{Deriv.plug}{35},
+\code{Contract}{Reduced.contract}{47}, \code{Joint}{Joint.step}{16},
+\code{Return}{firstLocked}{126}, \code{Exchange}{Route.replace}{63},
+\code{Uniform}{reopen}{82}, \code{Joint}{criterion}{101}.
 \item[Paths.]
 \code{ThirdLeft}{leftFixed}{80}, \code{ThirdLeft}{freeLeft}{90},
 \code{Spine}{Ty.Frame.noSelf}{237}, \code{ThirdShape}{shape}{51},
