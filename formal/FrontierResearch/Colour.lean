@@ -8,7 +8,7 @@ structure Colour where
   deriving DecidableEq
 
 def Fits (n : Nat) (ps : List Pattern) :=
-  ps.length ≤ 2^n ∧ ∀ p ∈ ps, p.small n
+  ps.length ≤ blockLimit n ∧ ∀ p ∈ ps, p.small n
 
 def Colour.fits (n : Nat) (c : Colour) := Fits n c.up ∧ Fits n c.down
 

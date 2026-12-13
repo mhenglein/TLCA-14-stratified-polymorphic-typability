@@ -2,8 +2,8 @@ import FrontierResearch.Conflict
 namespace FrontierResearch.Check
 
 def short (n : Nat) (ps : List Pattern) :=
-  decide (ps.length ≤ 2^n) && ps.all fun p =>
-    p.good && decide (0 < p.cost ∧ p.cost ≤ n ∧ p.height ≤ n*(2^n+1))
+  decide (ps.length ≤ blockLimit n) && ps.all fun p =>
+    p.good && decide (0 < p.cost ∧ p.cost ≤ n ∧ p.height ≤ pathLimit n)
 
 theorem shortIff : short n ps = true ↔ Fits n ps := by
   simp only [short,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,Pattern.good_iff,

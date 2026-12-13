@@ -31,7 +31,7 @@ def valid : Pattern → Prop
   | .unary p => p.valid ∧ p.cost ≠ 0
 
 def small (n : Nat) (p : Pattern) :=
-  p.valid ∧ 0 < p.cost ∧ p.cost ≤ n ∧ p.height ≤ n*(2^n+1)
+  p.valid ∧ 0 < p.cost ∧ p.cost ≤ n ∧ p.height ≤ pathLimit n
 
 /-- Every split or join uses one such layout. The three boundary vertices
 are the common target u and the two ends c and b of the path comparison. -/
@@ -107,41 +107,73 @@ theorem pathValid (a : Ty) : valid (paths d a) := by
     · trivial
     · rename_i e; exact ⟨p,by rw [pathCost]; exact e⟩
 
-theorem pathHeight {a : Ty} (h : Trim n a) :
-    (paths d a).height ≤ (a.level d - 1)*(2^n+1) + a.leading := by
+theorem pathBlank {a : Ty} (h : a.level d = 0) : paths d a = .blank := by
+  cases a with
+  | atom => rfl
+  | ref => simp [level] at h; simp [paths,h]
+  | all => simp only [level] at h; simp [paths,h]
+  | arr =>
+    simp only [level,forkCost] at h
+    split at h
+    · rename_i e; rw [paths,if_pos e]
+    · omega
+
+/-- Keep the shallow references in the budget. A unary edge consumes
+one. At a fork only the off-path branch adds a new allowance. -/
+theorem pathRoom {a : Ty} (h : Trim n a) (p : 0 < a.level d) :
+    (paths d a).height + room 0 n a ≤
+      (a.level d - 1) * (blockLimit (n-1) + 1) + 1 := by
   induction a generalizing d with
-  | atom => exact Nat.zero_le _
-  | ref => rw [paths]; split <;> exact Nat.zero_le _
-  | all a p =>
-    rw [paths]
-    split
-    · exact Nat.zero_le _
-    · exact Nat.succ_le_succ (p (d := d+1) h.2)
+  | atom => cases p
+  | ref =>
+    rw [paths,room]
+    split <;> split <;> simp [height] <;> omega
+  | all a l =>
+    have pos : 0 < a.level (d+1) := p
+    have spent := spend a h.1.1 h.1.2
+    specialize l h.2 pos
+    rw [paths, if_neg (Nat.ne_of_gt pos),height,room,level]
+    omega
   | arr a b l r =>
-    rw [paths]
-    split
-    · exact Nat.zero_le _
-    · rename_i e
-      let M := max (a.level d) (b.level d)
-      have eq : M = M - 1 + 1 := by unfold M; omega
-      have left := Nat.mul_le_mul_right (2^n+1) (show a.level d - 1 ≤ M-1 by unfold M; omega)
-      have right := Nat.mul_le_mul_right (2^n+1) (show b.level d - 1 ≤ M-1 by unfold M; omega)
-      have pl := leadingBound h.1
-      have pr := leadingBound h.2
-      specialize l (d := d) h.1
-      specialize r (d := d) h.2
-      have v : (Ty.arr a b).level d - 1 = M-1+1 := by simp [level,forkCost,e]; exact eq
-      rw [height,v,Nat.add_mul,Nat.one_mul]
+    let M := max (a.level d) (b.level d)
+    have e : max (a.level d) (b.level d) ≠ 0 := by
+      intro eq
+      simp [level,forkCost,eq] at p
+    have eq : (Ty.arr a b).level d - 1 = (M-1)+1 := by
+      simp [level,forkCost,e,M]; omega
+    have left := Nat.mul_le_mul_right (blockLimit (n-1)+1)
+      (show a.level d - 1 ≤ M-1 by unfold M; omega)
+    have right := Nat.mul_le_mul_right (blockLimit (n-1)+1)
+      (show b.level d - 1 ≤ M-1 by unfold M; omega)
+    have capA := space a 0 (n-1)
+    have capB := space b 0 (n-1)
+    have keepA := roomBudget (d := 0) a (Nat.sub_le n 1)
+    have keepB := roomBudget (d := 0) b (Nat.sub_le n 1)
+    rw [paths,if_neg e,height,room,eq,Nat.add_mul,Nat.one_mul]
+    by_cases al : 0 < a.level d
+    · specialize l h.1 al
+      by_cases bl : 0 < b.level d
+      · specialize r h.2 bl
+        omega
+      · have z : (paths d b).height = 0 := by
+          rw [pathBlank (by omega)]; rfl
+        omega
+    · specialize r h.2 (show 0 < b.level d by omega)
+      have z : (paths d a).height = 0 := by
+        rw [pathBlank (by omega)]; rfl
       omega
 
-theorem fits {a : Ty} (h : Trim n a) (p : 0 < a.level d) (k : a.level d ≤ n) :
-    small n (paths d a) := by
-  refine ⟨pathValid a,by rwa [pathCost],by rwa [pathCost],?_⟩
-  have z := pathHeight (d := d) h
-  have u := leadingBound h
-  have l := Nat.mul_le_mul_right (2^n + 1) (show a.level d - 1 + 1 ≤ n by omega)
-  rw [Nat.add_mul, Nat.one_mul] at l
+theorem pathHeight {a : Ty} (h : Trim n a) (p : 0 < a.level d) (k : a.level d ≤ n) :
+    (paths d a).height ≤ pathLimit n := by
+  have z := pathRoom h p
+  have r := roomPositive a p k
+  have l := Nat.mul_le_mul_right (blockLimit (n-1)+1) (Nat.sub_le_sub_right k 1)
+  unfold pathLimit
   omega
+
+theorem fits {a : Ty} (h : Trim n a) (p : 0 < a.level d) (k : a.level d ≤ n) :
+    small n (paths d a) :=
+  ⟨pathValid a,by rwa [pathCost],by rwa [pathCost],pathHeight h p k⟩
 
 end Pattern
 end FrontierResearch

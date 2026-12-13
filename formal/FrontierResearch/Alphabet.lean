@@ -45,7 +45,7 @@ theorem good_iff (p : Pattern) : p.good = true ↔ p.valid := by
   induction p <;> simp_all [good,valid,and_assoc] <;> grind
 
 def choices (n : Nat) :=
-  (shapes (n*(2^n+1))).filter fun p => p.good && decide (0 < p.cost ∧ p.cost ≤ n)
+  (shapes (pathLimit n)).filter fun p => p.good && decide (0 < p.cost ∧ p.cost ≤ n)
 
 theorem inChoices : p ∈ choices n ↔ small n p := by
   simp only [choices,List.mem_filter,inShapes,Bool.and_eq_true,good_iff,decide_eq_true_eq,small]
@@ -55,7 +55,7 @@ end Pattern
 
 /-- This list depends on n alone. Its size is intentionally a coarse bound. -/
 def alphabet (n : Nat) : List Colour :=
-  let L := shortLists (Pattern.choices n) (2^n)
+  let L := shortLists (Pattern.choices n) (blockLimit n)
   cross L L Colour.mk
 
 theorem inAlphabet {c : Colour} : c ∈ alphabet n ↔ c.fits n := by

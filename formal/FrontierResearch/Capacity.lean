@@ -1,4 +1,13 @@
 import FrontierResearch.Normalize
+namespace FrontierResearch
+
+def blockLimit : Nat → Nat
+  | 0 => 0
+  | n+1 => 2^n
+
+def pathLimit (n : Nat) := (n-1) * (blockLimit (n-1) + 1)
+
+end FrontierResearch
 namespace FrontierResearch.Ty
 
 def leading : Ty → Nat
@@ -19,20 +28,34 @@ theorem roomZero (a : Ty) : room d 0 a = 0 := by
   | all _ i => exact i
   | arr _ _ l r => simp [room,l,r]
 
-theorem space (a : Ty) (d n : Nat) : room d n a ≤ 2^n := by
+theorem space (a : Ty) (d n : Nat) : room d n a ≤ blockLimit n := by
   induction a generalizing d n with
   | atom => exact Nat.zero_le _
   | ref =>
-    rw [room]; split
-    · exact Nat.two_pow_pos _
-    · exact Nat.zero_le _
+    cases n with
+    | zero => rw [roomZero]; exact Nat.zero_le _
+    | succ n =>
+      rw [room]; split
+      · exact Nat.two_pow_pos _
+      · exact Nat.zero_le _
   | all _ i => exact i _ _
   | arr a b l r =>
     cases n with
     | zero => rw [roomZero]; exact Nat.zero_le _
     | succ n =>
-      rw [room, Nat.pow_succ, Nat.mul_two]
-      exact Nat.add_le_add (l d n) (r d n)
+      cases n with
+      | zero => simp [room,roomZero,blockLimit]
+      | succ n =>
+        rw [room,blockLimit,Nat.pow_succ,Nat.mul_two]
+        exact Nat.add_le_add (l d (n+1)) (r d (n+1))
+
+theorem roomBudget (a : Ty) (le : n ≤ m) : room d n a ≤ room d m a := by
+  induction a generalizing d n m with
+  | atom => exact Nat.le_refl _
+  | ref => simp only [room]; split <;> split <;> omega
+  | all _ p => exact p le
+  | arr _ _ l r =>
+    exact Nat.add_le_add (l (Nat.sub_le_sub_right le 1)) (r (Nat.sub_le_sub_right le 1))
 
 theorem roomMono (a : Ty) : room (d+1) n a ≤ room d n a := by
   induction a generalizing d n with
@@ -60,8 +83,16 @@ theorem spend (a : Ty) (h : 0 < a.level d) (le : a.level d ≤ n) :
     · exact Nat.add_lt_add_of_lt_of_le (i e (n := n-1) (by omega)) (roomMono b)
     · exact Nat.add_lt_add_of_le_of_lt (roomMono a) (j (d := d) (n := n-1) (by omega) (by omega))
 
+theorem roomPositive (a : Ty) (p : 0 < a.level d) (k : a.level d ≤ n) : 0 < room 0 n a := by
+  have l : ∀ i, room i n a ≤ room 0 n a := by
+    intro i
+    induction i with
+    | zero => exact Nat.le_refl _
+    | succ i h => exact Nat.le_trans (roomMono a) h
+  exact Nat.lt_of_le_of_lt (Nat.zero_le _) (Nat.lt_of_lt_of_le (spend a p k) (l d))
+
 theorem leadingRoom {a : Ty} (h : Trim n a) :
-    a.leading + room 0 n a ≤ 2^n := by
+    a.leading + room 0 n a ≤ blockLimit n := by
   induction a with
   | atom | ref | arr => simp only [leading, Nat.zero_add]; exact space _ _ _
   | all b p =>
@@ -69,7 +100,7 @@ theorem leadingRoom {a : Ty} (h : Trim n a) :
     have t := spend b h.1.1 h.1.2
     rw [leading,room]; omega
 
-theorem leadingBound {a : Ty} (h : Trim n a) : a.leading ≤ 2^n :=
+theorem leadingBound {a : Ty} (h : Trim n a) : a.leading ≤ blockLimit n :=
   Nat.le_trans (Nat.le_add_right _ _) (leadingRoom h)
 
 theorem Trim.openAt {a : Ty} (h : Trim n a) (c : Closed u) (e : Trim n u) :
