@@ -6,22 +6,26 @@ namespace FrontierResearch
 of arcs and tests matter, even when an external supply is infinite. -/
 structure Layout (X : Type) where
   inner : Type
+  eqInner : DecidableEq inner
   graph : Graph (X ⊕ inner)
 
 namespace Layout
 variable {X : Type}
 
-def plain (G : Graph X) : Layout X := ⟨Empty, G.map (Fact.rename Sum.inl)⟩
+def plain (G : Graph X) : Layout X := ⟨Empty, inferInstance, G.map (Fact.rename Sum.inl)⟩
 
 def pair (A B : Layout X) : Layout X :=
-  ⟨A.inner ⊕ B.inner, A.graph.map (Fact.rename (Sum.map id Sum.inl)) ++
+  letI := A.eqInner
+  letI := B.eqInner
+  ⟨A.inner ⊕ B.inner, inferInstance, A.graph.map (Fact.rename (Sum.map id Sum.inl)) ++
     B.graph.map (Fact.rename (Sum.map id Sum.inr))⟩
 
 infixr:60 " ⊗ₗ " => pair
 
 /-- Reserve one internal vertex and expose it as none to the inner layout. -/
 def hide (A : Layout (Option X)) : Layout X :=
-  ⟨Option A.inner, A.graph.map (Fact.rename (fun
+  letI := A.eqInner
+  ⟨Option A.inner, inferInstance, A.graph.map (Fact.rename (fun
     | .inl none => .inr none
     | .inl (some x) => .inl x
     | .inr y => .inr (some y)))⟩

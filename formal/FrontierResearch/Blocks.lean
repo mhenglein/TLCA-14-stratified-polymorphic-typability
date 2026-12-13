@@ -82,7 +82,7 @@ theorem Reduced.decompose (p : Reduced n Γ t b q) :
     exact ⟨a,_,_,0,v,d.last h c m,.nil,fun _ => rfl⟩
 
 theorem boundedBlock (p : Reduced n Γ t b q) (c : Clean (.scope 0) Γ) (m : TrimEnv n Γ) :
-    ∃ a r j k, Core n Γ t a ∧ Opens n a r j ∧ Closes n Γ r b k ∧ j ≤ 2^n ∧ k ≤ 2^n := by
+    ∃ a r j k, Core n Γ t a ∧ Opens n a r j ∧ Closes n Γ r b k ∧ j ≤ blockLimit n ∧ k ≤ blockLimit n := by
   obtain ⟨a,r,i,k,h,d,e,_⟩ := p.decompose
   have ca := h.reduced.forget.closed c
   have ma := h.reduced.trim m
