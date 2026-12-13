@@ -1,4 +1,4 @@
-import FrontierResearch.Controls
+import FrontierResearch.Alphabet
 
 namespace FrontierResearch
 open Fact

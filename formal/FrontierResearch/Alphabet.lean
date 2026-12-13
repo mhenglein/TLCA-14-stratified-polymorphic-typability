@@ -93,4 +93,9 @@ theorem excluded (n : Nat) (t : Term) :
   classical
   simp [finiteWalks,clear]
 
+def bare : Term → Coloured
+  | .var i => .var i ⟨[],[]⟩
+  | .lam t => .lam (bare t) ⟨[],[]⟩
+  | .app l r => .app (bare l) (bare r) ⟨[],[]⟩
+
 end FrontierResearch

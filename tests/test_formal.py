@@ -41,13 +41,16 @@ elif args == ["env", "lean", "AxiomAudit.lean"]:
         print("'ExtraModule.infrastructure_smoke' does not depend on any axioms")
     else:
         print("'FrontierResearch.infrastructure_smoke' does not depend on any axioms")
-elif args == ["env", "leanchecker", "FrontierResearch"]:
-    pass
-elif len(args) == 3 and args[:2] == ["env", "leanchecker"]:
-    pass
-elif args == ["build"]:
-    pass
-elif len(args) == 2 and args[0] == "build" and args[1].startswith("+"):
+elif args[:4] == ["env", "leanchecker", "--fresh", "--verbose"]:
+    if os.environ.get("FAKE_LAKE_MODE") == "fail-fresh":
+        raise SystemExit(10)
+    if os.environ.get("FAKE_LAKE_MODE") != "omit-fresh":
+        print(f"replaying {args[4]} with --fresh")
+elif args[:3] == ["env", "leanchecker", "--verbose"]:
+    for module in args[3:]:
+        if os.environ.get("FAKE_LAKE_MODE") != "omit-module":
+            print(f"replaying {module}")
+elif args[0] == "build" and all(item.startswith("+") for item in args[1:]):
     pass
 else:
     print("unexpected fake lake command", args, file=sys.stderr)
@@ -113,7 +116,7 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("kernel replay", result.stdout)
-            self.assertIn("env leanchecker FrontierResearch", log.read_text(encoding="utf-8"))
+            self.assertIn("env leanchecker --fresh --verbose FrontierResearch", log.read_text(encoding="utf-8"))
 
     def test_rejects_an_unpinned_toolchain_without_touching_checkout(self) -> None:
         with self.fixture() as (root, environment):
@@ -176,10 +179,19 @@ class FormalCheckTests(unittest.TestCase):
             result = self.run_check(root, environment)
             self.assertEqual(result.returncode, 0, result.stdout)
             commands = log.read_text(encoding="utf-8")
-            self.assertIn("build +FrontierResearch", commands)
-            self.assertIn("build +ExtraModule", commands)
-            self.assertIn("env leanchecker FrontierResearch", commands)
-            self.assertIn("env leanchecker ExtraModule", commands)
+            self.assertIn("build +ExtraModule +FrontierResearch", commands)
+            self.assertIn("env leanchecker --verbose ExtraModule FrontierResearch", commands)
+
+    def test_rejects_incomplete_or_failed_kernel_replay(self) -> None:
+        for mode, message in [
+            ("omit-module", "kernel replay skipped modules"),
+            ("omit-fresh", "missing fresh kernel replay"),
+            ("fail-fresh", "command failed (10)"),
+        ]:
+            with self.subTest(mode=mode), self.fixture(lake_mode=mode) as (root, environment):
+                result = self.run_check(root, environment)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn(message, result.stdout)
 
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):
