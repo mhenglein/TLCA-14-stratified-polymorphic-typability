@@ -47,10 +47,6 @@ theorem excess (s : ReturnCall 0 k m b) (h : Reduced n Γ (.lam b) t q) :
     cases e
     exact (noOpenLambda h).elim
 
-theorem gap (h : Reduced n Γ (first m) t q) :
-    t.face.rightLen + (m+1) ≤ t.rightLen :=
-  excess (delayReturns 0 m) h
-
 theorem openAll (o : Opens n a b k) (c : Clean (.scope 0) Γ) (p : Reduced n Γ t a q) :
     ∃ r, Reduced n Γ t b r := by
   induction o generalizing q with
@@ -60,7 +56,7 @@ theorem openAll (o : Opens n a b k) (c : Clean (.scope 0) Γ) (p : Reduced n Γ 
     exact ih d
 
 /-- At the function occurrence the common input itself must be
-longer than its own first domain by at least m+1. -/
+longer than its own first domain by at least m+1−k. -/
 theorem applied (ret : ReturnCall 0 k m x) (i : Reduced n Γ ident t q)
     (v : Reduced n Γ (.lam (.lam x)) t p)
     (c : Clean (.scope 0) Γ) (f : Reduced n (t :: Γ) (.var 0) (.arr a b) j) :

@@ -24,3 +24,4 @@ import FrontierResearch.ContactCheckExact
 import FrontierResearch.ContactLocalTotal
 import FrontierResearch.BindingLimit
 import FrontierResearch.ColumnLimitSize
+import FrontierResearch.TailColumns

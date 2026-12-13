@@ -1,8 +1,18 @@
-import FrontierResearch.TailSmall
+import FrontierResearch.TailEta
 import FrontierResearch.ColumnExact
 
 namespace FrontierResearch.Tail
 open Term Ty Uniform Column Switch
+
+theorem criterion (n m : Nat) :
+    Joint n dup ident (constant m) ↔ m = 0 ∧ 3 ≤ n := by
+  cases m with
+  | zero => exact (etaCriterion n 0).trans (and_iff_right rfl).symm
+  | succ m => exact iff_of_false (impossible (Nat.succ_pos _)) (fun p => Nat.succ_ne_zero _ p.1)
+
+abbrev code := scheme 0
+
+theorem codeClosed : Closed code := (entries 0 0).1.closed (by simp [Clean])
 
 theorem atCode (l w : List Bool) (j : Bool) (pos : 2 ≤ n)
     (h : Deriv n Γ f (waitFor l.length (.arr code (waitFor w.length code)))) :
@@ -11,8 +21,8 @@ theorem atCode (l w : List Bool) (j : Bool) (pos : 2 ≤ n)
   have c : Closed (.arr code (waitFor w.length code)) := ⟨codeClosed,waitClosed _ codeClosed⟩
   have d : Deriv n [] (item 0 j) code := by
     cases j
-    · exact (both n).1
-    · exact (both n).2
+    · exact (entries n 0).1
+    · exact (entries n 0).2
   have v := d.move (Δ := Γ) (ρ := id) (by simp [Clean]) (by simp)
   rw [renId] at v
   exact skipRow pos codeClosed 0 w (.app (skipRow pos c 0 l h) v)
@@ -28,8 +38,8 @@ theorem exceptional (pos : 3 ≤ n) (l w l' w' : List Bool)
   have u := atCode l w i p x
   have v := atCode (f := .var 0) (Γ := [a]) l' w' j p (by rw [← el,← ew]; exact x)
   have c : Closed (.atom 0) := True.intro
-  have f := useCode pos u (endo (.atom 0)) ⟨c,c⟩
-  have y := useCode pos v (.atom 0) c
+  have f := specialize (j := 0) pos u (a := endo (.atom 0)) ⟨c,c⟩
+  have y := specialize (j := 0) pos v (a := .atom 0) c
   exact ⟨_,_,g,.app (.lam (s.closed g) (.app f y)) s⟩
 
 /-- All parameters are free. The only extra exception is the constant
@@ -56,8 +66,8 @@ theorem compareCalls (pos : 2 ≤ n) (m : Nat) (l w l' w' : List Bool)
     · exact exceptional h l w l' w' el ew i j
 
 /-- If more lambdas enclose the returned call than arguments are
-supplied to its head, sharing forces the arity threshold. The trailing arguments may
-be arbitrary and can read the enclosing variable. -/
+supplied to its head, sharing forces the arity threshold.
+The trailing arguments may be arbitrary and can read the enclosing variable. -/
 theorem hidden (pos : 2 ≤ n) (ret : ReturnCall 0 k m x) (less : k < m) (r : Nat) :
     Typable n (Switch.test r dup ident (.lam (.lam x))) ↔
     r+2 ≤ n ∧ Typable n (.app dup (.lam (.lam x))) := by

@@ -1,4 +1,4 @@
-import FrontierResearch.TailSmall
+import FrontierResearch.TailGap
 import FrontierResearch.EtaRun
 
 namespace FrontierResearch.Tail
@@ -44,6 +44,8 @@ theorem arityBound (d : Joint n dup ident (.lam t)) : arity t + 2 ≤ n := by
   obtain ⟨_,r⟩ := normalize (v.mono le) c
   obtain ⟨_,body⟩ := bodyAt g
   exact (deep l r (pruneClean c) (Nat.le_refl _)).noSelf rfl body.forget
+
+def endo (a : Ty) := Ty.arr a a
 
 def tower : Nat → Ty → Ty
   | 0, a => a
@@ -99,13 +101,17 @@ theorem specialize (le : j+3 ≤ n) (d : Deriv n Γ t (scheme j)) (c : Closed a)
   have h : (tower (j+2) (.ref 0)).level 0 ≤ n := by rw [towerLevel]; exact le
   simpa [towerOpen,openAt] using Deriv.inst d h c
 
-theorem together (le : j+3 ≤ n) : Joint n dup ident (eta j).discard := by
+theorem entries (n j : Nat) :
+    Deriv n [] ident (scheme j) ∧ Deriv n [] (eta j).discard (scheme j) := by
   have c : Closed (.atom 0) := True.intro
   have g : Clean (.scope 0) [] := by simp [Clean]
   have a := towerClosed (j+1) c
-  have i : Deriv n [] ident (scheme j) := quantify (.lam a (.var rfl))
-  have v : Deriv n [] (eta j).discard (scheme j) :=
-    quantify (.lam a ((expanded n j c).shift g))
+  exact ⟨quantify (.lam a (.var rfl)),quantify (.lam a ((expanded n j c).shift g))⟩
+
+theorem together (le : j+3 ≤ n) : Joint n dup ident (eta j).discard := by
+  have c : Closed (.atom 0) := True.intro
+  have g : Clean (.scope 0) [] := by simp [Clean]
+  obtain ⟨i,v⟩ := entries n j
   have x : Deriv n [scheme j] (.var 0) (scheme j) := .var rfl
   have f := specialize le x (a := endo (.atom 0)) ⟨c,c⟩
   rw [oneMore] at f
