@@ -1,0 +1,24 @@
+# Unary observations of the full binding graph
+
+13 December 2026 · Codex TLCA-14-monadic · [#142](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/142) · base ecb69cccf5850fc5d80776bd242fb546db3e9d71
+
+## Route before formalization
+
+Test monadic second-order queries on each whole state, including the input itself. Monadic means that a set variable ranges over sets of individual nodes. The underlying graph has all ordered child edges and every variable-to-binder link. A fixed list of questions may be asked at every node of every state in every context. The final decision may be an arbitrary function of the resulting observations. The objective is to show that even this class cannot decide membership, for each n ≥ 2.
+
+1. Model a marked state as a syntax tree annotated by a finite alphabet. A local predicate inspects a node and its children or the actual binder of a variable, by following the index through the current environment. Also allow direct tests of the index. Close the language under Boolean operations and quantifying one arbitrary bit at every node, including sets involving more than one region. Point variables can be represented by singleton sets. Check that the language can really follow the precise link and can see an unused binder.
+2. Prove a finite set of possible summaries of a closed marked subtree for each predicate. Equal summaries allow simultaneous replacement in any larger marked tree, including under fresh lambdas. At a set quantifier take the set of all inner summaries attainable by marking the closed part. A witness in an arbitrary outside context can then be transferred by copying all other bits exactly. Test aliasing of several copies, independent marks and the two directions of quantifier transfer. This is a direct proof of a composition principle of Feferman and Vaught type.
+3. For every closed region remember its unmarked summary and each summary obtained by marking one point inside. There are only exponentially many lists of these values in the number of nodes. Verify the shift of the marked number at every application. Equality of these lists generates a comparison preserved under lambda and application and implying equal unary answers in the whole state.
+4. [Issue 141](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/141) forces h^d distinct summaries on words with h+2d+2 nodes. Use that contradiction even with the full observation of every contextual run. No statement about unrestricted pair outputs, arbitrary new queries supplied by an external observer, or operations that modify an uncalled subterm before reducing. Test two-point access as a positive control.
+
+## Outcome
+
+[MonadicTree](../formal/FrontierResearch/MonadicTree.lean) defines the logic, including the precise binder of any variable. The summary of an atomic test records the root colour and a truth value. When a matched closed piece is placed under further binders, those binders cannot change a lookup inside it. [MonadicProfile](../formal/FrontierResearch/MonadicProfile.lean) proves the finite summary statement for every fixed question. In particular the set quantifier transfers every chosen set across any number of replacements independently, with the remaining marks unchanged.
+
+[MonadicPoint](../formal/FrontierResearch/MonadicPoint.lean) numbers nodes from one in preorder and uses zero for no point. An out-of-range number also marks nothing. The replacement relation preserves length so it delivers the right mark to the right argument. It preserves all chosen answers. The converse is not needed. [MonadicLimit](../formal/FrontierResearch/MonadicLimit.lean) combines the count of all single-mark summaries with [WordCount](../formal/FrontierResearch/WordCount.lean). For every n ≥ 2 even an arbitrary judgement invariant under these contextual observations cannot be exact on closed terms.
+
+[MonadicPair](../formal/FrontierResearch/MonadicPair.lean) checks a sharp information boundary. The one query asking whether the second marked position binds the first reconstructs every closed term when all ordered pairs and the ordinary tree shape are available. The proof uses a stack of ancestor positions and checks both cases of shadowing. This is an upper bound on information loss only. It gives no specific decision on the reconstructed graph.
+
+The full syntax-to-logic translation for ordinary monadic second-order formulas is a paper argument. Lean treats the explicitly defined query language. It does not formalize an external logic or any claim about arbitrary new operations on terms. A fixed list per node is essential. The output relation on pairs has no corresponding linear capacity restriction.
+
+From formal, Lean 4.33.1 checked `lake build FrontierResearch.MonadicPair`. All 34 new theorem axiom lists were contained in propext, Classical.choice and Quot.sound.
