@@ -2,4 +2,4 @@ import FrontierResearch.Tables
 import FrontierResearch.Closure
 import FrontierResearch.Trees
 import FrontierResearch.Support
-import FrontierResearch.Traces
+import FrontierResearch.Active
