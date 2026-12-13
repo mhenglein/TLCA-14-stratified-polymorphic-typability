@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{pale}{HTML}{ECF6F4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Comparing two calls before they meet}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Two shared calls \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.155}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/3e3ec9dbf699495b275291c19e97e8596a11844e/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/3e3ec9dbf699495b275291c19e97e8596a11844e/#1}{#2}}
+\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+
+\newcommand{\Ty}{\mathcal{T}_n}
+\newcommand{\lam}{\lambda}
+\newcommand{\ord}{\ell}
+\newcommand{\wait}[2]{W_{#1}(#2)}
+\raggedbottom
+\begin{document}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}Comparing two calls before they meet\par}
+\medskip
+Suppose one function picks the same position from two rows. Apply its first answer to its second. We can sometimes decide whether this program is typable just by comparing the answers. Finishing the application can destroy the evidence.
+
+\sub{The programs}
+Write $I=\lam x.x$, $P_s=\lam x_1\ldots x_s.x_1$ for $s\ge1$, and $V=\lam y.P_{m+1}$. Take natural numbers $r,k,m$. Each row $U,W$ has $r+1+k$ entries, each $I$ or $V$. Write $p\,U$ for the call with all those arguments, associated to the left. Put
+\[
+ S=\lam z_1\ldots z_r.P_{k+1},\qquad
+ M=(\lam p.(p\,U)\,(p\,W))\,S .
+\]
+The $z$'s are unused. The link from the variable in the body of $S$ to its binder picks column $r$, counting from zero. There are $k$ more inputs after it.
+
+\boxline{\textbf{Theorem 1.} Fix $n\ge2$. Assume $m+1\ge\min(n,k+1)$. Contract the root of $M$ and normalize the two calls separately, stopping before combining their answers. Then
+\[
+ \boxed{M\in\Ty\quad\Longleftrightarrow\quad
+ \text{the answers agree}\ \ \text{or}\ \ n\ge k+2.}
+\]
+Every first reduct of $M$ is simply typable, even when $M\notin\Ty$.
+\quad\code{ColumnExact}{operational}{110}\quad\code{ColumnExact}{after}{67}}
+
+\sub{Example}
+Take $m=2$, $U=(I,I,V)$ and $W=(I,V,I)$. Change just one binding link in the selector. \code{ColumnControls}{controls}{26}
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Selector & Answers & $k$ & Accepted orders among $n\ge2$\\
+\midrule
+$\lam a b c.a$ & $I,I$ & 2 & all\\
+$\lam a b c.b$ & $I,V$ & 1 & $n\ge3$\\
+$\lam a b c.c$ & $V,I$ & 0 & all\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the middle case, contraction gives $(S\,I\,I\,V)\,(S\,I\,V\,I)$. The two sides return $I$ and $V$. If we finish the application, $I\,V$ returns $V$. The first step has already lost the order-three requirement. The comparison asks what happened on the two sides of that step.
+
+\sub{Scope}
+$\Ty$ means membership under the displayed \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA 14 rule} of Giannini and Ronchi Della Rocca (p.~2). Page 4 shows why any fixed finite set of separate tests of the function and argument misses some failure. The comparison above is joint. A direct rule of comparable simplicity for arbitrary terms remains open. The \repo{output/pdf/local.pdf}{earlier decision procedure} uses a separate machine.
+\newpage
+\hd{Why the two calls must share one input}
+\sub{The rule}
+Use Curry-style System F with any finite context and result. Generalize a type variable absent from the context. From $\forall a.B$ take $B[C/a]$ for any $C$ without capture when $\ord_a(B)\le n$. Here $\ord_a$ is the maximum of 1 plus the number of enclosing arrows at each free occurrence of $a$, with empty maximum zero. Count both branches. Quantifiers add no depth. This tests $B$ before substitution. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source comparison}. The authors' \href{https://doi.org/10.1007/3-540-54415-1_39}{1991 paper} already discusses fixed-order inference. We have not verified the conventions of the \href{https://doi.org/10.1006/inco.1994.1015}{1994 journal article}.
+
+\sub{Ordinary reduction}
+The root is the only redex. Each resulting call takes exactly $r+1+k$ steps to its selected entry. The arguments are normal. While any remain, only the head contraction is possible. The first $r$ steps discard inputs, the next substitutes the selected entry, and the last $k$ discard the rest. Thus the answers agree exactly when the two selected entries coincide.
+\code{ColumnRun}{routeChain}{95}\quad\code{ColumnExact}{answer}{91}
+
+\sub{Proof conventions}
+The following normalization lemma is used only in the proof. \code{Normalize}{normalize}{117} Remove quantifiers that bind nothing or cost too much to open, replacing their bound occurrences by a spare atom after renaming. This preserves the paths to other variables and commutes with allowed opening. Cancel generalization followed by opening by substituting throughout the premise. Hence a reduced proof ends, above each syntax rule, in openings followed by generalizations. At an abstraction there can be no opening. If an abstraction must have an arrow type, the abstraction rule supplies that arrow directly.
+
+\sub{The selected domain}
+Suppose $M\in\Ty$ and $n\le k+1$. In a reduced proof let $T$ be the type supplied by $S$ to $p$. Skip leading quantifiers before each arrow. Follow $r$ result branches and take the next domain $A$. It is independent of every quantifier crossed. Each free atom in $A$ occurs at level greater than $n$ in $T$.
+
+Indeed, at the binder returning its input, every free atom of its domain persists at the returned variable. A generalization cannot bind it there, since the assumption contains it. Opening cannot remove it. The $k+1$ arrows put it at level at least $k+2$. Each earlier abstraction only increases this level. No retained generalization along this path can bind such an atom. Internal quantifiers of $A$ stay intact. This proves the assertion by induction. \code{ColumnDomain}{rigid}{59}
+
+For example, in $\lam a b c.b$ the type of $b$ lies under two arrows in the result of $\lam b c.b$. Even the shallowest free atom in that type has level at least three there. Adding the unused binder for $a$ cannot make it shallower. At order two, the first input can vary independently but the second stays fixed.
+\newpage
+\hd{Restoring the shared call}
+At each use of $p$, opening a crossed quantifier leaves $A$ alone. New generalizations cannot bind its atoms while $p:T$ remains in the context. Each earlier application drops one arrow. Both selected entries therefore have the very same type $A$.
+
+Replace both selected arguments by one fresh variable $x:A$ and put $S$ at both heads. Keep the other arguments, which are closed. This change preserves the typing above each call. Every atom free in $A$ was already free in $T$, so the new assumption blocks no old generalization. Abstract over $x$. Inside this abstraction both calls reduce to $x$, giving $D=\lam x.x\,x$. Consequently, for some $\Gamma,B$,
+\[
+ \Gamma\vdash_n D:A\to B,\qquad
+ \Gamma\vdash_n U_r:A,\qquad \Gamma\vdash_n W_r:A .
+\]
+Here $A$ denotes the common type after any pruning. At each reduction normalize all three proofs with the same renaming and pruning before contracting in the first. \code{ColumnShare}{restoreCall}{77}\quad\code{ColumnNecessary}{joint}{22}
+
+\sub{Why unequal entries fail}
+We recall the \repo{research/claims/C019.md}{common-type obstruction} for $I,V$ at $n\le m+1$. Count arrows along the leftmost path of $A$, skipping quantifiers. Opening never shortens it. Opening leading quantifiers of this common type cannot lengthen it either. To see why, expose a proposed binder as a fresh atom $a$ in both proofs. If it ends the leftmost path, it ends that of the first domain. The identity carries that atom to the end of the result's leftmost path. It stays free in the assumption, so no generalization can remove it. Openings at other leaves preserve that path. The result also types $P_{m+1}$. Its first domain forces $a$ below $m+1$ arrows by the projection argument on page 2. Thus the proposed opening costs too much. Repeating this argument keeps the length fixed for the function use of $x$ in $D$. Its domain has length one less, while the argument use cannot shorten. Contradiction. \code{Uniform}{deep}{98}\quad\code{Uniform}{incompatible}{162}
+
+\sub{Why the other cases pass}
+Let $\wait{0}{X}=X$ and $\wait{j+1}{X}=\forall b.(b\to\wait{j}{X})$ with fresh $b$. Each ignored input costs two. Set $Q_s=\forall a.(a\to\wait{s}{a})$, a type of $P_{s+1}$. Give $I$ type $Q_0$ and $V$ type $\wait{1}{Q_m}$. Either can take the other or itself. For equal entries of type $X$, give $S$ type $\wait{r}{X\to\wait{k}{X}}$. For $n\ge k+2$ use $\wait{r}{Q_k}$ and open separately. After the root step each copy can fix every domain separately. Give the selected right term any simple type $Y$. Give the selected left term $Y\to Y$ for $I$, or $Y\to Z$ for $V$, with $Z$ a simple type of $P_{m+1}$. Each ignored input has its own simple type. This types the entire reduct at zero. \code{ColumnBuild}{joined}{53}\quad\code{ColumnBuild}{separate}{75}
+\newpage
+\hd{How many separate tests are enough?}
+Fix $n\ge2$ and $h\ge2$. Use $m=n-1$ and rows of length $L=h+n-1$. Allow the selector $S_i$ to pick any of the first $h$ positions. Write $F$ for the whole abstraction on the left. At least $n-1$ inputs follow each choice. Theorem 1 says $F\,S_i$ fails exactly when column $i$ disagrees. Every term is closed. Its syntax has at most $6+L(2n+7)$ nodes counting a variable as one. \code{ColumnLimitRows}{indexed}{72}\quad\code{ColumnLimitSize}{linearSize}{43}
+
+\sub{The detector}
+A pair of predicates raises an alarm when one holds on the whole function and the other holds on the whole argument. Each can inspect every binding link on its side. The pair must never reject a typable application. Before testing, the detector may inspect everything and change the rows in any way that keeps every previously agreeing eligible column in agreement. It may repeat this step. This includes swapping a column's entries or copying either to both sides. Preserving all eligible agreements is necessary and sufficient for preserving positive answers for all $h$ selectors. \code{ColumnLimit}{mixSafe}{10}
+
+The detector can also inspect either side alone or take any strong beta step. Once it does so, allow any rejection test sound on the resulting term alone. This includes looking for a failing subterm after further reductions. It excludes keeping the original redex for a later joint test. Reject if \emph{any} permitted choice exposes failure.
+
+\boxline{\textbf{Theorem 2.} Exactly $h$ pairs are necessary and sufficient on this family. Thus no fixed finite list of such pairs works on all terms, even for a single $n\ge2$.
+\quad\code{ColumnLimit}{needPairs}{73}\quad\code{ColumnLimitExact}{sharp}{30}}
+
+\sub{Proof}
+For each $i$, take rows differing only at $i$ and select $i$. After any allowed changes, each other selector still gives a positive. Hence the function itself passes. The selector passes too, as witnessed by identical rows. Every immediate reduct passes by Theorem 1. Any sound later test must therefore stay silent. One pair must raise an alarm at the root. Its right predicate must exclude every other selector, since the very same modified function passes with each of them. Distinct $i$ require distinct pairs. Conversely one pair per $i$ tests a disagreement at $i$ on the left and the exact selector $S_i$ on the right.
+
+\sub{One message}
+With no preliminary changes, put $I$ everywhere on the first row and encode $h$ bits by $I,V$ on the second. A summary sent from the left before seeing the selector must distinguish all $2^h$ strings. Query a position where two strings differ. The answers differ there. This places no bound on a joint computation such as Theorem 1. \code{ColumnLimitExact}{distinguish}{38}
+\end{document}
