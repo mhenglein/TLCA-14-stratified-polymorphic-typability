@@ -1,4 +1,4 @@
 import FrontierResearch.Tables
 import FrontierResearch.Controls
 import FrontierResearch.OneFree
-import FrontierResearch.Maximal
+import FrontierResearch.Buried
