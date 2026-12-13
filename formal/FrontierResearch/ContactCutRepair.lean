@@ -72,29 +72,29 @@ theorem shrinkArr (m : mass (.arr a b) ∈ L) :
   rw [shrink,thin,if_pos m]
   rfl
 
-theorem shrinkAll (m : Trim n (.all b)) (h : layers n b ⊆ L) :
+theorem shrinkAll (m : Trim n (.all b)) (h : layers (n-1) b ⊆ L) :
     shrink n z L (.all b) = .all (shrink n z L b) := by
   have e : live n (thin L z b) := by
-    rw [live,thinLevel h m.1.2]
+    rw [live,thinLevel h (Nat.le_trans m.1.2 (by omega))]
     exact decide_eq_true m.1
   rw [shrink,thin,repair,prune,if_pos e,liftSome]
   rfl
 
-theorem shrinkLevel (h : layers n a ⊆ L) (e : a.level d ≤ n) :
+theorem shrinkLevel (h : layers (n-1) a ⊆ L) (e : a.level d ≤ n) :
     (shrink n z L a).level d = a.level d := by
-  rw [shrink,repair,subLevel _ (properRestore n _),pruneLevel _ (Links.self _),thinLevel h e]
+  rw [shrink,repair,subLevel _ (properRestore n _),pruneLevel _ (Links.self _),thinLevel h (Nat.le_trans e (by omega))]
 
-theorem shrinkLeading (m : Trim n a) (h : layers n a ⊆ L) :
+theorem shrinkLeading (m : Trim n a) (h : layers (n-1) a ⊆ L) :
     (shrink n z L a).leading = a.leading := by
   induction a with
   | atom | ref => rfl
   | arr => rw [shrink,thin]; split <;> rfl
   | all _ ih => rw [shrinkAll m h,leading,leading,ih m.2 h]
 
-theorem shrinkOpen (c : Closed u) (h : layers n b ⊆ L)
-    (g : layers n (openAt u 0 b) ⊆ L) (e : b.level 0 ≤ n) :
+theorem shrinkOpen (c : Closed u) (h : layers (n-1) b ⊆ L)
+    (g : layers (n-1) (openAt u 0 b) ⊆ L) (e : b.level 0 ≤ n) :
     shrink n z L (openAt u 0 b) = openAt (shrink n z L u) 0 (shrink n z L b) := by
-  rw [shrink,thinOpen h g e,repair,
+  rw [shrink,thinOpen h g (Nat.le_trans e (by omega)),repair,
     pruneOpen _ (Links.self _) (thinScope c),subOpen _ (properRestore n _)]
   rfl
 

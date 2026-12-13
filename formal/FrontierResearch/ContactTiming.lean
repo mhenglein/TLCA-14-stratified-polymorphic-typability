@@ -1,7 +1,8 @@
 import FrontierResearch.ContactWalkExact
+import FrontierResearch.ContactTight
 
 namespace FrontierResearch.Contact.Timing
-open Ty Fixed Msg Reply Job
+open Ty Fixed Msg Reply Job Walk
 
 /-- Only calls, transmissions and probes are possible before the first contact. -/
 def plain : Msg → Prop
@@ -13,11 +14,12 @@ def plain : Msg → Prop
 def Plain (s : Board) := ∀ m ∈ s, plain m
 
 /-- Probes affect inspection but carry no charge. -/
-def point : Msg → Nat
+def point (c d : Nat) : Msg → Nat
   | probe _ _ _ => 0
-  | _ => 1
+  | post _ _ => c
+  | _ => d
 
-def points (s : Board) := (s.map point).sum
+def points (c d : Nat) (s : Board) := (s.map (point c d)).sum
 
 theorem stepPlain (h : Plain s) (a : Step js ks j q s r b) : Plain b := by
   have moved : Plain (s.map move) := by
@@ -34,34 +36,51 @@ theorem stepPlain (h : Plain s) (a : Step js ks j q s r b) : Plain b := by
     simp only [Plain,List.forall_mem_append]
   cases a <;> simp only [add,join,protect,plain,moved,guardOK,and_self]
 
-theorem pointsMapMove : points (s.map move) = points s := by
-  have e : point ∘ move = point := by
+theorem pointsMapMove : points c r (s.map move) = points c r s := by
+  have e : point c r ∘ move = point c r := by
     funext m
     cases m with
     | post _ u => cases u <;> rfl
     | _ => rfl
   simp [points,e]
 
-theorem pointsAppend : points (s ++ t) = points s + points t := by simp [points]
+theorem pointsAppend : points c r (s ++ t) = points c r s + points c r t := by simp [points]
 
-theorem pointsGuard : points (guard ks d xs) = 0 := by
-  have row (i : Nat) : points (xs.map (probe i d)) = 0 := by
+theorem pointsGuard : points c r (guard ks d xs) = 0 := by
+  have row (i : Nat) : points c r (xs.map (probe i d)) = 0 := by
     induction xs <;> simp_all [points,point]
   induction ks with
   | nil => rfl
   | cons i ks ih =>
-    change points (xs.map (probe i d) ++ guard ks d xs) = 0
+    change points c r (xs.map (probe i d) ++ guard ks d xs) = 0
     rw [pointsAppend,row,ih]
 
-theorem pointsProtect : points (protect js e s) = points s := by
+theorem pointsProtect : points c r (protect js e s) = points c r s := by
   rw [protect,pointsAppend,pointsGuard,pointsMapMove,Nat.zero_add]
 
-theorem pointsCons : points (m :: s) = point m + points s := by simp [points]
+theorem pointsCons : points c r (m :: s) = point c r m + points c r s := by simp [points]
 
-theorem stepBound (h : points s + 2 * (loadJob j + load q) ≤ 2 * nodes t)
-    (a : Step js ks j q s r b) : points b + 2 * load r ≤ 2 * nodes t := by
-  cases a <;> simp only [pointsCons,pointsProtect,pointsAppend,pointsGuard,
-    push,loadShift,loadCons,loadJob,nodes,point] at * <;> omega
+def jobBill (c d : Nat) : Job → Nat
+  | Job.run _ t _ => bill c d t
+
+def pending (c d : Nat) (q : List Job) := (q.map (jobBill c d)).sum
+
+theorem pendingCons : pending c d (j :: q) = jobBill c d j + pending c d q := by
+  simp [pending]
+
+theorem pendingPush : pending c d (push q) = pending c d q := by
+  have e : jobBill c d ∘ shift up = jobBill c d := by funext j; cases j; rfl
+  simp [pending,push,e]
+
+/-- Each syntax job transfers its exact price to the board and its children. -/
+theorem stepBound (a : Step js ks j q s r b) (c d : Nat) :
+    points c d b + pending c d r = points c d s + pending c d (j :: q) := by
+  cases a with
+  | @apply f _ _ _ _ _ e =>
+    cases f <;> simp only [HeadOpen,pointsCons,pointsProtect,pointsAppend,pointsGuard,
+      pendingCons,pendingPush,jobBill,bill,point] at * <;> omega
+  | _ =>
+    simp only [pointsCons,pointsProtect,pendingCons,pendingPush,jobBill,bill,point] <;> omega
 
 theorem costMem (h : m ∈ s) : fee v m ≤ cost v s :=
   sumBound (List.mem_map_of_mem (f := fee v) h)

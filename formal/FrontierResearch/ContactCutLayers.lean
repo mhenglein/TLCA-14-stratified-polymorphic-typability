@@ -64,14 +64,19 @@ theorem thinLevelLe (a : Ty) : (thin L z a).level d ≤ a.level d := by
       split <;> split <;> omega
     · exact Nat.zero_le _
 
-theorem thinLevel (h : layers k a ⊆ L) (e : a.level d ≤ k) :
+/-- Reaching a reference costs one before we count any arrows. -/
+theorem absent (h : (Ty.arr a b).level d ≤ 1) : (Ty.arr a b).level d = 0 := by
+  simp only [level,forkCost] at *
+  split at h <;> split <;> omega
+
+theorem thinLevel (h : layers k a ⊆ L) (e : a.level d ≤ k+1) :
     (thin L z a).level d = a.level d := by
   induction a generalizing k d with
   | atom | ref => rfl
   | all _ ih => exact ih (d := d+1) h e
   | arr a b l r =>
     cases k with
-    | zero => exact Nat.le_antisymm (thinLevelLe _) (Nat.le_trans e (Nat.zero_le _))
+    | zero => exact Nat.le_antisymm (thinLevelLe _) (by rw [absent e]; exact Nat.zero_le _)
     | succ j =>
       obtain ⟨m,p,q⟩ := coveredPair h
       obtain ⟨u,v⟩ := Batch.costLe.mp e
@@ -80,7 +85,7 @@ theorem thinLevel (h : layers k a ⊆ L) (e : a.level d ≤ k) :
 /-- We protect both sides. Substitution can change the weight of an
 ancestor of the replaced reference. Below the boundary nothing changes. -/
 theorem thinOpen (h : layers k a ⊆ L) (g : layers k (openAt u d a) ⊆ L)
-    (e : a.level d ≤ k) :
+    (e : a.level d ≤ k+1) :
     thin L z (openAt u d a) = openAt (thin L z u) d (thin L z a) := by
   induction a generalizing k d with
   | atom => rfl
@@ -89,7 +94,7 @@ theorem thinOpen (h : layers k a ⊆ L) (g : layers k (openAt u d a) ⊆ L)
   | arr a b l r =>
     cases k with
     | zero =>
-      have t := Nat.eq_zero_of_le_zero e
+      have t := absent e
       rw [noHit _ _ t,noHit _ _ ((thinLevel (z := z) h e).trans t)]
     | succ j =>
       obtain ⟨m,p,q⟩ := coveredPair h

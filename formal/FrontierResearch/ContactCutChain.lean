@@ -13,7 +13,7 @@ theorem viewLayers (ks : List Nat) (a : Ty) : layers k (view ks a) = layers k a 
   | nil => rfl
   | cons i ks ih => rw [view,ih,lookLayers]
 
-theorem shrinkLook (i : Nat) (m : Trim n a) (h : layers n a ⊆ L) :
+theorem shrinkLook (i : Nat) (m : Trim n a) (h : layers (n-1) a ⊆ L) :
     shrink n z L (look i a) = look i (shrink n z L a) := by
   cases a with
   | all b =>
@@ -22,7 +22,7 @@ theorem shrinkLook (i : Nat) (m : Trim n a) (h : layers n a ⊆ L) :
   | arr => simp only [look,shrink,thin]; split <;> rfl
   | _ => rfl
 
-theorem shrinkView (ks : List Nat) (m : Trim n a) (h : layers n a ⊆ L) :
+theorem shrinkView (ks : List Nat) (m : Trim n a) (h : layers (n-1) a ⊆ L) :
     shrink n z L (view ks a) = view ks (shrink n z L a) := by
   induction ks generalizing a with
   | nil => rfl
@@ -33,20 +33,20 @@ theorem shrinkView (ks : List Nat) (m : Trim n a) (h : layers n a ⊆ L) :
 /-- Keep both endpoints and all intermediate types in one opening chain.
 The last endpoint also pays for the receiver, by viewLayers. -/
 theorem chain (p : Opens n a b j) (c : Closed a) (m : Trim n a) :
-    ∃ R : List Nat, R.length ≤ (j+1) * (2^n-1) ∧ layers n a ⊆ R ∧ layers n b ⊆ R ∧
+    ∃ R : List Nat, R.length ≤ (j+1) * (2^(n-1)-1) ∧ layers (n-1) a ⊆ R ∧ layers (n-1) b ⊆ R ∧
       ∀ {L z}, R ⊆ L → Opens n (shrink n z L a) (shrink n z L b) j := by
   induction p with
   | @nil a =>
-    refine ⟨layers n a,?_,List.Subset.refl _,List.Subset.refl _,fun _ => .nil⟩
+    refine ⟨layers (n-1) a,?_,List.Subset.refl _,List.Subset.refl _,fun _ => .nil⟩
     rw [Nat.one_mul]
-    have := layersSize a n
+    have := layersSize a (n-1)
     omega
   | @step u t b j e cu mu _ ih =>
     obtain ⟨R,l,f,g,w⟩ := ih (scopeOpen c cu) (m.2.openAt cu mu)
-    refine ⟨layers n t ++ R,?_,List.subset_append_left _ _,
+    refine ⟨layers (n-1) t ++ R,?_,List.subset_append_left _ _,
       g.trans (List.subset_append_right _ _),?_⟩
     · rw [List.length_append,Nat.succ_mul]
-      have := layersSize t n
+      have := layersSize t (n-1)
       omega
     intro L z cov
     obtain ⟨h,r⟩ := List.append_subset.mp cov
@@ -59,7 +59,7 @@ theorem chain (p : Opens n a b j) (c : Closed a) (m : Trim n a) :
       exact e
 
 theorem send (p : Proper n v) (g : Good n v (transmit ks x y)) :
-    ∃ R : List Nat, R.length ≤ (blockLimit n+1) * (2^n-1) ∧
+    ∃ R : List Nat, R.length ≤ (blockLimit n+1) * (2^(n-1)-1) ∧
       ∀ {L z}, Below ks z → R ⊆ L →
         Good n (shrink n z L ∘ v) (transmit ks x y) := by
   obtain ⟨s,f,e⟩ := g
@@ -73,15 +73,13 @@ theorem send (p : Proper n v) (g : Good n v (transmit ks x y)) :
   rw [shrinkLeading (p x).2 (h.trans cov),← shrinkView ks (p y).2 (k.trans cov)]
   exact w cov
 
-theorem callGood (pos : 1 ≤ n) (p : Proper n v) (g : Good n v (post x (call ks a b)))
-    (lo : Below ks z) (h : layers n (v x) ⊆ L) :
+theorem callGood (p : Proper n v) (g : Good n v (post x (call ks a b)))
+    (lo : Below ks z) (h : layers (n-1) (v x) ⊆ L) (root : mass (v x) ∈ L) :
     Good n (shrink n z L ∘ v) (post x (call ks a b)) := by
   obtain ⟨s,f,e⟩ := g
   have m : mass (.arr (v a) (v b)) ∈ L := by
-    have r : layers n (.arr (v a) (v b)) ⊆ L := by rw [← e,viewLayers]; exact h
-    cases n with
-    | zero => contradiction
-    | succ => exact (coveredPair r).1
+    rw [← e,massView]
+    exact root
   refine ⟨s,shrinkAway f lo,?_⟩
   simp only [Function.comp_apply]
   rw [← shrinkView ks (p x).2 h,e,shrinkArr m]
