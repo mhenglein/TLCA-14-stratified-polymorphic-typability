@@ -1,3 +1,4 @@
+import FrontierResearch.Criterion
 import FrontierResearch.Low
 namespace FrontierResearch
 open Fact
@@ -291,5 +292,8 @@ theorem runExamples :
     (small 2).run (.var 0) [] = [] ∧
     2 ∈ (small 2).run (.var 1) [0,0] ∧
     0 ∉ (small 2).row [3] 1 := by decide
+
+theorem strictTwo : Accepts 2 (.app dup ident) ∧ ¬ Accepts 1 (.app dup ident) :=
+  ⟨(characterize _ _).mp orderTwo, fun h => belowTwo (Nat.le_refl 1) (reconstruct h)⟩
 
 end FrontierResearch

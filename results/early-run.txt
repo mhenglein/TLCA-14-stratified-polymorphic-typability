@@ -1,0 +1,22 @@
+PASS I I at 2, original cutoff
+PASS I I at 2, smaller cutoff
+PASS D P2 at 2, smaller cutoff
+PASS D I at 1, smaller cutoff
+PASS early no at 1, D I
+PASS early no at 2, D P2
+PASS early no at 3, D P3
+PASS early no at 2, D eta(I)
+PASS early no at 3, two arguments, three binders
+PASS early no at 2, loop
+PASS early no at 1000, loop
+PASS early no at 1000, distinct trap
+PASS early no at 1000, discarded loop
+PASS early no at 1000, loop under binder in open term
+PASS early no at 2, self-call beneath another binder
+PASS early no at 1000, one step exposes loop
+PASS one step needed
+PASS one step inconclusive, two sufficient
+PASS D I at 2, D P2 at 3 and D eta(I) at 3 pass the filter
+PASS open x x passes the filter
+PASS open variable, complete yes
+PASS ordinary redex, complete yes

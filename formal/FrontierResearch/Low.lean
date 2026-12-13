@@ -1,4 +1,4 @@
-import FrontierResearch.Criterion
+import FrontierResearch.Scope
 namespace FrontierResearch
 
 inductive Shape where
@@ -152,9 +152,6 @@ theorem belowTwo (le : n ≤ 1) : ¬ Typable n (.app dup ident) := by
   have k := congrArg sizeOf q
   simp at k
   omega
-
-theorem strictTwo : Accepts 2 (.app dup ident) ∧ ¬ Accepts 1 (.app dup ident) :=
-  ⟨(characterize _ _).mp orderTwo, fun h => belowTwo (Nat.le_refl 1) (reconstruct h)⟩
 
 end FrontierResearch
 

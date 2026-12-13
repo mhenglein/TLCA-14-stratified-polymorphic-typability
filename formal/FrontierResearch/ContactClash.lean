@@ -2,12 +2,11 @@ import FrontierResearch.Input
 
 /-! A syntax-only obstruction for Curry typing.
 
-`forced e t` records the terms that can be used as both a function and an
-argument under the currently forced variables `e`.  `clash e t` is the
-hereditary obstruction: it propagates through applications, and an
-abstraction is checked once with an unknown binder.  The separate true and
-false binder extensions are what let the proof transport a typing
-derivation through a lambda.
+A true mark means every possible result type passes the truth test
+under compatible assignments. A false mark carries no information.
+A forced operator and a forced operand cannot be applied to each other.
+For an ordinary check under a lambda the new binder is unknown.
+To force the lambda, try marking its binder true and look for a clash.
 -/
 
 namespace FrontierResearch.Contact.Clash
@@ -17,7 +16,7 @@ def extend (e : Nat → Bool) (p : Bool) : Nat → Bool
   | i+1 => e i
 
 mutual
-  /-- A term available as both sides of an application. -/
+  /-- A term whose result must pass the test. -/
   def forced (e : Nat → Bool) : Term → Bool
     | .var i => e i
     | .lam body => clash (extend e true) body

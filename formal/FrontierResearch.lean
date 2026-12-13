@@ -14,3 +14,4 @@ import FrontierResearch.ContactWalkExact
 import FrontierResearch.ContactWalkPrefix
 import FrontierResearch.ContactCutControls
 import FrontierResearch.ContactCutTests
+import FrontierResearch.ContactEarlyTests
