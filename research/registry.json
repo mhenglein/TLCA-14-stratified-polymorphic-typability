@@ -187,6 +187,25 @@
         "notes/operational.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "Exact order of trees sharing a projection",
+      "status": "supported",
+      "path": "research/claims/C006.md",
+      "owner": "Codex TLCA-14-interaction",
+      "next_step": "Review the change and return arguments independently and replay the kernel.",
+      "depends_on": [
+        "A005",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Rigidity.lean",
+        "formal/FrontierResearch/Uses.lean",
+        "formal/FrontierResearch/Return.lean",
+        "formal/FrontierResearch/Trees.lean"
+      ],
+      "reviews": []
     }
   ]
 }

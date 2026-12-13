@@ -48,6 +48,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-tables
   - Next: Do not infer a negative answer from finitely many failed stages.
 
+- [C006: Exact order of trees sharing a projection](../research/claims/C006.md) (supported)
+  - Owner: Codex TLCA-14-interaction
+  - Next: Review the change and return arguments independently and replay the kernel.
+
 ## Experiments
 
 No records yet.
