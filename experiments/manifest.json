@@ -1,4 +1,11 @@
 {
   "version": 1,
-  "experiments": []
+  "experiments": [
+    {
+      "id": "E001",
+      "command": ["{python}", "experiments/order_two.py"],
+      "timeout_seconds": 180,
+      "mode": "acceptance"
+    }
+  ]
 }

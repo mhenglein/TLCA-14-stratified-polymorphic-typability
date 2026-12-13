@@ -251,7 +251,29 @@
         "formal/FrontierResearch/Colouring.lean",
         "formal/FrontierResearch/Walks.lean",
         "formal/FrontierResearch/Alphabet.lean",
-        "formal/FrontierResearch/Controls.lean"
+        "formal/FrontierResearch/Controls.lean",
+        "formal/FrontierResearch/Direct.lean",
+        "formal/FrontierResearch/Support.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E001",
+      "title": "Order-two walk check on four terms",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "Codex TLCA-14-order-two",
+      "next_step": "Use the structural theorem for unrestricted terms.",
+      "depends_on": [
+        "C003",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "experiments/order_two.py",
+        "notes/order-two.md",
+        "tests/test_order_two.py",
+        "results/order-two.txt"
       ],
       "reviews": []
     }

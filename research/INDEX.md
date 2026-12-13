@@ -62,7 +62,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Experiments
 
-No records yet.
+- [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
+  - Owner: Codex TLCA-14-order-two
+  - Next: Use the structural theorem for unrestricted terms.
 
 ## Questions
 

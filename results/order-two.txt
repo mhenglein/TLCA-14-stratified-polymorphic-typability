@@ -1,0 +1,5 @@
+x x YES {'F': ((), (('',),))}
+I I YES {}
+D I YES {'A': ((('L', 'R'),), ()), 'FBF': ((), (('L', 'R'),))}
+D P2 NO {'cycle': 5, 'clash': 305370, 'colour': 282}
+{"status": "PASS", "summary": "Order-two walk test on four exact controls", "observed": {"x x": true, "I I": true, "D I": true, "D P2": false}, "expected": {"x x": true, "I I": true, "D I": true, "D P2": false}}
