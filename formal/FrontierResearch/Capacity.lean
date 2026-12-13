@@ -1,9 +1,9 @@
 import FrontierResearch.Normalize
 namespace FrontierResearch
 
-def blockLimit : Nat → Nat
-  | 0 => 0
-  | n+1 => 2^n
+/-- Path bound for the separate colouring criterion.
+Only the block size belongs to the untyped machine input.
+-/
 
 def pathLimit (n : Nat) := (n-1) * (blockLimit (n-1) + 1)
 

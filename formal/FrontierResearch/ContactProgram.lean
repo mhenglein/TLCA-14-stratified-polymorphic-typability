@@ -1,5 +1,5 @@
 import FrontierResearch.ContactGame
-import FrontierResearch.Slots
+-- The queue works directly on the input syntax.
 
 /-! Two observations of the same untyped machine. No success test uses a
 type. The single-trace test checks safety only at the terminal board. -/

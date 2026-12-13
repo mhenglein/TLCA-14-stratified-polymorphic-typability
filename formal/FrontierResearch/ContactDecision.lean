@@ -4,10 +4,10 @@ import FrontierResearch.ContactPolicy
 namespace FrontierResearch.Contact
 open Msg Reply
 
-/-- A single execution following the same history-free policy. -/
-inductive Executed (n : Nat) : List Job → Board → Prop where
-  | endRun : Quiet s → Executed n [] s
-  | next : Enabled q s a → Policy n q s a r b → Executed n r b → Executed n q s
+/-! ContactPolicy defines both observations on the untyped machine.
+The proofs here compare those observations with the loose one-run
+test and with the source judgment, in both directions.
+-/
 
 theorem Executed.finish (h : Executed n q s) : Finishes n q s := by
   induction h with
@@ -37,8 +37,8 @@ theorem Follows.execute (h : Follows n d q s) : Executed n q s := by
       exact .next e r (ih f)
     exact still h.1 (fun a e => p ⟨a,e⟩)
 
-def FiniteTime (n : Nat) (t : Term) := ∃ d, Follows n d [initial t] []
-
+/-- Combine all deadlines, including the cost of running pending jobs.
+The result uses the single policy from ContactPolicy. -/
 theorem Wins.finite (h : Wins n t) : FiniteTime n t := by
   obtain ⟨d,p⟩ := Against.live h
   exact ⟨d,positional.mpr p⟩
