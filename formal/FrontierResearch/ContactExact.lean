@@ -56,8 +56,10 @@ theorem execute (pos : 1 ≤ n) (k : Nat) (p : Proper n v) (h : Strong n v s)
     intro w t b cw pt ok lt
     exact ih cw ok pt (by omega)
 
-theorem start (pos : 1 ≤ n) (d : Reduced n Γ t a flag) (c : Clean (.scope 0) Γ)
-    (g : TrimEnv n Γ) (size : slots t = Γ.length) : Wins n t := by
+/-- Both the game and the finite test start with this same valuation. -/
+theorem initialPlan (d : Reduced n Γ t a flag) (c : Clean (.scope 0) Γ)
+    (g : TrimEnv n Γ) (size : slots t = Γ.length) :
+    ∃ v, Proper n v ∧ Plans n v [initial t] := by
   let v (i : Nat) := Γ[i]?.getD a
   have cv : Proper n v := by
     intro i
@@ -71,21 +73,29 @@ theorem start (pos : 1 ≤ n) (d : Reduced n Γ t a flag) (c : Clean (.scope 0) 
     apply List.ext_getElem (by simp)
     intro i _ hi
     simp [v,List.getElem?_eq_getElem hi]
-  unfold Wins initial
-  rw [size]
-  apply execute pos _ cv (by simp [Strong]) _ (by simp [load,loadJob])
-  rw [plansCons,Plan,e]
+  refine ⟨v,cv,?_⟩
+  rw [initial,size,plansCons,Plan,e]
   exact ⟨⟨flag,by simpa [v] using d⟩,by simp [Plans]⟩
 
-theorem strategy (pos : 1 ≤ n) (h : Typable n t) : Wins n t := by
+theorem typablePlan (h : Typable n t) : ∃ v, Proper n v ∧ Plans n v [initial t] := by
   obtain ⟨Γ,a,c,d⟩ := h
   have cl : Clean (.scope 0) (Γ.take (slots t)) := fun w e => c w (List.mem_of_mem_take e)
   obtain ⟨_,r⟩ := normalize (cutEnv d (Nat.le_refl _)) cl
-  apply start pos r (pruneClean cl)
-  · intro b e
+  have trim : TrimEnv n (pruneEnv n (Γ.take (slots t))) := by
+    intro b e
     obtain ⟨_,_,rfl⟩ := List.mem_map.mp e
     exact pruned _
-  · simp [pruneEnv,Nat.min_eq_left (enough d)]
+  exact initialPlan r (pruneClean cl) trim (by
+    simp [pruneEnv,Nat.min_eq_left (enough d)])
+
+theorem start (pos : 1 ≤ n) (d : Reduced n Γ t a flag) (c : Clean (.scope 0) Γ)
+    (g : TrimEnv n Γ) (size : slots t = Γ.length) : Wins n t := by
+  obtain ⟨v,p,j⟩ := initialPlan d c g size
+  exact execute pos _ p (by simp [Strong]) j (by simp [load,initial,loadJob])
+
+theorem strategy (pos : 1 ≤ n) (h : Typable n t) : Wins n t := by
+  obtain ⟨v,p,j⟩ := typablePlan h
+  exact execute pos _ p (by simp [Strong]) j (by simp [load,initial,loadJob])
 
 /-- Even one successful execution with only a final safety check suffices. -/
 theorem traceExact (pos : 1 ≤ n) (t : Term) : May n t ↔ Typable n t :=
