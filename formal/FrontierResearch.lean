@@ -22,3 +22,4 @@ import FrontierResearch.ContactAddressExact
 import FrontierResearch.ContactCostBound
 import FrontierResearch.ContactCheckExact
 import FrontierResearch.ContactLocalTotal
+import FrontierResearch.BindingLimit
