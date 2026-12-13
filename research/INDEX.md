@@ -22,9 +22,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-tables
   - Next: See C005 for the theorem and limits.
 
-- [A005: Trace duplicated arguments through their uses](../research/approaches/A005.md) (active)
+- [A005: Trace duplicated arguments through their uses](../research/approaches/A005.md) (completed)
   - Owner: Codex TLCA-14-interaction
-  - Next: Test whether the projection obstruction survives all legal changes to a shared argument.
+  - Next: Seek a general obstruction beyond the shared projection family.
 
 ## Claims
 
@@ -48,9 +48,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-tables
   - Next: Do not infer a negative answer from finitely many failed stages.
 
-- [C006: Exact order of trees sharing a projection](../research/claims/C006.md) (supported)
+- [C006: Exact order of trees sharing a projection](../research/claims/C006.md) (established)
   - Owner: Codex TLCA-14-interaction
-  - Next: Review the change and return arguments independently and replay the kernel.
+  - Next: Check the projection threshold against any general characterization.
 
 ## Experiments
 
@@ -58,6 +58,6 @@ No records yet.
 
 ## Questions
 
-- [Q001: Does the projection family separate every adjacent pair?](../research/questions/Q001.md) (open)
-  - Owner: Codex TLCA-14-ports
-  - Next: Prove that every alternative use of the first domain still forces the deep path.
+- [Q001: Does the projection family separate every adjacent pair?](../research/questions/Q001.md) (resolved)
+  - Owner: Codex TLCA-14-interaction
+  - Next: Use the answer in C006.

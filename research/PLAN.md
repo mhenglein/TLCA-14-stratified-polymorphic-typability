@@ -13,3 +13,7 @@ The [initial outline](https://github.com/mhenglein/TLCA-14-stratified-polymorphi
 7. [A005](approaches/A005.md) reopens the substantive question. Look for order obstructions directly in how terms pass, duplicate and return their inputs.
 
 See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths.pdf), [review](../reviews/tables.md) and [verification instructions](../docs/reproduction.md).
+
+## After the table review
+
+[C006](claims/C006.md) resolves Q001 and computes the threshold on arbitrary binary application trees sharing one projection. This is a restricted result. The next test is whether the general question admits a finite alphabet on term nodes and a fixed set of forbidden walks. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10).

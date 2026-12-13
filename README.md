@@ -1,8 +1,18 @@
 # TLCA 14. Stratified polymorphic typability
 
-**Open here.** We have an exact finite-table representation. Its admissibility conditions still encode typing operations. The [current investigation](research/approaches/A005.md) asks what the use of an argument forces at each order.
+**The full question remains open here.** We prove strict inclusion at every order and an exact threshold for one infinite family.
+
+## Shared projections
+
+Let Pₘ take m arguments and return the first. Form any tree T using only occurrences of x and application, with at least two leaves. Then (λx.T) Pₘ first works at order **m+1**. The grouping and number of uses make no difference. For example, both (λx.(x x) x) and (λx.x (x x)) need order four when applied to the first projection on three arguments.
+
+[Three-page proof](output/pdf/projections.pdf) · [Lean theorem](formal/FrontierResearch/Trees.lean#L129) · [Review](reviews/projections.md) · [Fresh replay](results/projection-check.json)
+
+The [lower bound](formal/FrontierResearch/Return.lean#L145) applies to every body containing a direct self-call of the parameter. The matching upper bound applies to the tree grammar above. We have no matching test for an arbitrary body.
 
 ## Finite tables
+
+This earlier result is an exact representation. Its admissibility conditions still encode typing operations.
 
 [Four-page paper](output/pdf/tables.pdf) · [Lean theorem](formal/FrontierResearch/Tables.lean#L262) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Verification](docs/reproduction.md)
 
@@ -24,4 +34,4 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run
 python3 scripts/check_formal.py
 ```
 
-No mathlib is needed. [Clean checkout receipt](results/tables-check.json) · [Axiom inventory](formal/audit.json) · [Current state](STATE.md) · [Research index](research/INDEX.md)
+No mathlib is needed. [Clean checkout receipt](results/projection-check.json) · [Axiom inventory](formal/audit.json) · [Current state](STATE.md) · [Research index](research/INDEX.md)

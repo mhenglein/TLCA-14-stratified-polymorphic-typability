@@ -17,3 +17,7 @@ A high cost on this particular first occurrence gives no lower bound on other ma
 ## Next question
 
 Can a legal pop on a type of Pₖ alter its first domain at order k? Follow a free variable in that domain through the k abstractions to the returned occurrence. Account for all intervening generalizations, especially specialization of the outer type of D. This is an open side question in this record.
+
+## Follow-up
+
+[C006](../research/claims/C006.md) resolves this question. The lower bound uses a width inequality inside the body and an independent argument about the requirement on the domain of the outer abstraction.

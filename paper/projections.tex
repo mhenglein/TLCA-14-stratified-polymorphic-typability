@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173F56}
+\definecolor{accent}{HTML}{00665E}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={The exact order of a shared projection}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Partial result \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 3}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/70e434cde31ab680e5a347e4d280fe9d89a83120/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\ct}[1]{\lvert #1\rvert}
+\newcommand{\lv}{\operatorname{lev}}
+\newcommand{\FV}{\operatorname{FV}}
+\begin{document}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}The exact order of a shared projection\par}
+\medskip
+Put $D=\lambda x.x\,x$. If $I=\lambda y.y$, then $D\,I$ first works at order two. Replace $I$ by $\lambda y z.y$ and the minimum rises to three. Each extra argument before the return raises the minimum by one. The number of uses and their grouping do not raise it further.
+
+\sub{Theorem.} Let $P_m=\lambda x_1\ldots x_m.x_1$ for $m\ge1$. Take any application tree $T$ with at least two leaves, all labelled $x$. Its only rule for joining two trees $L,R$ is application $(L\,R)$. For every $n\ge0$,
+\[
+ \boxed{\quad (\lambda x.T)\,P_m\text{ is typable at order }n
+             \quad\Longleftrightarrow\quad m+1\le n .\quad}
+\]
+The lower bound holds for \emph{any} body containing $x\,x$ with both occurrences bound by the displayed $\lambda x$, even in a discarded argument. Taking $T=x\,x$ separates consecutive orders from one onwards. $D$ alone separates zero from one. Thus every inclusion is strict.
+
+\sub{Idea.} In a self-call the first copy must accept the second. A rigid first domain is too small. But the projection returns its input under $m$ lambdas. Anything free in its first domain has to survive that far. Below order $m+1$ the rule cannot change it. Conversely, count how many arguments a subtree will discard before it returns the projection again.
+
+\hd{Rules and scope}
+We use the rule displayed in \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA 14}, due to Giannini and Ronchi Della Rocca. Use Curry-style System F with ordinary variables, abstraction, application and generalization of a type variable absent from the context. From $\forall a.B$ take $B[U/a]$ for any type $U$ if $\lv_a(B)\le n$. The level is the largest number of arrows above a free occurrence of $a$ in $B$, plus one. If absent it is zero. Both arrow branches count. Quantifiers cost nothing and bind normally. Rename to avoid capture.
+
+Typability permits any finite context and any result. The rule makes the systems increasing. This paper answers a restricted membership question. Arbitrary terms remain open here. See the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} for the order-one wording and the limits of the journal comparison.
+
+\sub{Lean.} \code{Syntax}{Deriv}{66} gives the rules. \code{Trees}{Calls.exactOrder}{129} and \code{Trees}{allStrict}{146} give the results. Lean counts ignored arguments, so \code{Return}{first}{99} $k$ means $P_{k+1}$.
+
+\newpage
+\hd{Why no cheaper typing can work}
+Write $A=\forall\vec a.H$, stripping all leading quantifiers. Let $F$ be the first domain of $H$ if it is an arrow, or $H$ itself if it is a variable. Set $F_A=F$ and $E(A)=\FV(F_A)\setminus\{a_1,\ldots,a_j\}$, where $j$ is the prefix length. Call $A$ \emph{locked} when every $a_i$ occurring in $F$ has level greater than $n$ in $H$. Use distinct binder names throughout. Let $\ct A$ count all arrows. Set $w(A)=1+\ct F$ for an arrow head and $w(A)=0$ otherwise. Always $w(A)\le\ct A$.
+
+\sub{1. A locked assumption prevents a self-call.} Suppose $x:A$ is in the context and $A$ is locked. In any use $x:B$ the type stays locked, the width stays $w(A)$ and $\ct B\ge\ct A$. Also $E(B)\subseteq\FV(A)$.
+
+Induct along the quantifier rules after lookup. Generalization cannot touch that domain, by freshness for $x:A$. Elimination can open only a binder absent from that domain. This also covers a variable head, so opening cannot turn it into an arrow. Substitution preserves old arrows and the depths of occurrences of every other bound variable. Inserted types avoid capture. These facts preserve all four assertions.
+
+At the application step for $x\,x$ the two uses have types $U\to V$ and $U$. The function use forces $w(A)=1+\ct U$. The argument use gives $\ct U\ge\ct A$, a contradiction. Every subterm has a subderivation. Rename term binders apart so the two occurrences still refer to the outer assumption. See \code{Rigidity}{lockedUse}{145} and \code{Uses}{SelfCall.changes}{13}.
+
+\sub{2. The requirement survives abstraction.} At the arrow introduction for $\lambda x.M$ with this self-call, the domain must therefore be unlocked. Use the following substitution fact. If $A$ is unlocked, then $A[U/c]$ is unlocked for any free name $c$. Indeed, take a witnessing binder \emph{inside} $A$. Its occurrence in $F_A$ persists, even for a variable head. Its arrow paths stay the same since substitution changes other leaves and avoids capture. Its level stays at most $n$. An outer generalization only binds an external name. An outer elimination applies the substitution fact. Thus whenever the abstraction has an arrow type its domain is unlocked. See \code{Uses}{SelfCall.demands}{50}.
+
+\sub{3. The projection forces a lock if $n\le m$.} Take any derivation for $P_m$. At its outer arrow introduction let the domain be $A$. Fix $a\in\FV(A)$, excluding variables bound inside $A$. Lookup gives this occurrence in the returned $x_1$. No generalization can bind $a$ while $x_1:A$ is present. Elimination acts on bound occurrences and leaves this free one in place. Each abstraction adds an arrow above it, giving level at least $m+1$.
+
+\newpage
+\hd{Completing the lower bound}
+Maintain two facts above this last arrow introduction. The type is locked, and every name free in the first domain after accounting for leading binders has level at least $m+1$ in the whole type. Initially there are no leading binders and step 3 gives the level bound. Generalizing a name in the first domain therefore creates a binder too deep to open. Generalizing another name leaves the domain alone. Opening an eligible binder cannot affect the domain, by locking. Existing free occurrences persist, and substitution cannot capture any other binder's occurrences. This proves both facts by induction. See \code{Return}{Delay.carries}{106} and \code{Return}{firstLocked}{126}.
+
+At the application step the domain of $\lambda x.M$ must be exactly the type assigned to $P_m$. Step 2 requires it to be unlocked, but we just proved that every such type is locked. This proves \code{Return}{projectionBarrier}{145}. Every nontrivial tree has an application of two leaves, for instance an application of maximum depth. So the bound applies to every tree in the theorem.
+
+\hd{Why the threshold suffices}
+Let $k=m-1$. Define $W_0(A)=A$ and $W_{r+1}(A)=\forall b.b\to W_r(A)$ with $b$ fresh. Put $S=\forall a.a\to W_k(a)$. Give $P_m$ type $S$ by assigning its first parameter $a$ and each ignored parameter a distinct fresh name. Generalize the latter immediately after each corresponding abstraction. Generalize $a$ last.
+
+For $n\ge m+1$, a term of type $S$ can consume an argument of any type $A$ and return $W_k(A)$. This costs $m+1$ since the deepest $a$ lies under $m$ arrows. A term of type $W_{r+1}(S)$ can consume any argument and return $W_r(S)$ at cost two. Under $x:S$ give $T$ type $W_{p(T)}(S)$ where
+\[
+ p(x)=0,\qquad p(L\,R)=
+ \begin{cases}
+ k+p(R)&p(L)=0,\\
+ p(L)-1&p(L)>0.
+ \end{cases}
+\]
+Induct on the tree using these two operations and $W_k(W_r(S))=W_{k+r}(S)$ up to renaming. Abstraction and application now give the required typing. For $m=3$, $p(x\,x)=2$, $p((x\,x)\,x)=1$ and $p(x\,(x\,x))=4$. Both trees need order four.\par
+See \code{Trees}{projectionType}{46} and \code{Trees}{Calls.evaluate}{102}.
+
+Finally at zero only unused binders open, so $D$ is excluded by step 1. At one give $x$ type $B=\forall a.a$ and open the first copy to $B\to B$. This proves the remaining separation. \hfill$\square$
+\end{document}
