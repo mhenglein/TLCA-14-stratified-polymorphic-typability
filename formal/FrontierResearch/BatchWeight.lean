@@ -39,16 +39,6 @@ theorem costMove (f : Nat → Nat) (s : Board) (v : Val) :
   rw [List.map_map]
   exact congrArg List.sum (List.map_congr_left fun m _ => h m)
 
-/-- A global fusion can always choose one existing address per value. -/
-theorem representatives (v : Val) :
-    ∃ f : Nat → Nat, v ∘ f = v ∧ ∀ x y, v x = v y → f x = f y := by
-  let pick (t : Ty) (h : ∃ x, v x = t) := Classical.choose h
-  refine ⟨fun x => pick (v x) ⟨x,rfl⟩,funext fun x => ?_,?_⟩
-  · exact Classical.choose_spec (show ∃ y, v y = v x from ⟨x,rfl⟩)
-  · intro x y e
-    dsimp only
-    congr
-
 /-- Readdress once to reserve four genuinely fresh slots for an interaction. -/
 def more (v : Val) (a b c d : Ty) : Val
   | 0 => a

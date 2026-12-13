@@ -102,45 +102,70 @@ theorem Quiet.fits (q : Quiet s) : Fits s := by
     rw [(p x).unique q (.rest l),(p y).unique q (.rest g)]
     exact replaceMiss (by simp [depth,show i ≠ k from spare h])
 
+theorem linkEq : link a b a = link a b b := by simp [link]
+
+theorem inputEq : connect a b c d a = connect a b c d c := by
+  unfold connect
+  exact congrArg (link (link a c b) (link a c d)) (@linkEq a c)
+
+theorem outputEq : connect a b c d b = connect a b c d d := linkEq
+
+theorem Fits.moveBack (h : Fits (s.map (Msg.move f))) : Fits s := by
+  obtain ⟨v,c,d⟩ := h
+  exact ⟨v ∘ f,fun _ => c _,(validMove _ _ _).mp d⟩
+
 theorem Runs.sound (h : Runs s) : Fits s := by
   induction h with
   | done q => exact q.fits
-  | @move s f _ ih =>
-    obtain ⟨v,c,d⟩ := ih
-    exact ⟨v ∘ f,fun x => c _,(validMove _ _ _).mp d⟩
   | perm e _ ih =>
     obtain ⟨v,c,d⟩ := ih
     exact ⟨_,c,(validPerm e).mpr d⟩
-  | intercept _ ih =>
+  | @meet s x a b l r m _ ih =>
     obtain ⟨v,c,d⟩ := ih
-    simp only [validCons,Holds,read] at d
-    exact ⟨v,c,validCons.mpr ⟨by simp only [Holds,d.1,replaceHit],d.2⟩⟩
-  | pass _ ih =>
+    let w := v ∘ connect l r a b
+    have t : Valid w s := (validMove _ _ _).mp d
+    have l1 : w l = w a := congrArg v inputEq
+    have r1 : w r = w b := congrArg v outputEq
+    refine ⟨w,fun _ => c _,validCons.mpr ⟨?_,t⟩⟩
+    rw [Holds,read,l1,r1]
+    exact t _ m
+  | @intercept s x y i r _ _ ih =>
     obtain ⟨v,c,d⟩ := ih
-    simp only [validCons,Holds] at d
-    exact ⟨v,c,validCons.mpr ⟨replaceMiss d.1,d.2⟩⟩
+    let w := v ∘ link y r
+    have q : Valid w (post x (token i) :: s) := (validMove _ _ _).mp d
+    have e : w y = w r := congrArg v linkEq
+    obtain ⟨f,g⟩ := validCons.mp q
+    refine ⟨w,fun _ => c _,validCons.mpr ⟨?_,g⟩⟩
+    rw [Holds,e,show w x = .atom i from f,replaceHit]
+  | @pass s x y i r _ _ ih =>
+    obtain ⟨v,c,d⟩ := ih
+    let w := v ∘ link y x
+    have q : Valid w (probe i 0 x :: s) := (validMove _ _ _).mp d
+    have e : w y = w x := congrArg v linkEq
+    obtain ⟨f,g⟩ := validCons.mp q
+    exact ⟨w,fun _ => c _,validCons.mpr ⟨(replaceMiss f).trans e.symm,g⟩⟩
   | calls _ _ ih =>
     obtain ⟨v,c,d⟩ := ih
     simp only [validCons,Holds,read] at d
     obtain ⟨f,g,a,b,t⟩ := d
-    refine ⟨v,c,validCons.mpr ⟨?_,t⟩⟩
-    simp only [Holds,f,g,replace,sub]
+    refine ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨?_,(validMove _ _ _).mp t⟩⟩
+    simp only [Holds,Function.comp_apply,f,g,replace,sub]
     exact congr (congrArg Ty.arr a) b
   | seals _ ne _ ih =>
     obtain ⟨v,c,d⟩ := ih
     simp only [validCons,Holds,read] at d
     obtain ⟨f,g,a,b,t⟩ := d
-    refine ⟨v,c,validCons.mpr ⟨?_,t⟩⟩
-    rw [Holds,f,g]
+    refine ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨?_,(validMove _ _ _).mp t⟩⟩
+    simp only [Holds,Function.comp_apply,f,g]
     exact congrArg Ty.all ((replaceBind _ ne a).trans (congrArg (Ty.close _ 0) b))
-  | @compare s x i a z j b m _ ih =>
+  | @compare s x i a j b m _ ih =>
     obtain ⟨v,c,d⟩ := ih
-    simp only [validCons,Holds,read] at d
+    simp only [validCons,Holds,read,liftBoard,validMove] at d
     obtain ⟨f,g,a1,t⟩ := d
-    have eq : v x = .all ((v a).close i 0) := t _ m
+    have eq : v (up x) = .all ((v (up a)).close i 0) := t _ m
     rw [eq,depth] at g
     rw [f] at a1
-    exact ⟨v,c,validCons.mpr ⟨eq.trans (congrArg Ty.all
-      ((compareKeys (c a) (c b)).mpr ⟨g,a1⟩)),t⟩⟩
+    exact ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨eq.trans (congrArg Ty.all
+      ((compareKeys (c (up a)) (c (up b))).mpr ⟨g,a1⟩)),t⟩⟩
 
 end FrontierResearch.Batch

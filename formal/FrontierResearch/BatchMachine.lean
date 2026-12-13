@@ -50,29 +50,38 @@ def Msg.move (f : Nat → Nat) : Msg → Msg
   | probe k n x => probe k n (f x)
   | replay i x r y => replay i (f x) (f r) (f y)
 
-/-- A finite reduction to a board whose inspections all terminate safely.
-Channels may be fused. Keys are never relabelled by this operation. -/
+def up (x : Nat) := x+4
+def liftBoard (s : Board) := s.map (Msg.move up)
+def link (x y z : Nat) := if z = x then y else z
+
+/-- Apply the second connection at the addresses left by the first. -/
+def connect (a b c d : Nat) := link (link a c b) (link a c d) ∘ link a c
+
+/-- No partition or choice of channel names. Identify only endpoints
+of the same call, a transfer, or a redirect. New traffic always receives
+fixed fresh channels. The original posts persist during copying. -/
 inductive Runs : Board → Prop where
   | done : Quiet s → Runs s
-  | move : Runs (s.map (Msg.move f)) → Runs s
   | perm : s.Perm t → Runs t → Runs s
-  | intercept : Runs (post x (token i) :: s) → Runs (replay i x r r :: s)
-  | pass : Runs (probe i 0 x :: s) → Runs (replay i x r x :: s)
+  | meet : post x (call c d) ∈ s →
+      Runs (s.map (Msg.move (connect a b c d))) → Runs (post x (call a b) :: s)
+  | intercept : (Active s x ∨ Active s y) →
+      Runs ((post x (token i) :: s).map (Msg.move (link y r))) →
+      Runs (replay i x r y :: s)
+  | pass : (∃ k, post x (token k) ∈ s ∨ post y (token k) ∈ s) →
+      Runs ((probe i 0 x :: s).map (Msg.move (link y x))) →
+      Runs (replay i x r y :: s)
   | calls : (∃ a b, post x (call a b) ∈ s ∨ post y (call a b) ∈ s) →
-      Runs (post x (call a b) :: post y (call c d) ::
-        replay i a r c :: replay i b r d :: s) →
+      Runs (post (up x) (call 0 1) :: post (up y) (call 2 3) ::
+        replay i 0 (up r) 2 :: replay i 1 (up r) 3 :: liftBoard s) →
       Runs (replay i x r y :: s)
   | seals : (∃ k a, post x (hideKey k a) ∈ s ∨ post y (hideKey k a) ∈ s) →
       i ≠ j →
-      Runs (post x (hideKey j a) :: post y (hideKey j b) ::
-        probe j 0 r :: replay i a r b :: s) →
+      Runs (post (up x) (hideKey j 0) :: post (up y) (hideKey j 1) ::
+        probe j 0 (up r) :: replay i 0 (up r) 1 :: liftBoard s) →
       Runs (replay i x r y :: s)
   | compare : post x (hideKey i a) ∈ s →
-      Runs (post z (token j) :: probe j 0 x :: replay i a z b :: s) →
+      Runs (post 0 (token j) :: probe j 0 (up x) :: replay i (up a) 0 (up b) :: liftBoard s) →
       Runs (post x (hideKey j b) :: s)
-
-def up (x : Nat) := x+4
-
-def liftBoard (s : Board) := s.map (Msg.move up)
 
 end FrontierResearch.Batch

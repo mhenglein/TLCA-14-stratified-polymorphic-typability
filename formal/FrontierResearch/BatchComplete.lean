@@ -3,33 +3,38 @@ import FrontierResearch.BatchReplay
 namespace FrontierResearch.Batch
 open Ty Msg Reply
 
-structure Fused (v : Val) (s : Board) : Prop where
-  chosen : ∃ f : Nat → Nat, (∀ x y, v x = v y → f x = f y) ∧
-    ∀ m ∈ s, m.move f = m
+theorem valueLink {v : Val} (h : v x = v y) : v ∘ link x y = v := by
+  funext z
+  by_cases e : z = x
+  · subst z; simp [link,h]
+  simp [link,e]
 
-theorem Fused.copies (p : Fused v s) (h : replay i x r y ∈ s) :
-    (v y = v r → y = r) ∧ (v x = v y → x = y) := by
-  obtain ⟨f,eq,c⟩ := p.chosen
-  have t := c _ h
-  simp only [Msg.move,Msg.replay.injEq] at t
-  constructor
-  · exact fun a => t.2.2.2.symm.trans ((eq _ _ a).trans t.2.2.1)
-  · exact fun a => t.2.1.symm.trans ((eq _ _ a).trans t.2.2.2)
+theorem valueConnect {v : Val} (h : v a = v c) (g : v b = v d) :
+    v ∘ connect a b c d = v := by
+  have e : v (link a c b) = v (link a c d) :=
+    (congrFun (valueLink h) b).trans (g.trans (congrFun (valueLink h) d).symm)
+  change (v ∘ link (link a c b) (link a c d)) ∘ link a c = v
+  rw [valueLink e,valueLink h]
 
-theorem Fused.agree (p : Fused v s) (h : Valid v s)
-    (no : ¬ ∃ x i a j b, post x (hideKey i a) ∈ s ∧ post x (hideKey j b) ∈ s ∧
-        hideKey i a ≠ hideKey j b) (l : post x u ∈ s) (r : post x w ∈ s) : u = w := by
-  obtain ⟨f,eq,c⟩ := p.chosen
-  have a := c _ l
-  have b := c _ r
-  have t := (show v x = read v u from h _ l).symm.trans (h _ r)
-  cases u <;> cases w <;> simp only [read] at t <;> try contradiction
-  · simp only [Msg.move,Reply.move,post.injEq,call.injEq] at a b
-    obtain ⟨q,g⟩ := Ty.arr.inj t
-    exact call.injEq _ _ _ _ |>.mpr
-      ⟨a.2.1.symm.trans ((eq _ _ q).trans b.2.1),a.2.2.symm.trans ((eq _ _ g).trans b.2.2)⟩
-  · exact Classical.byContradiction fun ne => no ⟨_,_,_,_,_,l,r,ne⟩
-  · exact congrArg token (Ty.atom.inj t)
+theorem scheduleMeet (cv : Scoped v) (s0 : Valid v s)
+    (live : post x (call c d) ∈ s) (z : v x = .arr (v a) (v b))
+    (ih : Below v (post x (call a b) :: s)) : Runs (post x (call a b) :: s) := by
+  have t : v x = .arr (v c) (v d) := s0 _ live
+  obtain ⟨l,r⟩ := Ty.arr.inj (z.symm.trans t)
+  apply Runs.meet live
+  apply ih _ _ cv
+  · rwa [validMove,valueConnect l r]
+  · simp only [costMove,valueConnect l r,costCons,fee]
+    have := positive (v x)
+    omega
+
+theorem activeToken (s0 : Valid v s) (h : Active s x) (e : v x = .atom k) :
+    post x (token k) ∈ s := by
+  obtain ⟨u,m⟩ := h
+  have q := s0 _ m
+  cases u <;> simp only [Holds,read,e] at q <;> try contradiction
+  cases q
+  exact m
 
 theorem activeCall (s0 : Valid v s) (h : Active s x) (e : v x = .arr A B) :
     ∃ a b, post x (call a b) ∈ s := by
@@ -47,7 +52,6 @@ theorem activeSeal (s0 : Valid v s) (h : Active s x) (e : v x = .all A) :
 
 theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
     (vis : Active s x ∨ Active s y) (e : replace i (v r) (v x) = v y)
-    (eq : (v y = v r → y = r) ∧ (v x = v y → x = y))
     (ih : Below v (replay i x r y :: s)) : Runs (replay i x r y :: s) := by
   cases src : v x with
   | ref j =>
@@ -57,22 +61,28 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
     by_cases hit : k = i
     · subst k
       rw [src,replaceHit] at e
-      obtain rfl := eq.1 e.symm
-      apply Runs.intercept
+      apply Runs.intercept vis
       apply ih _ _ cv
-      · exact validCons.mpr ⟨src,s0⟩
-      simp only [costCons,fee]
-      have := positive (v x)
-      omega
+      · rw [validMove,valueLink e.symm]
+        exact validCons.mpr ⟨src,s0⟩
+      · rw [costMove,valueLink e.symm]
+        simp only [costCons,fee]
+        have := positive (v x)
+        omega
     have miss : depth i (v x) ≤ 0 := by simp [src,depth,Ne.symm hit]
     rw [replaceMiss miss] at e
-    obtain rfl := eq.2 e
     apply Runs.pass
-    apply ih _ _ cv
-    · exact validCons.mpr ⟨miss,s0⟩
-    simp only [costCons,fee]
-    have := positive (v x)
-    omega
+    · refine ⟨k,?_⟩
+      rcases vis with u|u
+      · exact .inl (activeToken s0 u src)
+      · exact .inr (activeToken s0 u (e.symm.trans src))
+    · apply ih _ _ cv
+      · rw [validMove,valueLink e.symm]
+        exact validCons.mpr ⟨miss,s0⟩
+      · rw [costMove,valueLink e.symm]
+        simp only [costCons,fee]
+        have := positive (v x)
+        omega
   | arr a b =>
     have dst : v y = .arr (replace i (v r) a) (replace i (v r) b) := by rw [← e,src]; rfl
     apply scheduleCalls cv s0 _ src dst rfl rfl ih
@@ -90,51 +100,44 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
     · obtain ⟨_,_,u⟩ := activeSeal s0 m dst
       exact ⟨_,_,.inr u⟩
 
-theorem schedule (cv : Scoped v) (h : Valid v s) (p : Fused v s) (ih : Below v s) : Runs s := by
-  by_cases bad : ∃ x i a j b, post x (hideKey i a) ∈ s ∧ post x (hideKey j b) ∈ s ∧
-        hideKey i a ≠ hideKey j b
-  · obtain ⟨x,i,a,j,b,u,w,ne⟩ := bad
-    have l := List.perm_cons_erase w
+theorem schedule (cv : Scoped v) (h : Valid v s) (ih : Below v s) : Runs s := by
+  by_cases bad : ∃ x u w, post x u ∈ s ∧ post x w ∈ s ∧ u ≠ w
+  · obtain ⟨x,u,w,p,q,ne⟩ := bad
+    have e := (show v x = read v u from h _ p).symm.trans (h _ q)
+    have l := List.perm_cons_erase q
+    have live := (List.mem_erase_of_ne (a := post x u) (b := post x w) (by simp [ne])).mpr p
     apply Runs.perm l
-    apply scheduleCompare cv ((validCons.mp ((validPerm l).mp h)).2)
-      ((List.mem_erase_of_ne (a := post x (hideKey i a)) (by simp [ne])).mpr u) (h _ w) (ih.perm l)
+    have t := (validCons.mp ((validPerm l).mp h)).2
+    cases u <;> cases w <;> simp only [read] at e <;> try contradiction
+    · exact scheduleMeet cv t live (h _ q) (ih.perm l)
+    · exact scheduleCompare cv t live (h _ q) (ih.perm l)
+    · exact (ne (congrArg token (Ty.atom.inj e))).elim
   by_cases busy : ∃ i x r y, replay i x r y ∈ s ∧ (Active s x ∨ Active s y)
   · obtain ⟨i,x,r,y,m,b⟩ := busy
     have l := List.perm_cons_erase m
     apply Runs.perm l
     apply scheduleActive cv (validCons.mp ((validPerm l).mp h)).2 _ (h _ m)
-      (p.copies m) (ih.perm l)
+      (ih.perm l)
     rcases b with ⟨u,z⟩ | ⟨u,z⟩
     · exact .inl ⟨u,(List.mem_erase_of_ne (by simp)).mpr z⟩
     · exact .inr ⟨u,(List.mem_erase_of_ne (by simp)).mpr z⟩
-  refine .done ⟨p.agree h bad,?_,h.stops,?_⟩
+  refine .done ⟨?_,?_,h.stops,?_⟩
+  · intro x u w r t
+    exact Classical.byContradiction fun n => bad ⟨x,u,w,r,t,n⟩
   · intro i x r y m
     exact ⟨fun z => busy ⟨i,x,r,y,m,.inl z⟩,fun z => busy ⟨i,x,r,y,m,.inr z⟩⟩
   · intro i d x m t
     exact Nat.not_lt.mpr (show depth i (v x) ≤ d from h _ m) (h.leak t)
 
-/-- Every valuation admits a finite run. The strategy can merge previously
-distinct addresses after any replay, including after opening a seal. -/
+/-- Every valuation admits a finite run. No choice of equal channels
+is made here. A collision itself forces both mergers. -/
 theorem complete (c : Scoped v) (h : Valid v s) : Runs s := by
   suffices ∀ d w t, Scoped w → Valid w t → cost w t = d → Runs t from this _ v s c h rfl
   intro d
   induction d using Nat.strongRecOn with
   | ind d ih =>
     rintro w t g l rfl
-    obtain ⟨f,left,eq⟩ := representatives w
-    have keep (x) : f (f x) = f x := eq _ _ (congrFun left x)
-    apply Runs.move (f := f)
-    apply schedule g
-    · rwa [validMove,left]
-    · refine ⟨f,eq,?_⟩
-      intro m a
-      obtain ⟨u,_,rfl⟩ := List.mem_map.mp a
-      cases u with
-      | post _ u => cases u <;> simp [Msg.move,Reply.move,keep]
-      | _ => simp [Msg.move,keep]
-    · intro u b cu ok k
-      rw [costMove,left] at k
-      exact ih _ k _ _ cu ok rfl
+    exact schedule g l fun _ _ cu ok k => ih _ k _ _ cu ok rfl
 
 theorem exactBoard : Runs s ↔ Fits s :=
   ⟨Runs.sound,fun ⟨_,c,h⟩ => complete c h⟩

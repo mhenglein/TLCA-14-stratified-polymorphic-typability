@@ -14,8 +14,6 @@ def Job.move (f : Nat → Nat) : Job → Job
   | run e t x => run (e.map f) t (f x)
   | forward e x y d => forward (e.map f) (f x) (f y) d
 
-def link (x y z : Nat) := if z = x then y else z
-
 /-- Reserve four channels, readdressing the entire remaining computation. -/
 def push (q : List Job) := q.map (Job.move up)
 def env (e : List Nat) := e.map up
