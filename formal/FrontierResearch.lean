@@ -29,3 +29,4 @@ import FrontierResearch.ThirdExact
 import FrontierResearch.FirstExact
 import FrontierResearch.HiddenExact
 import FrontierResearch.MonadicPair
+import FrontierResearch.SquareExact
