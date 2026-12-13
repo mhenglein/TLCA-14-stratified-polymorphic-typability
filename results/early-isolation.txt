@@ -1,0 +1,25 @@
+PASS ContactEarly with 14 local modules
+FrontierResearch.Contact.Early.verdict (n : Nat) (t : Term) : Bool
+Unknown identifier `FrontierResearch.Ty`
+Unknown identifier `FrontierResearch.Deriv`
+Unknown identifier `FrontierResearch.Typable`
+Unknown identifier `FrontierResearch.Contact.Policy`
+PASS 22 executable checks
+PASS ContactEarlyExact with 95 local modules
+FrontierResearch.Contact.Walk.strictlySmaller {n : Nat} (pos : 1 ≤ n) (t : Term) :
+  Contact.Walk.tightCutoff n t < Contact.Walk.cutoff n t
+FrontierResearch.Contact.Walk.tightExact {n : Nat} {t : Term} {k : Nat} (pos : 1 ≤ n)
+  (le : Contact.Walk.tightCutoff n t ≤ k) : Contact.Walk.detect n k t = true ↔ Typable n t
+FrontierResearch.Contact.Clash.sound {n : Nat} {t : Term} (h : Contact.Clash.reject t = true) : ¬Typable n t
+FrontierResearch.Contact.Early.never {n k : Nat} {t : Term} (pos : 1 ≤ n) (a : Contact.Early.refute n k t = true)
+  (j : Nat) : Contact.Walk.detect n j t = false
+FrontierResearch.Contact.Early.exactVerdict {n : Nat} (pos : 1 ≤ n) (t : Term) :
+  Contact.Early.verdict n t = true ↔ Typable n t
+FrontierResearch.Contact.Early.agrees {n : Nat} (pos : 1 ≤ n) (t : Term) :
+  Contact.Early.verdict n t = Contact.Walk.verdict n t
+'FrontierResearch.Contact.Walk.tightExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Contact.Early.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Contact.Early.exactVerdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unknown identifier `FrontierResearch.Graph`
+Unknown identifier `FrontierResearch.structural`
+Unknown identifier `FrontierResearch.Check.decideOrder`
