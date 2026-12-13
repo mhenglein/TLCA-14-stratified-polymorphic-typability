@@ -1,6 +1,12 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/a2135fda5535aba60278d8529f01cceb4c7885d7)
+13 December 2026 · [Question](research/problem.md) · [Stopping proof](output/pdf/cutoff.pdf) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/28df5d084b8bc3a2c48a91c0caea91caf5a2f915)
+
+## The stopping rule
+
+[C028](research/claims/C028.md) proves exact acceptance and rejection. The driver tries increasing budgets up to a computable function of the order and syntax size. The [Lean proof](formal/FrontierResearch/ContactCutExact.lean#L8) applies at every budget from that threshold on. It covers every finite term at every positive order under the displayed rule. The [new driver](formal/FrontierResearch/ContactCutoff.lean#L22) always stops. The original unbounded retry loop would run forever on Ω.
+
+[A010](research/approaches/A010.md) records the one-time compression and timing argument. The [isolation test](notes/cutoff.md) builds the theorem with no colouring files. [Seven checks](results/cutoff-run.txt) ran, and [Lean proved negative cases](formal/FrontierResearch/ContactCutControls.lean#L13) without exhaustive evaluation. The next practical question is whether simple failures can give short certificates.
 
 ## Operational result
 
@@ -8,7 +14,7 @@
 
 - [C024](research/claims/C024.md) reads a typing from even a loose successful trace and constructs replies from a reduced derivation. Every [successful prefix](formal/FrontierResearch/ContactWalkPrefix.lean#L45) is safe on any run ending in safe silence.
 - [C025](research/claims/C025.md) fixes the response except at a backward replay with a silent source. [C026](research/claims/C026.md) gives one policy and one finite deadline per accepted input against arbitrary interruption. The policy permits lookahead. [The executable](formal/FrontierResearch/ContactWalk.lean#L18) avoids it.
-- [A009](research/approaches/A009.md) records the repairs, [independent reviews](reviews/contact.md), [direct trace](results/contact-run.txt) and [isolated build](notes/walk.md). The operations can see inactive bindings. The exact theorem says nothing about an interpretation using ordinary beta steps alone. [C028](research/claims/C028.md) now gives a direct bound. Review and clean replay are in progress under [issue 71](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/71).
+- [A009](research/approaches/A009.md) records the repairs, [independent reviews](reviews/contact.md), [direct trace](results/contact-run.txt) and [isolated build](notes/walk.md). The operations can see inactive bindings. The exact theorem says nothing about an interpretation using ordinary beta steps alone.
 
 ## Earlier results
 
@@ -27,7 +33,7 @@
 
 [C007](research/claims/C007.md) characterizes all terms by finite colouring and four forbidden walks. The colours retain traces of quantifier actions. [C010](research/claims/C010.md) adds a total verified Lean checker, [C011](research/claims/C011.md) tightens both bounds and [C012](research/claims/C012.md) removes free-name distinctions for positive orders. The order-two nine-list argument remains an ordinary proof. No efficiency claim about the reference implementation follows.
 
-[Clean checkout](results/contact-check.json) · [952 exact audits and fresh replay of 110 modules](results/contact-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
+[Clean checkout](results/cutoff-check.json) · [1,021 exact audits and fresh replay of 122 modules](results/cutoff-formal.txt) · [Cutoff review](reviews/cutoff.md) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
 
 ## How the work changed
 
@@ -40,4 +46,4 @@
 
 The source comparison is limited to available evidence. We claim neither priority nor community endorsement. C018 concerns one specified observation model. It does not exclude an operational characterization using more information.
 
-[Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks the operational work. [Integration 64](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/64) records the scoped handbacks and verification. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.
+[Issue 71](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/71) tracks the cutoff integration. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks the operational work. [Integration 64](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/64) records the scoped handbacks and verification. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.

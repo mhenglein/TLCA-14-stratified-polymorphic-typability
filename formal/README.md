@@ -2,9 +2,16 @@
 
 From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Read and run the operational result
+## Run the terminating machine
 
-[detect](FrontierResearch/ContactWalk.lean#L18) takes the order, budget and term. Read [detectExact](FrontierResearch/ContactWalkExact.lean#L86) and [stable](FrontierResearch/ContactWalkExact.lean#L96) beside [the paper](../output/pdf/contact.pdf). In `formal`, run `lake build FrontierResearch.ContactWalk && lake env lean --run WalkExamples.lean`. The [independent build](../notes/walk.md) needs only eight source modules. No negative conclusion follows from any one budget.
+From this directory, run `lake build FrontierResearch.ContactCutoff && lake env lean --run CutoffExamples.lean`. The [nine-module driver](FrontierResearch/ContactCutoff.lean#L22) uses only n and the term. The [examples](CutoffExamples.lean) include the exact scan endpoint and an open term. [Rebuild the proof](../notes/cutoff.md) without the colouring or graph files.
+
+- [verdictExact](FrontierResearch/ContactCutExact.lean#L12) and [rejection](FrontierResearch/ContactCutExact.lean#L22) give both answers. [cutoffExact](FrontierResearch/ContactCutExact.lean#L8) applies at every k at or above the bound. See [the four-page paper](../output/pdf/cutoff.pdf).
+- [Job processing](FrontierResearch/ContactCutJobs.lean#L8) reaches a board with no replay. [One simultaneous cut](FrontierResearch/ContactCutBoard.lean#L75) bounds the cost. [Responses](FrontierResearch/ContactTiming.lean#L137) and [earlier inspections](FrontierResearch/ContactTiming.lean#L121) fit the budget. [Test cases](FrontierResearch/ContactCutControls.lean) include nonterminating input terms. The machine itself terminates mathematically, with no practical runtime guarantee.
+
+## Inspect the original budget test
+
+[detect](FrontierResearch/ContactWalk.lean#L18) takes the order, budget and term. Read [detectExact](FrontierResearch/ContactWalkExact.lean#L86) and [stable](FrontierResearch/ContactWalkExact.lean#L96) beside [the paper](../output/pdf/contact.pdf). In `formal`, run `lake build FrontierResearch.ContactWalk && lake env lean --run WalkExamples.lean`. The [independent build](../notes/walk.md) needs only eight source modules. A failure below the proved threshold is inconclusive.
 
 1. [Input](FrontierResearch/Input.lean) supplies the syntax, slots and key count. [ContactGame](FrontierResearch/ContactGame.lean) defines calls, probes and traffic. [ContactProgram](FrontierResearch/ContactProgram.lean) adds the jobs. [ContactChoice](FrontierResearch/ContactChoice.lean) bounds the replies.
 2. [Selection](FrontierResearch/ContactWalkPick.lean), [actions](FrontierResearch/ContactWalkMove.lean), [inspection](FrontierResearch/ContactWalkSafe.lean) and the [driver](FrontierResearch/ContactWalk.lean) make the test executable. The [controls](WalkExamples.lean) require no input type information.

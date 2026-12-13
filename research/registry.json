@@ -906,26 +906,34 @@
     {
       "id": "A010",
       "title": "A cutoff for the contact machine",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A010.md",
       "owner": "Codex TLCA-14-cutoff",
-      "next_step": "Check the independent reviews and clean kernel replay before integration.",
+      "next_step": "Seek early checkable reasons for rejection without spending the full worst-case budget.",
       "depends_on": [
         "A009"
       ],
       "evidence": [
         "research/claims/C028.md",
-        "formal/FrontierResearch/ContactCutExact.lean"
+        "formal/FrontierResearch/ContactCutExact.lean",
+        "paper/cutoff.tex",
+        "output/pdf/cutoff.pdf",
+        "notes/cutoff.md",
+        "results/cutoff-isolation.txt",
+        "results/cutoff-check.json",
+        "results/cutoff-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/cutoff.md"
+      ]
     },
     {
       "id": "C028",
       "title": "The contact machine has a computable rejection bound",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C028.md",
       "owner": "Codex TLCA-14-cutoff",
-      "next_step": "Check the independent reviews and clean kernel replay before integration.",
+      "next_step": "Seek early checkable reasons for rejection without spending the full worst-case budget.",
       "depends_on": [
         "C024",
         "C027"
@@ -945,9 +953,17 @@
         "formal/FrontierResearch/ContactTiming.lean",
         "formal/FrontierResearch/ContactExact.lean",
         "formal/CutoffExamples.lean",
-        "results/cutoff-run.txt"
+        "results/cutoff-run.txt",
+        "paper/cutoff.tex",
+        "output/pdf/cutoff.pdf",
+        "notes/cutoff.md",
+        "results/cutoff-isolation.txt",
+        "results/cutoff-check.json",
+        "results/cutoff-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/cutoff.md"
+      ]
     }
   ]
 }

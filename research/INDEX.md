@@ -42,9 +42,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-combined
   - Next: Study more economical schedules without losing the common redirect for both sides of a call.
 
-- [A010: A cutoff for the contact machine](../research/approaches/A010.md) (active)
+- [A010: A cutoff for the contact machine](../research/approaches/A010.md) (completed)
   - Owner: Codex TLCA-14-cutoff
-  - Next: Check the independent reviews and clean kernel replay before integration.
+  - Next: Seek early checkable reasons for rejection without spending the full worst-case budget.
 
 ## Claims
 
@@ -156,9 +156,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-combined
   - Next: C028 supplies a direct rejection bound without the structural decision.
 
-- [C028: The contact machine has a computable rejection bound](../research/claims/C028.md) (supported)
+- [C028: The contact machine has a computable rejection bound](../research/claims/C028.md) (established)
   - Owner: Codex TLCA-14-cutoff
-  - Next: Check the independent reviews and clean kernel replay before integration.
+  - Next: Seek early checkable reasons for rejection without spending the full worst-case budget.
 
 ## Experiments
 

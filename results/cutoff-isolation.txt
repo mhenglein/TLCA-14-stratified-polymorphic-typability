@@ -1,0 +1,16 @@
+FrontierResearch.Contact.Walk.verdict (n : Nat) (t : FrontierResearch.Term) : Bool
+Unknown identifier `FrontierResearch.Ty`
+Unknown identifier `FrontierResearch.Deriv`
+Unknown identifier `FrontierResearch.Typable`
+Unknown identifier `FrontierResearch.Contact.Policy`
+PASS driver and seven examples, 9 local modules
+FrontierResearch.Contact.Walk.cutoffExact {n : Nat} {t : Term} {k : Nat} (pos : 1 ≤ n) (le : cutoff n t ≤ k) :
+  detect n k t = true ↔ Typable n t
+FrontierResearch.Contact.Walk.verdictExact {n : Nat} (pos : 1 ≤ n) (t : Term) : verdict n t = true ↔ Typable n t
+FrontierResearch.Contact.Walk.rejection {n : Nat} (pos : 1 ≤ n) (t : Term) :
+  verdict n t = false ↔ ∀ (k : Nat), detect n k t = false
+'FrontierResearch.Contact.Walk.verdictExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unknown identifier `FrontierResearch.Graph`
+Unknown identifier `FrontierResearch.structural`
+Unknown identifier `FrontierResearch.Check.decideOrder`
+PASS isolated proof, 55 local modules
