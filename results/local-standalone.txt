@@ -1,0 +1,5 @@
+Local.lean · 6251 lines · Lean core only
+'FrontierResearch.Contact.Local.exactDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierResearch.Contact.Local.certificateExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS untyped program and isolation checks
+replaying Local with --fresh

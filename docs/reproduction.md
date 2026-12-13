@@ -1,5 +1,21 @@
 # Reproduce the proof
 
+## Local decision
+
+Use Python 3.11 or later and the [pinned toolchain](../formal/lean-toolchain). From the repository root run the following commands separately.
+
+```sh
+python3 scripts/standalone.py
+(cd formal && lake build FrontierResearch.ContactCheck && lake env lean --run LocalCheck.lean 2 a l a 0 0 l 0)
+(cd formal && lake build FrontierResearch.ContactLocalRun && lake env python3 ../scripts/bench.py --check)
+```
+
+- The first command builds an import-free file in a fresh directory and runs `leanchecker --fresh`. To retain the source add `--emit Local.lean` with a new filename. Check the [recorded output](../results/local-standalone.txt) and [proof map](../formal/README.md).
+- The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
+- The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
+
+## All modules and earlier results
+
 From a clean checkout with Lean and Lake 4.33.1 and Python 3.11 or later on PATH, run
 
 ```sh
@@ -16,6 +32,8 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 ```
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
+
+The [local decision receipt](../results/local-check.json) at [4f9147d](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c) and [kernel log](../results/local-formal.txt) cover 45 tests, E001, 1,272 exact axiom sets and fresh replay of 171 modules. Subsequent changes cover publication and release documentation. See [the verification notes](../notes/local.md).
 
 [Early rejection receipt](../results/early-check.json) · [Kernel log](../results/early-formal.txt) · [Checked revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4ff6a4c45e5e9846488d5876ca719ca0c8652d83)
 
@@ -68,11 +86,15 @@ Run `python3 experiments/order_two.py` with stock Python. Compare [the expected 
 With Tectonic 0.17.0 and Poppler, run
 
 ```sh
-for paper in cutoff contact game sharing observation operations single walks; do
-  tectonic -o output/pdf "paper/$paper.tex"
-  pdfinfo -url "output/pdf/$paper.pdf"
+set -e
+mkdir -p output/pdf
+for source in paper/*.tex; do
+  tectonic -o output/pdf "$source"
+  pdfinfo -url "output/pdf/$(basename "$source" .tex).pdf"
 done
 ```
+
+Build just the current [LaTeX source](../paper/local.tex) with `tectonic -o output/pdf paper/local.tex`. For an offline build with resources already cached add `--only-cached`. References, diagrams and macros are in the individual sources. Compare rendered pages and links since PDF metadata can vary. The [current paper](../output/pdf/local.pdf) links to the [integrated declarations](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c). The [entire catalogue](../README.md#papers) pairs each PDF with its editable source.
 
 The [cutoff](../output/pdf/cutoff.pdf), [contact](../output/pdf/contact.pdf), [game](../output/pdf/game.pdf), [sharing](../output/pdf/sharing.pdf), [contextual](../output/pdf/observation.pdf), [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at their respective proof revisions. The formal check does not need TeX.
 

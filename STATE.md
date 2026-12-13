@@ -1,12 +1,26 @@
 # Research state
 
+13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
+
+## Terminating local decision
+
+[The operational test](research/claims/C034.md) decides every finite open or closed term at every positive order under the displayed rule. Every term launches. Rejection is equivalent to a finite tree closing every response. The default [checker](formal/LocalCheck.lean) gives a reason. It removes identities and uses proved positive and negative tests before falling back to the local machine.
+
+[The eight stages](research/approaches/A012.md) cover loss trees, incremental layers, shortcuts, compression, the local decision, cost, standalone replay and publication. [The full verification](results/local-check.json) includes [1,272 audits and fresh replay](results/local-formal.txt). The [standalone build](results/local-standalone.txt) omits colouring, prior deadline drivers and the old games. [Measurements](experiments/records/E002.md) separate a full result from an interrupted search.
+
+The test reads uncalled bindings. The earlier [negative result](research/claims/C018.md) limits what some ordinary reduction observations can tell us. The next question is whether fixed-order membership has shorter certificates or a better worst-case upper bound, especially at two. No matching lower bound or priority claim is made. See [source limits](sources/README.md).
+
+[Integration record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/83) · [Publication record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/98). Future paper edits must follow the [LaTeX publication plan](research/PLAN.md#local-decisions-and-publication).
+
+## Historical checkpoints
+
 13 December 2026 · [Question](research/problem.md) · [Early rejection](output/pdf/early.pdf) · [Stopping proof](output/pdf/cutoff.pdf) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Checked snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4ff6a4c45e5e9846488d5876ca719ca0c8652d83)
 
 ## Smaller cutoff and early rejection
 
 [A011](research/approaches/A011.md) · [Integration 77](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/77) · [Four-page paper](output/pdf/early.pdf) · [Lean](formal/FrontierResearch/ContactEarlyExact.lean#L30) · [Run and isolation](notes/early.md)
 
-[C029](research/claims/C029.md) replaces the size-only budget by a strictly smaller bound for every input. On I I at order two the exponent falls from 90 to 7. [C030](research/claims/C030.md) detects contradictions including an erased loop. [C031](research/claims/C031.md) adds order checks and a bounded beta preview. It rejects D P₂ at two without invoking the search. The default preview can miss a negative hidden behind two reductions. The exact fallback can still take impractical time. [Independent internal readings](reviews/early.md) checked the paper and source separately. The [clean checkout](results/early-check.json) passed [1,070 exact audits and fresh kernel replay](results/early-formal.txt) across 133 modules. The next question is whether a partial contact run itself can prove a forced failure.
+[C029](research/claims/C029.md) replaces the size-only budget by a strictly smaller bound for every input. On I I at order two the exponent falls from 90 to 7. [C030](research/claims/C030.md) detects contradictions including an erased loop. [C031](research/claims/C031.md) adds order checks and a bounded beta preview. It rejects D P₂ at two without invoking the search. The default preview can miss a negative hidden behind two reductions. The exact fallback can still take impractical time. [Independent internal readings](reviews/early.md) checked the paper and source separately. The [clean checkout](results/early-check.json) passed [1,070 exact audits and fresh kernel replay](results/early-formal.txt) across 133 modules. [C032](research/claims/C032.md) later gave a finite certificate of failure and C034 made it complete with local counters.
 
 ## The earlier stopping rule
 

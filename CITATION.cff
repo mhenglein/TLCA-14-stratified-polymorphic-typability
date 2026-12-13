@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the exact repository revision and credit the original sources separately."
-title: "Bounded colours and forbidden walks for stratified polymorphism"
+title: "Local bounds for stratified polymorphic typability"
 type: software
 authors:
   - name: "TLCA-14-stratified-polymorphic-typability contributors"

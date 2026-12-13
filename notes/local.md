@@ -1,0 +1,42 @@
+# Local decisions, controls and verification
+
+13 December 2026 · [A012](../research/approaches/A012.md) · [Proof map](../formal/README.md) · [Review](../reviews/local.md)
+
+## Why the counters work
+
+[Launch](../formal/FrontierResearch/ContactAddress.lean) leaves only calls, transmissions and probes. At order two count each distinct call root or transmission endpoint once. At a higher order keep up to 2^(n−1)−1 marks there. At one, use only the call roots. This number E counts potential arrow layers, even when a value is shared. The machine computes it without seeing any types.
+
+In the proof, protect all shallow arrow weights at these addresses in one list. Retain a node if its original weight belongs to the list. Along a descending arrow path the original weights strictly fall, so the height after cutting is at most E. An intermediate value can have a different weight from either endpoint. [The two-opening example](../formal/FrontierResearch/ContactCutTests.lean#L30) gives 48, 1176, 2304. The proof uses a private cut inside each chain and the common cut only at its endpoints. The [height proof](../formal/FrontierResearch/ContactHeight.lean) applies to the shared final valuation.
+
+The key is to bound *both* endpoints, attaching the counters to obligations. A meeting knows the height through the removed call even when its partner has a different counter. An interception can redirect at depth zero. It produces an empty table with no further interception. [The proof-only price](../formal/FrontierResearch/ContactLocalCost.lean#L7) assigns that table a one-unit discount. For a call at d > 0 put q = 10^d. Replacing it costs at most 4q−4 against a charge of 4q−1. When a link creates calls, its descendants cost at most 10q−4 against at least 10q−2. Branches end independently of the existence of a typing.
+
+At order two the [I I control](../formal/FrontierResearch/ContactAddressExact.lean) falls from seven occurrences to five addresses. Its original, distinct-address and local layer estimates are 146,767,085,568,001, 6,370,099,201 and 3,400,001. All start after launch. The actual search needs five layers. These numbers bound different experiments. Only the first two use the same transitions and compare their deadlines directly.
+
+## What failed or remained inconclusive
+
+- A failed reply alone proves too little. In the [two-probe control](../formal/FrontierResearch/ContactCertTests.lean) removing either guard leaves a success. On the unary loop no depth gives a finite loss or a hit. This is an abstract control, with no reachability claim for lambda inputs.
+- Before adding counters, we tested [Trial.rejects](../formal/FrontierResearch/ContactCert.lean) at depth 24. It did not certify D I, D P₂ or D D at one, or D P₂ or D D at two. At depth 80 it still did not certify D P₂ at two or D D at one. Five-second attempts at one on D I, D P₂ and the hidden loop were inconclusive. These exploratory limits do not refute completeness. For a depth check, false means that the supplied depth failed to certify rejection.
+- The first selector name collided with the earlier budget scan. [scanBoard](../formal/FrontierResearch/ContactFirst.lean) now agrees with the first event of the full enumeration. A test also missed the final inspection. With zero jobs, mass one and exponent zero, the budget is two. [The corrected control](../formal/FrontierResearch/ContactBudgetTests.lean) permits one spent step and stops at two.
+- Exact reuse is optional. The [comparison](../formal/FrontierResearch/ContactReuse.lean) refuses even identical replay pairs. Their targets are functions. A useful future test is equality on listed keys up to a common renaming, with a proof it respects successor order. No global cache or rule for repeated states is used.
+- Raw D P₂ at two was unfinished at 45 layers. A separate attempt with `lake env lean --run ContactBench.lean DP2 2 135` in `formal` timed out after 18 seconds. We do not know from that run whether 135 layers suffice. The [shortcut](../formal/FrontierResearch/ContactCheckExact.lean#L37) rejects this term and an erased loop. The [benchmarks](../experiments/records/E002.md) also exercise the full search on both verdicts, with no shortcut.
+- The first single-file replay could not find the checker on PATH. The [generator](../scripts/standalone.py) now uses the checker under the pinned Lean prefix, sets the import path to the fresh directory and checks actual replay.
+
+## Reproduction and trust
+
+Run the [documented commands](../docs/reproduction.md). The [clean integrated proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c) passed 45 tests, E001 and the [formal check](../results/local-formal.txt). The [receipt](../results/local-check.json) identifies its exact input files. Full CI checks the integrated sources again.
+
+The [standalone revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c) first reduced the bundle from 6,822 lines to 6,160 by dropping the previous games, clock drivers, remaining comparison formula and unused path bound. Including launch totality and both rejection equivalences brings the checked bundle to 6,251 lines. The script follows local imports, omits historical declarations, restores the type namespace for shared substitution lemmas and places each module in a section. It compiles the result without imports in a fresh directory. Type declarations must be unavailable before the proof starts. The historical game, deadline and colouring declarations tested must remain unavailable at the end. The [output](../results/local-standalone.txt) covers both main roots and fresh replay. The generated file has SHA-256 `18a3d9db436736b07fc11bea0af13400b2fd4cd27cfe83a17b7d126692010438`. The full audit separately checks the modular proof.
+
+Following the local imports at the proof revision gives 20 modules for ContactLocalRun and 26 for ContactCheck. Neither closure imports Syntax. ContactLocalTotal reaches 74 modules and ContactCheckExact reaches 114. Neither reaches the graph, colouring, saturation or table decision modules. The full repository build includes those historical results separately.
+
+The [exact axiom sets](../formal/audit.json) for all 1,070 previous entries are unchanged. Of the 202 added declarations, 6 use no axioms, 46 use propext, 86 use propext and Quot.sound, and 64 use all three including Classical.choice. Both main roots, the order-two position bound and the combined decision use all three. Lean and fresh replay share a kernel. No result depends on a measurement.
+
+[Ten command-line controls](../results/local-cli.txt) cover both order thresholds, an open search, an erased loop, an open normal form and three invalid inputs. The [Lean theorem](../formal/FrontierResearch/ContactCheckExact.lean#L33) concerns parsed terms at positive order. It does not certify the parser, English descriptions or operating system resources.
+
+## Publication check
+
+[Clean paper snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/a6772302ba754bd04add3cdd3c28b91c76f883b5) · [Build commands](../docs/reproduction.md#paper) · [Publication issue](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/98)
+
+All thirteen editable sources are self-contained LaTeX articles. We built them one at a time with Tectonic 0.17.0 using cached packages, with 65 seconds allowed per file. The twelve earlier pairs were unchanged from the initial clean archive. We rebuilt the revised local pair from a second clean archive. The publication set has 72 pages. We inspected previews of all pages and compared the saved PDFs with the rebuilt ones by page count, Poppler layout text, URL sequence and 72 dpi page images. All agreed. A draft page break that split the counter definition was fixed before release.
+
+The PDFs contain 438 link occurrences. All 406 distinct repository targets resolved to files in the pinned Git trees. We checked the 365 line targets for range. The main paper has 66 distinct links including three external references. Its declaration links match names and lines at [the integrated proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c). The external reference checks concern provenance and link identity. Access to a journal article is a separate matter.

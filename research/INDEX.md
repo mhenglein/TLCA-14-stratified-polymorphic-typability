@@ -50,9 +50,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-early
   - Next: Investigate how to prove unavoidable failure during a partial contact run.
 
-- [A012: Check failure before computing a bound](../research/approaches/A012.md) (active)
+- [A012: Check failure before computing a bound](../research/approaches/A012.md) (completed)
   - Owner: Codex TLCA-14-cert
-  - Next: Complete independent readings and verify the integrated proof and publication.
+  - Next: Study shorter order-two witnesses and worst-case bounds for fixed-order membership.
 
 ## Claims
 
@@ -180,23 +180,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-early
   - Next: Look for failure certificates on the contact board when the preliminary scan misses.
 
-- [C032: Finite loss trees and incremental search](../research/claims/C032.md) (supported)
+- [C032: Finite loss trees and incremental search](../research/claims/C032.md) (established)
   - Owner: Codex TLCA-14-cert
   - Next: Test equality up to fresh names on reachable states.
 
-- [C033: A single cut per distinct address](../research/claims/C033.md) (supported)
+- [C033: A single cut per distinct address](../research/claims/C033.md) (established)
   - Owner: Codex TLCA-14-cert
   - Next: Find a smaller sufficient set of root weights.
 
-- [C034: A total local experiment with complete rejection certificates](../research/claims/C034.md) (supported)
+- [C034: A total local experiment with complete rejection certificates](../research/claims/C034.md) (established)
   - Owner: Codex TLCA-14-cert
   - Next: Test whether a purely local rule can avoid the initial address count.
 
-- [C035: Depth, branching and total positions](../research/claims/C035.md) (supported)
+- [C035: Depth, branching and total positions](../research/claims/C035.md) (established)
   - Owner: Codex TLCA-14-cert
   - Next: Find lower bounds for short witnesses or a better complexity upper bound at order two.
 
-- [C036: Reversible identity removal and an explained decision](../research/claims/C036.md) (supported)
+- [C036: Reversible identity removal and an explained decision](../research/claims/C036.md) (established)
   - Owner: Codex TLCA-14-cert
   - Next: Can other reversible redexes be detected cheaply?
 

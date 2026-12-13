@@ -1,8 +1,24 @@
-# Standalone proof
+# Lean proof map
+
+The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
+
+## Start here
+
+From the root run `python3 scripts/standalone.py`. This generates and replays [one proof file](../scripts/standalone.py) with only Lean core. It omits the old games, clock drivers and colouring proof. Use `--emit Local.lean` to retain a new file.
+
+1. [Launch](FrontierResearch/ContactAddress.lean#L8) runs the jobs. [Marks](FrontierResearch/ContactAddress.lean#L25) counts the distinct addresses once. [Next](FrontierResearch/ContactLocal.lean#L46) either accepts or returns all successors, possibly none.
+2. [Charge drop](FrontierResearch/ContactLocalCost.lean#L88) gives [termination](FrontierResearch/ContactLocalRun.lean#L40) on every layer. [Loss](FrontierResearch/ContactCertTree.lean#L13) closes all replies. A depth certificate can [check](FrontierResearch/ContactCertTree.lean#L45) a finite loss.
+3. [Erasure](FrontierResearch/ContactLocalSound.lean#L8) reduces success to a finite trace. [Reading backwards](FrontierResearch/ContactTrace.lean#L61) recovers a typing.
+4. [Launch from typing](FrontierResearch/ContactAddressInit.lean#L61), [the common cut](FrontierResearch/ContactAddressCut.lean#L34) and [height](FrontierResearch/ContactHeight.lean#L88) give a fitting witness. [Preservation](FrontierResearch/ContactLocalPreserve.lean#L6) rules out a loss by [induction](FrontierResearch/ContactLocalExact.lean#L9).
+5. The full build also checks [depth](FrontierResearch/ContactCost.lean#L26), [branching](FrontierResearch/ContactWidth.lean#L268) and [total positions at two](FrontierResearch/ContactCostBound.lean#L21). The cost of a bit operation, the command parser and the timing harness are outside the proofs.
+
+## Default executable and full audit
+
+From this directory run `lake build FrontierResearch.ContactCheck && lake env lean --run LocalCheck.lean 2 a l a 0 0 l 0`. Read [the driver](FrontierResearch/ContactCheck.lean), its [correctness theorem](FrontierResearch/ContactCheckExact.lean#L33) and the [recorded tests](../results/local-cli.txt). The sections after this one describe earlier machines.
 
 From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Run the smaller bound and early test
+## Earlier bound and early test
 
 From this directory run `lake build FrontierResearch.ContactEarly && lake env lean --run EarlyExamples.lean`. [Early.verdict](FrontierResearch/ContactEarly.lean) checks contradictions on the input and at most one reduct. On a miss it uses [the smaller limit](FrontierResearch/ContactTight.lean) on the original term. See [the examples](EarlyExamples.lean) and [the four-page proof](../output/pdf/early.pdf).
 

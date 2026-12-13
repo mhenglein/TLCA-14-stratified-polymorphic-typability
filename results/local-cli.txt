@@ -1,0 +1,10 @@
+2 a l a 0 0 l 0 => YES · self-application reaches a normal result within the order threshold
+1 a l a 0 0 l 0 => NO · the shared argument violates the order threshold
+2 a l a 0 0 l l 1 => NO · the shared argument violates the order threshold
+3 a l a 0 0 l l 1 => YES · self-application reaches a normal result within the order threshold
+2 a l a 1 0 l 0 => YES · a contact branch reached safe silence
+2 a l l 0 a l a 0 0 l a 0 0 => NO · a forced application is impossible at every order
+2 l 8 => YES · beta-normal after identity simplification
+0 0 => rejected malformed input
+2 0 0 => rejected malformed input
+2 a 0 => rejected malformed input

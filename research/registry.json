@@ -1098,10 +1098,10 @@
     {
       "id": "A012",
       "title": "Check failure before computing a bound",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A012.md",
       "owner": "Codex TLCA-14-cert",
-      "next_step": "Complete independent readings and verify the integrated proof and publication.",
+      "next_step": "Study shorter order-two witnesses and worst-case bounds for fixed-order membership.",
       "depends_on": [
         "A011"
       ],
@@ -1114,14 +1114,22 @@
         "research/claims/C036.md",
         "experiments/records/E002.md",
         "paper/local.tex",
-        "output/pdf/local.pdf"
+        "output/pdf/local.pdf",
+        "notes/local.md",
+        "results/local-check.json",
+        "results/local-formal.txt",
+        "results/local-standalone.txt",
+        "results/local-cli.txt",
+        "results/local-bench.csv"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     },
     {
       "id": "C032",
       "title": "Finite loss trees and incremental search",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C032.md",
       "owner": "Codex TLCA-14-cert",
       "next_step": "Test equality up to fresh names on reachable states.",
@@ -1143,14 +1151,19 @@
         "formal/FrontierResearch/ContactInspect.lean",
         "formal/FrontierResearch/ContactReuse.lean",
         "paper/local.tex",
-        "output/pdf/local.pdf"
+        "output/pdf/local.pdf",
+        "notes/local.md",
+        "results/local-check.json",
+        "results/local-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     },
     {
       "id": "C033",
       "title": "A single cut per distinct address",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C033.md",
       "owner": "Codex TLCA-14-cert",
       "next_step": "Find a smaller sufficient set of root weights.",
@@ -1165,14 +1178,19 @@
         "formal/FrontierResearch/ContactAddressPrice.lean",
         "formal/FrontierResearch/ContactHeight.lean",
         "paper/local.tex",
-        "output/pdf/local.pdf"
+        "output/pdf/local.pdf",
+        "notes/local.md",
+        "results/local-check.json",
+        "results/local-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     },
     {
       "id": "C034",
       "title": "A total local experiment with complete rejection certificates",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C034.md",
       "owner": "Codex TLCA-14-cert",
       "next_step": "Test whether a purely local rule can avoid the initial address count.",
@@ -1194,14 +1212,21 @@
         "formal/FrontierResearch/ContactLocalSound.lean",
         "scripts/standalone.py",
         "paper/local.tex",
-        "output/pdf/local.pdf"
+        "output/pdf/local.pdf",
+        "notes/local.md",
+        "results/local-check.json",
+        "results/local-formal.txt",
+        "formal/FrontierResearch/ContactLocalTotal.lean",
+        "results/local-standalone.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     },
     {
       "id": "C035",
       "title": "Depth, branching and total positions",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C035.md",
       "owner": "Codex TLCA-14-cert",
       "next_step": "Find lower bounds for short witnesses or a better complexity upper bound at order two.",
@@ -1214,14 +1239,20 @@
         "formal/FrontierResearch/ContactCostTree.lean",
         "formal/FrontierResearch/ContactWidth.lean",
         "paper/local.tex",
-        "output/pdf/local.pdf"
+        "output/pdf/local.pdf",
+        "notes/local.md",
+        "results/local-check.json",
+        "results/local-formal.txt",
+        "results/local-bench.csv"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     },
     {
       "id": "C036",
       "title": "Reversible identity removal and an explained decision",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C036.md",
       "owner": "Codex TLCA-14-cert",
       "next_step": "Can other reversible redexes be detected cheaply?",
@@ -1242,9 +1273,15 @@
         "formal/FrontierResearch/ContactChecks.lean",
         "formal/LocalCheck.lean",
         "paper/local.tex",
-        "output/pdf/local.pdf"
+        "output/pdf/local.pdf",
+        "notes/local.md",
+        "results/local-check.json",
+        "results/local-formal.txt",
+        "results/local-cli.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     },
     {
       "id": "E002",
@@ -1262,7 +1299,9 @@
         "scripts/bench.py",
         "results/local-bench.csv"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/local.md"
+      ]
     }
   ]
 }
