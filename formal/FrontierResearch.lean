@@ -6,3 +6,4 @@ import FrontierResearch.Hidden
 import FrontierResearch.Joint
 import FrontierResearch.RelayProof
 import FrontierResearch.Only
+import FrontierResearch.BatchOmega
