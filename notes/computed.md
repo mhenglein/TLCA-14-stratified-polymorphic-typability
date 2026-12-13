@@ -1,0 +1,11 @@
+# A supplier that calls its input
+
+13 December 2026 · [#154](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/154) · #152 dependency 5f2964ed0f47cc3ee859ccaea212dfa3445e2c97
+
+The [first prototype](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/c72a5afaca653a1c844eea5c37af8696f9e8707c) built the redirection with arbitrary closed inputs. Its [plan](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/c72a5afaca653a1c844eea5c37af8696f9e8707c/notes/beyond.md) gives the proposed spectrum. We incorporated the supplier and the step on closed inputs into this version. The two earlier helpers for argument lists now come from [RedirectSharp](../formal/FrontierResearch/RedirectSharp.lean). This makes it possible to check the actual reduction and both directions in one short dependency chain.
+
+For k ≥ 1 take S = λa z₁ … zₖ. a I. Replace C047's two inputs U and V with λb.U and λb.V. Redirection can now expose the original term without a projection. For the upper bound give all ignored inputs a single fixed identity type P. The interface (P → X) → P → … → P → X contains X at level max(3,k+2). Check the boundary k=1, the payload M=D D and both directions. Also check every possible first contraction using separate instances of S and no level-two opening.
+
+[ComputedSupplier](../formal/FrontierResearch/ComputedSupplier.lean) checks that both sides are closed and normal, no initial projection exchange is available, and the step with closed inputs uses the correct binding. For n ≤ k+1 redirection replaces the active prefix by p (λb.U) y … y. Contract the root and supply those fresh inputs. This leaves (λb.U) I applied to the pending I. It yields U I, which admits recovery by C047.
+
+[ComputedExact](../formal/FrontierResearch/ComputedExact.lean) gives the exact spectrum for every k ≥ 1 and n ≥ 2. The program passes iff M passes or n ≥ k+2. At and above k+2 the same supplier can choose different result types at the two occurrences. The first reduct passes at order one since the supplier copies now choose types independently and no polymorphic opening is needed to discard the intervening arguments. Thus every strict reduct passes at one by C014. The theorem does not assert a bound on arbitrary sequences of interventions or a general inverse.
