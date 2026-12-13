@@ -19,6 +19,9 @@ def find (pre : Tagged) : Tagged → Option Demand
     | u :: _ => some (a, pre ++ rest, u)
     | [] => find (pre ++ [a]) rest
 
+def child (j : Nat) (m : Msg) : Msg × Nat :=
+  (m,match m with | replay .. => j | _ => j+1)
+
 /-- A meet, send-call or copy-call starts with a fresh replay or call.
 Their child links cross one call boundary. Token replies do not. -/
 def descend (d : Nat) (news : Board) : Option Tagged :=
@@ -26,9 +29,7 @@ def descend (d : Nat) (news : Board) : Option Tagged :=
   | replay .. :: _ | post _ (call ..) :: _ =>
     match d with
     | 0 => none
-    | j+1 => some (news.map fun m => (m,match m with
-        | replay .. => j
-        | _ => j+1))
+    | j+1 => some (news.map (child j))
   | _ => some (tag d news)
 
 /-- Answers prepend new messages. The remaining ones are in the same
