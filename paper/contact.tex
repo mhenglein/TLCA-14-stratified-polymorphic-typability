@@ -10,7 +10,7 @@
 \fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
 \fancyhead[R]{\small\color{ink}13 December 2026}
 \fancyfoot[L]{\small\color{ink}One successful run suffices \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 9}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 10}
 \renewcommand{\headrulewidth}{0.3pt}
 \linespread{1.04}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
@@ -47,9 +47,9 @@ Let $I=\lambda z.z$, $D=\lambda x.x\,x$ and $P_m=\lambda x_1\ldots x_m.x_1$. Bot
 \code{ContactDecision}{policyExact}{52}}
 
 \sub{The experiment}
-Start from the term. Give each call $B=2^{n-1}$ private keys. Use computed names, take jobs first and then the first enabled message. Try every legal reply to that message. All forward replies are forced. Only a copy with no posted source can branch. It can try ordinary copying and at most one redirect per listed key. Accept if a branch reaches silence safely. Check safety at every step. Budget $k$ bounds both steps and inspections (p.~8). No policy is needed to run this test. Failure at a given budget is inconclusive.
+Start from the term. Give each call $B=2^{n-1}$ private keys. Use computed names, take jobs first and then the first enabled message. Try every legal reply to that message. All forward replies are forced. Only a copy with no posted source can branch. It can try ordinary copying and at most one redirect per listed key. Accept if a branch reaches silence safely. Check safety at every step. Budget $k$ bounds both steps and inspections (p.~8). No policy is needed to run this test. \textbf{This is a positive recognizer.} Increasing $k$ eventually finds every success. Failure at one budget is inconclusive. There is no rejection bound here.
 
-In (3) an observer may interrupt at any job or enabled message, even in an uncalled body. The policy may use lookahead. The quantifiers are one rule per order, one deadline per accepted input, then all observer choices.
+In (3) an observer may interrupt at any job or enabled message, even in an uncalled body. The policy is a mathematical rule with lookahead. The quantifiers are one rule per order, one deadline per accepted input, then all observer choices.
 
 \sub{The source rule}
 Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA question} of Giannini and Ronchi Della Rocca. Types are variables, arrows and universals up to renaming. Use Curry lookup, abstraction, application and generalization fresh for the context. The remaining rule is
@@ -57,11 +57,11 @@ Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA question} 
  \frac{\ded{M:\forall i.A}\quad \ell_i(A)\le n}{\ded{M:A[U/i]}}\qquad
  \ell_i(A)=\max\bigl(\{0\}\cup\{1+h\mid i\text{ free below }h\text{ arrows in } A\}\bigr).
 \]
-Count both branches. A quantifier adds zero and shadows its name. $U$ is arbitrary and replacement avoids capture. Absence has level zero. The theorem also holds at one. Page 9 checks a conflict with the printed claim at one. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source comparison}. The journal text was unavailable. Lean links use \repo{formal/FrontierResearch/ContactWalk.lean}{a2135fd}.
+Count both branches. A quantifier adds zero and shadows its name. $U$ is arbitrary and replacement avoids capture. Absence has level zero. The theorem also holds at one. Page 9 checks a conflict with the printed claim at one. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source comparison}. The discrepancy concerns the posted display alone. The 1994 journal text was unavailable. Lean links use \repo{formal/FrontierResearch/ContactWalk.lean}{a2135fd}.
 
 \newpage
 \hd{1 \quad Run the term}
-A position has a finite queue of jobs and a board of messages. The game permits either list to be reordered. A job $\run e M x$ runs $M$ in a list $e$ of captured addresses and returns to $x$. A post $x:u$ places reply $u$ at $x$. An address with a post is active. The three replies are a call $\C Jab$, a token $\T i$ and a star $\wild$. A call has private keys $J$, input $a$ and return $b$. A star can satisfy any transmission from its address. The other messages are
+A position has a finite list of jobs and a board of messages. The game permits either list to be reordered. A job $\run e M x$ runs $M$ in a list $e$ of captured addresses and returns to $x$. A post $x:u$ places reply $u$ at $x$. An address with a post is active. The three replies are a call $\C Jab$, a token $\T i$ and a star $\wild$. A call has private keys $J$, input $a$ and return $b$. A star can satisfy any transmission from its address. The other messages are
 \[
  \Hh Jxy\quad\text{transmit from $x$ to $y$},\qquad
  \R Ixry\quad\text{replay},\qquad
@@ -89,7 +89,7 @@ Remove the selected job, allocate addresses and reserve the first block $J$. For
 
 \newpage
 \hd{2 \quad Answer a contact}
-A challenge selects a message to remove. All other messages persist, including the witnessing posts. A new call or a meeting allocates addresses as on p.~2. Write $K$ for the first new key block and $z_i$ for its fresh cell at $2i+5$. A guard puts a probe for each specified key at each specified address. A zero guard forbids exposure.
+A challenge selects a message to remove. All other occurrences persist, including the witnessing posts. Replies are equal only if all fields agree. A new call or a meeting allocates addresses as on p.~2. Write $K$ for the first new key block and $z_i$ for its fresh cell at $2i+5$. A guard puts a probe for each specified key at each specified address. A zero guard forbids exposure.
 
 \sub{Meet two different posts at one address}
 The observer keeps either and removes the other. Only two calls $\C Iuv,\C Jpq$ can answer. Require both $I,J$ disjoint from $K$. Post $z_i:\T i$ for $i\in K$. Replay $(u,v)$ to fresh $(a,b)$, routing each key of $I$ to the cell of the corresponding key of $K$ by position. Replay $(p,q)$ to the \emph{same} $(a,b)$ using $J$ in place of $I$. Zero-guard $u,v,p,q$ against $K$.
@@ -111,7 +111,7 @@ At least one end must be active. A plain copy requires all posts at either end t
 Alternatively intercept at $i\in I$ if all posts at $x$ are $\T i$, including when $x$ is idle. Post $x:\T i$ and add an empty replay from $y$ to $r(i)$. Thus an active source forces the answer if one exists. An idle source allows at most $1+|I|$ answers.
 
 \sub{Stop and inspect}
-A meeting, a transmission with a posted source or a replay with an active end is enabled, even if no legal response exists. Silence means no jobs and no enabled challenge. Every walk following either side of any posted call must stop. A probe $\G i d x$ examines walks from $x$, stopping a branch at a call hiding $i$. Any visible $\T i$ must occur after strictly fewer than $d$ calls. Safety requires both tests. Both tests check safety initially and after every move. A challenge without a legal reply loses. See \code{ContactGame}{Challenge}{80}, \code{ContactGame}{Answer}{122}, \code{ContactChoice}{forward}{67} and \code{ContactChoice}{routed}{34}.
+A meeting, a transmission with a posted source or a replay with an active end is enabled, even if no legal response exists. Silence means no jobs and no enabled challenge. Every walk following either side of any posted call must stop. A probe $\G i d x$ examines walks from $x$, stopping a branch at a call whose key list contains $i$. Any visible $\T i$ must occur after strictly fewer than $d$ calls. Safety requires both tests. Both tests check safety initially and after every move. A challenge without a legal reply loses. See \code{ContactGame}{Challenge}{80}, \code{ContactGame}{Answer}{122}, \code{ContactChoice}{forward}{67} and \code{ContactChoice}{routed}{34}.
 
 \sub{Why the choice matters}
 Let $y$ show $\T1$ and $x$ be idle. Replay from $x$ to $y$ with the sole redirect $0\mapsto y$. A zero probe for 0 at $x$ forces plain copying. Change the probe to 1 and it forces interception. The resulting empty replay at $y$ copies $\T1$. In either wrong branch the forbidden token and its probe persist. This is a test on arbitrary boards. \code{ContactFork}{opposite}{72}
@@ -156,10 +156,10 @@ Suppose a reduced job has result $A$. Choose $J$ fresh for its context and $A$. 
 
 \newpage
 \hd{B \quad Reading a run backwards}
-Throughout this direction a single valuation satisfies all posts, probes, replays, transmissions and jobs as defined on p.~4. Allow arbitrary free atoms, with no dangling bound references. There is no trim condition. Acyclicity follows from safety at silence. A cycle would give an infinite walk. Thus recursive evaluation terminates. Precisely the free token paths survive hiding. The absence of visible hits beyond each probe proves its bound. Reading both ends of an idle replay as $\forall i.i$ satisfies substitution. \code{ContactSound}{Quiet.fits}{64}
+We prove by induction on any finite suffix ending in safe silence that there exists one valuation $V$ satisfying \emph{all} the requirements on p.~4 at its start. Quantify the transmission condition over every context and term. Each value may have free atoms but no dangling bound references. There is no trim condition. At length zero safety checks \emph{all} call walks, even without probes. A cycle would give an infinite walk. Thus recursive evaluation terminates. Precisely the free token paths survive hiding. The absence of visible hits beyond each probe proves its bound. Reading both ends of an idle replay as $\forall i.i$ satisfies substitution. \code{ContactSound}{Quiet.fits}{64}
 
 \sub{Reverse a contact}
-Pull the valuation back along the address shift wherever one was used. All old messages that survived still hold, including messages at old addresses that happen to coincide. It remains to recover the removed message.
+Pull the valuation back along the address shift wherever one was used. Every surviving message and job uses the same pullback. In particular $V'(f(x))$ reads old address $x$ for the new valuation $V'$ and the global map $f$ (shift or identity). It remains to recover the removed message.
 
 For a meeting, the two pairs of replays replace the names of $I$ and $J$ position by position by the same fresh variables in $K$. They agree on both children. Zero guards keep the new names out of the old children. Closing the renamed arrow at $K$ recovers each original closed arrow by renaming, even if some slots were unused. Thus the survivor entails the removed post. \code{ContactNames}{packNames}{89}
 
@@ -192,17 +192,17 @@ In replay, intercept a source variable in the domain. Otherwise copy the free to
 \newpage
 \hd{D \quad Two ways to run the machine}
 \sub{Payment}
-Ignore universals in the weight of a value. A leaf weighs one. An arrow weighs 24 times its child sum. Charge a posted call its weight and charge a transmission or replay four times the sum at both ends, halved for an empty replay. All else costs zero. A meeting removes a call of weight $24s$ and adds at most $16s$ in replays. Propagating a call costs the two new calls plus at most four times their combined child sum, strictly below twice their combined weight. Intercepting replaces $4(1+w)$ by $4w$, where $w$ is the destination weight. The other cases drop a positive charge. Freshening leaves weights unchanged. A job decreases pending syntax size, so the pair of syntax size and total charge decreases lexicographically. \code{ContactFuel}{fee}{34}, \code{ContactComplete}{respond}{6}, \code{ContactExact}{interrupt}{27}
+Ignore universals in the weight of a value. A leaf weighs one. An arrow weighs 24 times its child sum. Charge a posted call its weight and charge a transmission or replay four times the sum at both ends, halved for an empty replay. All else costs zero. In a meeting both calls and the common pair have child sum $s$. Delete $24s$ and add at most $4(2s+2s)=16s$ in replays. In a transmission or replay of a call let $w$ be the two endpoint weights combined. The two fresh posts cost $w$. Their children cost at most $4w/24$ in replays. The removed message costs at least $2w$. Intercepting replaces $4(1+w)$ by $4w$, where $w$ is the destination weight. The other cases drop a positive charge. Freshening leaves weights unchanged. A job decreases pending syntax size, so the pair of syntax size and total charge decreases lexicographically. \code{ContactFuel}{fee}{34}, \code{ContactComplete}{respond}{6}, \code{ContactExact}{interrupt}{27}
 
 \sub{One clock}
 For each state at time zero require safety and no enabled demand. At time $d+1$ require safety and, for every enabled demand, some response winning at $d$. A demand specifies a chosen job or message, a permutation of the remainder, and the witnessing post when needed. There are finitely many. Thus along the strategy just proved, induction on the decreasing pair takes one plus the maximum of finitely many continuation times, or zero at rest. Extra time cannot hurt. \code{ContactClock}{Within}{21}, \code{ContactClock}{oneClock}{94}
 
-Use the least attainable time at the present position. For a pending demand choose the first reply winning in one less time, trying a plain copy first, then interceptions in list order. The list is finite. The plain reply, when legal, is unique, and each key specifies one interception. This gives a unique successor independent of history. Its least time is smaller. The rule uses the whole position. It can be specified by finite depth tests tried in increasing order on winning inputs. No bound on the depth of a negative search follows. \code{ContactPolicy}{Policy}{86}, \code{ContactPolicy}{positional}{118}
+Use the least attainable time at the present position. For a pending demand choose the first reply winning in one less time, trying a plain copy first, then interceptions in list order. The list is finite. The plain reply, when legal, is unique, and each key specifies one interception. This gives a unique successor independent of history. Its least time is smaller. The rule uses the whole position. It can be specified by finite depth tests tried in increasing order on winning inputs. This semantic policy supplies no negative search bound. \code{ContactPolicy}{Policy}{86}, \code{ContactPolicy}{positional}{118}
 
 \sub{The executable test}
 At zero return false. At $k+1$ check safety with that budget. Following either child costs one, and inspecting even a leaf needs one. Exhaustion fails the check. On success run the first job, putting new jobs first in the order on p.~2. When no jobs remain, take the first enabled message in board order. Use the first witnessing post for a transmission or a conflict. Remove the selected occurrence only. If there is no demand, return true. Otherwise return the disjunction of the tests at $k$ on all legal successors. An empty disjunction fails. \code{ContactWalk}{run}{8}
 
-New messages precede survivors. For exact list order see \code{ContactWalkMove}{enter}{8} and \code{ContactWalkMove}{actions}{73}. The order has no bearing on eventual success. A scan considers each occurrence once with the others retained, so it cannot miss a challenge. For a plain replay inspect the first active end and check that every signal at either end agrees. The other possibilities are exactly the permitted interceptions. \code{ContactWalkPick}{silent}{97}, \code{ContactWalkMove}{actionComplete}{143}
+New messages precede survivors. For exact list order see \code{ContactWalkMove}{enter}{8} and \code{ContactWalkMove}{actions}{73}. Appendix F gives the full ordering. The detector always takes the first witness. Condition (3) allows the observer to select any one. A scan considers each occurrence once with the others retained, so it cannot miss a challenge. For a plain replay inspect the first active end and check that every signal at either end agrees. The other possibilities are exactly the permitted interceptions. \code{ContactWalkPick}{silent}{97}, \code{ContactWalkMove}{actionComplete}{143}
 
 An accepting branch is a legal finite run. Conversely each safe board passes every sufficiently generous check. Each call path has finite height by finite branching and termination. Take the maximum height plus one over all roots of posts and probes. Induct on the common deadline. At rest that local bound suffices. Otherwise the chosen demand has a winning successor with a smaller deadline. Take the maximum of the local bound and one plus the bound obtained there. This proves eventual acceptance, with no policy in the program. \code{ContactWalkSafe}{safeReady}{125}, \code{ContactWalkExact}{eventual}{37}
 
@@ -222,4 +222,24 @@ At steps 14, 16, 21, 28, 32, 36 and 43 the source is idle with a nonempty table.
 Give $I$ type $A=\forall i.i\to i$. In $x\,x$ with $x:A$, open the function copy to $A\to A$, at cost two. Keep the argument copy at $A$. Abstract and apply to $I$. More generally give $P_m$ type $\forall i.i\to j_2\to\cdots\to j_m\to i$ with fresh distinct $j_r$. Use that whole type as the replacement. The cost is $m+1$.
 
 Conversely assume $n\le m$ and trim the proof. Strip final quantifier rules to the application. Its function premise derives an arrow for $D$. This must end in abstraction, since a reduced proof cannot open a lambda's arrow. Write $U$ for the first domain of $P_m$ before closing its leading binders. Every free atom of $U$ persists in the returned variable's type. Lookup retains it, openings cannot erase free atoms and generalization cannot bind them in that context. It lies below $m$ arrows. Thus no trimmed leading binder can affect $U$. The function copy in $x\,x$ still demands $U$. The argument copy still has an outer arrow containing $U$ as a proper part, so cannot equal $U$. For $P_2$ the obstruction is the return at depth two. See \code{Trees}{projectionOrder}{142}.
+
+\newpage
+\hd{F \quad Implementing the experiment}
+These conventions complete pp.~2--3 independently of Lean. Use two ordered lists. For a job take the first, prepend its new jobs in the order printed, and retain the others. For contacts scan the board from the front. Let $P(x)$ be the list of post replies at $x$ in board order, omitting the single occurrence under consideration. Keep all other occurrences, even duplicates.
+\begin{itemize}\setlength\itemsep{1pt}
+\item For $x:u$, take the first $w\ne u$ in $P(x)$, retaining $w$ and removing $u$. For $\Hh Jxy$ take the first reply of $P(x)$. Skip if no such witness exists.
+\item For $\R Ixry$ concatenate $P(x),P(y)$. Skip if empty. Try the plain response for the first signal, checking \emph{all} signals, then each permitted interception in list order. Probe messages never act.
+\end{itemize}
+Stop scanning at the first enabled occurrence. Use only the answers on p.~3. A clash of different tokens, for example, fails immediately. Compute key blocks on the full board before removal. Each successor starts separately from that board. Allocate and shift exactly once per job, meeting, call transmission or plain call replay. Otherwise there is no shift. The old table is carried along by shifting its addresses, including those used by both child replays. No operation reads a cell outside the listed keys.
+
+\sub{Order of new messages}
+Prepend the following group before the surviving messages. A pair of replays always lists the input first, then the return. Expand guards with keys in the outer loop and addresses in the inner loop, both in the indicated order.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Jobs put the post, if any, first. Next put the transmission if any, then the extra application guard on $a,b$, then all guards on $e$ in environment order.
+\item Meetings put the retained call's pair of replays first, then the removed call's pair, the cell posts in key order, and the guard on $u,v,p,q$ of p.~3.
+\item In a transmission of a call keep the displayed order on p.~3. Then guard $a,b$ and then the cells in key order. In plain call replay put posts at $x,y$, the pair of replays and the guard on the ordered images of $I$. Otherwise use the listed order, with $x$ before $y$ when posting both.
+\end{itemize}
+
+\sub{Inspection at budget $b>0$}
+For each post start at its address with $b$ units. At every address read all posts there. For a call visit both children with one fewer unit each. All other replies and idle addresses stop. Reaching zero before inspecting an address fails. Separately start at each probe with $b$ units and allowance $d$. Skip a call's children if it hides the key. Otherwise descend as before with allowance $\max(0,d-1)$. Fail on the probe's token at allowance zero. These tests are conjunctions over the entire board. Increasing the budget preserves a successful finite inspection and hence a successful branch.
 \end{document}
