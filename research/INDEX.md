@@ -24,6 +24,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-ports
   - Next: Check against Lean and the source.
 
+- [C002: Marked paths and graph obstructions characterize typability](../research/claims/C002.md) (supported)
+  - Owner: Codex TLCA-14-ports
+  - Next: Compare with the journal and reconstruct independently.
+
 ## Experiments
 
 No records yet.

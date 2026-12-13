@@ -50,6 +50,23 @@
         "research/approaches/A001.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "Marked paths and graph obstructions characterize typability",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Compare with the journal and reconstruct independently.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Criterion.lean",
+        "formal/FrontierResearch/Graph.lean",
+        "formal/FrontierResearch/Mask.lean"
+      ],
+      "reviews": []
     }
   ]
 }

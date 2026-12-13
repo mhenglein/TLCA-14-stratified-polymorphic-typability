@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
+"""Build the Lean project and audit each named theorem's axioms.
 
 This is a proof-tool check, not a scientific completeness check. It fails when
 the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
+when a theorem acquires an unexpected axiom.
 """
 from __future__ import annotations
 
@@ -82,8 +82,11 @@ def main() -> int:
             raise SystemExit(f"invalid formal audit declaration name: {name!r}")
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", module):
             raise SystemExit(f"invalid formal audit module name: {module!r}")
-        if not (name == module or name.startswith(module + ".")):
-            raise SystemExit(f"audit declaration {name!r} is outside module {module!r}")
+        # Modules share the package namespace. Lean file names do not
+        # introduce nested namespaces. Replay each source module below.
+        package = module.split(".")[0]
+        if not (name == package or name.startswith(package + ".")):
+            raise SystemExit(f"audit declaration {name!r} is outside namespace {package!r}")
         if any(not isinstance(axiom, str) or not re.fullmatch(
             r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", axiom
         ) for axiom in entry["allowed_axioms"]):

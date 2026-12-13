@@ -1,31 +1,7 @@
-# Optional Lean lane
+# Standalone proof
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
+Install Lean 4.33.1 with Lake and Python 3.11 or later. No mathlib or download of packages is required. With this directory and [the checker](../scripts/check_formal.py) in their relative locations, run `python3 scripts/check_formal.py` from the repository root. For the proof without the audit run `cd formal && lake build`.
 
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+Start at [characterize](FrontierResearch/Criterion.lean). Compare [the source rules](FrontierResearch/Syntax.lean) with [path masks](FrontierResearch/Mask.lean) and [graph acceptance](FrontierResearch/Graph.lean). [Scope](FrontierResearch/Scope.lean) handles locally closed substitution.
 
-```sh
-python3 scripts/check_formal.py
-```
-
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
-
-When adding a reviewed formal claim:
-
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+The [audit](AxiomAudit.lean) checks the exact [per-theorem lists](audit.json). The checker replays each listed module with leanchecker. Standard axioms used across the project are propext, Classical.choice and Quot.sound.

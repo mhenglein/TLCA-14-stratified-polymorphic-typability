@@ -4,4 +4,4 @@ Which untyped lambda terms admit a type at order n? The bound counts arrows abov
 
 [Question](research/problem.md) · [Source audit](sources/README.md) · [Current state](STATE.md) · [Proof plan](research/PLAN.md) · [Index](research/INDEX.md)
 
-This is work in progress. The template smoke test supplies no mathematical evidence. See the [contribution guide](CONTRIBUTING.md).
+This is work in progress. The [Lean proof](formal/README.md) covers the displayed rule. Review is pending. See the [contribution guide](CONTRIBUTING.md).
