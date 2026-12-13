@@ -95,3 +95,38 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard for every current and future paper
+
+The authoritative manuscripts are the editable files in `paper/`. Publish each one
+and its matching PDF in `output/pdf/` on the public default branch. Preserve the
+public file names, especially `output/pdf/local.pdf`. Maintain direct source and
+reading links in the README and a downloadable standalone source archive.
+Document one reproducible build command with all local LaTeX inputs included.
+
+- Use a single-column 11pt A4 article with about 3 cm margins, Latin Modern or
+  Computer Modern text and mathematics, black on white, indented justified
+  paragraphs, unobtrusive live links and plain page numbers. Use a conventional
+  title, existing attribution, date, abstract and numbered sections. Let LaTeX
+  paginate. Omit banners, colour panels, forced page breaks and manual numbering.
+- State the main contribution early. Define the calculus and assumptions. Give the
+  idea, proof, an informative example, prior credit, limitations and open cases.
+  Use semantic mathematical environments, labels, cross-references and an actual
+  bibliography. Prefer standard packages over layout macros.
+- Preserve the quantifiers, proofs, dependencies, citations, counterexamples and
+  qualifications. Distinguish conjectures, experiments, earlier results, ordinary
+  arguments and checked theorems. Keep authorship and AI disclosure accurate.
+  Do not infer priority from a search or decide a source ambiguity by fiat.
+- Collect declaration links and toolchain, axiom and reproduction details in a
+  verification section or appendix. Keep the argument readable without Lean.
+  Preserve checked audits. Substantive changes still require the full project
+  review and verification process above.
+- Compare every revised paper with the previous revision, including formal
+  statements. Get independent readability and fidelity review. Build from
+  clean standalone source with bounded resources. Resolve missing glyphs,
+  broken links or references, overflows and significant typesetting warnings.
+  Render and inspect every page. Check text, mathematical alignment, spacing
+  and page transitions. Repair references affected by changed pagination.
+  Verify the published archive, sources, PDFs, links and default-branch revision
+  on GitHub. Record the evidence and any remaining limits. Repository publication
+  does not authorize a submission or contact with other parties.

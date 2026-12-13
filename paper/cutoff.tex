@@ -1,72 +1,84 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
-\definecolor{ink}{HTML}{153B52}
-\definecolor{teal}{HTML}{00695E}
-\definecolor{pale}{HTML}{ECF6F4}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When to stop the contact machine}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\setlength{\headheight}{15pt}
-\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
-\fancyhead[R]{\small\color{ink}13 December 2026}
-\fancyfoot[L]{\small\color{ink}When to stop the contact machine \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
-\renewcommand{\headrulewidth}{0.3pt}
-\linespread{1.10}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/28df5d084b8bc3a2c48a91c0caea91caf5a2f915/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/28df5d084b8bc3a2c48a91c0caea91caf5a2f915/#1}{#2}}
-\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
 \newcommand{\view}[2]{\mathop{\mathrm{view}}\nolimits_{#1}(#2)}
 \newcommand{\dct}{\mathsf{detect}}
 \newcommand{\mass}{\mu}
 \newcommand{\thinop}{T}
 \newcommand{\cut}{F}
+
+\title{When to stop the contact machine}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
 \begin{document}
-{\LARGE\bfseries\color{ink}When to stop the contact machine\par}
-\medskip
+\maketitle
+
+\begin{abstract}
+We give an explicit sufficient budget for deciding membership by the contact experiment at every positive order. The bound depends only on the order and the number of syntax nodes. A simultaneous cut of the values at the initial addresses preserves the information needed by later comparisons. Charging each interaction and inspection then bounds the time to a correct answer on both positive and negative inputs.
+\end{abstract}
+
+\section{Introduction}\label{sec:p1}
+
 At order two the identity applied to itself fails the machine's test with budget nine and passes with ten. How far must we go before failure means rejection? The answer depends only on the order and the size of the input.
 
-\boxline{\textbf{Theorem.} Fix $n\ge1$. Let $M$ be any finite pure lambda term, open or closed, with $N$ nodes. Count one per variable occurrence, application and abstraction. Put
+\begin{theorem}\label{th:1}
+Fix $n\ge1$. Let $M$ be any finite pure lambda term, open or closed, with $N$ nodes. Count one per variable occurrence, application and abstraction. Put
 \[
  B=2^{n-1},\qquad R=2N(B+1)(2^n-1),\qquad K=N+16N\,48^R+1 .
 \]
-For each $k\ge K$, $\dct(n,k,M)$ succeeds exactly when $\Gamma\vdash_n M:A$ for some finite context $\Gamma$ and type $A$. Trying budgets $1,\ldots,K$ in order, stopping at the first success, gives the same answer. Both procedures terminate.}
+For each $k\ge K$, $\dct(n,k,M)$ succeeds exactly when $\Gamma\vdash_n M:A$ for some finite context $\Gamma$ and type $A$. Trying budgets $1,\ldots,K$ in order, stopping at the first success, gives the same answer. Both procedures terminate.
+\end{theorem}
 
-\sub{Idea}
+\subsection{Idea}
 Pause after reading the input and before answering any messages. In the proof, replace the possibly enormous values justifying this board by smaller ones. Keep an arrow everywhere if its old weight matters anywhere. This preserves shared values. We protect only the first $n$ arrow layers on \emph{both} sides of each opening. Each retained arrow strictly outweighs any arrow below it, so a path has at most $R$ of them. The resulting charge bounds the work to come and also pays for inspecting the boards already visited.
 
-\sub{Scope}
-Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA rule}. Start with Curry System F, with generalization fresh for the context. Eliminate $\forall i.A$ at any type $U$ if $\ell_i(A)\le n$. This level is the maximum of zero and $1+h$ over all free occurrences of $i$ under $h$ arrows. Count either child, ignore universals and avoid capture. We use the displayed convention even at one. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source comparison}. Fixed-order decidability was already reported by Giannini and Ronchi Della Rocca in \href{https://doi.org/10.1007/3-540-54415-1_39}{1991, pp.~18--19}. Our question concerns this particular machine.
+\begin{remark}[Scope]
+Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA rule}. Start with Curry System F, with generalization fresh for the context. Eliminate $\forall i.A$ at any type $U$ if $\ell_i(A)\le n$. This level is the maximum of zero and $1+h$ over all free occurrences of $i$ under $h$ arrows. Count either child, ignore universals and avoid capture. We use the displayed convention even at one. See the \repo{sources/README.md}{source comparison}. Fixed-order decidability was already reported by Giannini and Ronchi Della Rocca in \href{https://doi.org/10.1007/3-540-54415-1_39}{1991, pp.~18--19}. Our question concerns this particular machine.
+\end{remark}
 
-\sub{What changes}
-The machine in \repo{output/pdf/contact.pdf}{\emph{One successful run suffices}}, pp.~2--3 and 8, stays unchanged. The new driver computes $K$ and sets the last attempt. All test data come from the term and $n$. Values and cuts occur only in the proof. We use no colouring result.
-\code{ContactCutoff}{cutoff}{13}, \code{ContactCutoff}{verdict}{22}.
+\subsection{Comparison with the earlier bound}
+The machine in \repo{output/pdf/contact.pdf}{\emph{One successful run suffices}}, Sections~1--2 and Appendix~D of that version, stays unchanged. The new driver computes $K$ and sets the last attempt. All test data come from the term and $n$. Values and cuts occur only in the proof. We use no colouring result.
 
-\sub{A negative example}
-Write $D=\lambda x.x\,x$, $I=\lambda z.z$ and $P=\lambda a.\lambda b.a$. At order two the driver accepts $D\,I$ and rejects $D\,P$, although both normalize. More generally, the first projection on $m$ arguments passed to $D$ needs order $m+1$ for every $m\ge 1$. This control follows from the \repo{output/pdf/projections.pdf}{projection law} and \code{ContactCutControls}{projectionTest}{9}. We prove the negative answer symbolically. The cutoff can be far too large to run in practice.
+\begin{example}[A negative example]
+Write $D=\lambda x.x\,x$, $I=\lambda z.z$ and $P=\lambda a.\lambda b.a$. At order two the driver accepts $D\,I$ and rejects $D\,P$, although both normalize. More generally, the first projection on $m$ arguments passed to $D$ needs order $m+1$ for every $m\ge 1$. This control follows from the \repo{output/pdf/projections.pdf}{projection law}. We prove the negative answer symbolically. The cutoff can be far too large to run in practice.
+\end{example}
 
-\newpage
-\hd{1 \quad Where the bound is needed}
-\sub{Experiment}
-At zero budget return false. At positive budget test safety, then run the first waiting job, or, with no jobs, select the first enabled message. A job reads a term in an environment of addresses. At a redex the body uses one address for the argument, which also runs. Jobs visit even uncalled bodies. A contact tries the finite list of legal replies. Recurse with one less unit after each job or reply. Accept safe silence with no jobs. Lack of a reply to an enabled message is failure. Safety follows posted calls down either child, testing for cycles and for a private key visible too deep. Reaching zero during an inspection fails. A positive answer needs only one successful branch. See \code{ContactWalk}{run}{8}.
+\section{Where the bound is needed}\label{sec:p2}
 
-\sub{Facts used from the contact proof}
-Any success gives a typing by reading the run backwards (\code{ContactWalkExact}{successful}{7}, \code{ContactTrace}{Finishes.sound}{49}). For the converse, start from a typing, restrict the context to the readable slots and normalize the derivation as in Appendix A of the companion paper. Apply its job lemma (\code{ContactExact}{anyJob}{13}) to the head of the queue. It supplies a new plan and a safe board, retaining each earlier call with its addresses renamed. Pending syntax size decreases by at least one. A variable or redex posts a send, a lambda posts a call, and any other application posts both. Each may add probes. Thus within $N$ jobs we reach a board with at most $2N$ charged messages and no replays. We cut only here, even if the board is already silent.
+\subsection{Experiment}
+At zero budget return false. At positive budget test safety, then run the first waiting job, or, with no jobs, select the first enabled message. A job reads a term in an environment of addresses. At a redex the body uses one address for the argument, which also runs. Jobs visit even uncalled bodies. A contact tries the finite list of legal replies. Recurse with one less unit after each job or reply. Accept safe silence with no jobs. Lack of a reply to an enabled message is failure. Safety follows posted calls down either child, testing for cycles and for a private key visible too deep. Reaching zero during an inspection fails. A positive answer needs only one successful branch.
 
-\sub{The precise invariant at this point}
+\subsection{Facts used from the contact proof}
+Any success gives a typing by reading the run backwards. For the converse, start from a typing, restrict the context to the readable slots and normalize the derivation as in Appendix~A of the companion paper. Apply its job lemma to the head of the queue. It supplies a new plan and a safe board, retaining each earlier call with its addresses renamed. Pending syntax size decreases by at least one. A variable or redex posts a send, a lambda posts a call, and any other application posts both. Each may add probes. Thus within $N$ jobs we reach a board with at most $2N$ charged messages and no replays. We cut only here, even if the board is already silent.
+
+\subsection{The invariant after launch}
 Assign to each address $x$ a type $V_x$ with no dangling bound indices. Free atoms are allowed. In a \emph{trimmed} type every binder has level between one and $n$ in its body. The values are trimmed. All key lists $J$ here contain $B$ distinct names. Write $\view J A$ for opening one leading binder per key, using that key as an atom and stopping when no leading binder remains.
-\begin{itemize}\setlength\itemsep{2pt}
+\begin{itemize}
 \item A call at $x$ with children $a,b$ requires $J$ absent from the free atoms of $V_x$ and $\view J{V_x}=V_a\to V_b$.
 \item A send from $x$ to $y$ requires $J$ absent from the free atoms of $V_y$ and a chain from $V_x$ to $\view J{V_y}$. It opens exactly as many leading binders as $V_x$ originally has. Each replacement is trimmed and has no dangling indices.
 \item A probe $(i,d,x)$ requires $\ell_i(V_x)\le d$.
 \end{itemize}
-These are precisely \code{ContactStrong}{Good}{7} on the messages present. Each opening preserves trim and scope. A trimmed type has at most $B$ leading binders. Each needs its own leaf at arrow depth at most $n-1$, and a binary tree has at most $2^{n-1}$ such leaves. See \code{Capacity}{leadingBound}{103}.
+These are exactly the required conditions on the messages present. Each opening preserves trim and scope. A trimmed type has at most $B$ leading binders. Each needs its own leaf at arrow depth at most $n-1$, and a binary tree has at most $2^{n-1}$ such leaves.
 
-\newpage
-\hd{2 \quad One cut for the entire board}
+\section{One cut for the entire board}\label{sec:p3}
+
 For a bound or free leaf $a$, define the weight by
 \[
 \mass(a)=1,\qquad \mass(\forall i.A)=\mass(A),\qquad
@@ -74,41 +86,103 @@ For a bound or free leaf $a$, define the weight by
 \]
 For a type $A$ let $L_k(A)$ list all arrow weights at arrow depth less than $k$. There are at most $2^k-1$. Opening at an atom leaves this list unchanged.
 
-\sub{Mark}
+\subsection{Mark}
 For each call record $L_n(V_x)$. For a send record $L_n$ at every stage of its opening chain, including both ends. The last list equals $L_n(V_y)$ by the atom observation. Probes require no marks. Concatenation gives a common list $L$ of length at most $R$, even with repetitions. Choose an atom $z$ above every key and probe name on the board. It can equal a hidden free atom. Only board names need protection. Bound references are separate indices, so $z$ cannot be captured.
 
-\sub{Cut}
-In each trimmed type, keep leaves and universals and recurse at each arrow whose \emph{original} weight belongs to $L$. Replace each other arrow with $z$, discarding its subtree. Call this map $T$. Weights decrease strictly on descent through an arrow. Thus any path retains at most $R$ arrows. The new weight is at most $48^R$ by induction, multiplying the larger child bound by $48$ at each retained arrow. An unrelated mark can keep an extra branch without breaking the proof. See \code{ContactCutMass}{thinRank}{44}.
+\subsection{Cut}
+In each trimmed type, keep leaves and universals and recurse at each arrow whose \emph{original} weight belongs to $L$. Replace each other arrow with $z$, discarding its subtree. Call this map $T$. Weights decrease strictly on descent through an arrow. Thus any path retains at most $R$ arrows. The new weight is at most $48^R$ by induction, multiplying the larger child bound by $48$ at each retained arrow. An unrelated mark can keep an extra branch without breaking the proof.
 
-\sub{Opening lemma}
+\subsection{Opening lemma}
 Let $i$ denote the bound slot of $\forall i.A$ and let $U$ have no dangling bound indices. In particular, the free atom $z$ never denotes this slot. Suppose $\ell_i(A)\le n$ and both $L_n(A)$ and $L_n(A[U/i])$ are covered by $L$. Then
 \[
  T(A[U/i])=T(A)[T(U)/i], \qquad \ell_i(T(A))=\ell_i(A).
 \]
-Follow the two trees together through the first $n$ arrow layers. Every encountered arrow is retained on both sides. Passing a binder costs no layer. At the replaced leaf both sides give $T(U)$. Beneath $n$ arrows there is no occurrence to replace, so the subtrees and their cut decisions coincide. Under a binder use the next index for this slot. No cut creates a bound reference. This proves both assertions. \code{ContactCutLayers}{thinOpen}{82}.
+Follow the two trees together through the first $n$ arrow layers. Every encountered arrow is retained on both sides. Passing a binder costs no layer. At the replaced leaf both sides give $T(U)$. Beneath $n$ arrows there is no occurrence to replace, so the subtrees and their cut decisions coincide. Under a binder use the next index for this slot. No cut creates a bound reference. This proves both assertions.
 
-\sub{Why mark both sides?}
+\paragraph{Why mark both sides?}
 At order two open $\forall i.(i\to b)$ with $U=c\to d$. The root weight changes from $48$ to $1176$. With just $48$ marked, cutting first preserves both arrows after insertion. Opening first then cutting erases the entire result. Recording $1176$ as well restores equality.
 
-\sub{Repair}
-Drop every binder made vacuous, adjusting bound indices. Write $F$ for this repair after $T$. No remaining level increases. The result is trimmed, keeps its weight and has no new free name other than $z$. Repair commutes with opening a retained binder, since capture-free insertion leaves the uses of each internal binder unchanged. Lean uses \code{Prune}{pruneOpen}{141} and undoes the shift of free names. The root of a cut subtree becomes a leaf even when it was below a surviving binder.
+\subsection{Repair}
+Drop every binder made vacuous, adjusting bound indices. Write $F$ for this repair after $T$. No remaining level increases. The result is trimmed, keeps its weight and has no new free name other than $z$. Repair commutes with opening a retained binder, since capture-free insertion leaves the uses of each internal binder unchanged. Lean uses commutation with opening and undoes the shift of free names. The root of a cut subtree becomes a leaf even when it was below a surviving binder.
 
-\newpage
-\hd{3 \quad A deadline for both answers}
-\sub{Preservation}
-For a covered trimmed type every original leading binder survives by the level assertion on p.~3. A cut arrow becomes an atom, so no new leading binder appears. Repeated opening at atoms commutes with $F$ by the opening lemma since each list stays covered. For a call, the exposed root arrow survives since $n\ge1$. Its children become $F(V_a),F(V_b)$. For a send apply the lemma at each step with the repaired replacement $F(U)$. The chain still has the required length and endpoint. Freshness and all probes persist since levels of board names can only decrease. Thus $x\mapsto F(V_x)$ still satisfies every message. \code{ContactCutChain}{chain}{35}, \code{ContactCutBoard}{small}{75}.
+\section{A deadline for both answers}\label{sec:p4}
 
-\sub{Pay for contacts}
+\subsection{Preservation}
+For a covered trimmed type every original leading binder survives by the level assertion in \cref{sec:p3}. A cut arrow becomes an atom, so no new leading binder appears. Repeated opening at atoms commutes with $F$ by the opening lemma since each list stays covered. For a call, the exposed root arrow survives since $n\ge1$. Its children become $F(V_a),F(V_b)$. For a send apply the lemma at each step with the repaired replacement $F(U)$. The chain still has the required length and endpoint. Freshness and all probes persist since levels of board names can only decrease. Thus $x\mapsto F(V_x)$ still satisfies every message.
+
+\subsection{Pay for contacts}
 Charge a call its weight and a send or replay four times its endpoint sum, halved for a replay with no keys. A token or star post costs zero, but \emph{every} send costs at least eight. Other messages cost zero. At the cut, each of the at most $2N$ charged messages costs at most $8\cdot48^R$. Thus the total is at most $D=16N\,48^R$.
 
-Discard the mark list now. A replay can create an arrow of unmarked weight. We never cut again. Before allocating keys, shift hidden atoms, including $z$ if necessary, as in Appendix C. This leaves weights unchanged. Use \code{ContactComplete}{respond}{6}. For the selected challenge it supplies a legal reply preserving the invariant and strictly decreasing total charge, even after freshening. The executable lists this reply. See \code{ContactFuel}{fee}{34}.
+Discard the mark list now. A replay can create an arrow of unmarked weight. We never cut again. Before allocating keys, shift hidden atoms, including $z$ if necessary, as in Appendix~C of the companion paper. This leaves weights unchanged. For the selected challenge the response lemma supplies a legal reply preserving the invariant and strictly decreasing total charge, even after freshening. The executable lists this reply.
 
-\sub{Pay for inspections}
+\subsection{Pay for inspections}
 At a contact board of charge $c$, a call at any root has weight at most $c$ and its child weights are strictly smaller. Each path therefore visits at most $c$ calls. One extra unit pays for the terminal address. Safety from the invariant rules out a bad probe, so the same bound pays for that inspection too. By induction on the remaining budget $k>c$, the test succeeds. In the active case use the decreasing reply and $k-1$. At silence the inspection suffices.
 
-Earlier jobs retain the old call paths under renaming, so a bound on all paths after the jobs also suffices on their prefixes. Each prefix was safe under its own plan. Starting with $k\ge K=N+D+1$ leaves at least $D+1$ after the jobs. This proves completeness. Together with readback it proves the theorem. \code{ContactCutJobs}{timed}{31}, \code{ContactCutExact}{cutoffExact}{8}.
+Earlier jobs retain the old call paths under renaming, so a bound on all paths after the jobs also suffices on their prefixes. Each prefix was safe under its own plan. Starting with $k\ge K=N+D+1$ leaves at least $D+1$ after the jobs. This proves completeness. Together with readback it proves the theorem.
 
-\sub{The stopping rule}
-Every attempt is finite, including all wrong branches, by recursion on its budget. The scan tries at most $K$ budgets. If none succeeds, completeness at $K$ excludes a typing. The unrestricted loop would keep trying on $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$. See \code{ContactCutControls}{loopNeverSucceeds}{22}. We prove no bound on unrestricted play. At $n=2$, even $I\,I$ has $N=5$, $R=90$ and $K=6+80\cdot48^{90}$. This is a termination guarantee, with no claim of practical worst-case speed.
-\code{ContactCutExact}{verdictExact}{12}, \code{ContactCutExact}{rejection}{22}.
+\begin{proof}[Completion of the proof]
+Every attempt is finite, including all wrong branches, by recursion on its budget. The scan tries at most $K$ budgets. If none succeeds, completeness at $K$ excludes a typing. The unrestricted loop would keep trying on $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$. We prove no bound on unrestricted play. At $n=2$, even $I\,I$ has $N=5$, $R=90$ and $K=6+80\cdot48^{90}$. This is a termination guarantee, with no claim of practical worst-case speed.
+
+\end{proof}
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
+Their earlier account discusses fixed-order inference~\cite{tacs}.
+We have not verified the detailed conventions of the journal article~\cite{inco}.
+The following links identify the Lean declarations used in the corresponding parts of the argument.
+
+\begingroup
+\small\raggedright
+\begin{description}
+\item[\Cref{sec:p1}.]
+\code{Syntax}{Deriv}{66},
+\code{ContactCutoff}{cutoff}{13},
+\code{ContactCutoff}{verdict}{22},
+\code{ContactCutControls}{projectionTest}{9}.
+\item[\Cref{sec:p2}.]
+\code{ContactWalk}{run}{8},
+\code{ContactWalkExact}{successful}{7},
+\code{ContactTrace}{Finishes.sound}{49},
+\code{ContactExact}{anyJob}{13},
+\code{ContactStrong}{Good}{7},
+\code{Capacity}{leadingBound}{103}.
+\item[\Cref{sec:p3}.]
+\code{ContactCutMass}{thinRank}{44},
+\code{ContactCutLayers}{thinOpen}{82},
+\code{Prune}{pruneOpen}{141}.
+\item[\Cref{sec:p4}.]
+\code{ContactCutChain}{chain}{35},
+\code{ContactCutBoard}{small}{75},
+\code{ContactComplete}{respond}{6},
+\code{ContactFuel}{fee}{34},
+\code{ContactCutJobs}{timed}{31},
+\code{ContactCutExact}{cutoffExact}{8},
+\code{ContactCutControls}{loopNeverSucceeds}{22},
+\code{ContactCutExact}{verdictExact}{12},
+\code{ContactCutExact}{rejection}{22}.
+\end{description}
+\endgroup
+
+The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
+Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
+compare their axiom sets with the published inventory and replay the kernel checks.
+Codex developed the manuscript and formalization.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\end{thebibliography}
 \end{document}

@@ -1,34 +1,43 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=25mm,top=25mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr,booktabs}
-\definecolor{ink}{HTML}{153B52}
-\definecolor{teal}{HTML}{00695E}
-\definecolor{pale}{HTML}{ECF6F4}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What can a reduction observe?}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\setlength{\headheight}{15pt}
-\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
-\fancyhead[R]{\small\color{ink}13 December 2026}
-\fancyfoot[L]{\small\color{ink}Exchange and contextual tests \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 5}
-\renewcommand{\headrulewidth}{0.3pt}
-\linespread{1.035}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\newcommand{\hd}[1]{\par\vspace{4pt}{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/d698eaa6ced9fa1429285f28a6e112869558df82/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/d698eaa6ced9fa1429285f28a6e112869558df82/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\rootstep}{\mathrel{\smash{\xrightarrow{\ \epsilon\ }}}}
-\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
 \newcommand{\Erase}[1]{\mathcal E(#1)}
 \newcommand{\many}{\underbrace{I\cdots I}_{m-1}}
 \newcommand{\Tm}{\mathcal T_m}
 \newcommand{\A}{\mathsf A}
 \newcommand{\N}{\mathsf N}
+
+\title{What can a reduction observe?}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
 \begin{document}
-{\fontsize{23}{27}\selectfont\bfseries\color{ink}What can a reduction observe?\par}
-\medskip
+\maketitle
+
+\begin{abstract}
+We exhibit terms with different least typability orders whose computations agree in every surrounding context under a specified observation of reduction. The observation retains the whole constructor tree at each step while omitting variable identities. An intervention that exchanges two inputs of a shared projection recovers information unavailable in the trace. We determine the exact arity range of that exchange and explain why tests of the two calls in isolation can still fail.
+\end{abstract}
+
+\section{Introduction}\label{sec:p1}
+
 Let $P=\lambda u v.u$ and $L=\lambda u v.v$. These terms differ at a single leaf. Apply them to two arguments and the difference is clear. What if that leaf is never used? It can still determine the least order of a much larger term.
 
 Write $I=\lambda z.z$, $D=\lambda y.y\,y$, and $\Erase{T}=(\lambda w.I)\,T$. For $U=P$ or $L$, consider the closed program
@@ -37,65 +46,79 @@ Write $I=\lambda z.z$, $D=\lambda y.y\,y$, and $\Erase{T}=(\lambda w.I)\,T$. For
 \]
 The two erasers have different jobs. The inner one fixes the final answer. The outer one stops a surrounding program from supplying $f$. We allow \emph{every} strong beta step, even inside both erased arguments and under all binders.
 
-\boxline{\textbf{Theorem 1.} The least orders of $W(P)$ and $W(L)$ are three and two. Put them in \emph{any} open or closed lambda context, using the hole any number of times. Their computation trees still agree on all of the following.
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\begin{theorem}\label{th:1}
+The least orders of $W(P)$ and $W(L)$ are three and two. Put them in \emph{any} open or closed lambda context, using the hole any number of times. Their computation trees still agree on all of the following.
+\begin{itemize}
 \item At each state, the entire constructor tree. A variable leaf carries no name, index or link to its binder.
 \item Every possible redex address and, at that redex, every occurrence address of its parameter in its body.
 \item At a globally normal state only, the entire term up to renaming of bound variables, including every binding link.
 \end{itemize}
-For every $m\ge2$ there is such a pair with least orders $m+1$ and two.}
+For every $m\ge2$ there is such a pair with least orders $m+1$ and two.
+\end{theorem}
 
 Thus no classifier invariant under these observations in every context can give order-$n$ membership, for \emph{any} fixed $n\ge2$. Take $m=n$. The observation sees copying, erasure, and all branching. A normal subterm inside a larger redex does not count as a terminal state. The theorem does not rule out inspecting that link, testing a subterm separately, or adding new operations. In fact an additional untyped operation explains the separation.
 
-\hd{The typing convention}
-Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 rule}. A term belongs at order $n$ if some finite context gives it a type by Curry-style System F, with the following restriction. Opening $\forall a.B$ at \emph{any} type requires each free occurrence of $a$ in $B$ to be under fewer than $n$ arrows. Count both branches. Quantifiers add no depth. An absent variable costs zero. Generalize only atoms absent from the context. Rename to avoid capture. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source audit}. We make no claim of priority.
+\section{The typing convention}\label{sec:p1s2}
 
-\newpage
-\hd{An operation that ordinary evaluation misses}
+Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 rule}. A term belongs at order $n$ if some finite context gives it a type by Curry-style System F, with the following restriction. Opening $\forall a.B$ at \emph{any} type requires each free occurrence of $a$ in $B$ to be under fewer than $n$ arrows. Count both branches. Quantifiers add no depth. An absent variable costs zero. Generalize only atoms absent from the context. Rename to avoid capture. See the \repo{sources/README.md}{source audit}. We make no claim of priority.
+
+\section{An operation that ordinary evaluation misses}\label{sec:p2}
+
 Let $P_m=\lambda x_1\ldots x_m.x_1$ and $L_m=\lambda x_1\ldots x_m.x_m$ for $m\ge1$.
 
-\boxline{\textbf{Theorem 2.} In $(\lambda x.M)\,P_m$ choose two disjoint calls $x\,U$ and $x\,V$ in $M$. Reach each from the root of $M$ along application edges only. Exchange $U$ and $V$. This preserves and reflects membership, in every surrounding context, if $n\le m$. For each $n>m$ the rule fails on some terms.}
+\begin{theorem}\label{th:2}
+In $(\lambda x.M)\,P_m$ choose two disjoint calls $x\,U$ and $x\,V$ in $M$. Reach each from the root of $M$ along application edges only. Exchange $U$ and $V$. This preserves and reflects membership, in every surrounding context, if $n\le m$. For each $n>m$ the rule fails on some terms.
+\end{theorem}
 
 The calls may have additional arguments. Their inputs may be open and reducible. The exchange is a new step. Beta reduction itself never performs that exchange.
 
-\sub{Proof for $n\le m$.} Use the \repo{output/pdf/walks.pdf}{normalization lemma} (\code{Normalize}{normalize}{117}) on a derivation of the surrounding term. It prunes unusable quantifiers consistently at equal types and puts the type rules at each node in the order openings then generalizations. The abstraction at a redex must give an arrow directly. Its type starts and ends with an arrow, so its last block is empty. Hence the common type $X$ of $P_m$ and the parameter $x$ really is available at both uses.
+\begin{proof}[Proof for $n\le m$]
+Use the \repo{output/pdf/walks.pdf}{normalization lemma} on a derivation of the surrounding term. It prunes unusable quantifiers consistently at equal types and puts the type rules at each node in the order openings then generalizations. The abstraction at a redex must give an arrow directly. Its type starts and ends with an arrow, so its last block is empty. Hence the common type $X$ of $P_m$ and the parameter $x$ really is available at both uses.
 
-Call the first domain locked if no leading quantifier whose opening is legal can affect it. Look past the leading quantifiers to find that domain. By the \repo{output/pdf/projections.pdf}{projection lemma} (\code{Return}{firstLocked}{126}), the first domain of $X$ is locked at $n\le m$. An atom in the first input must persist in the returned copy below $m$ arrows. Thus a binder that would change it costs at least $m+1$.
+Call the first domain locked if no leading quantifier whose opening is legal can affect it. Look past the leading quantifiers to find that domain. By the \repo{output/pdf/projections.pdf}{projection lemma}, the first domain of $X$ is locked at $n\le m$. An atom in the first input must persist in the returned copy below $m$ arrows. Thus a binder that would change it costs at least $m+1$.
 
-\sub{Local lemma.} In a well-scoped context containing $x:X$ with locked $X$, every derivation of $x:A\to B$ has the same $A$. In fact it is the domain obtained by skipping just the leading quantifiers of $X$. Generalization cannot bind a free atom of the domain since it occurs in the context. A legal opening misses the domain by the lock. It also keeps the remaining lock conditions, since substitution of a locally closed type adds no references to the intervening binders. Consequently each call accepts the very same type, including any quantifiers \emph{inside} the domain. See \code{Exchange}{sameInput}{34}.
+\par\emph{Local lemma.} In a well-scoped context containing $x:X$ with locked $X$, every derivation of $x:A\to B$ has the same $A$. In fact it is the domain obtained by skipping just the leading quantifiers of $X$. Generalization cannot bind a free atom of the domain since it occurs in the context. A legal opening misses the domain by the lock. It also keeps the remaining lock conditions, since substitution of a locally closed type adds no references to the intervening binders. Consequently each call accepts the very same type, including any quantifiers \emph{inside} the domain.
 
-Neither path crosses a binder, so the contexts are identical. Exchange the two input proofs without even weakening them. This works also for open inputs. Each call keeps its output type. Any pending arguments still match. Replay the intervening type rules and rebuild the surrounding proof. The operation reverses itself. See \code{Exchange}{SwapStep.iff}{159}.
+Neither path crosses a binder, so the contexts are identical. Exchange the two input proofs without even weakening them. This works also for open inputs. Each call keeps its output type. Any pending arguments still match. Replay the intervening type rules and rebuild the surrounding proof. The operation reverses itself.
+\end{proof}
 
-\hd{Two uses of the projection}
+\section{Two uses of the projection}\label{sec:p2s2}
+
 For arbitrary $H,U,V$ choose fresh $f,x,w$ and put
 \[
  \Tm(H,U,V)=\lambda f.\Erase{(\lambda x.f\,(x\,U)\,(H\,(x\,V\,\many)))\,P_m}.
 \]
 The first use offers only $U$. The second supplies all $m$ arguments. Only the second use feeds $H$.
 
-\newpage
-\hd{Computing the orders}
-Throughout this page take $n\ge2$. Membership survives each strong beta step and taking any subterm. An abstraction belongs iff its body does. An erasing redex requires both the body and the lost argument. These last two equivalences hold at positive orders because free variables can all receive $Q=\forall b.b$. It opens to any type at cost one, so simultaneous choices of free assumptions pose no extra requirement. See \code{Contract}{Typable.step}{69} and \code{Composition}{erasing}{25}.
+\section{Computing the orders}\label{sec:p3}
 
-\sub{Necessary tests.} If $\Tm(H,U,V)$ belongs, take the erased argument, contract the projection redex and follow the second use. This gives $H\,V$ after the $m$ arguments are consumed. Thus $H\,V$ belongs. So does $U$, by taking a subterm. At $n\le m$ Theorem 2 allows a prior exchange, so $H\,U$ must also belong. See \code{Switch}{bothUses}{80}.
+Throughout this section take $n\ge2$. Membership survives each strong beta step and taking any subterm. An abstraction belongs iff its body does. An erasing redex requires both the body and the lost argument. These last two equivalences hold at positive orders because free variables can all receive $Q=\forall b.b$. It opens to any type at cost one, so simultaneous choices of free assumptions pose no extra requirement.
 
-\sub{Equal inputs.} If $H\,V$ belongs, so does $\Tm(H,V,V)$. Choose a derivation in which $V$ has type $B$ at this application. Give the first input of $P_m$ type $B$ and its ignored inputs the identity type $b\to b$. The second call then supplies $H$ with exactly $B$. Give $f$ type $Q$ and open it to accept both results. This proves an equivalence (\code{Switch}{twin}{131}). Lean quantifies the ignored domains independently, with openings of cost two.
+\paragraph{Necessary tests.}
+If $\Tm(H,U,V)$ belongs, take the erased argument, contract the projection redex and follow the second use. This gives $H\,V$ after the $m$ arguments are consumed. Thus $H\,V$ belongs. So does $U$, by taking a subterm. At $n\le m$ \Cref{th:2} allows a prior exchange, so $H\,U$ must also belong.
 
-\sub{High orders.} For $n\ge m+1$, membership of $U$ and $H\,V$ suffices. Generalize the first input and returned copy together in the projection type. Specializing that variable costs $m+1$. Choose the type of $U$ on the left and $B$ on the right. The rest is as before (\code{Switch}{independent}{143}). Setting $H=D$, $U=P_{n+1}$ and $V=I$ gives a member since $D\,I$ works at two. Exchanging the arguments would require $D\,P_{n+1}$, which needs $n+2$ by \code{Trees}{projectionOrder}{142}. This proves sharpness (\code{Switch}{exactSwap}{177}). \hfill$\square$
+\subsection{Equal inputs}
+If $H\,V$ belongs, so does $\Tm(H,V,V)$. Choose a derivation in which $V$ has type $B$ at this application. Give the first input of $P_m$ type $B$ and its ignored inputs the identity type $b\to b$. The second call then supplies $H$ with exactly $B$. Give $f$ type $Q$ and open it to accept both results. This proves an equivalence. Lean quantifies the ignored domains independently, with openings of cost two.
 
-\sub{The pair.} Take $W_m(U)=\Erase{\Tm(D,U,L_m)}$. We have $W_2=W$ from page 1. The term $D\,L_m$ has threshold two. For $m>1$ the first input is ignored, so $L_m$ can receive $\forall a.(a\to C)$ for a fixed result $C$. One copy can then accept the other at cost two. For $m=1$ use $D\,I$. Below two no opening can change an abstraction's arrow tree to accept itself.
+\subsection{High orders}
+For $n\ge m+1$, membership of $U$ and $H\,V$ suffices. Generalize the first input and returned copy together in the projection type. Specializing that variable costs $m+1$. Choose the type of $U$ on the left and $B$ on the right. The rest is as before. Setting $H=D$, $U=P_{n+1}$ and $V=I$ gives a member since $D\,I$ works at two. Exchanging the arguments would require $D\,P_{n+1}$, which needs $n+2$ by the projection bound. This proves sharpness.
 
-It follows that $W_m(L_m)$ has threshold two. For $W_m(P_m)$, exchange at $n\le m$ would require $D\,P_m$, impossible. At higher orders use the independent choices. Below two both terms already fail because they expose $D\,L_m$. This gives threshold $m+1$. See \code{Hidden}{hard}{55} and \code{Hidden}{easy}{63}.
+\subsection{The pair}
+Take $W_m(U)=\Erase{\Tm(D,U,L_m)}$. We have $W_2=W$ from \cref{sec:p1}. The term $D\,L_m$ has threshold two. For $m>1$ the first input is ignored, so $L_m$ can receive $\forall a.(a\to C)$ for a fixed result $C$. One copy can then accept the other at cost two. For $m=1$ use $D\,I$. Below two no opening can change an abstraction's arrow tree to accept itself.
 
-\sub{Why separate tests can fail.} Take $F_m=\lambda p.D\,(p\,P_m)$ and $H_m=\lambda g.(g\,I\,F_m)\,(g\,I\,L)$. Both $H_m\,P$ and $H_m\,L$ work at two. Yet $\Tm(H_m,P,L)$ needs $m+1$. First contract the receiver inside the binder for $x$. In the second of the two resulting calls, exchange its $L$ with the passive $P$. Now the left call selects $F_m$ and the right selects $I$. This exposes $D\,P_m$. The earlier high-order bound gives equality.
+It follows that $W_m(L_m)$ has threshold two. For $W_m(P_m)$, exchange at $n\le m$ would require $D\,P_m$, impossible. At higher orders use the independent choices. Below two both terms already fail because they expose $D\,L_m$. This gives threshold $m+1$.
 
-To check the premises, let $S=\forall a.(a\to a)$ and $X=\forall a.(a\to S)$. Then $I:S$, $L:X$ and $F_m:X\to S$, since $p:X$ accepts $P_m$ and $D$ takes $S$ to $S$. In $H_m\,P$ use $P:S\to X$. Each call gives $S$, so the first result accepts the second. In $H_m\,L$ use $L:X$. Each $g\,I$ acts as identity on its second argument. This matches $X\to S$ with $X$. All openings cost at most two. See the \repo{notes/mixed.md}{construction} and \code{Mixed}{mixedCost}{149}.
+\subsection{Why separate tests can fail}
+Take $F_m=\lambda p.D\,(p\,P_m)$ and $H_m=\lambda g.(g\,I\,F_m)\,(g\,I\,L)$. Both $H_m\,P$ and $H_m\,L$ work at two. Yet $\Tm(H_m,P,L)$ needs $m+1$. First contract the receiver inside the binder for $x$. In the second of the two resulting calls, exchange its $L$ with the passive $P$. Now the left call selects $F_m$ and the right selects $I$. This exposes $D\,P_m$. The earlier high-order bound gives equality.
 
-\newpage
-\hd{Why every context sees the same computation}
-Call two terms related when they are in a strong bisimulation with the observations on page 1. At related states the constructor trees agree, omitting variable indices. For each beta step on either side the other side must take a step at the same address, with the same list of parameter positions, leading to related states. Related globally normal states must agree up to bound renaming. Addresses follow function, argument and body edges. Matching steps at every state compares arbitrary finite prefixes and infinite runs, without choosing a strategy. See \code{Silent}{Bisim}{185}.
+To check the premises, let $S=\forall a.(a\to a)$ and $X=\forall a.(a\to S)$. Then $I:S$, $L:X$ and $F_m:X\to S$, since $p:X$ accepts $P_m$ and $D$ takes $S$ to $S$. In $H_m\,P$ use $P:S\to X$. Each call gives $S$, so the first result accepts the second. In $H_m\,L$ use $L:X$. Each $g\,I$ acts as identity on its second argument. This matches $X\to S$ with $X$. All openings cost at most two. See the \repo{notes/mixed.md}{construction}.
 
-\sub{Inside the outer eraser.} Compare the two terms $\Tm(D,U,L_m)$ for $U=P_m,L_m$. They differ only in $U$. The following are all the possibilities for the part that differs while the inner eraser has not fired.
+\section{Why every context sees the same computation}\label{sec:p4}
+
+Call two terms related when they are in a strong bisimulation with the observations in \cref{sec:p1}. At related states the constructor trees agree, omitting variable indices. For each beta step on either side the other side must take a step at the same address, with the same list of parameter positions, leading to related states. Related globally normal states must agree up to bound renaming. Addresses follow function, argument and body edges. Matching steps at every state compares arbitrary finite prefixes and infinite runs, without choosing a strategy.
+
+\subsection{Inside the outer eraser}
+Compare the two terms $\Tm(D,U,L_m)$ for $U=P_m,L_m$. They differ only in $U$. The following are all the possibilities for the part that differs while the inner eraser has not fired.
 \[
  \begin{array}{ccl}
  \text{Before the call to }x &:& x\,U\\
@@ -105,18 +128,22 @@ Call two terms related when they are in a strong bisimulation with the observati
 \]
 The $z_i$ are fresh. Before the first step shown here, $x$ is bound by the same abstraction on the two sides. Its parameter occurs at exactly the same positions because $U$ is closed. The second displayed transition consumes one input at the same position on either side. Neither projection $U$ has an internal redex. The result on the last line is an argument to the variable $f$, which receives no value inside this comparison.
 
-The other argument of $f$ can reduce at any time. Its state is identical on the two sides, including after substituting $P_m$ for $x$. The inner eraser can fire at any time too. It discards the entire difference and leaves $\lambda f.I$. These cases give a bisimulation (\code{Silent}{silentPair}{296}).
+The other argument of $f$ can reduce at any time. Its state is identical on the two sides, including after substituting $P_m$ for $x$. The inner eraser can fire at any time too. It discards the entire difference and leaves $\lambda f.I$. These cases give a bisimulation.
 
-\sub{In an arbitrary context.} \emph{Context lemma.} If $A,B$ are closed and related, then $C[\Erase{A}]$ and $C[\Erase{B}]$ are related for every open context $C$ with any finite number of holes. Take the least relation containing equal variables and guarded pairs of related closed terms, closed under application and abstraction. It preserves shape and all free occurrence addresses by induction. It is stable under renaming and simultaneous substitution of related terms. Indeed under a lambda, fix its variable and shift the other images to avoid capture. Substitution can copy or erase a closed guard but cannot change its contents.
+\subsection{In an arbitrary context}
+\emph{Context lemma.} If $A,B$ are closed and related, then $C[\Erase{A}]$ and $C[\Erase{B}]$ are related for every open context $C$ with any finite number of holes. Take the least relation containing equal variables and guarded pairs of related closed terms, closed under application and abstraction. It preserves shape and all free occurrence addresses by induction. It is stable under renaming and simultaneous substitution of related terms. Indeed under a lambda, fix its variable and shift the other images to avoid capture. Substitution can copy or erase a closed guard but cannot change its contents.
 
-A step inside guarded contents matches by the first bisimulation. Closedness survives this step. Erasing gives the same $I$. Steps under lambdas and in either child of an application match inductively. At a root contraction, the identical positions of the bound variable give the required observation, and substitution gives related successors. A final term cannot contain a guarded pair, since it would still have the erasing redex. The argument works in both directions. The final terms therefore agree. This proves Theorem 1 and its consequence for each fixed order. See \code{Contextual}{guarded}{151} and \code{Hidden}{noInvariant}{83}. \hfill$\square$
+A step inside guarded contents matches by the first bisimulation. Closedness survives this step. Erasing gives the same $I$. Steps under lambdas and in either child of an application match inductively. At a root contraction, the identical positions of the bound variable give the required observation, and substitution gives related successors. A final term cannot contain a guarded pair, since it would still have the erasing redex. The argument works in both directions. The final terms therefore agree. This proves \Cref{th:1} and its consequence for each fixed order.
 
 The remaining question is whether a stronger untyped dynamics can also prove sufficiency for arbitrary sharing. No such criterion is claimed here.
-\newpage
-\hd{Appendix. Even all four applications can pass}
-Page 3 exposed an extra cost by mixing the two inputs after a receiver had duplicated its argument. Could we check all such combinations for $D$? Let $V_m=\lambda y.P_m$, which ignores $y$. Already $m=2$ gives a counterexample.
 
-\boxline{\textbf{Theorem 3.} For each $m\ge1$ the following are the exact least orders.
+\appendix
+\section{Even all four applications can pass}\label{sec:p5}
+
+\Cref{sec:p3} exposed an extra cost by mixing the two inputs after a receiver had duplicated its argument. Could we check all such combinations for $D$? Let $V_m=\lambda y.P_m$, which ignores $y$. Already $m=2$ gives a counterexample.
+
+\begin{theorem}\label{th:3}
+For each $m\ge1$ the following are the exact least orders.
 \[
 \begin{array}{ll}
  I\,I,\quad I\,V_m,\quad V_m\,I,\quad V_m\,V_m & 0\\
@@ -124,13 +151,86 @@ Page 3 exposed an extra cost by mixing the two inputs after a receiver had dupli
  \Tm(D,I,V_m) & m+1
 \end{array}
 \]
-The first line gives every independent choice in the two slots of $x\,x$.}
+The first line gives every independent choice in the two slots of $x\,x$.
+\end{theorem}
 
-At zero choose an arrow type for the second argument directly from its lambdas. Use it as the domain of the first. The first function returns its input or ignores it. At two, $I$ can take its own type as input, and $V_m$ ignores its input as on page 3. Below two the two abstractions are rigid. See \code{Joint}{allFour}{128}, \code{Joint}{identityDup}{144} and \code{Joint}{constantDup}{122}.
+At zero choose an arrow type for the second argument directly from its lambdas. Use it as the domain of the first. The first function returns its input or ignores it. At two, $I$ can take its own type as input, and $V_m$ ignores its input as in \cref{sec:p3}. Below two the two abstractions are rigid.
 
-\sub{An arity law.} Fix $n\ge2$ and arbitrary open $H,U,V$. If $\Tm(H,U,V)$ belongs for \emph{one} $m\ge n$, then $\mathcal T_r(H,U,V)$ belongs for \emph{every} $r\ge1$ (\code{Joint}{allLengths}{112}). Indeed, at $m\ge n$, $H$ must accept one type $A$ available to both $U$ and $V$ in one context. Normalize and take the actual input type at the call to $H$. By the local lemma on page 2 replace $V$ there by $U$ at the same type. Keep both proofs. Supply $P_m$ for $x$ and contract both projection calls. At each step apply the same pruning function to the receiver type, the two input types and all assumptions, even on the side taking no step. Equal types remain equal (\code{Joint}{Joint.step}{16}). Remove the fresh slot using the universal leaf. Conversely a common $A$ suffices at every arity, by the equal-input construction on page 3 using $U$ on the left. See \code{Joint}{common}{60} and \code{Joint}{criterion}{101}.
+\subsection{An arity law}
+Fix $n\ge2$ and arbitrary open $H,U,V$. If $\Tm(H,U,V)$ belongs for \emph{one} $m\ge n$, then $\mathcal T_r(H,U,V)$ belongs for \emph{every} $r\ge1$. Indeed, at $m\ge n$, $H$ must accept one type $A$ available to both $U$ and $V$ in one context. Normalize and take the actual input type at the call to $H$. By the local lemma in \cref{sec:p2} replace $V$ there by $U$ at the same type. Keep both proofs. Supply $P_m$ for $x$ and contract both projection calls. At each step apply the same pruning function to the receiver type, the two input types and all assumptions, even on the side taking no step. Equal types remain equal. Remove the fresh slot using the universal leaf. Conversely a common $A$ suffices at every arity, by the equal-input construction in \cref{sec:p3} using $U$ on the left.
 
-\sub{Why this fails for the pair.} Assume $1\le n\le m$. Necessity of a common $A$ still holds at one. Count arrows by always taking the first domain in $A$, skipping quantifiers. Write $\ell(A)$ for this length. In normalized proofs of $I,V_m:A$, if the final leaf on that path is a free atom $a$, its level in $A$ exceeds $m$. Indeed at $A=X\to Y$, the proof of $I$ gives $y:Y$ from $y:X$. Its leftmost leaf stays $a$, since opening cannot replace a free atom and generalization cannot bind it. But $P_m:Y$ forces $a$ in its first domain to occur below at least $m$ arrows in $Y$. At a leading quantifier the last rule for $I$ is generalization, since an abstraction supplies an arrow before that block. Reopen the proof of $V_m$ with that same atom and induct on the shorter proof of $I$. The free leaf $a$ differs from the reopened atom. See \code{Uniform}{deep}{98}.
+\subsection{Why this fails for the pair}
+Assume $1\le n\le m$. Necessity of a common $A$ still holds at one. Count arrows by always taking the first domain in $A$, skipping quantifiers. Write $\ell(A)$ for this length. In normalized proofs of $I,V_m:A$, if the final leaf on that path is a free atom $a$, its level in $A$ exceeds $m$. Indeed at $A=X\to Y$, the proof of $I$ gives $y:Y$ from $y:X$. Its leftmost leaf stays $a$, since opening cannot replace a free atom and generalization cannot bind it. But $P_m:Y$ forces $a$ in its first domain to occur below at least $m$ arrows in $Y$. At a leading quantifier the last rule for $I$ is generalization, since an abstraction supplies an arrow before that block. Reopen the proof of $V_m$ with that same atom and induct on the shorter proof of $I$. The free leaf $a$ differs from the reopened atom.
 
-Thus no legal opening of $A$ changes $\ell$. Immediately before generalization its atom could not have been leftmost. In normalized proofs both terms still share a type after each opening, so this repeats (\code{Uniform}{stable}{142}). In $D$, the function use of $x:A$ needs $B\to C$ by openings alone. Hence $\ell(A)=1+\ell(B)$. Its argument use needs $B$, yet opening and generalizing never shorten this path. This contradiction excludes $n\le m$, including zero by inclusion. Above $m$ use page 3. See \code{Uniform}{incompatible}{162} and \code{Joint}{jointCost}{155}. \hfill$\square$
+Thus no legal opening of $A$ changes $\ell$. Immediately before generalization its atom could not have been leftmost. In normalized proofs both terms still share a type after each opening, so this repeats. In $D$, the function use of $x:A$ needs $B\to C$ by openings alone. Hence $\ell(A)=1+\ell(B)$. Its argument use needs $B$, yet opening and generalizing never shorten this path. This contradiction excludes $n\le m$, including zero by inclusion. Above $m$ use \cref{sec:p3}.
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
+Their earlier account discusses fixed-order inference~\cite{tacs}.
+We have not verified the detailed conventions of the journal article~\cite{inco}.
+The following links identify the Lean declarations used in the corresponding parts of the argument.
+
+\begingroup
+\small\raggedright
+\begin{description}
+\item[\Cref{sec:p1}.]
+\code{Syntax}{Deriv}{66}.
+\item[\Cref{sec:p2}.]
+\code{Normalize}{normalize}{117},
+\code{Return}{firstLocked}{126},
+\code{Exchange}{sameInput}{34},
+\code{Exchange}{SwapStep.iff}{159}.
+\item[\Cref{sec:p3}.]
+\code{Contract}{Typable.step}{69},
+\code{Composition}{erasing}{25},
+\code{Switch}{bothUses}{80},
+\code{Switch}{twin}{131},
+\code{Switch}{independent}{143},
+\code{Trees}{projectionOrder}{142},
+\code{Switch}{exactSwap}{177},
+\code{Hidden}{hard}{55},
+\code{Hidden}{easy}{63},
+\code{Mixed}{mixedCost}{149}.
+\item[\Cref{sec:p4}.]
+\code{Silent}{Bisim}{185},
+\code{Silent}{silentPair}{296},
+\code{Contextual}{guarded}{151},
+\code{Hidden}{noInvariant}{83}.
+\item[\Cref{sec:p5}.]
+\code{Joint}{allFour}{128},
+\code{Joint}{identityDup}{144},
+\code{Joint}{constantDup}{122},
+\code{Joint}{allLengths}{112},
+\code{Joint}{Joint.step}{16},
+\code{Joint}{common}{60},
+\code{Joint}{criterion}{101},
+\code{Uniform}{deep}{98},
+\code{Uniform}{stable}{142},
+\code{Uniform}{incompatible}{162},
+\code{Joint}{jointCost}{155}.
+\end{description}
+\endgroup
+
+The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
+Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
+compare their axiom sets with the published inventory and replay the kernel checks.
+Codex developed the manuscript and formalization.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\end{thebibliography}
 \end{document}

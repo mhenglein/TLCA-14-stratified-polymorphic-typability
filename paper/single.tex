@@ -1,68 +1,138 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=25mm,top=25mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr,booktabs}
-\definecolor{ink}{HTML}{153B52}
-\definecolor{teal}{HTML}{00695E}
-\definecolor{pale}{HTML}{ECF6F4}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What can one use cost?}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\setlength{\headheight}{15pt}
-\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
-\fancyhead[R]{\small\color{ink}13 December 2026}
-\fancyfoot[L]{\small\color{ink}One use and its position \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 2}
-\renewcommand{\headrulewidth}{0.3pt}
-\linespread{1.035}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\newcommand{\hd}[1]{\par\vspace{4pt}{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/412988f545bdecbb88ed9699b968a7938da5fb18/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/412988f545bdecbb88ed9699b968a7938da5fb18/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\rootstep}{\mathrel{\smash{\xrightarrow{\ \epsilon\ }}}}
-\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+
+\title{What can one use cost?}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
 \begin{document}
-{\fontsize{23}{27}\selectfont\bfseries\color{ink}What can one use cost?\par}
-\medskip
+\maketitle
+
+\begin{abstract}
+Replacing the head or one whole argument of a call by a fresh variable gives a beta expansion preserving membership at every order, in every surrounding context. A single occurrence of the variable in an arbitrary position does not suffice. We construct examples under a binder where one contraction lowers the least order by an unbounded amount, including closed examples.
+\end{abstract}
+
+\section{Introduction}\label{sec:p1}
+
 Put $D=\lambda y.y\,y$ and $P=\lambda u v.u$. The step
 \[
-  (\lambda x.D\,(\lambda a.f\,(x\,a)))\,P
-       \longrightarrow D\,(\lambda a.f\,(P\,a))
+ (\lambda x.D\,(\lambda a.f\,(x\,a)))\,P
+ \longrightarrow D\,(\lambda a.f\,(P\,a))
 \]
 uses its input exactly once. The least order drops from three to two. Replacing $P$ with a longer first projection makes the drop arbitrarily large. What makes some one-use steps safe to reverse?
 
-\boxline{\textbf{The direct positions.} Write a call as $H\,U_1\ldots U_j$, associated to the left, allowing $j=0$. Replace the head $H$ or one entire argument $U_i$ by a fresh $x$. Call the resulting term $B$ and the removed term $A$. In \emph{every} surrounding term context and at \emph{every} order, the step
+\begin{theorem}[Direct positions]\label{th:1}
+Write a call as $H\,U_1\ldots U_j$, associated to the left, allowing $j=0$. Replace the head $H$ or one entire argument $U_i$ by a fresh $x$. Call the resulting term $B$ and the removed term $A$. In \emph{every} surrounding term context and at \emph{every} order, the step
 \[
  (\lambda x.B)\,A\longrightarrow B[A/x]
 \]
-preserves and reflects membership. The removed term may be open or reducible.}
+preserves and reflects membership. The removed term may be open or reducible.
+\end{theorem}
 
 For instance, $((\lambda x.x\,U)\,A)\,V$ and $(A\,U)\,V$ have exactly the same orders. The argument $V$ can be arbitrary. In the opening example, $x$ occurs inside an argument, below $\lambda a$.
 
-\sub{The rule.} We use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 system}. Membership means some finite context and type in Curry-style System F. At order $n$ one may open $\forall c.T$ with any type if every free occurrence of $c$ in $T$ lies below fewer than $n$ arrows. Count both sides. Quantifiers add no depth. Generalize only atoms absent from the context. All substitutions avoid capture.
+\subsection{The rule}
+We use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 system}. Membership means some finite context and type in Curry-style System F. At order $n$ one may open $\forall c.T$ with any type if every free occurrence of $c$ in $T$ lies below fewer than $n$ arrows. Count both sides. Quantifiers add no depth. Generalize only atoms absent from the context. All substitutions avoid capture.
 
-\sub{Proof.} We use the \repo{output/pdf/walks.pdf}{normalization lemma} (\code{Normalize}{normalize}{117}). It prunes unusable quantifiers consistently on matching types and puts each final block of type rules in the order openings then generalizations. An abstraction typed at an arrow must then come directly from the lambda rule. Its type starts and ends with an arrow. Ordinary term substitution now proves the forward direction for any beta step. At generalization rename the atom fresh for the new context. Under a lambda shift the substituted terms. See \code{Contract}{Deriv.fill}{8} and \code{Contract}{Typable.step}{69}.
+\begin{proof}
+We use the \repo{output/pdf/walks.pdf}{normalization lemma}. It prunes unusable quantifiers consistently on matching types and puts each final block of type rules in the order openings then generalizations. An abstraction typed at an arrow must then come directly from the lambda rule. Its type starts and ends with an arrow. Ordinary term substitution now proves the forward direction for any beta step. At generalization rename the atom fresh for the new context. Under a lambda shift the substituted terms.
 
-Conversely, normalize a proof of the result. Set aside the final type rules at the chosen subterm. Follow left children to $H$, turning right only at the very last step if the chosen position is an argument. Each intermediate function ends at an arrow, so no generalization intervenes there. At the chosen position save the whole proof of $A$, even if its type is quantified. Replace it by a variable at that type. Shift the unchanged siblings over the new binder, choosing fresh names in their proofs if needed. Replay the openings. Abstract and apply to the saved proof. Restore the final type rules \emph{outside} this redex, where the extra assumption is gone. Enclosing rules still apply. \code{LinearHead}{splitSlot}{36} and \code{LinearHead}{exactOrder}{87}. \hfill$\square$
+Conversely, normalize a proof of the result. Set aside the final type rules at the chosen subterm. Follow left children to $H$, turning right only at the very last step if the chosen position is an argument. Each intermediate function ends at an arrow, so no generalization intervenes there. At the chosen position save the whole proof of $A$, even if its type is quantified. Replace it by a variable at that type. Shift the unchanged siblings over the new binder, choosing fresh names in their proofs if needed. Replay the openings. Abstract and apply to the saved proof. Restore the final type rules \emph{outside} this redex, where the extra assumption is gone. Enclosing rules still apply.
+\end{proof}
 
-\newpage
-\hd{An unbounded loss under a binder}
+\section{An unbounded loss under a binder}\label{sec:p2}
+
 For $m\ge1$ let $P_m=\lambda x_1\ldots x_m.x_1$. With $f$ free define
 \[
  L_m=(\lambda x.D\,(\lambda a.f\,(x\,a)))\,P_m
  \longrightarrow R_m=D\,(\lambda a.f\,(P_m\,a)).
 \]
-\boxline{\textbf{Theorem.} The least orders are $m+1$ for $L_m$ and two for $R_m$. Binding $f$ around both sides gives the same thresholds for closed terms. The step still uses its input exactly once. At $m=1$ the orders coincide.}
 
-\sub{Why the left side costs more.} Call a first domain \emph{locked} if none of the leading quantifiers that are legal to open can affect it. Look through those quantifiers to find the first arrow. A legal opening misses a locked domain and leaves it locked. At a variable, generalization cannot touch a free atom of the assumption. Consequently a locked assumption keeps its first-domain width. No new free atoms enter that domain. The total arrow count can only grow. This is \code{Rigidity}{lockedUse}{145}.
+\begin{theorem}\label{th:2}
+The least orders are $m+1$ for $L_m$ and two for $R_m$. Binding $f$ around both sides gives the same thresholds for closed terms. The step still uses its input exactly once. At $m=1$ the orders coincide.
+\end{theorem}
 
-Such a value cannot supply both uses of $y$ in $y\,y$. The domain required on the left has strictly fewer arrows than the entire assumed function. The value on the right has at least as many as that function. Normalization therefore forces $D$ to take an unlocked argument (\code{Uses}{SelfCall.demands}{50}).
+\begin{proof}[Proof of \Cref{th:2}]
+\emph{Why the left side costs more.} Call a first domain \emph{locked} if none of the leading quantifiers that are legal to open can affect it. Look through those quantifiers to find the first arrow. A legal opening misses a locked domain and leaves it locked. At a variable, generalization cannot touch a free atom of the assumption. Consequently a locked assumption keeps its first-domain width. No new free atoms enter that domain. The total arrow count can only grow. This gives the required invariance.
 
-Suppose $n\le m$. Normalize the outer application of $L_m$. The common type $X$ of $P_m$ and $x$ has a locked first domain by the \repo{output/pdf/projections.pdf}{projection lemma} (\code{Return}{firstLocked}{126}). Indeed every free atom of the first input persists in the returned copy beneath $m$ arrows. An opening affecting it costs at least $m+1$.
+Such a value cannot supply both uses of $y$ in $y\,y$. The domain required on the left has strictly fewer arrows than the entire assumed function. The value on the right has at least as many as that function. Normalization therefore forces $D$ to take an unlocked argument.
 
-Let $a$ have assumption $U$. In $x\,a$, every free atom of $U$ survives in the type supplied by $a$. Generalization cannot bind it and opening cannot delete it. By the same variable lemma the domain accepted by $x$ has no atoms fresh for $X$. Thus every free atom of $U$ is still present in the context outside $\lambda a$. No generalization there can affect $U$. Each legal opening continues to miss it. The inner abstraction is locked (\code{Buried}{inherits}{27}), contradicting the demand of $D$.
+Suppose $n\le m$. Normalize the outer application of $L_m$. The common type $X$ of $P_m$ and $x$ has a locked first domain by the \repo{output/pdf/projections.pdf}{projection lemma}. Indeed every free atom of the first input persists in the returned copy beneath $m$ arrows. An opening affecting it costs at least $m+1$.
 
-\sub{Matching constructions.} Give $f$ the type $Q=\forall b.b$. At order $m+1$ give $x$ the projection type $\forall c.(c\to b^{m-1}\to c)$ with $m-1$ ignored inputs of type $b$. Open it at a fresh atom $d$ assigned to $a$. For result type $T$ of $x\,a$, open $f$ at $T\to Q$. Generalize the inner abstraction to $S=\forall d.(d\to Q)$. At cost two one occurrence of $y$ at $S$ opens to $S\to Q$ and accepts the other. In $R_m$ choose the first domain $d$ directly in $P_m$. No opening of a projection type is needed. Below two, an abstraction cannot serve both uses in $D$ since no opening can change its arrow tree. Closing $f$ preserves positive orders, and taking the body preserves every lower bound. \hfill$\square$
+Let $a$ have assumption $U$. In $x\,a$, every free atom of $U$ survives in the type supplied by $a$. Generalization cannot bind it and opening cannot delete it. By the same variable lemma the domain accepted by $x$ has no atoms fresh for $X$. Thus every free atom of $U$ is still present in the context outside $\lambda a$. No generalization there can affect $U$. Each legal opening continues to miss it. The inner abstraction is locked, contradicting the demand of $D$.
 
-\sub{Lean.} With $k=m-1$ see \code{Buried}{oneStep}{18}, \code{Buried}{beforeOrder}{102}, \code{Buried}{afterOrder}{121} and \code{Buried}{closedGap}{142}. Lean quantifies the ignored inputs independently. The fixed $b$ above suffices for this one call. General shared calls remain open.
+\par\emph{Matching constructions.} Give $f$ the type $Q=\forall b.b$. At order $m+1$ give $x$ the projection type $\forall c.(c\to b^{m-1}\to c)$ with $m-1$ ignored inputs of type $b$. Open it at a fresh atom $d$ assigned to $a$. For result type $T$ of $x\,a$, open $f$ at $T\to Q$. Generalize the inner abstraction to $S=\forall d.(d\to Q)$. At cost two one occurrence of $y$ at $S$ opens to $S\to Q$ and accepts the other. In $R_m$ choose the first domain $d$ directly in $P_m$. No opening of a projection type is needed. Below two, an abstraction cannot serve both uses in $D$ since no opening can change its arrow tree. Closing $f$ preserves positive orders, and taking the body preserves every lower bound.
+\end{proof}
+
+\paragraph{Formal correspondence.}
+Lean quantifies the ignored inputs independently. The fixed $b$ above suffices for this one call. General shared calls remain open.
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
+Their earlier account discusses fixed-order inference~\cite{tacs}.
+We have not verified the detailed conventions of the journal article~\cite{inco}.
+The Lean parameter $k=m-1$ counts the trailing inputs. The following links identify the Lean declarations used in the corresponding parts of the argument.
+
+\begingroup
+\small\raggedright
+\begin{description}
+\item[\Cref{sec:p1}.]
+\code{Normalize}{normalize}{117},
+\code{Contract}{Deriv.fill}{8},
+\code{Contract}{Typable.step}{69},
+\code{LinearHead}{splitSlot}{36},
+\code{LinearHead}{exactOrder}{87}.
+\item[\Cref{sec:p2}.]
+\code{Rigidity}{lockedUse}{145},
+\code{Uses}{SelfCall.demands}{50},
+\code{Return}{firstLocked}{126},
+\code{Buried}{inherits}{27},
+\code{Buried}{oneStep}{18},
+\code{Buried}{beforeOrder}{102},
+\code{Buried}{afterOrder}{121},
+\code{Buried}{closedGap}{142}.
+\end{description}
+\endgroup
+
+The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
+Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
+compare their axiom sets with the published inventory and replay the kernel checks.
+Codex developed the manuscript and formalization.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\end{thebibliography}
 \end{document}

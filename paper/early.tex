@@ -1,37 +1,48 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
-\definecolor{ink}{HTML}{153B52}
-\definecolor{teal}{HTML}{00695E}
-\definecolor{pale}{HTML}{ECF6F4}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Rejecting before the search}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\setlength{\headheight}{15pt}
-\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
-\fancyhead[R]{\small\color{ink}13 December 2026}
-\fancyfoot[L]{\small\color{ink}Rejecting before the search \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
-\renewcommand{\headrulewidth}{0.3pt}
-\linespread{1.10}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
-\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/3649ac6b686156a4d6127443843d24339d182ee5/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
 \newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/3649ac6b686156a4d6127443843d24339d182ee5/#1}{#2}}
-\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+
+\title{Rejecting before the search}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
 \begin{document}
-{\LARGE\bfseries\color{ink}Rejecting before the search\par}
-\medskip
+\maketitle
+
+\begin{abstract}
+We give sound early rejection tests and a smaller sufficient budget for the contact experiment on finite open or closed terms. The tests examine sharing and returned calls before the general search. The budget proof follows the endpoints of a substitution even when the intermediate value can be larger. The procedure is complete because the remaining search has a proved cutoff. An interrupted search alone does not establish rejection.
+\end{abstract}
+
+\section{Introduction}\label{sec:p1}
+
 Let $D=\lambda x.x\,x$, $I=\lambda x.x$ and $P_m=\lambda x_1\ldots x_m.x_1$ for $m\ge 1$. At order two the contact machine accepts $D\,I$. Why spend a huge budget on $D\,P_2$? The first input to $P_2$ has to survive one extra binder. The two uses of $x$ in $D$ cannot share such an input at this order. We can reject before starting the machine.
 
-\boxline{\textbf{Theorem.} For every positive order $n$ and finite term $M$, open or closed, the following procedure terminates and accepts exactly when $\Gamma\vdash_n M:A$ for some finite context and type.
-\begin{enumerate}\setlength\itemsep{1pt}
-\item Scan all subterms for the contradictions on page 2. Repeat on the result of one beta step if possible. Take the first redex in preorder, visiting the function before the argument and entering lambdas. Reject on a hit.
+\begin{theorem}\label{th:1}
+For every positive order $n$ and finite term $M$, open or closed, the following procedure terminates and accepts exactly when $\Gamma\vdash_n M:A$ for some finite context and type.
+\begin{enumerate}
+\item Scan all subterms for the contradictions in \cref{sec:p2}. Repeat on the result of one beta step if possible. Take the first redex in preorder, visiting the function before the argument and entering lambdas. Reject on a hit.
 \item Otherwise run the original contact test on $M$ at budgets $1$ through $K'$ below. Accept on the first success. Reject if none succeeds.
 \end{enumerate}
-Each $k\ge K'$ also suffices by itself. For every input $K'$ is strictly smaller than the \repo{output/pdf/cutoff.pdf}{previous bound}.}
+Each $k\ge K'$ also suffices by itself. For every input $K'$ is strictly smaller than the \repo{output/pdf/cutoff.pdf}{previous bound}.
+\end{theorem}
 
-\sub{Compute the limit}
+\subsection{The new bound}
 Count syntax nodes $N$, one per variable occurrence, abstraction or application. Count calls $C$ and sends $S$ by the following traversal, adding contributions from the indicated children.
 \[
 \begin{array}{l|cc|l}
@@ -44,66 +55,134 @@ f\,a\ \text{otherwise}&1&1& f,a
 \]
 Put $r=2^{n-1}-1$ and $E=C\max(1,r)+2Sr$. Then
 \[
-             K'=N+(C+8S)\,48^E+1.
+ K'=N+(C+8S)\,48^E+1.
 \]
 For $I\,I$ at two, $(N,C,S)=(5,1,3)$. The limit falls from $6+80\cdot48^{90}$ to $6+25\cdot48^7$. The test succeeds at ten. The bound is still very loose.
 
-\sub{Scope}
-Use Curry System F with the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA rule}. Eliminate $\forall i.A$ at any type if each free $i$ in $A$ lies under at most $n-1$ arrows. Count either child, ignore universals and avoid capture. Absence has level zero. TLCA asks for $n\ge2$. Our extension to one uses this rule. The separate claim that only normal forms occur at one fails on $I\,I$. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source notes}. Giannini and Ronchi Della Rocca already reported fixed-order decidability in \href{https://doi.org/10.1007/3-540-54415-1_39}{1991, pp.~18--19}. We improve the stopping rule for this machine without using a colouring result.
+\begin{remark}[Scope]
+Use Curry System F with the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA rule}. Eliminate $\forall i.A$ at any type if each free $i$ in $A$ lies under at most $n-1$ arrows. Count either child, ignore universals and avoid capture. Absence has level zero. TLCA asks for $n\ge2$. Our extension to one uses this rule. The separate claim that only normal forms occur at one fails on $I\,I$. See the \repo{sources/README.md}{source notes}. Giannini and Ronchi Della Rocca already reported fixed-order decidability in \href{https://doi.org/10.1007/3-540-54415-1_39}{1991, pp.~18--19}. We improve the stopping rule for this machine without using a colouring result.
+\end{remark}
 
-\sub{Check the result}
-For $D\,P_m$ the initial scan rejects exactly when $n\le m$. It recognizes every such projection (\code{ContactEarlyTests}{earlyProjection}{11}), while \code{Trees}{projectionOrder}{142} gives a typing at every higher order. The \repo{formal/EarlyExamples.lean}{examples} exercise the actual negative path, including $D\,P_2$ at two and $D\,D$ at order 1000. The \repo{results/early-run.txt}{recorded run} also checks adjacent orders and the new arithmetic. The \repo{formal/FrontierResearch/ContactEarly.lean}{program} evaluates the cutoff only if both checks miss.
+\subsection{Check the result}
+For $D\,P_m$ the initial scan rejects exactly when $n\le m$. It recognizes every such projection, while the projection bound gives a typing at every higher order. The \repo{formal/EarlyExamples.lean}{examples} exercise the actual negative path, including $D\,P_2$ at two and $D\,D$ at order 1000. The \repo{results/early-run.txt}{recorded run} also checks adjacent orders and the new arithmetic. The \repo{formal/FrontierResearch/ContactEarly.lean}{program} evaluates the cutoff only if both checks miss.
 
-\newpage
-\hd{1 \quad Two reasons to reject}
-\sub{Truth clashes}
+\section{Two reasons to reject}\label{sec:p2}
+
+\subsection{Truth clashes}
 Initially no variable is marked. A marked variable is \emph{forced}. A lambda is forced if its body clashes with its binder marked. An application is never forced. Two forced children give a clash at their application. A clash in either child propagates. To check for a clash under a lambda, leave its binder unmarked. All tests respect shadowing. These rules recurse on strict subterms. Thus $D$ is forced, $D\,D$ clashes, and even $(\lambda w.I)(D\,D)$ clashes.
 
-Interpret types by assigning propositions to variables, interpreting $A\to B$ by $\neg[A]$ and $\forall$ by quantifying over propositions. Suppose each marked variable has a true assumption. Induction on a derivation proves jointly that its term cannot clash and that every forced term has a true result type. Lookup is immediate. A lambda body cannot clash with its binder unmarked. If it clashes when marked, the input assumption must be false, so the arrow is true. At application, two forced children would give $\neg[A]$ and $[A]$. There is no claim about the result of an arbitrary application. Generalization varies a variable absent from the context. Elimination specializes to the proposition interpreting the replacement. Both statements follow by the substitution identity for this interpretation. See \code{ContactClashProof}{derivSound}{45}.
+Interpret types by assigning propositions to variables, interpreting $A\to B$ by $\neg[A]$ and $\forall$ by quantifying over propositions. Suppose each marked variable has a true assumption. Induction on a derivation proves jointly that its term cannot clash and that every forced term has a true result type. Lookup is immediate. A lambda body cannot clash with its binder unmarked. If it clashes when marked, the input assumption must be false, so the arrow is true. At application, two forced children would give $\neg[A]$ and $[A]$. There is no claim about the result of an arbitrary application. Generalization varies a variable absent from the context. Elimination specializes to the proposition interpreting the replacement. Both statements follow by the substitution identity for this interpretation.
 
-\sub{Sharing}
+\subsection{Sharing}
 At any subterm $(\lambda x.m)(\lambda y.b)$ where the displayed $\lambda x$ binds a self-call $x\,x$ in $m$, reject in any of these cases. Take distinct binder names. No normality assumption is made on $m$, $b$ or the arguments.
-\begin{itemize}\setlength\itemsep{0pt}
+\begin{itemize}
 \item $n\le2$ and $y$ occurs as an operator in $b$.
 \item $b=\lambda z_1\ldots z_p.y$ and $n\le p+1$.
 \item $b=\lambda z_1\ldots z_p.y\,a_1\cdots a_k$, $k\le p$ and $n\le k+1$.
 \end{itemize}
-The first two are \code{Active}{callsExcluded}{88} and \code{Return}{projectionBarrier}{145}, using monotonicity. Here is the reason. If $y$ is called, a free atom of its assumed type must lie under an arrow. Otherwise that type is just a quantified leaf ending in the atom, which cannot act as an operator. Thus such an atom has level at least three in the abstraction type. In the projection case each input atom persists in the returned value beneath $p+1$ arrows, giving level at least $p+2$.
+The first two exclusions use monotonicity. Here is the reason. If $y$ is called, a free atom of its assumed type must lie under an arrow. Otherwise that type is just a quantified leaf ending in the atom, which cannot act as an operator. Thus such an atom has level at least three in the abstraction type. In the projection case each input atom persists in the returned value beneath $p+1$ arrows, giving level at least $p+2$.
 
-Internally bound leaves are already protected by their binders. If the domain has no free atoms, no leading generalization can affect it. Thus no permitted opening can change the first domain. Generalization preserves this restriction, and permitted openings elsewhere cannot reduce those depths. But a self-call requires a change. If the shared type has $a$ arrows in total, the operator domain would have fewer than $a$ and the operand at least $a$. See \code{Rigidity}{selfNeedsChange}{185} and \code{Uses}{SelfCall.demands}{50}.
+Internally bound leaves are already protected by their binders. If the domain has no free atoms, no leading generalization can affect it. Thus no permitted opening can change the first domain. Generalization preserves this restriction, and permitted openings elsewhere cannot reduce those depths. But a self-call requires a change. If the shared type has $a$ arrows in total, the operator domain would have fewer than $a$ and the operand at least $a$.
 
-For the last case raise the order to $k+1$. Ignoring universals, write $l$ for the number of arrows down the right edge. At the argument's abstraction rule with type $A\to B$, \code{Spine}{ReturnCall.bound}{177} gives $l(A)+p\le l(B)+k$. Thus $l(A)\le l(B)$. The last leaf of $A$ is bound in $A$ or it is a free atom $i$. In the second case $i$ occurs in the context, so generalization cannot bind it. Opening cannot extend a path ending at that free leaf. Each application of $y$ along the spine spends one arrow. Thus $l(A)\ge k$ by \code{Spine}{Feed.bound}{144}.
-\newpage
-\hd{2 \quad What the proof must preserve}
-\sub{Finishing the sharing argument}
+For the last case raise the order to $k+1$. Ignoring universals, write $l$ for the number of arrows down the right edge. At the argument's abstraction rule with type $A\to B$, counting the result arrows gives $l(A)+p\le l(B)+k$. Thus $l(A)\le l(B)$. The last leaf of $A$ is bound in $A$ or it is a free atom $i$. In the second case $i$ occurs in the context, so generalization cannot bind it. Opening cannot extend a path ending at that free leaf. Each application of $y$ along the spine spends one arrow. Thus $l(A)\ge k$ by the head argument.
+
+\section{What the proof must preserve}\label{sec:p3}
+
+\subsection{Finishing the sharing argument}
 In $A\to B$ the domain edge ends at an internal binder's leaf or has length at least $k$. The former is protected. In the latter case, changing that edge by a leading opening requires level at least $k+2$, counting the outer arrow and leaf. Generalization preserves both lengths. Opening cannot shorten the result edge. Thus the domain length and $l(A)\le l(B)$ persist through the argument's quantifier rules.
 
-Apply \code{Normalize}{normalize}{117} to both sides of the redex. The domain and operand type still match since both undergo the same pruning. By \code{Blocks}{Reduced.decompose}{70} the function's abstraction rule is followed by openings then generalizations. It starts and ends with an arrow, so both blocks are empty. The body therefore uses the operand's type for $x$. At $x\,x$, its operator domain retains length $l(A)$ by the same invariant. Its operand has length at least $1+l(B)>l(A)$. This contradicts application. See \code{Spine}{callBarrierLe}{258}.
+Apply normalization to both sides of the redex. The domain and operand type still match since both undergo the same pruning. By inversion of a reduced derivation the function's abstraction rule is followed by openings then generalizations. It starts and ends with an arrow, so both blocks are empty. The body therefore uses the operand's type for $x$. At $x\,x$, its operator domain retains length $l(A)$ by the same invariant. Its operand has length at least $1+l(B)>l(A)$. This contradicts application.
 
-These contradictions propagate through every constructor by inversion. Typability is preserved by a strong beta step (\code{Contract}{Typable.step}{69}). We can therefore reject after any bounded number of steps. We use one, under binders if needed. A miss leaves the original question open. For example, $(I\,(I\,D))\,D$ needs two steps to expose $D\,D$. See \code{ContactEarlyTests}{unknown}{36}. Never accept just because a reduct passes. Reduction can erase an untypable argument. \code{ContactEarlyExact}{never}{25} excludes success at \emph{every} budget once we reject.
+These contradictions propagate through every constructor by inversion. Typability is preserved by a strong beta step. We can therefore reject after any bounded number of steps. We use one, under binders if needed. A miss leaves the original question open. For example, $(I\,(I\,D))\,D$ needs two steps to expose $D\,D$. Never accept just because a reduct passes. Reduction can erase an untypable argument. The soundness argument excludes success at \emph{every} budget once we reject.
 
-\sub{The contact invariant}
-We use pp.~2--4 of the \repo{output/pdf/cutoff.pdf}{stopping proof}. The machine reads the syntax into a board of messages. It processes the first waiting job, or else the first enabled message, spending one unit. It tries the finite list of possible replies and accepts safe silence. Inspection checks call paths and the visibility of private names. At zero budget the test fails. Any successful branch gives a typing. Conversely a typing supplies legal head-of-queue jobs with safe boards. Each job consumes at least one node. Before answering messages, there are exactly $C$ calls, $S$ sends and possibly probes. Indeed for any prices $c,d$, the posted charges plus pending traversal charges are invariant by the four rows on page 1. Probes cost zero. See \code{ContactTiming}{stepBound}{76}.
+\subsection{The contact invariant}
+We use Sections~1--3 of the \repo{output/pdf/cutoff.pdf}{stopping proof}. The machine reads the syntax into a board of messages. It processes the first waiting job, or else the first enabled message, spending one unit. It tries the finite list of possible replies and accepts safe silence. Inspection checks call paths and the visibility of private names. At zero budget the test fails. Any successful branch gives a typing. Conversely a typing supplies legal head-of-queue jobs with safe boards. Each job consumes at least one node. Before answering messages, there are exactly $C$ calls, $S$ sends and possibly probes. Indeed for any prices $c,d$, the posted charges plus pending traversal charges are invariant by the four rows in \cref{sec:p1}. Probes cost zero.
 
-At this point each address has a trimmed, locally closed type value. Locally closed means no dangling bound references. Free atoms are allowed. Each binder actually occurs at level at most $n$ in its body. A call exposes an arrow linking its two children. A send opens the source's original leading universals with arbitrary trimmed, locally closed values to obtain the receiver's exposed type. Exposure opens leading binders with private atoms. Probes bound the depth of named atoms. Exposing a type must not capture an existing name. The recorded keys are fresh for the exposed value. See \code{ContactStrong}{Good}{7}.
+At this point each address has a trimmed, locally closed type value. Locally closed means no dangling bound references. Free atoms are allowed. Each binder actually occurs at level at most $n$ in its body. A call exposes an arrow linking its two children. A send opens the source's original leading universals with arbitrary trimmed, locally closed values to obtain the receiver's exposed type. Exposure opens leading binders with private atoms. Probes bound the depth of named atoms. Exposing a type must not capture an existing name. The recorded keys are fresh for the exposed value.
 
-\sub{The common cut}
+\subsection{The common cut}
 A leaf weighs 1, universals leave weight unchanged, and an arrow weighs 24 times the sum of its children's weights. Record all arrow weights at arrow depth less than $n-1$ at each call and \emph{both endpoints} of each send. At order one record the call root too. Exposure substitutes \emph{atoms} of weight 1 for leaves of weight 1. Thus it preserves every arrow weight. A binary tree has at most $r$ arrows in those layers, so the common list $L$ has length at most $E$. For all addresses keep exactly the arrows whose old weight is listed, replacing a discarded subtree by an atom fresh for the board. Prune any newly unused binders. All copies receive the same treatment.
 
-\newpage
-\hd{3 \quad Why two endpoints suffice}
-Let $h=n-1$. Any reference of level at most $n$ has at most $h$ arrow ancestors. Thus the cut preserves the levels of all leading binders at a recorded endpoint. It respects exposure, since opening at an atom leaves all arrow weights unchanged. Calls retain their root and children. Probe depths cannot increase. Pruning commutes with opening at locally closed replacements and preserves weight, as in \code{ContactCutRepair}{shrinkOpen}{94}.
+\section{The two endpoints of a substitution}\label{sec:p4}
 
-\sub{The difficulty}
-Opening with a compound type can change an ancestor's weight. In $\forall a.\forall b.a\to b$, replace each variable by an arrow of weight 48. The root weighs 48, then 1176, then 2304. At order two the endpoint list omits 1176. Applying the common cut at the middle would lose the root. See \code{ContactCutTests}{middleOmitted}{30}.
+Let $h=n-1$. Any reference of level at most $n$ has at most $h$ arrow ancestors. Thus the cut preserves the levels of all leading binders at a recorded endpoint. It respects exposure, since opening at an atom leaves all arrow weights unchanged. Calls retain their root and children. Probe depths cannot increase. Pruning commutes with opening at locally closed replacements and preserves weight, as in the opening lemma.
 
-\sub{Private intermediate values}
+\paragraph{The difficulty.}
+Opening with a compound type can change an ancestor's weight. In $\forall a.\forall b.a\to b$, replace each variable by an arrow of weight 48. The root weighs 48, then 1176, then 2304. At order two the endpoint list omits 1176. Applying the common cut at the middle would lose the root.
+
+\subsection{Private intermediate values}
 Define arrow depth as the number of strict arrow ancestors, ignoring universals. At an intermediate stage of a send, keep each arrow at depth $d<h$ unconditionally. At depth $h$ apply the common cut to the entire remaining subtree. This agrees with the common cut at both ends. At each step use the \emph{common} cut of the inserted value. We justify this choice before pruning.
 
-Induct backwards on the chain. With $j$ openings left, skip their $j$ leading binders. In the remaining tree, at each locally closed subtree at arrow depth $d<h$, require all its first $h-d$ layers to be listed. This holds at the final endpoint. Below the prefix a locally closed subtree is unchanged by opening an outer binder. Its position and remaining layers therefore persist. The binder being removed is excluded from this assertion. The prefix exists because we open only the original leading block and substitution never decreases its length. See \code{ContactCutInterior}{Saved}{29} and \code{ContactCutInterior}{interior}{136}.
+Induct backwards on the chain. With $j$ openings left, skip their $j$ leading binders. In the remaining tree, at each locally closed subtree at arrow depth $d<h$, require all its first $h-d$ layers to be listed. This holds at the final endpoint. Below the prefix a locally closed subtree is unchanged by opening an outer binder. Its position and remaining layers therefore persist. The binder being removed is excluded from this assertion. The prefix exists because we open only the original leading block and substitution never decreases its length.
 
-It follows that the private cut commutes with each opening. Above depth $h$ both arrow branches remain. At a replaced leaf the inserted value is locally closed, below the skipped prefix. Its required layers are listed by the assertion just proved for the next tree. At depth $h$ a leaf may still be replaced, but no arrow there can hide a replacement below it. The two cuts agree at and below this depth. These same observations preserve the opened binder's level. For $n=1$ we have $h=0$. A legal opening can only replace a leaf outside every arrow, so an empty list of send marks suffices. A call still needs its root. Pruning now transports the chain, proving \code{ContactCutChain}{send}{41}.
+It follows that the private cut commutes with each opening. Above depth $h$ both arrow branches remain. At a replaced leaf the inserted value is locally closed, below the skipped prefix. Its required layers are listed by the assertion just proved for the next tree. At depth $h$ a leaf may still be replaced, but no arrow there can hide a replacement below it. The two cuts agree at and below this depth. These same observations preserve the opened binder's level. For $n=1$ we have $h=0$. A legal opening can only replace a leaf outside every arrow, so an empty list of send marks suffices. A call still needs its root. Pruning now transports the chain, proving preservation for transmission.
 
-\sub{Finish}
-Retained arrow weights strictly decrease down each path. Thus it has at most $E$ arrows. Each layer increases the possible weight by a factor of at most 48, so every cut value weighs at most $48^E$. A call costs one value, a send four times the sum of two. Thus the remaining charge is at most $(C+8S)48^E$. By the stopping proof a cheaper legal reply exists whenever required. One extra unit covers final inspection, and the $N$ job units also cover all earlier inspections. This proves completeness at every $k\ge K'$. Soundness is unchanged. Each node adds at most two messages and every leaf just one. Thus $C+8S\le8(C+S)<16N$. Each mark allowance is at most $H=(2^{n-1}+1)(2^n-1)$, hence $E\le H(C+S)<2NH$. So $K'<N+16N\,48^{2NH}+1$. The scan includes its final budget. See \code{ContactTightCompare}{strictlySmaller}{28}, \code{ContactCutExact}{tightExact}{8} and \code{ContactEarlyExact}{exactVerdict}{30}.
+\begin{proof}[Completion of the proof]
+Retained arrow weights strictly decrease down each path. Thus it has at most $E$ arrows. Each layer increases the possible weight by a factor of at most 48, so every cut value weighs at most $48^E$. A call costs one value, a send four times the sum of two. Thus the remaining charge is at most $(C+8S)48^E$. By the stopping proof a cheaper legal reply exists whenever required. One extra unit covers final inspection, and the $N$ job units also cover all earlier inspections. This proves completeness at every $k\ge K'$. Soundness is unchanged. Each node adds at most two messages and every leaf just one. Thus $C+8S\le8(C+S)<16N$. Each mark allowance is at most $H=(2^{n-1}+1)(2^n-1)$, hence $E\le H(C+S)<2NH$. So $K'<N+16N\,48^{2NH}+1$. The scan includes its final budget.
+\end{proof}
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
+Their earlier account discusses fixed-order inference~\cite{tacs}.
+We have not verified the detailed conventions of the journal article~\cite{inco}.
+The following links identify the Lean declarations used in the corresponding parts of the argument.
+
+\begingroup
+\small\raggedright
+\begin{description}
+\item[\Cref{sec:p1}.]
+\code{Syntax}{Deriv}{66},
+\code{ContactEarlyTests}{earlyProjection}{11},
+\code{Trees}{projectionOrder}{142}.
+\item[\Cref{sec:p2}.]
+\code{ContactClashProof}{derivSound}{45},
+\code{Active}{callsExcluded}{88},
+\code{Return}{projectionBarrier}{145},
+\code{Rigidity}{selfNeedsChange}{185},
+\code{Uses}{SelfCall.demands}{50},
+\code{Spine}{ReturnCall.bound}{177},
+\code{Spine}{Feed.bound}{144}.
+\item[\Cref{sec:p3}.]
+\code{Normalize}{normalize}{117},
+\code{Blocks}{Reduced.decompose}{70},
+\code{Spine}{callBarrierLe}{258},
+\code{Contract}{Typable.step}{69},
+\code{ContactEarlyTests}{unknown}{36},
+\code{ContactEarlyExact}{never}{25},
+\code{ContactTiming}{stepBound}{76},
+\code{ContactStrong}{Good}{7}.
+\item[\Cref{sec:p4}.]
+\code{ContactCutRepair}{shrinkOpen}{94},
+\code{ContactCutTests}{middleOmitted}{30},
+\code{ContactCutInterior}{Saved}{29},
+\code{ContactCutInterior}{interior}{136},
+\code{ContactCutChain}{send}{41},
+\code{ContactTightCompare}{strictlySmaller}{28},
+\code{ContactCutExact}{tightExact}{8},
+\code{ContactEarlyExact}{exactVerdict}{30}.
+\end{description}
+\endgroup
+
+The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
+Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
+compare their axiom sets with the published inventory and replay the kernel checks.
+Codex developed the manuscript and formalization.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\end{thebibliography}
 \end{document}
