@@ -7,3 +7,6 @@ import FrontierResearch.Joint
 import FrontierResearch.RelayProof
 import FrontierResearch.Only
 import FrontierResearch.BatchOmega
+import FrontierResearch.ContactDecision
+import FrontierResearch.ContactFork
+import FrontierResearch.ContactChecks
