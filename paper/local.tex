@@ -16,8 +16,8 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
 \newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
-\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/1539a48626d42831fc863fa110718c30523d47b4/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
-\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/1539a48626d42831fc863fa110718c30523d47b4/#1}{#2}}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c/#1}{#2}}
 \newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
 \newcommand{\C}[3]{\mathsf C_{#1}(#2,#3)}
 \newcommand{\T}[1]{\mathsf T_{#1}}
@@ -39,10 +39,10 @@
 \medskip
 Let $D=\lambda x.x\,x$, $I=\lambda z.z$ and $P=\lambda y.\lambda z.y$. Both $D\,I$ and $D\,P$ normalize. Only $D\,I$ is typable at order two. The difference appears when one argument must supply the function and the input of the same call. The two uses must agree on how to pass on the private names of that call.
 
-\boxline{\textbf{Theorem.} Fix $n\ge1$. For every finite pure lambda term $M$, open or closed, the experiment on pp.~2--3 stops. It accepts if and only if $\Gamma\vdash_n M:A$ for some finite context $\Gamma$ and type $A$. After launching the jobs, rejection is equivalent to a finite tree closing \emph{all} replies. The machine needs no global deadline.
+\boxline{\textbf{Theorem.} Fix $n\ge1$. For every finite pure lambda term $M$, open or closed, the experiment on pp.~2--3 stops. It accepts if and only if $\Gamma\vdash_n M:A$ for some finite context $\Gamma$ and type $A$. Every term launches. Rejection is equivalent to a finite tree closing \emph{all} replies on the launched board. The machine needs no global deadline.
 
 \code{ContactLocalExact}{exactDecision}{46}\qquad
-\code{ContactLocalExact}{failureIff}{49}\qquad
+\code{ContactLocalTotal}{certificateExact}{79}\qquad
 \code{ContactLocalRun}{run}{40}}
 
 \sub{The idea}
@@ -56,7 +56,7 @@ We answer the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed
  \frac{\ded{M:\forall i.A}\quad \ell_i(A)\le n}{\ded{M:A[U/i]}}\qquad
  \ell_i(A)=\max\bigl(\{0\}\cup\{1+h\mid i\text{ free below }h\text{ arrows in } A\}\bigr).
 \]
-Count either branch, ignore universals, respect shadowing and avoid capture. Measure the body before substitution. The replacement $U$ is arbitrary. Absence gives zero. See \code{Syntax}{Deriv}{66}. Page 9 addresses the source's inconsistent statement at one.
+Count either branch, ignore universals, respect shadowing and avoid capture. Measure the body before substitution. The replacement $U$ is arbitrary. Absence gives zero. See \code{Syntax}{Deriv}{66}. The question asks for $n\ge 2$. Order one is an extra control (p.~9).
 
 \sub{Scope}
 The test operates on untyped jobs, messages, counters and names. It sees uncalled bindings and is stronger than observing ordinary beta reduction. The authors already reported fixed-order inference in \href{https://doi.org/10.1007/3-540-54415-1_39}{1991, pp.~18--19}. Our result concerns a particular finite experiment. We make no priority claim. The \href{https://doi.org/10.1006/inco.1994.1015}{1994 journal text} was unavailable for rule comparison. See the \repo{sources/README.md}{source notes}.
@@ -74,13 +74,13 @@ A position has a finite list of jobs and a board of messages. A job $\run e M x$
  \R Ixry\quad\text{replay},\qquad
  \G i d x\quad\text{probe}.
 \]
-A transmission reserves keys $J$ for its receiver. A replay copies from $x$ to $y$ with a table $r$ of redirect addresses on keys $I$. An empty table expresses equality. Whenever two replays are specified on a pair $(a,b)$ to $(c,d)$ they go from $a$ to $c$ and $b$ to $d$ with exactly the same table. See \code{ContactGame}{Msg}{12}.
+A transmission reserves keys $J$ for its receiver. A replay copies from $x$ to $y$ with a table $r$ of redirect addresses on keys $I$. Only the listed values $r(i)$ matter. Targets are arbitrary natural addresses. An empty table expresses equality. Whenever two replays are specified on a pair $(a,b)$ to $(c,d)$ they go from $a$ to $c$ and $b$ to $d$ with exactly the same table. See \code{ContactGame}{Msg}{12}.
 
 \sub{Start}
 Number variables from zero, with zero the nearest binder. Set $k(i)=i+1$, $k(\lambda t)=\max(0,k(t)-1)$ and $k(fu)=\max(k(f),k(u))$. Begin with an empty board and the single job $\run{[0,\ldots,k(M)-1]}{M}{k(M)}$. This includes unused slots between free variables.
 
 \sub{Addresses and keys}
-When allocating addresses, replace every old address $x$ by $2x+4$ everywhere, including queued jobs and redirect targets. Use $a,b,c,d=0,1,2,3$ in that order. A new table cell for key $i$ has address $2i+5$. We use old letters for shifted addresses. Keys remain unchanged.
+When allocating addresses, replace every old address $x$ by $2x+4$ everywhere, including queued jobs and redirect targets. Use $a,b,c,d=0,1,2,3$ in that order. Use the distinct fresh cells $2i+5$ for keys $i$ when the rule calls for them. We use old letters for shifted addresses. Keys remain unchanged.
 
 New blocks have $B=2^{n-1}$ distinct natural numbers. An empty replay has no keys. The first block starts at one plus the sum of all key labels on the board before the move, with multiplicity. Count lists on calls, transmissions and replays, plus tokens and probes. Use consecutive numbers, then the next $B$ for a second block if needed. Use the full board before removal. See \code{ContactGame}{base}{70}.
 
@@ -94,14 +94,10 @@ Remove the first job, allocate addresses and reserve the first block $J$. For ev
 \end{itemize}
 \code{ContactProgram}{Step}{27}\quad\code{ContactChoice}{Step.unique}{8}\quad\code{ContactProgram}{initial}{76}
 
-Prepend jobs in the listed order. Prepend new messages before survivors in this order. Put the post first if present, then any transmission, the extra guard on $a,b$, and the probes for $e$ in environment order. Expand guards in key order, then address order for each key. Every job consumes at least one syntax node, so this phase ends in at most $N$ jobs on an $N$-node input. See \code{ContactAddress}{prepare}{8}.
+Prepend jobs in the listed order. Prepend new messages before survivors in this order. Put the post first if present, then any transmission, the extra guard on $a,b$, and the probes for $e$ in environment order. Expand guards in key order, then address order for each key. Every queued $\run e t x$ has $k(t)\le |e|$. This holds initially. Shifting keeps the length, a binder adds a slot, and an application covers both children. Hence no initial term can fail lookup. Each job consumes at least one syntax node, so launch succeeds within $N$ jobs on an $N$-node input. See \code{ContactLocalTotal}{launchTotal}{66}.
 
 \sub{Set the counters}
-Let $U$ be the number of distinct roots of posted calls, including also both endpoints of every transmission if $n\ge2$. Take the union before counting. The starting counter on every message is
-\[
-                 E=U\max(1,B-1).
-\]
-At order one only posted call roots count. Never remove duplicate messages when counting addresses. \code{ContactAddress}{marks}{25}
+Count the distinct roots of posted calls. If $n\ge2$, include both endpoints of every transmission in the union before counting. For $U$ distinct addresses give each message counter $E=U\max(1,B-1)$. Retain duplicate messages. \code{ContactAddress}{marks}{25}
 
 \newpage
 \hd{2 \quad Select one contact and try all its replies}
@@ -110,7 +106,7 @@ Scan from the front. Stop at the first enabled message, even if it has no legal 
 Every meeting, call transmission and plain call replay allocates fresh addresses as on p.~2. Write $K$ for the new block, $z_i$ for the cell of $i$, and use shifted old addresses. Other replies leave addresses unchanged. Prepend new messages in the order given. Two replays always list input before return and use identical redirect tables. A guard creates one probe per key and address.
 
 \sub{Meet different posts}
-Only two calls can answer. Write $\C Iuv$ for the retained one and $\C Jpq$ for the removed one. Require both lists disjoint from $K$. Replay $(u,v)$ to fresh $(a,b)$, routing the keys of $I$ by position to the cells of $K$. Then replay $(p,q)$ to the same pair using $J$. Post $z_i:\T i$ for every $i\in K$. Zero-guard $u,v,p,q$ against $K$.
+Only two calls can answer. Write $\C Iuv$ for the retained one and $\C Jpq$ for the removed one. Each list must have $B$ distinct entries and avoid $K$. Replay $(u,v)$ to fresh $(a,b)$, routing the keys of $I$ by position to the cells of $K$. Then replay $(p,q)$ to the same pair using $J$. Post $z_i:\T i$ for every $i\in K$. Zero-guard $u,v,p,q$ against $K$.
 
 \sub{Transmit $\Hh Jxy$}
 A star consumes the message. A token $\T i$ posts the same token at $y$, except that $i\in J$ posts a star there. On a call, whatever its old addresses, add
@@ -134,7 +130,7 @@ Try the plain reply for the first signal at $x$, or at $y$ if $x$ is idle. Check
 Old survivors keep their counters. A meeting or either action creating calls requires the removed message's counter $d>0$. Give the new replays $d-1$ and any new calls $d$. An interception gives its empty replay $d$, even at zero. Other new messages are passive. \code{ContactLocal}{descend}{27}
 
 \sub{Stop}
-With no contact, accept only a safe board. From every post, walks through either child of a posted call must terminate. For $\G i d x$, follow all such walks from $x$, stopping before descending a call whose block contains $i$. Each visible $\T i$ must occur after strictly fewer than $d$ calls. Test with $1+$ board length inspections per path. A longer path repeats a call source, so permits a cycle. \code{ContactInspect}{inspectExact}{135}
+With no contact, accept only a safe board. From every post, walks through either child of a posted call must terminate. For $\G i d x$, follow all such walks from $x$, stopping before descending a call whose block contains $i$. Each visible $\T i$ after $h$ calls must satisfy $h+1\le d$. Test with $1+$ board length inspections per path. A longer path repeats a call source, so permits a cycle. \code{ContactInspect}{inspectExact}{135}
 
 \newpage
 \hd{3 \quad Why unsuccessful runs also stop}
@@ -163,7 +159,7 @@ Only a nonempty table can intercept. It becomes a single empty replay with the s
 Start with the launched board alone. If any branch accepts, return yes. Otherwise concatenate all legal successors, keeping their order. A failed inspection or an unanswered contact contributes none. Return no if this list is empty. Repeat with that list. Every nonempty layer has a largest board charge. Thus its successor has a strictly smaller maximum whenever nonempty. Adding one for the final inspection, and assigning zero to the empty list, covers even the last step. \code{ContactLocalRun}{layerDrop}{28}
 
 \sub{Two certificates}
-A yes certificate is a path to safe silence. A no certificate after launch is a finite tree. At each node the verifier recomputes the selected contact and requires a subtree for \emph{every} legal capped reply. A leaf must have no successors and cannot be safe silence. Induction on a path excludes a simultaneous loss tree. Conversely a finished rejecting search supplies just such a tree by retaining all its transitions. An inspection allowance can certify a tree only if it suffices to close every branch. Stopping with work left proves nothing. See \code{ContactCertTree}{Loss}{13}, \code{ContactLocalRun}{lost}{76}.
+A yes certificate is a path to safe silence. A no certificate after launch is a finite tree. At each node the verifier recomputes the selected contact and requires a subtree for \emph{every} legal capped reply. A leaf must have no successors and cannot be safe silence. Induction on a path excludes a simultaneous loss tree. Conversely, collect all transitions of a finished rejecting search to obtain such a tree. Its height suffices as a certificate. Recompute every reply up to that depth, failing the certificate if any work remains. Stopping with work left proves nothing. See \code{ContactCertTree}{Loss}{13}, \code{ContactLocalRun}{lost}{76} and \code{ContactLocalTotal}{rejectIff}{70}.
 
 \sub{Trace at two}
 For $I\,I$ the four jobs leave a call at $28$, transmissions from $28$ to $36$ and $36$ to $60$, and a transmission between the two idle children of the first call. Four zero probes complete the board. The five distinct addresses give counter 5. The actual schedule, with addresses shifted upon allocation, is
@@ -221,7 +217,7 @@ A useful consequence concerns direct redexes. A reduced derivation of an arrow f
 \newpage
 \hd{6 \quad The invariant behind the replies}
 \sub{Invariant}
-Use trimmed values and reduced proofs for the waiting jobs. Tokens, stars, probes and replays keep their readings. Each call $x:\C Jab$ has $J$ fresh for $\V x$ and $\vw J{\V x}=\V a\to\V b$. Each $\Hh Jxy$ has $J$ fresh for $\V y$ and a chain opening precisely the leading binders of $\V x$ to $\vw J{\V y}$. The initial assignment comes from p.~6, restricting the context to the slots that can be read. These invariants imply safety. Each call descends to a strictly smaller arrow tree. A visible hit violates the corresponding depth bound by induction on its path. See \code{ContactStrong}{Good}{7} and \code{ContactStrong}{Strong.leak}{95}.
+Use trimmed values and reduced proofs for the waiting jobs. Tokens, stars, probes and replays keep their readings. Each call $x:\C Jab$ has $J$ fresh for $\V x$ and $\vw J{\V x}=\V a\to\V b$. Each $\Hh Jxy$ has $J$ fresh for $\V y$ and a chain opening precisely the leading binders of $\V x$ to $\vw J{\V y}$. The initial assignment comes from p.~6, restricting the context to the slots that can be read. These invariants imply safety. Each call descends to a strictly smaller arrow tree. A token $i$ visible after $h$ calls forces level at least $h+1$, by induction on the path. So a probe with allowance $d$ rules out $h\ge d$. See \code{ContactStrong}{Good}{7} and \code{ContactStrong}{Strong.leak}{95}.
 
 \sub{Allocate}
 Before a move with first new key $k$, shift every free atom numbered at least $k$ up by $B$, throughout the valuation and proofs. All names on the board are smaller. The shift fixes them and commutes with all openings and substitutions shown on the board. Thus the new names are fresh for all values, including those of waiting jobs. Only this direction needs this global choice. The reverse proof on p.~5 used only the local guards. \code{ContactLift}{riseGood}{97}
@@ -232,7 +228,7 @@ Apply the result on p.~6 with the chosen $J$. A variable gives the required tran
 \sub{Contacts}
 Distinct replies at one address under the invariant must both be calls. Reading the value with the new block $K$ gives common children for the meeting. The carrier cells get the corresponding atoms. At transmission a star needs nothing. A token is the entire exposed result, so reclosing determines whether to release it. For a call, expose its leading binders with $K$. Use the replacements from the transmission chain as cell values, filling spare slots with stars. Each replaced variable actually occurs, hence every free atom of an image occurs in the exposed result. This excludes $K$ and justifies simultaneous replacement. The source levels give the $n-1$ guards. \code{ContactReserve}{shared}{35}
 
-In replay, intercept a source variable in the domain. Otherwise copy the free token, star or call. These exhaust trimmed values by Appendix A. In the call case substitution preserves the leading block and commutes with exposing it at fresh $K$. Assign the new children accordingly. The visible signals agree in every plain copy because the invariant already holds at both ends. \code{ContactReplay}{copy}{59}
+In replay, intercept a source variable in the domain. Otherwise copy the free token, star or call. These exhaust trimmed values by p.~6. In the call case substitution preserves the leading block and commutes with exposing it at fresh $K$. Assign the new children accordingly. The visible signals agree in every plain copy because the invariant already holds at both ends. \code{ContactReplay}{copy}{59}
 
 \sub{Why these cases suffice}
 At a source with a post, the value fixes the signal. An exposed variable that came from a used leading binder belongs to the opening block. A trimmed type with a leading binder and only a leaf below all binders is a star. With an arrow below, all leading binders remain visible until opened. For a replay from an idle source, the witness may still demand interception. Trying all listed keys includes that answer. No reply in this argument asks the machine to guess a type.
@@ -241,7 +237,7 @@ Thus a typing supplies a valuation after the deterministic launch, and each sele
 
 \newpage
 \hd{7 \quad Compress once, at distinct addresses}
-After launch there are only calls, transmissions and probes. Let $h=n-1$. Give a leaf weight 1, leave weight unchanged at a universal, and give an arrow weight 24 times the sum of its children's weights. At each address counted on p.~2 record the weights of arrows at depth less than $h$, taking the root at depth zero. At order one instead record just the weight at every call root. Write $L$ for the concatenated list.
+After launch there are only calls, transmissions and probes. The valuation and cut below exist in the proof alone. Let $h=n-1$. Give a leaf weight 1, leave weight unchanged at a universal, and give an arrow weight 24 times the sum of its children's weights. At each address counted on p.~2 record the weights of arrows at depth less than $h$, taking the root at depth zero. At order one instead record just the weight at every call root. Write $L$ for the concatenated list.
 
 A binary tree has at most $2^h-1$ arrows in the first $h$ layers. Thus $|L|\le E$, even with repeated weights. Use the \emph{same} cut everywhere. Keep an arrow and recurse if its original weight belongs to $L$. Otherwise replace that subtree by an atom $z$ fresh for board labels. Keep leaves and universals, then delete binders made vacuous. Call the resulting operation $F$. No new board name is introduced. Since weights strictly decrease along a path through arrows, $\htp(F(A))\le |L|$, where height counts only arrows. See \code{ContactAddressCut}{weightCount}{12} and \code{ContactHeight}{shrinkHt}{88}.
 
@@ -278,11 +274,11 @@ Write $P_m=\lambda x_1\ldots x_m.x_1$. Give $I$ type $A=\forall i.i\to i$. In $x
 Conversely assume $n\le m$ and trim the proof. Strip final quantifier rules to the application. Its function premise derives an arrow for $D$. This must end in abstraction, since a reduced proof cannot open a lambda's arrow. Write $U$ for the first domain of $P_m$ before closing its leading binders. Every free atom of $U$ persists in the returned variable's type. Lookup retains it, openings cannot erase free atoms and generalization cannot bind them in that context. It lies below $m$ arrows. Thus no trimmed leading binder can affect $U$. The function copy in $x\,x$ still demands $U$. The argument copy still has an outer arrow containing $U$ as a proper part, so cannot equal $U$. For $P_2$ the obstruction is the return at depth two. See \code{Trees}{projectionOrder}{142}.
 
 \sub{Check the source at one}
-Put $U=i\to i$. By lookup and abstraction the left $I$ has type $U\to U$ and the right $I$ has type $U$. Application types $I\,I$ at zero, hence also at one. The source's claim that only normal forms are typable at one fails under its own display. Reading this as normalizability also fails. The only reduction of $D\,I$ goes through $I\,I$ to $I$, yet $D\,I$ needs order two.
+Put $U=i\to i$. By lookup and abstraction the left $I$ has type $U\to U$ and the right $I$ has type $U$. Application types $I\,I$ at zero. Increasing the order preserves every rule, so the redex is typable at one too. See \code{Syntax}{Deriv.mono}{78}. The source's claim that only normal forms are typable at one fails under its own display. Reading this as normalizability also fails. The only reduction of $D\,I$ goes through $I\,I$ to $I$, yet $D\,I$ needs order two.
 
 \newpage
 \hd{9 \quad Cost and observations}
-Let $C$ count posted calls and $S$ transmissions just after launch. The proof of p.~4 gives at most
+Let $C$ count posted calls and $S$ transmissions just after launch. \code{ContactCost}{depthBound}{26} gives at most
 \[
       H=1+(4C+10S)\,10^E
 \]
@@ -293,13 +289,13 @@ We have $4C+10S+2\le12N$ and $2(C+2S)+1\le5N$. Induct on syntax. A variable adds
 \[
      H\le 1+(12N-2)\,10^{\lfloor(5N-1)/2\rfloor}.
 \]
-For higher orders multiply this exponent by $B-1$. Every key list on a call or link starts at length $B$ or zero and replies only copy such lists or allocate a block. Thus there are at most $b=B+1$ successors per state, giving at most $(b^H-1)/(b-1)$ incoming positions. At order two $b=3$. These are upper bounds for this search, with no matching lower bound asserted.
+For higher orders multiply this exponent by $B-1$. Key lists on calls and links have length at most $B$. They are copied, emptied or freshly allocated. See \code{ContactWidth}{nextWidth}{268}. Thus there are at most $b=B+1$ successors per state, giving at most $(b^H-1)/(b-1)$ incoming positions. At order two $b=3$. This bound on the number of positions is doubly exponential at fixed order. See \code{ContactCost}{orderTwo}{58} and \code{ContactCostBound}{entriesTwo}{21}.
 
 \sub{A single path}
-For fixed order one may guess just one path of at most exponentially many steps. Launch creates $O(NB(N+k(M)+1))$ messages and each contact adds $O(B^2+1)$. Retain redirect tables only on their listed keys. If $m$ bounds the number of stored fields, one step increases the maximum bit length by $O(\log(m+B+2))$ by the sum and shift rules. Each step thus admits a polynomial check in the current data size. Check terminal acyclicity first, then memoize hidden-token tests by probe, address and remaining allowance. With input length including free indices, $k(M)$ is at most exponential. This gives a nondeterministic exponential time upper bound at each fixed order. This last implementation argument is mathematical. The supplied interpreter recomputes paths.
+Encode terms as constructor trees with binary variable indices. At fixed order, a nondeterministic verifier guesses one path with at most exponentially many steps. Launch creates $O(NB(N+k(M)+1))$ messages and each contact adds $O(B^2+1)$. Retain redirect tables only on their listed keys. If $m$ bounds the number of stored fields, one step increases the maximum bit length by $O(\log(m+B+2))$ by the sum and shift rules. Thus the field count and bit lengths stay at most exponential. Checking one step takes polynomial time in this representation. Check terminal acyclicity first, then memoize hidden-token tests by probe, address and remaining allowance. Since $k(M)$ is at most exponential in input length, this proves a nondeterministic exponential time upper bound for membership. This paragraph is an ordinary proof. Lean bounds layers and positions. Its deterministic interpreter explores alternatives and recomputes paths.
 
 \sub{What ran}
-At order two the unfiltered $D\,I$ accepted on layer 43 with 481 incoming positions. At one the same term exhausted on layer 89 with 380 positions. At two $D\,D$ remained open through layer 120. The separate front end rejects it immediately. It also removes identity wrappers reversibly and accepts normal forms and some direct duplications. See the \repo{results/local-bench.csv}{measurements} and \code{ContactCheckExact}{decideExact}{33}.
+At order two the unfiltered $D\,I$ accepted on layer 43 with 481 incoming positions. At one the same term exhausted on layer 89 with 380 positions. At two the $D\,D$ benchmark stopped at layer 120 with work left. Its result was unknown. The separate front end rejects it immediately. It also removes identity wrappers reversibly and accepts normal forms and some direct duplications. See the \repo{results/local-bench.csv}{measurements} and \code{ContactCheckExact}{decideExact}{33}.
 
-\boxline{Run \repo{scripts/standalone.py}{\texttt{python3 scripts/standalone.py}} for the main decision and failure proofs. The \repo{formal/LocalCheck.lean}{checker} also explains which path decided the input.}
+\boxline{Run \repo{scripts/standalone.py}{\texttt{python3 scripts/standalone.py}} for the main decision and failure proofs. The \repo{formal/LocalCheck.lean}{checker} explains its answer. Links point to the \repo{formal/FrontierResearch.lean}{integrated proof} at \texttt{4f9147d}.}
 \end{document}
