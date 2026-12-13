@@ -18,9 +18,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-ports
   - Next: The family lower bound is separate from the membership theorem.
 
-- [A004: Finite tables before terms](../research/approaches/A004.md) (active)
+- [A004: Finite tables before terms](../research/approaches/A004.md) (completed)
   - Owner: Codex TLCA-14-tables
-  - Next: Obtain independent review and replay.
+  - Next: See C005 for the theorem and limits.
 
 ## Claims
 
@@ -40,9 +40,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-ports
   - Next: Keep any search bound distinct from the structural criterion.
 
-- [C005: Deterministic evaluation in a term-independent family of finite tables](../research/claims/C005.md) (supported)
+- [C005: Deterministic evaluation in a term-independent family of finite tables](../research/claims/C005.md) (established)
   - Owner: Codex TLCA-14-tables
-  - Next: Verify the offline construction and example.
+  - Next: Do not infer a negative answer from finitely many failed stages.
 
 ## Experiments
 

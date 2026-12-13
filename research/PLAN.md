@@ -9,5 +9,6 @@ The [initial outline](https://github.com/mhenglein/TLCA-14-stratified-polymorphi
 3. [C003](claims/C003.md) checks the orders below two independently by erasure and expansion. The first separation above one uses D I.
 4. [C004](claims/C004.md) removes any need to guess the partition. Child identifications forced by equal parents suffice. Conflict, cycle, escape and successful merge controls distinguish the graph conditions.
 5. A003 failed to recover the least order from a normal form alone. [Q001](questions/Q001.md) is an optional further question. There is no general search-bound claim.
+6. [A004](approaches/A004.md) answers the review objection by evaluating the untouched term in a fixed table family. [C005](claims/C005.md) is the main result.
 
-See the [paper](../output/pdf/paths.pdf), [review](../reviews/source.md) and [verification instructions](../docs/reproduction.md).
+See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths.pdf), [review](../reviews/tables.md) and [verification instructions](../docs/reproduction.md).

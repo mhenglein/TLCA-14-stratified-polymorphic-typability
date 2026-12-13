@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the exact repository revision and credit the original sources separately."
-title: "Marked paths for stratified polymorphic typability"
+title: "Finite tables for stratified polymorphic typability"
 type: software
 authors:
   - name: "TLCA-14-stratified-polymorphic-typability contributors"

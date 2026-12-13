@@ -1,0 +1,101 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173F56}
+\definecolor{accent}{HTML}{00665E}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Finite tables for stratified polymorphic typability}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Research note \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/2ae21b13eda0da84ac4d7fbc2f2ef4d82c8400b9/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\bx}{\mathsf{box}}
+\newcommand{\fork}{\mathsf{fork}}
+\newcommand{\atx}{\mathsf{atom}}
+\newcommand{\rf}{\mathsf{ref}}
+\newcommand{\lev}{\mathop{\rm lev}}
+\newcommand{\st}{\mathord{\star}}
+\newcommand{\ev}[2]{[\![#1]\!]_{#2}}
+\begin{document}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Finite tables for stratified\\polymorphic typability\par}
+
+Let $I=\lambda y.y$ and $D=\lambda x.x\,x$. The least order at which $D\,I$ gets a type is two. A small table on page 4 witnesses this. The same evaluation rules work at every order.
+
+\sub{Theorem.} For each $n\ge0$, generate the finite tables on page 2, independently of any input term. A finite pure lambda term $M$ has a type at order $n$ in the displayed system of \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA 14} exactly when some such table, with some initial stack, gives $M$ a nonempty value.
+
+\hd{Run a table}
+A table has a finite set of ports, some allowed as inputs ($R$), a list $F$ of triples, and rows $L_S(v)$ of ports, indexed by $S\subseteq R$ and port $v$. A stack $E$ is any finite list from $R$, with repeats allowed. Write $S(E)=\{u\mid u\text{ occurs in }E\}$ and $L_E=L_{S(E)}$. Only row lookup forgets order and repetitions. Give distinct free variables fixed initial slots numbered from zero. Inside $d$ abstractions each free slot $i$ becomes $d+i$. Index zero names the nearest binder when $d>0$. Extra initial slots are harmless. Deleting trailing unused assumptions preserves lookup and only weakens the freshness requirements on moves.
+
+Evaluate by recursion on the unannotated term. A missing slot gives the empty set.
+\begin{align*}
+\ev{i}{E} &= L_E(E[i]),\\
+\ev{P\,Q}{E} &= \bigcup\{L_E(w) \mid (v,u,w)\in F,\ v\in\ev{P}{E},\ u\in\ev{Q}{E}\},\\
+\ev{\lambda.P}{E} &= \bigcup\{L_E(v) \mid (v,u,w)\in F,\ u\in R,\ w\in\ev{P}{u::E}\}.
+\end{align*}
+All occurrences read the same table. The evaluator sees no types, quantifiers, paths or rule choices. It runs on each finite input. The family is unbounded. The theorem gives no stopping rule for failure across the family. Page 3 reduces the whole test to one fixed increasing sequence of finite stages.
+
+\hd{Which stratification?}
+The displayed rule takes precedence over the page's erroneous order-one converse (page 4). Use Curry-style System F, with finite contexts, arrows, variables and universal types up to renaming. Generalize a variable absent from the context. The only restriction is on elimination from $\forall a.B$ to $B[U/a]$. For each free $a$ in $B$, count one plus the arrows above it. The maximum, zero if absent, must be at most $n$. A quantifier shadows its own name and costs nothing. The replacement $U$ is arbitrary and substitution avoids capture.
+
+See \code{Syntax}{Deriv}{66}, \code{Tables}{Table.run}{22} and \code{Tables}{finiteTables}{262}. The proof uses a term-independent compilation step. Its finite construction follows.
+
+\newpage
+\hd{Build the tables before seeing the term}
+Enumerate finite graphs with the following labels and tests. A port has at most one label. It may carry several tests or none. A label is a $\fork(l,r)$ with ordered edges, a $\bx(c)$ with one edge, or a leaf $\atx(x)$ or $\rf(i)$ with a natural number. Boxes bind references, numbered from zero at the nearest box. A colour $x$ names a free variable.
+
+\sub{Admissible graphs.} Reject directed cycles. A scope test at depth $d$ forbids leaves $\rf(i)$ with $i\ge d$. A colour test for $x$ forbids $\atx(x)$. Follow each test along every path from its port, increasing $d$ at every box. Reject any forbidden leaf. Unlabelled ports end a path without failure. Keep the original tests for the following construction.
+
+Take $R$ to be the ports with a stated scope test at zero. Put $(v,u,w)$ in $F$ whenever $v$ is labelled $\fork(u,w)$. For each $S\subseteq R$ construct an auxiliary directed graph on the ports. Its edges, called pushes and pops, involve a port $v$ labelled $\bx(c)$, a port $b$, and a common port $u$. Ports may coincide.
+
+\sub{Path test.} Start with $(c,b)$ at depth zero. A finite path tree on a pair $(l,r)$ at depth $d$ must use exactly one of these four instructions at its root.
+\begin{itemize}\setlength\itemsep{1pt}
+\item Hit if $l$ has label $\rf(d)$ and $r=u$.
+\item Skip if $l=r$ and the test specified below is stated there.
+\item At two forks, recurse on both corresponding child pairs at depth $d$.
+\item At two boxes, recurse on the child pair at depth $d+1$.
+\end{itemize}
+Formally $T ::= H\mid K\mid F(T,T)\mid B(T)$ in the order above. Require at least one $H$ anywhere in the subtree rooted at each $F$ or $B$. Count a hit's cost as one plus the forks traversed. A single skip costs zero.
+
+\sub{Push $b\to v$.} Require $u$ labelled $\atx(x)$ for some $x$, with colour test $x$ on every member of $S$ and at every skip. Hit costs are unrestricted.
+
+\sub{Pop $v\to b$.} Require $u\in R$, a scope test at depth $d$ at each skip, and every hit cost at most $n$. Only this condition depends on the order.
+
+For every port $a$ define $L_S(a)=\{z\mid a\leadsto_S^* z\}$. Here $\leadsto_S$ consists exactly of the directed edges $b\to v$ for successful pushes and $v\to b$ for successful pops, taking the union over all choices above. The star includes paths of length zero. This computation is finite. Each recursion follows edges in an acyclic graph. Only finitely many colours occur, and ordinary finite reachability handles cycles of edits. One $u$ serves all hits in an edit. Enumerating finite encodings by length enumerates the whole family.
+\newpage
+\hd{Proof of the theorem}
+\sub{One filling works for every use.} In an admissible graph process children before parents. Read forks as arrows, boxes as quantifiers, atoms as free variables and references as relative indices. Give every unlabelled port one spare colour absent from the tests. Every test holds by induction on height. A shared subtree can occur at different depths. Each incoming test constrains it separately. In particular every input port is locally closed, meaning it has no dangling reference. See \code{Graph}{Pass.solve}{65}.
+
+\sub{Each edge is sound.} Suppose the starting tree is locally closed. A push abstracts every free $x$ and adds a box. A pop opens a box with one common replacement, the tree at $u$. To see this, induct on the path tree. At a hit, index $d$ points through exactly the intervening boxes to the outer box. In a pop the inserted tree has no dangling index, so inner binders cannot capture it. A skip in a push excludes $x$. A skip in a pop allows only references internal to the subtree or bound by intervening boxes. Hence nothing should change there. Forks and boxes preserve the claim on their respective children. The maximum pop cost is exactly the required level. The output remains locally closed. The colour checks on $S$ give freshness for the whole stack. See \code{Mask}{Mask.read}{19} and \code{Scope}{Deriv.closed}{33}.
+
+\sub{Every output gives a typing.} Interpret stack entries by the filling. Induct on the term. Every returned port must carry a locally closed type of that term. A slot starts closed by its scope test. For application, the function's closed fork has closed children and the argument supplies its domain. For abstraction the input test gives a closed domain and the body gives a closed result. Thus each row starts closed with the required typing. The edge lemma preserves both properties along every finite walk. The same filling works in both premises of application. This proves soundness.
+
+\sub{Every typing gives an output.} Represent all types by relative indices and free colours. Allocate one port per distinct raw subtree, including replacements. Include scope tests at zero for assumptions, lambda domains and replacements. Record the fork of each abstraction and the function fork of each application. For a quantifier rule label the outer box. Pair its body with the unboxed side. At each abstracted or opened position record the reference and use the same atom or replacement port. On each prefix record both constructor labels. At an untouched subtree the two ports agree. Insert its skip test. For a push label the atom and add colour tests to every stack entry.
+
+For a vacuous push add a port for its colour if needed. For a pop the boxed type is locally closed, so the absence of a hit on a skipped branch gives exactly the stated scope test. The original trees satisfy every test. Their heights decrease on edges, and equal parents name equal children. The graph is finite and admissible. For lookup take the zero-step path. Each term constructor uses its recorded triple and the zero-step path after applying induction to the premises. A quantifier rule extends the path by its recorded edge. See the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/docs/extraction.md}{extraction details}, \code{Mask}{markOpen}{72}, \code{Mask}{markClose}{97} and \code{Tables}{table\_exact}{214}. \hfill$\square$
+
+\sub{One sequence suffices.} At stage $k$, for each $j\le k$ list all admissible graphs on $0,\ldots,j-1$ with all leaf and test numbers below $j$. There are finitely many label and test choices. Take their disjoint union, tagging each port by its component. Compile once and try all stacks of length at most $k$. Structural paths stay within components, so the union is admissible. Old moves persist since they require only present facts. Hence rows and, by term induction, results on old stacks can only grow. Extra results are sound by the theorem. Any finite witness can be renumbered into some stage. This proves the increasing-stage claim on paper.
+
+\newpage
+\hd{Why the example first works at two}
+Use the following fragment of a table with $R=\{0,3\}$. The two triples we need are
+\[
+ (1,3,3)\quad\text{and}\quad (2,0,0).
+\]
+Use those triples as fork labels. Put $\atx(0)$ at 3 and a box at 0. Its child 4 is a fork with both edges to a single $\rf(0)$ leaf 5. State just the scope tests at zero for 0 and 3. A push from 1 to 0 is possible on the empty stack. A pop from 0 to 2 uses the common port 0. Each hit traverses one fork, so this second link costs two.
+
+The empty-stack value of $I$ contains 1 and hence 0. On stack $[0]$ the variable has both 0 and 2 in its row. Thus $x\,x$ gives 0 by the second triple, $D$ gives 2 by that triple, and $D\,I$ gives 0. These links suffice even if we omit other available transitions. See the executable fragment \code{Tables}{runExamples}{288}.
+
+\sub{The lower bound.} At order zero erase quantifiers and collapse every variable to a leaf $\st$. The result is ordinary simple typing over one base sort. At one additionally allow a term of leaf shape to take any tree shape. Indeed a pop at zero changes no leaf. At one any actual replacement must start at a leaf after erasing boxes. Conversely interpret $\st$ by a fixed atom at zero and by $\forall a.a$ at one. A single pop from the latter realizes any required shape. See \code{Low}{lowOrders}{90}.
+
+An abstraction always has fork shape. Thus in $D\,I$ at one, $x$ would have a fork shape $B$. Neither occurrence could expand and $B$ would have itself as left child, impossible for a finite tree. This rules out \emph{all} tables at one by \code{Tables}{tableControl}{279}. The same obstruction excludes $D$ alone at zero.
+
+At one, give every assumption and binder leaf shape. Each normal variable spine can take any result by expanding its head to accept the recursively computed argument shapes. Abstraction adds a fork. So all normal forms are included. The converse on the TLCA page fails since $I\,I$ already has a simple type by assigning $I$ the two shapes $A\to A$ and $A$, with $A=a\to a$. See \code{Low}{normalOne}{192} and \code{Low}{redex}{103}.
+
+\sub{Scope.} The \href{https://doi.org/10.1007/3-540-54415-1_39}{1991 account}, pp.\ 18--19, separates inference from this question. We follow the displayed TLCA rule and reject the inconsistent converse. Only metadata was verified for the \href{https://doi.org/10.1006/inco.1994.1015}{1994 paper}. Lean specifies the offline relation \code{Tables}{compile}{144} noncomputably. Page 2 gives its finite construction. See the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/output/pdf/paths.pdf}{path note} for vacuous quantifiers and forced identifications.
+\end{document}

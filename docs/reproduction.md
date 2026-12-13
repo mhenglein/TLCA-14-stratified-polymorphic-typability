@@ -17,8 +17,8 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate` and `infrastructure` fields and the formal log. The template status `INFRASTRUCTURE_ONLY` describes the empty experiment manifest. The separate formal field records kernel replay. No empirical experiment is used to infer completeness.
 
-[Clean source receipt](../results/paths-check.json) · [Formal log](../results/paths-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/29b7dbe5b8547578abc7a8c2843714d78ef0cbf5)
+[Clean source receipt](../results/tables-check.json) · [Formal log](../results/tables-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2ae21b13eda0da84ac4d7fbc2f2ef4d82c8400b9)
 
 ## Paper
 
-With Tectonic 0.17.0, run `tectonic -o output/pdf paper/paths.tex`. Use `pdfinfo -url output/pdf/paths.pdf` for annotation targets. The paper links to declarations at the proof revision. The PDF is a reading copy. The check does not require TeX.
+With Tectonic 0.17.0, run `tectonic -o output/pdf paper/tables.tex` and `tectonic -o output/pdf paper/paths.tex`. Use `pdfinfo -url output/pdf/tables.pdf` for annotation targets. The main paper links to the table proof. The path note links to its [earlier proof revision](../results/paths-check.json). The PDF is a reading copy. The check does not require TeX.

@@ -1,9 +1,11 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Paper](output/pdf/paths.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/29b7dbe5b8547578abc7a8c2843714d78ef0cbf5)
+13 December 2026 · [Question](research/problem.md) · [Main paper](output/pdf/tables.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2ae21b13eda0da84ac4d7fbc2f2ef4d82c8400b9)
 
-The [uniform structural criterion](research/claims/C002.md) and [forced partition theorem](research/claims/C004.md) cover all finite open and closed terms and all natural orders under the displayed TLCA rule. [Low orders](research/claims/C003.md) separate 0, 1 and 2. The [ordinary redex](research/claims/C001.md) rules out the TLCA page's order-one converse.
+[C005](research/claims/C005.md) answers the displayed TLCA 14 question by evaluation in a family of finite tables fixed independently of the input term. The [graph proof](research/claims/C002.md) and [forced identifications](research/claims/C004.md) explain the intermediate structure. [C003](research/claims/C003.md) separates orders zero, one and two. [C001](research/claims/C001.md) rules out the printed converse at one.
 
-The [paper review](reviews/paper.md), [scope review](reviews/source.md) and [clean proof run](results/paths-check.json) concern the linked revision. The formal gate passed with 35 named declarations. No experiments were needed. The fresh naming argument and deletion of vacuous universal quantifiers are paper arguments. The [journal comparison](sources/README.md) is limited to metadata and earlier source evidence.
+The [initial paper review](reviews/paper.md) raised an objection about retaining a derivation skeleton. The [table review](reviews/tables.md) addresses that objection. The [source review](reviews/source.md) checks the original displayed rule. The [1994 journal comparison](sources/README.md) is limited to metadata and prior source evidence. The [clean replay](results/tables-check.json) passed with 44 named declarations. No empirical search was used.
 
-The [projection family](research/questions/Q001.md) asks a separate strictness question. Neither that lower bound nor a search bound is needed for the characterization. Check the [issue log](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues?q=is%3Aissue) for final integration and path releases. [Registry](research/INDEX.md)
+The [projection family](research/questions/Q001.md) asks a separate strictness question. Neither its general lower bound nor an effective stopping rule for negative instances is required for this characterization.
+
+The first branch transferred ownership at 0489c06. See the [integration log](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/7) for the final main commit and file releases. [Registry](research/INDEX.md)
