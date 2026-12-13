@@ -1,0 +1,5 @@
+# Paper on interrupted copying, 13 December 2026
+
+Issue [52](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/52). Base `308d9a46f73ebfbb64d57cfec8f1ea759f11e712`. Prove the equivalence to the displayed TLCA rule by giving the machine first, valuing arbitrary boards in both directions, then simulating and inverting jobs. Test the rules at D I, at a shadowing seal and on an ignored loop. Expose the quantifier choices and scope. Link to exact declarations at [the combined proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/5d110b586cc7beefa2b9efd10da80e9e23a14402). The article is independent of the earlier colouring argument.
+
+Rebuild with `tectonic -o output/pdf paper/game.tex`. Inspect every page rendered by Poppler and verify PDF link targets against the pinned declarations. A separate reader must see the paper before proof sources. Preserve any objection on whether the notion of observation is sufficiently independent of inference.

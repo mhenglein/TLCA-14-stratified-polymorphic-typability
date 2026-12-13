@@ -1,0 +1,162 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{pale}{HTML}{ECF6F4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Sharing under interruption in stratified polymorphism}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Sharing under interruption \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/5d110b586cc7beefa2b9efd10da80e9e23a14402/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/5d110b586cc7beefa2b9efd10da80e9e23a14402/#1}{#2}}
+\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\call}[2]{\mathsf C(#1,#2)}
+\newcommand{\seal}[2]{\mathsf S_{#1}(#2)}
+\newcommand{\tok}[1]{\mathsf T_{#1}}
+\newcommand{\copyop}[4]{\mathsf R_{#1}(#2,#3,#4)}
+\newcommand{\probe}[3]{\mathsf P_{#1}^{#2}(#3)}
+\newcommand{\run}[3]{\mathsf{run}(#1,#2,#3)}
+\newcommand{\send}[2]{\mathsf{send}(#1,#2)}
+\newcommand{\lk}[2]{\langle#1\rangle_{#2}}
+\newcommand{\ded}[1]{\Gamma\vdash_n #1}
+\newcommand{\V}[1]{V_{#1}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}Sharing under interruption in\\[3pt] stratified polymorphism\par}
+\medskip
+Let $I=\lambda z.z$, $D=\lambda x.x\,x$ and $P_m=\lambda x_1\ldots x_m.x_1$ for $m\ge1$.
+Both $D\,I$ and $D\,P_2$ reduce to normal forms. At order two the first is typable and the second is not. What happens when two uses of one argument meet?
+
+Run the argument once. Give both uses its address. A caller may request a private copy. As calls arrive, the copy must answer on both the input and the return side. A single redirect must serve every occurrence of the same private key. An observer can interrupt the program at any step to demand an answer, even before the argument has run.
+
+\boxline{\textbf{Theorem.} For every natural $n$ and finite pure lambda term $M$, open or closed, there is a winning strategy for the game on pp.~2--3 exactly when $\ded{M:A}$ for some context $\Gamma$ and type $A$ under the displayed TLCA rule. \quad\code{BatchExact}{exactRun}{214}}
+
+\sub{The source rule}
+We use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{question attributed to Giannini and Ronchi Della Rocca}. Types are variables, arrows and universals up to renaming. Use Curry lookup, abstraction, application and generalization with a variable fresh for the whole context. The remaining rule is
+\[
+ \frac{\ded{M:\forall i.A}\quad \ell_i(A)\le n}{\ded{M:A[U/i]}}\qquad
+ \ell_i(A)=\max\bigl(\{0\}\cup\{1+h \mid i\text{ free below }h\text{ arrows in }A\}\bigr).
+\]
+Either branch of an arrow counts. Quantifiers add zero and can shadow a name. $U$ is arbitrary and substitution avoids capture. In particular $I\,I$ is a redex typable even at zero. We do not use the page's normal-form assertion or assume that the inaccessible 1994 article has identical conventions. See the \repo{sources/README.md}{source audit} and \code{Syntax}{Deriv}{66}.
+
+\sub{Scope}
+The game takes only $M,n$. It has no type labels, colouring or oracle. The proof builds a winning response to \emph{every} schedule from a derivation. In reverse it suffices to serve jobs first and then resolve challenges. Two decisions remain close to inference. Publishing and requesting correspond to introducing and eliminating a quantifier. Thus the theorem leaves open whether ordinary reduction and sharing alone explain the hierarchy. It gives no computable bound for the interaction deadlines.
+
+\newpage
+\hd{1 \quad A program with shared addresses}
+A position consists of a finite list of jobs and a board of messages. Order in either list is immaterial. Addresses and keys are separate natural numbers. At an address $x$ one may post a call $x:\call ab$ with input $a$ and return $b$, a seal $x:\seal ia$ around an inner address $a$, or a token $x:\tok i$. Posts persist until explicitly removed. An address with no post is idle. The board also holds probes $\probe i d x$ and replays $\copyop ixry$ from $x$ to $y$ with redirect $r$.
+
+\sub{Names}
+Whenever a rule needs new addresses, add four to \emph{all} old addresses, including those in waiting jobs. Use $0,1,2,3$ in the order specified. Old names below denote their shifted addresses. A new key is one plus the sum of keys on the entire board just before the move, with multiplicities. Calls contribute zero. Connecting $x$ to $y$ replaces $x$ by $y$ everywhere. No other identifications are allowed.
+
+\sub{Start}
+Use de Bruijn indices from zero, with zero the nearest binder. Put $B=2^{n-1}$ for $n>0$ and $B=0$ otherwise. Set $k(i)=i+1$, $k(\lambda b)=\max(0,k(b)-1)$ and $k(fu)=\max(k(f),k(u))$. Start with an empty board and one job $\run{[0,\ldots,k(M)-1]}M{k(M)}$. Each new job has counter $B$ unless specified.
+
+\sub{Running $\run etx$}
+The observer chooses any pending job. Remove it. A run with positive counter may \emph{publish}. With new address $a$ and key $i$, post $x:\seal ia$, put $\probe i0z$ on every captured address $z$ in the environment $e$, and continue $\run eta$ with counter one smaller. Otherwise follow the syntax, using new addresses in the order $a,b,c$ as needed.
+\begin{itemize}\setlength\itemsep{3pt}
+\item Variable $j$. Add $\send{e[j]}x$. Missing lookup loses.
+\item Abstraction $\lambda v$. Post $x:\call ab$. Add $\run{a::e}vb$.
+\item Redex $(\lambda v)u$. Add $\run eua$, $\run{a::e}vb$ and $\send bx$. Even a discarded argument runs. All uses of the parameter share $a$.
+\item Other application $fu$. Post $c:\call ab$. Add $\run efc$, $\run eua$ and $\send bx$.
+\end{itemize}
+\sub{Sending $\send xy$}
+Connect $x$ to $y$. Alternatively, with positive counter, \emph{request} a copy. With new addresses $a,r,b$ and key $i$, post $x:\seal ia$, add $\probe ina$ and $\copyop iarb$, and continue $\send by$ with counter one smaller. The player chooses whether to publish or request when permitted.
+
+\sub{Job bound}
+Set $L(j)=B+2$, $L(\lambda v)=L(v)+B+1$, $L(fu)=L(f)+L(u)+3B+2$. Charge a run with counter $d$ by $L(t)+d$ and a send by $1+d$. Each job step strictly decreases total charge, including in the redex case. See \code{BatchProgram}{Advance}{30} and \code{BatchProgram}{loadTerm}{56}.
+
+\newpage
+\hd{2 \quad What an observer can do}
+\sub{Inspect at any time}
+From any address follow any post. Take either side of a call or go inside a seal. Stop at a token or an idle address. Every walk must terminate. A probe $\probe i d x$ also checks every walk from $x$ up to its first seal for $i$. Reaching token $i$ before such a seal requires strictly fewer than $d$ calls. In particular a zero probe forbids any visible occurrence of $i$. This early stop never excuses an infinite ordinary walk.
+
+\sub{Challenge a conflict}
+Select two distinct replies at one address $x$, specifying which survives. Delete the other post. For calls, connect the deleted input to the survivor's input and then the returns likewise, using their updated addresses. For seals, let $\seal ia$ survive and remove $\seal jb$. With new address $z$, add
+\[
+ z:\tok j,\qquad \probe j0x,\qquad \copyop iazb .
+\]
+Any other conflict loses. This includes two tokens bearing different keys.
+
+\sub{Challenge a replay}
+Select and consume $\copyop ixry$ if either $x$ or $y$ has a post. Keep all earlier posts. The player must choose one of the following permitted responses.
+
+\textbf{Intercept.} Post $x:\tok i$ and connect $y$ to $r$. This is always an available attempt, even if the new token will cause a conflict.
+
+\textbf{Pass.} If either end has a token, add $\probe i0x$ and connect $y$ to $x$.
+
+\textbf{Copy a call.} If either end has a call, with new $a,b,c,d$ add
+\[
+ x:\call ab,\qquad y:\call cd,\qquad \copyop iarc,\qquad \copyop ibrd .
+\]
+\textbf{Copy a seal.} If either end has a seal, with new $a,b$ and new key $j$ add
+\[
+ x:\seal ja,\qquad y:\seal jb,\qquad \probe j0r,\qquad \copyop iarb .
+\]
+The fresh seals must coexist with the old ones. Comparing them is essential if a nested seal reuses the key being copied. See \code{BatchMachine}{Answer}{74}.
+
+\sub{Winning}
+Initially and after each job the player announces a finite allowance for challenges. The observer may pick any job or any enabled challenge, in either order, at each step. A challenge spends one unit. At zero no challenge may be enabled, and any remaining job can still be chosen. Failed inspections or missing responses lose. Success requires no jobs, no conflicts and no replay with an active end. Inspection is a safety test, never a move that stalls play. Job charge and the current allowance decrease lexicographically between choices of allowances. Thus there is no fairness assumption. See \code{BatchProgram}{Round}{73}, \code{BatchProgram}{Win}{83} and \code{BatchMachine}{Play}{97}.
+
+\newpage
+\hd{3 \quad Why the board suffices}
+\sub{A play for $D\,I$ at $n=2$}
+The initial redex shares one address $x$. Directly using $x$ in both places of $x\,x$ without a request gives $x:\call xo$ for some $o$, an infinite walk. Instead run $I$ first and publish once at $x$. The identity connects its input and return. We now have $x:\seal ip$ and $p:\call hh$. In $x\,x$ send the argument directly and request once for the function. After sends the new traffic is
+\[
+ x:\seal jq,\qquad \probe j2q,\qquad \copyop jqrf,\qquad f:\call xo .
+\]
+Keep the first seal. This adds $z:\tok j$, $\probe j0x$ and $\copyop ipzq$. Copy the call at $p$, meet the two calls there and intercept on both branches. This posts $\tok i$ at $h$ and gives $q:\call zz$. Copy from $q$ to $f$ in the same way. The two intercepts now connect both $x$ and $o$ to $r$. The first probe sees $j$ after one call. The second never sees it. All walks stop. This is one schedule. The proof below supplies all others. More generally $D\,P_m$ wins exactly for $n\ge m+1$, by the theorem and \code{Trees}{projectionOrder}{142}.
+
+\sub{Board lemma}
+A board wins with no jobs iff it has a valuation. Give every address $x$ a type $\V x$ with no dangling bound references. Let $\lk Ai=\forall i.A$. A call, seal or token at $x$ prescribes respectively $\V x=\V a\to\V b$, $\V x=\lk{\V a}i$ or $\V x=i$. A probe requires $\ell_i(\V x)\le d$. A replay requires $\V y=\V x[\V r/i]$. These conditions belong only to the proof. See \code{BatchComplete}{exactBoard}{155}.
+
+\sub{From play to values}
+At rest, read the posts by well-founded recursion on walks. Assign \emph{one} atom absent from all keys to every idle address. Equal replies give a unique reading. Every dormant replay now holds, regardless of its redirect. The probe condition follows by induction, decreasing its budget at calls with subtraction truncated at zero. For a play with challenges choose one and work back by induction on its allowance.
+
+Pull values back along every address change. Call meetings use equality of both children. Intercept and pass use substitution at a matching atom and at a type with no occurrence. Copying a call distributes substitution. For a copied seal, $j\ne i$ and the zero probe excludes $j$ from the redirect, so substitution goes under its binder. Seal comparison uses
+\[
+ \lk Ai=\lk Bj\quad\Longleftrightarrow\quad
+ j\text{ absent free in }\lk Ai\ \text{ and }\ A[j/i]=B .
+\]
+Open both sides at $j$ for necessity. For sufficiency close again, using absence to recover the first seal. This also covers $i=j$. See \code{BatchValue}{compareKeys}{85} and \code{BatchSound}{Answer.back}{114}.
+
+\newpage
+\hd{4 \quad Winning against every schedule}
+\sub{From values to play}
+Every walk descends through smaller types. A forbidden observation would witness a free occurrence above budget. Before using a new key $j$, shift free atoms numbered at least $j$ up by one throughout the valuation. This fixes all mentioned keys and preserves every constraint. Keep equal values on connected addresses. Two conflicting posts must both be calls or both seals. Equality of the two children or the seal identity on p.~4 justifies either survivor.
+
+For a replay, intercept when $\V x=i$ and pass for any other atom. In the latter case both ends have that atom, so the active end has a token. Otherwise the outer constructors agree and an active end enables the corresponding copy. Assign the children their component types, opening both universals at the new key for seals. Its freshness protects the redirect.
+
+Weight leaves by one and every constructor by six times the sum of child weights. Charge each call or seal its subject's weight, a replay twice the sum at its ends, and other messages zero. Opening at an atom preserves body weight. Comparing seals of weight $6w$ replaces one by a replay costing $4w$. Copying with endpoint weights summing to $6w$ replaces $12w$ by $6w+2w$. All other answers strictly decrease charge as well. Old messages retain their costs. Announce total charge. At zero a challenge would force a negative cost. This proves the board lemma. See \code{BatchComplete}{byDeadline}{132}.
+
+\sub{Reconstruct a typing}
+Ask for jobs first and then use the board lemma. Read a run as a derivation in the environment of address values, at the output value. Read a send as transforming any derivation at its source to one at its target. Work backwards. Connection is equality, lookup supplies a variable, and a call supplies exactly an arrow. In the redex case abstract the body at the shared value and apply to the argument. Publishing generalizes because the environment probes exclude its key. A request opens the source at its redirect, legally by its probe, and the replay gives exactly the new source. Pull back the remaining jobs as before. The initial run gives the claim. See \code{BatchRead}{Advance.back}{39}.
+
+\sub{Prepare a typing}
+We need a bound on consecutive private moves. Delete vacuous and over-budget binders throughout a derivation, replacing their occurrences by a spare atom after shifting all old free names. The other bound occurrences keep their paths. This operation commutes with opening a retained binder at the transformed argument. Indeed only leaves referring to the opened binder receive the argument. Under a further binder retain or drop it on both sides since substitution cannot change its bound paths. At a dropped introduction specialize its premise at the spare atom. A dropped elimination was necessarily vacuous. Cancel adjacent introduction and elimination by specializing the whole premise. The next page gives the bound and finishes the simulation.
+
+\newpage
+\hd{5 \quad From a derivation to a strategy}
+\sub{A finite supply of private moves}
+Specialization above preserves reduced proofs by induction. Rename a generalized variable away from the substitution and context, extend the substitution by that renaming and reapply generalization. Elimination commutes with substitution because all replacement types have no dangling references. Bound levels do not change. Thus induction on the original derivation gives a proof with retained binders only and no introduction immediately followed by elimination. See \code{Normalize}{normalize}{117}.
+
+Above any syntax rule there are now openings followed by closings. In any type, each leading quantifier owns a distinct leaf at arrow depth $<n$. Ignoring unary binders gives a binary tree with at most $B$ such leaves, since these positions are prefix-free. Hence there are at most $B$ closings. Opening normally shortens the leading prefix by one. The only way to reveal more is to replace its final leaf. If a further leading binder stood between that leaf and its owner it would be vacuous. Thus the exception is $\forall i.i$, where a single opening can choose the final result of all remaining openings. See \code{Blocks}{boundedBlock}{84}.
+
+\sub{Maintain the plan}
+Trim the initial context to $k(M)$ entries by induction on lookup, lifting the bound by one under a lambda. A run carries, in the proof, a reduced derivation whose result has at most its counter's worth of leading binders. A send carries a chain of openings fitting its counter. Assign the initial addresses their context and result types. All waiting jobs use the same valuation.
+
+Whichever job is chosen, reserve its computed key as on p.~5. This renaming preserves plans by the same substitution lemma. If a run ends in generalization, publish and reopen the premise at this key. The context is fixed and the prefix shortens. Otherwise split off the final openings. A variable or application forwards its result using that chain. An abstraction starts at an arrow and cannot open. In a redex its function already ends at an arrow, so it cannot close either. Its body and argument therefore agree at the one shared address. Fresh subjobs fit by the prefix bound. For a nonempty send chain, request with the first replacement as redirect and reopen the source at the reserved key. For an empty chain connect equal values.
+
+A board response preserves every waiting plan up to that same renaming and address change. Induct first on remaining job charge and then on the challenge allowance from p.~5. A job lowers the first and permits a new allowance. Every interruption lowers the second. This gives all schedules, completing the proof. \hfill\code{BatchExact}{interrupt}{141}\quad\code{BatchExact}{executePlan}{162}
+
+\boxline{\textbf{Boundary tests.} Replaying key $0$ under a seal binding that same key cannot expose token $1$ from the redirect (\code{BatchChecks}{shadowIff}{14}). Even $(\lambda x.I)(D\,D)$ loses at every order although its outer step gives $I$ (\code{BatchOmega}{erased}{109}).}
+\end{document}
