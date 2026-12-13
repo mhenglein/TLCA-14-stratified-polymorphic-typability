@@ -10,14 +10,14 @@
 \fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
 \fancyhead[R]{\small\color{ink}13 December 2026}
 \fancyfoot[L]{\small\color{ink}One successful run suffices \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 8}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 9}
 \renewcommand{\headrulewidth}{0.3pt}
 \linespread{1.04}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\hd}[1]{\par\vspace{3pt}{\Large\bfseries\color{ink}#1}\par}
 \newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
-\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/fb8193ca1e8d6c66c38582dc829dbf176bc13370/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
-\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/fb8193ca1e8d6c66c38582dc829dbf176bc13370/#1}{#2}}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/a2135fda5535aba60278d8529f01cceb4c7885d7/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/a2135fda5535aba60278d8529f01cceb4c7885d7/#1}{#2}}
 \newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
 \newcommand{\C}[3]{\mathsf C_{#1}(#2,#3)}
 \newcommand{\T}[1]{\mathsf T_{#1}}
@@ -34,22 +34,22 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}One successful run suffices in\\[3pt] stratified polymorphism\par}
 \medskip
-Let $I=\lambda z.z$, $D=\lambda x.x\,x$ and $P_m=\lambda x_1\ldots x_m.x_1$. Both $D\,I$ and $D\,P_2$ normalize. Only the first is typable at order two. We study what can happen when two uses of a shared argument ask for an answer.
+Let $I=\lambda z.z$, $D=\lambda x.x\,x$ and $P_m=\lambda x_1\ldots x_m.x_1$. Both $D\,I$ and $D\,P_2$ normalize. At order two only $D\,I$ passes. Run the shared argument once and give each use a separate input and return. When an answer comes back, those two sides must agree on how to copy it. A single wrong redirect can expose a private name (p.~9).
 
-Run an argument once, keeping its address. A call exposes an input and a return. Give every call the same number $B=2^{n-1}$ of private keys. When a client needs its own copy, each key can redirect traffic to one address, shared across both sides of the call. The client may speak first. Then we can observe a reply before knowing which route supplied it.
-
-\boxline{\textbf{Theorem.} Fix any $n\ge2$ and any finite pure lambda term $M$, open or closed. The following are equivalent under the rule below.
+\boxline{\textbf{Theorem.} For every $n\ge2$ and every finite pure lambda term $M$, open or closed, these three conditions are equivalent.
 \begin{enumerate}\setlength\itemsep{2pt}
 \item $\ded{M:A}$ for some finite context $\Gamma$ and type $A$.
-\item One run of the machine on pp.~2--3 reaches safe silence. This test can reuse names and check safety only at the end.
-\item With computed names, the same policy for all terms answers every schedule safely within a finite number of steps depending only on $M,n$.
+\item For some natural $k$ the executable test $\mathsf{detect}(n,k,M)$ succeeds. Equivalently, it succeeds for all sufficiently large $k$.
+\item One policy fixed for each $n$ can serve every schedule from $M$ safely within a common finite deadline $d(n,M)$.
 \end{enumerate}
-\code{ContactDecision}{policyExact}{52}\quad
-\code{ContactDecision}{robust}{57}\quad
-\code{ContactDecision}{runExact}{60}}
+\code{ContactWalkExact}{detectExact}{86}\quad
+\code{ContactWalkExact}{stable}{96}\quad
+\code{ContactDecision}{policyExact}{52}}
 
-\sub{What is fixed}
-The observer chooses any waiting job or active communication, even in a body that will never be called. With a fixed challenge and key lists, all forward responses are forced. When an answer arrives backwards at a silent source, the policy tries plain copying and then the listed keys in order, subject to the shortest attainable deadline. The test uses the current position alone. It allows lookahead. It gives no time limit for a search on a losing input.
+\sub{The experiment}
+Start from the term. Give each call $B=2^{n-1}$ private keys. Use computed names, take jobs first and then the first enabled message. Try every legal reply to that message. All forward replies are forced. Only a copy with no posted source can branch. It can try ordinary copying and at most one redirect per listed key. Accept if a branch reaches silence safely. Check safety at every step. Budget $k$ bounds both steps and inspections (p.~8). No policy is needed to run this test. Failure at a given budget is inconclusive.
+
+In (3) an observer may interrupt at any job or enabled message, even in an uncalled body. The policy may use lookahead. The quantifiers are one rule per order, one deadline per accepted input, then all observer choices.
 
 \sub{The source rule}
 Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA question} of Giannini and Ronchi Della Rocca. Types are variables, arrows and universals up to renaming. Use Curry lookup, abstraction, application and generalization fresh for the context. The remaining rule is
@@ -57,11 +57,11 @@ Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA question} 
  \frac{\ded{M:\forall i.A}\quad \ell_i(A)\le n}{\ded{M:A[U/i]}}\qquad
  \ell_i(A)=\max\bigl(\{0\}\cup\{1+h\mid i\text{ free below }h\text{ arrows in } A\}\bigr).
 \]
-Count either branch. A quantifier adds zero and shadows its name. $U$ is arbitrary and replacement avoids capture. Absence has level zero. The redex $I\,I$ is typable even at zero. The printed order-one converse fails. Our proof also works at one. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source comparison}, limited by access to the 1994 article. All Lean links use \repo{formal/FrontierResearch/ContactDecision.lean}{fb8193c}.
+Count both branches. A quantifier adds zero and shadows its name. $U$ is arbitrary and replacement avoids capture. Absence has level zero. The theorem also holds at one. Page 9 checks a conflict with the printed claim at one. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source comparison}. The journal text was unavailable. Lean links use \repo{formal/FrontierResearch/ContactWalk.lean}{a2135fd}.
 
 \newpage
 \hd{1 \quad Run the term}
-A position has a finite queue of jobs and a board of messages. Either list may be reordered. A job $\run e M x$ runs $M$ in a list $e$ of captured addresses and returns to $x$. A post $x:u$ places reply $u$ at $x$. An address with a post is active. The three replies are a call $\C Jab$, a token $\T i$ and a star $\wild$. A call has private keys $J$, input $a$ and return $b$. A star can satisfy any transmission from its address. The other messages are
+A position has a finite queue of jobs and a board of messages. The game permits either list to be reordered. A job $\run e M x$ runs $M$ in a list $e$ of captured addresses and returns to $x$. A post $x:u$ places reply $u$ at $x$. An address with a post is active. The three replies are a call $\C Jab$, a token $\T i$ and a star $\wild$. A call has private keys $J$, input $a$ and return $b$. A star can satisfy any transmission from its address. The other messages are
 \[
  \Hh Jxy\quad\text{transmit from $x$ to $y$},\qquad
  \R Ixry\quad\text{replay},\qquad
@@ -75,7 +75,7 @@ Number variables from zero, with zero the nearest binder. Set $k(i)=i+1$, $k(\la
 \sub{Addresses and keys}
 When allocating addresses, replace every old address $x$ by $2x+4$ everywhere, including queued jobs and redirect targets. Use $a,b,c,d=0,1,2,3$ in that order. A new table cell for key $i$ has address $2i+5$. We use old letters for shifted addresses. Keys remain unchanged.
 
-Each key list has $B$ distinct natural numbers. In the scheduled game the first block starts at one plus the sum of all key labels on the board before the move, with multiplicity. Count lists on calls, transmissions and replays, plus tokens and probes. Use consecutive numbers, then the next $B$ for a second block if needed. In the one-run test any lists of that size with distinct entries are allowed, subject to the explicit disjointness tests on p.~3. See \code{ContactGame}{base}{70}.
+New blocks have $B$ distinct natural numbers. An empty replay has no keys. For both tests the first block starts at one plus the sum of all key labels on the board before the move, with multiplicity. Count lists on calls, transmissions and replays, plus tokens and probes. Use consecutive numbers, then the next $B$ for a second block if needed. The proof also uses a looser run, allowing arbitrary blocks of this size without repeats, subject to the disjointness tests on p.~3. See \code{ContactGame}{base}{70}.
 
 \sub{Run a job}
 Remove the selected job, allocate addresses and reserve the first block $J$. For every $i\in J$ put a zero probe on every captured address. Other jobs and messages persist. The following cases are disjoint.
@@ -111,7 +111,7 @@ At least one end must be active. A plain copy requires all posts at either end t
 Alternatively intercept at $i\in I$ if all posts at $x$ are $\T i$, including when $x$ is idle. Post $x:\T i$ and add an empty replay from $y$ to $r(i)$. Thus an active source forces the answer if one exists. An idle source allows at most $1+|I|$ answers.
 
 \sub{Stop and inspect}
-A meeting, a transmission with a posted source or a replay with an active end is enabled, even if no legal response exists. Silence means no jobs and no enabled challenge. Every walk following either side of any posted call must stop. A probe $\G i d x$ examines walks from $x$, stopping a branch at a call hiding $i$. Any visible $\T i$ must occur after strictly fewer than $d$ calls. Safety requires both tests. Check safety before play and after every move in the scheduled game. A challenge without a legal reply loses. See \code{ContactGame}{Challenge}{80}, \code{ContactGame}{Answer}{122}, \code{ContactChoice}{forward}{67} and \code{ContactChoice}{routed}{34}.
+A meeting, a transmission with a posted source or a replay with an active end is enabled, even if no legal response exists. Silence means no jobs and no enabled challenge. Every walk following either side of any posted call must stop. A probe $\G i d x$ examines walks from $x$, stopping a branch at a call hiding $i$. Any visible $\T i$ must occur after strictly fewer than $d$ calls. Safety requires both tests. Both tests check safety initially and after every move. A challenge without a legal reply loses. See \code{ContactGame}{Challenge}{80}, \code{ContactGame}{Answer}{122}, \code{ContactChoice}{forward}{67} and \code{ContactChoice}{routed}{34}.
 
 \sub{Why the choice matters}
 Let $y$ show $\T1$ and $x$ be idle. Replay from $x$ to $y$ with the sole redirect $0\mapsto y$. A zero probe for 0 at $x$ forces plain copying. Change the probe to 1 and it forces interception. The resulting empty replay at $y$ copies $\T1$. In either wrong branch the forbidden token and its probe persist. This is a test on arbitrary boards. \code{ContactFork}{opposite}{72}
@@ -120,6 +120,8 @@ Let $y$ show $\T1$ and $x$ be idle. Replay from $x$ to $y$ with the sole redirec
 \newpage
 \hd{3 \quad Proof of the theorem}
 \sub{One success gives a typing}
+Allow any finite run, with arbitrary legal choices and key blocks, ending in safe silence. It may ignore earlier safety tests and need follow no policy. This includes any branch accepted by (2) and any complete play in (3).
+
 Only the proof assigns a type $\V x$ to each address. Write $\pk JA$ for closing the free keys of $J$ in $A$, in list order from outermost to innermost, skipping unused ones. Read a token as its variable, a star as $\forall i.i$, and $\C Jab$ as $\pk J{\V a\to\V b}$. At silence evaluate posts recursively, giving idle addresses stars. Termination and agreement make this well defined. Probes impose the corresponding level inequalities.
 
 A replay means simultaneous substitution at $I$, with images $\V{r(i)}$, takes $\V x$ to $\V y$. A transmission carries any derivation at $\V x$ to one at $\V y$ whenever the receiving keys are fresh for the context. Silent replays join idle ends. Silent transmissions start at a star, which can supply any type at positive order.
@@ -129,21 +131,21 @@ Reverse the trace. Meetings compare both children at identical fresh names. Copy
 \sub{A typing answers every schedule}
 Trim the derivation as in Appendix A. Expose a result by opening its entire leading block at the first names of $J$. A variable or application may need a transmission to this exposed result. A lambda gives a call directly. The crucial point is that the receiver names can be fixed \emph{before} decomposing the job. Only a received call needs to expose its own private names later. Its input and return use one common redirect table. The invariant and the individual responses are in Appendix C.
 
-Between jobs a positive integer charge on outstanding interactions strictly decreases at every chosen response. Running a job decreases the number of syntax nodes still waiting. The tree of challenges is finitely branching. Taking maxima gives one finite deadline for all plays of this strategy. At a winning position choose the least such time and take the first legal reply that lowers it. Appendix D proves that this policy works for every starting term. The proof of existence used a derivation. The policy itself tests only the machine's moves.
+Each answered contact strictly decreases a nonnegative charge. A job decreases the number of syntax nodes still waiting. There are finitely many choices at each step. Taking maxima gives one deadline for all plays. At each winning position use the least such time and take the first legal reply that lowers it. This proves (3).
 
-\sub{Return to a single run}
-Follow the policy, choosing any enabled action until none remains. Safety and the deadline give a finite successful run. The prescribed key blocks satisfy the more permissive one-run rules. This completes the cycle of implications. \hfill$\square$
+\sub{Run without the policy}
+At a fixed position the executable search selects just one demand. Our strategy supplies a legal response, so this response occurs in the generated list. Induct on the remaining deadline. Once there is enough budget to inspect the current board and to finish that one branch, the search accepts. This gives (2). Appendix D supplies the details.\hfill$\square$
 
-This is an operational test on an extended machine. The private keys and probes retain scope information. The theorem makes no claim that ordinary beta reduction alone reveals the order.
+Conversely any policy meeting a finite deadline yields a complete play by taking enabled actions until none remain. Thus even one loose success implies robustness to every schedule. The machine observes private keys and dormant bodies. Ordinary beta traces alone need not reveal them. \code{ContactDecision}{robust}{57}
 
 \newpage
 \hd{A \quad Why a fixed number of keys works}
 \sub{Trimming}
-Use separate names for bound variables. Call a type trimmed if every universal binds a variable of level between $1$ and $n$ in its body. In a reduced proof contexts, results and replacements are trimmed, and an elimination cannot immediately follow a generalization.
+Rename binders apart before each substitution, including shadowed binders. An unused binder has level zero. An inner binder cannot raise the level of an outer name by capturing it. Call a type trimmed if every universal binds a variable of level between $1$ and $n$ in its body. In a reduced proof contexts, results and replacements are trimmed, and an elimination cannot immediately follow a generalization.
 
-First, capture-free substitution of trimmed types for free atoms preserves reduced proofs. Check each rule by induction. At generalization choose a binder fresh for the images and the new context. Substitution cannot add occurrences of that binder or change paths to its old occurrences. At elimination it therefore preserves the level and commutes with the opening. These substitutions keep the final rule of the proof. To eliminate immediately after a generalization, instead substitute for its fresh variable throughout the premise. This fixes the context and gives the required conclusion, whatever the last rule of the premise. See \code{Normalize}{Reduced.elim}{54}.
+First, capture-free substitution of trimmed types for free atoms preserves reduced proofs. Induct on the proof. Lookup uses the substituted context. Substitution commutes with both arrow rules component by component. At generalization choose a binder fresh for the images and the new context. Substitution cannot add occurrences of that binder or change paths to its old occurrences. At elimination it therefore preserves the level and commutes with the opening. These substitutions keep the final rule of the proof. To eliminate immediately after a generalization, instead substitute for its fresh variable throughout the premise. This fixes the context and gives the required conclusion, whatever the last rule of the premise. See \code{Normalize}{Reduced.elim}{54}.
 
-Reserve one new atom $o$ by shifting all old free names. Delete each universal outside the stated interval, replacing its bound occurrences with $o$. The paths to all other binders survive. Prune a derivation by induction. Lookup and the arrow rules commute with pruning. Keep a live generalization. For a deleted one substitute $o$ for its shifted variable in the pruned premise, leaving the context fixed. A deleted elimination was necessarily vacuous, since an eliminated binder already met the upper bound. For a retained elimination use the pruned replacement, cancelling any immediate detour as above. Opening commutes with pruning here because the replacement avoids the other binders. This is \code{Normalize}{normalize}{117}.
+Reserve one new atom $o$ by shifting all old free names. Delete each universal outside the stated interval, replacing its bound occurrences with $o$. The paths to all other binders survive. Deleting a quantifier removes no arrow and a replaced leaf stays a leaf. Prune a derivation by induction. Lookup and the arrow rules commute with pruning. Keep a live generalization. For a deleted one substitute $o$ for its shifted variable in the pruned premise, leaving the context fixed. A deleted elimination was necessarily vacuous, since an eliminated binder already met the upper bound. For a retained elimination use the pruned replacement, cancelling any immediate detour as above. Opening commutes with pruning here because the replacement avoids the other binders. This is \code{Normalize}{normalize}{117}.
 
 \sub{Capacity}
 Each leading universal needs a different leaf reached through at most $n-1$ arrows, ignoring other universals. These leaves form a prefix-free set in a binary tree. Extending their paths to depth $n-1$ gives at most $B$ leaves. For a trimmed $A$ write $\vw JA$ for opening its leading binders in order with distinct fresh atoms from $J$. Ignore spare keys. The result is flat, meaning a variable or an arrow. Reclosing gives $A=\pk J{\vw JA}$, and $\ell_i(\vw JA)\le n$ for $i\in J$.
@@ -154,7 +156,7 @@ Suppose a reduced job has result $A$. Choose $J$ fresh for its context and $A$. 
 
 \newpage
 \hd{B \quad Reading a run backwards}
-Throughout this direction a single valuation satisfies all posts, probes, replays, transmissions and jobs as defined on p.~4. Allow arbitrary free atoms, with no dangling bound references. There is no trim condition. In a quiet board the calls give a finite acyclic graph, so recursive evaluation terminates. Precisely the free token paths survive hiding. The absence of visible hits beyond each probe proves its bound. Reading both ends of an idle replay as $\forall i.i$ satisfies substitution. \code{ContactSound}{Quiet.fits}{64}
+Throughout this direction a single valuation satisfies all posts, probes, replays, transmissions and jobs as defined on p.~4. Allow arbitrary free atoms, with no dangling bound references. There is no trim condition. Acyclicity follows from safety at silence. A cycle would give an infinite walk. Thus recursive evaluation terminates. Precisely the free token paths survive hiding. The absence of visible hits beyond each probe proves its bound. Reading both ends of an idle replay as $\forall i.i$ satisfies substitution. \code{ContactSound}{Quiet.fits}{64}
 
 \sub{Reverse a contact}
 Pull the valuation back along the address shift wherever one was used. All old messages that survived still hold, including messages at old addresses that happen to coincide. It remains to recover the removed message.
@@ -163,10 +165,13 @@ For a meeting, the two pairs of replays replace the names of $I$ and $J$ positio
 
 In a call replay, simultaneous substitution for $I$ commutes with closing $K$. Indeed $I$ misses $K$ and no image contains a free key of $K$, by the zero guards. The same keys remain used after substitution. The two child equalities therefore give the required equality at the parent. An empty replay identifies values. Intercepting at $i$ forces $\V x=i$ and $\V y=\V{r(i)}$. Plain tokens outside the domain and stars are unchanged. \code{ContactNames}{passUnder}{165}
 
-For a transmitted call, $\V x=\pk K{\V a\to\V b}$. Each key has level at most $n$ in the arrow, since both child levels are at most $n-1$. Open just the bound keys in order with the cell values. No cell value mentions any key of $K$. Thus later levels stay unchanged and sequential replacement agrees with simultaneous substitution. Both children now match those at $y$. Generalize the used names of $J$, in reverse order, using the transmission's context condition. A star source can open to any $\V y$. A token in $J$ can be generalized to a star under the same condition. All other tokens pass unchanged. \code{ContactReserve}{sharedBack}{49}
+For a transmitted call, $\V x=\pk K{\V a\to\V b}$. Each key has level at most $n$ in the arrow, since both child levels are at most $n-1$. Open just the bound keys in order with the cell values. No cell value mentions any key of $K$. Thus later levels stay unchanged and sequential replacement agrees with simultaneous substitution. Both children now match those at $y$. Generalize the used names of $J$, in reverse order, using the transmission's context condition. At $n\ge1$ a star source opens to any $\V y$, since its binder has level one. A token in $J$ can be generalized to a star under the same condition. All other tokens pass unchanged. \code{ContactReserve}{sharedBack}{49}
 
 \sub{Reverse a job}
 Its zero probes ensure the freshness condition on the whole captured environment. A variable uses lookup then transmission. A lambda uses the body judgment, abstracts and closes the used keys. At an ordinary application, both child guards make the $K$-closure empty. Apply the function at this bare arrow, then transmit its return. A redex uses the body and argument judgments at the identical input address, abstracts, applies and transmits. In every case transport all untouched jobs together. Induction gives \code{ContactBack}{Answer.back}{45} and \code{ContactTrace}{Step.back}{31} in the two kinds of step.
+
+\sub{Safety at earlier positions}
+Apply this argument to every suffix of a loose successful run. In its first valuation a call strictly decreases arrow count along either edge. A visible token at distance $h$ forces level at least $h+1$ by induction, since no intermediate list hides it. So every earlier board is safe too. We need no claim about a particular path surviving a rewrite. \code{ContactWalkPrefix}{everyPrefix}{45}
 
 \newpage
 \hd{C \quad Answering any challenge}
@@ -185,17 +190,36 @@ Distinct replies at one address under the invariant must both be calls. Reading 
 In replay, intercept a source variable in the domain. Otherwise copy the free token, star or call. These exhaust trimmed values by Appendix A. In the call case substitution preserves the leading block and commutes with exposing it at fresh $K$. Assign the new children accordingly. The visible signals agree in every plain copy because the invariant already holds at both ends. \code{ContactReplay}{copy}{59}
 
 \newpage
-\hd{D \quad Time, routing and examples}
+\hd{D \quad Two ways to run the machine}
 \sub{Payment}
 Ignore universals in the weight of a value. A leaf weighs one. An arrow weighs 24 times its child sum. Charge a posted call its weight and charge a transmission or replay four times the sum at both ends, halved for an empty replay. All else costs zero. A meeting removes a call of weight $24s$ and adds at most $16s$ in replays. Propagating a call costs the two new calls plus at most four times their combined child sum, strictly below twice their combined weight. Intercepting replaces $4(1+w)$ by $4w$, where $w$ is the destination weight. The other cases drop a positive charge. Freshening leaves weights unchanged. A job decreases pending syntax size, so the pair of syntax size and total charge decreases lexicographically. \code{ContactFuel}{fee}{34}, \code{ContactComplete}{respond}{6}, \code{ContactExact}{interrupt}{27}
 
 \sub{One clock}
 For each state at time zero require safety and no enabled demand. At time $d+1$ require safety and, for every enabled demand, some response winning at $d$. A demand specifies a chosen job or message, a permutation of the remainder, and the witnessing post when needed. There are finitely many. Thus along the strategy just proved, induction on the decreasing pair takes one plus the maximum of finitely many continuation times, or zero at rest. Extra time cannot hurt. \code{ContactClock}{Within}{21}, \code{ContactClock}{oneClock}{94}
 
-Use the least attainable time at the present position. For a pending demand choose the first reply winning in one less time, in the order on p.~1. The list is finite. The plain reply, when legal, is unique, and each key specifies one interception. This gives a unique successor independent of history. Its least time is smaller. The rule uses the whole position. It can be specified by finite depth tests tried in increasing order on winning inputs. No bound on the depth of a negative search follows. \code{ContactPolicy}{Policy}{86}, \code{ContactPolicy}{positional}{118}
+Use the least attainable time at the present position. For a pending demand choose the first reply winning in one less time, trying a plain copy first, then interceptions in list order. The list is finite. The plain reply, when legal, is unique, and each key specifies one interception. This gives a unique successor independent of history. Its least time is smaller. The rule uses the whole position. It can be specified by finite depth tests tried in increasing order on winning inputs. No bound on the depth of a negative search follows. \code{ContactPolicy}{Policy}{86}, \code{ContactPolicy}{positional}{118}
 
-\sub{An entire run of $I\,I$}
-Call the shared argument $x$, the body result $y$ and the output $o$. Run all four jobs. The resulting posts and transmissions are $x:\C Apq$, $\Hh Bpq$, $\Hh Cxy$ and $\Hh Dyo$, with zero guards for $B$ on $p$ and $C$ on $x$. Transmit $x$ to $y$, then $y$ to $o$. At $x$ and $y$ meet the two calls, keeping the earlier post. Take disjoint new blocks throughout. All child addresses remain idle. The twelve replays sleep, as does $\Hh Bpq$. Only carrier cells show tokens. All guards pass.
-\sub{The order-two test}
-Give $I$ type $A=\forall i.i\to i$. The function copy of $x:A$ can give $A\to A$ while the argument copy retains $A$. For $P_2$ in a reduced proof, every free name of the first domain $U$ occurs also in the returned variable's type. Lookup retains it, openings cannot remove it and generalization there must respect the context. The return lies under two arrows. Thus no leading binder can affect $U$ at order two. The function copy still demands $U$. But the argument copy retains at least the arrows of the original type, which properly contains $U$. This is impossible. More generally $D\,P_m$ passes exactly when $m+1\le n$ by \code{Trees}{projectionOrder}{142}.
+\sub{The executable test}
+At zero return false. At $k+1$ check safety with that budget. Following either child costs one, and inspecting even a leaf needs one. Exhaustion fails the check. On success run the first job, putting new jobs first in the order on p.~2. When no jobs remain, take the first enabled message in board order. Use the first witnessing post for a transmission or a conflict. Remove the selected occurrence only. If there is no demand, return true. Otherwise return the disjunction of the tests at $k$ on all legal successors. An empty disjunction fails. \code{ContactWalk}{run}{8}
+
+New messages precede survivors. For exact list order see \code{ContactWalkMove}{enter}{8} and \code{ContactWalkMove}{actions}{73}. The order has no bearing on eventual success. A scan considers each occurrence once with the others retained, so it cannot miss a challenge. For a plain replay inspect the first active end and check that every signal at either end agrees. The other possibilities are exactly the permitted interceptions. \code{ContactWalkPick}{silent}{97}, \code{ContactWalkMove}{actionComplete}{143}
+
+An accepting branch is a legal finite run. Conversely each safe board passes every sufficiently generous check. Each call path has finite height by finite branching and termination. Take the maximum height plus one over all roots of posts and probes. Induct on the common deadline. At rest that local bound suffices. Otherwise the chosen demand has a winning successor with a smaller deadline. Take the maximum of the local bound and one plus the bound obtained there. This proves eventual acceptance, with no policy in the program. \code{ContactWalkSafe}{safeReady}{125}, \code{ContactWalkExact}{eventual}{37}
+
+\newpage
+\hd{E \quad Three checks at the boundary}
+\sub{The ordinary redex}
+Put $U=i\to i$. By lookup and abstraction the left $I$ has type $U\to U$ and the right $I$ has type $U$. Application types $I\,I$ at zero, hence also at one. The source's claim that only normal forms are typable at one fails under its own display. Reading this as normalizability also fails. The only reduction of $D\,I$ goes through $I\,I$ to $I$, yet $D\,I$ needs order two.
+
+At order two call the shared argument $x$, body result $y$ and output $o$. Run all four jobs of $I\,I$. They leave $x:\C Apq$, $\Hh Bpq$, $\Hh Cxy$ and $\Hh Dyo$, with zero guards for $B$ on $p$ and $C$ on $x$. Transmit $x$ to $y$, then $y$ to $o$. At $x$ and $y$ meet the two calls, keeping the earlier post. Take disjoint new blocks throughout. All child addresses remain idle. Twelve replays sleep, as does $\Hh Bpq$. Only carrier cells show tokens. All 36 probes pass.
+
+\sub{A choice on a reachable board}
+The \repo{formal/WalkExamples.lean}{Lean experiment} accepts $D\,I$ with budget 53. Here is a different schedule with stable address labels, \repo{results/contact-run.txt}{logged move by move}. Run jobs in queue order. Steps 1--6 run the argument once at address 1. Its two uses send from 1 to the function at 7 and the input at 5. Address 6 holds their result. At steps 7--11 send twice and meet the conflicting posts. Continue with transmissions before conflicts, then forward before backward replays. Keep the oldest post at a conflict.
+
+At steps 14, 16, 21, 28, 32, 36 and 43 the source is idle with a nonempty table. Copy, intercept five times at the first slot, then copy. The two halves of a single call both redirect to 12 at steps 16 and 29. At 48 all 148 probes pass and 50 replays sleep. Change only the last choice. Redirection would post a private token at 6, violating the zero guard placed there by the application. This single failure rules out that branch only.
+
+\sub{Why the order changes}
+Give $I$ type $A=\forall i.i\to i$. In $x\,x$ with $x:A$, open the function copy to $A\to A$, at cost two. Keep the argument copy at $A$. Abstract and apply to $I$. More generally give $P_m$ type $\forall i.i\to j_2\to\cdots\to j_m\to i$ with fresh distinct $j_r$. Use that whole type as the replacement. The cost is $m+1$.
+
+Conversely assume $n\le m$ and trim the proof. Strip final quantifier rules to the application. Its function premise derives an arrow for $D$. This must end in abstraction, since a reduced proof cannot open a lambda's arrow. Write $U$ for the first domain of $P_m$ before closing its leading binders. Every free atom of $U$ persists in the returned variable's type. Lookup retains it, openings cannot erase free atoms and generalization cannot bind them in that context. It lies below $m$ arrows. Thus no trimmed leading binder can affect $U$. The function copy in $x\,x$ still demands $U$. The argument copy still has an outer arrow containing $U$ as a proper part, so cannot equal $U$. For $P_2$ the obstruction is the return at depth two. See \code{Trees}{projectionOrder}{142}.
 \end{document}
