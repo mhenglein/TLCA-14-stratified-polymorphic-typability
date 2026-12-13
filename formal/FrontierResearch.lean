@@ -30,3 +30,5 @@ import FrontierResearch.FirstExact
 import FrontierResearch.HiddenExact
 import FrontierResearch.MonadicPair
 import FrontierResearch.SquareExact
+import FrontierResearch.ComputedExact
+import FrontierResearch.AdaptiveLogic
