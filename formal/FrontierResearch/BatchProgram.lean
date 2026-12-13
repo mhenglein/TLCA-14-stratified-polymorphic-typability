@@ -1,5 +1,6 @@
 import FrontierResearch.BatchMachine
-import FrontierResearch.Colouring -- uses only the free-variable count slots
+import FrontierResearch.Slots
+import FrontierResearch.Capacity
 
 namespace FrontierResearch.Batch
 open Msg Reply
