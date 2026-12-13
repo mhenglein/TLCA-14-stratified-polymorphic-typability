@@ -36,29 +36,27 @@ theorem validAppend {f u : Board} : Valid v (f ++ u) ↔ Valid v f ∧ Valid v u
 def Feasible (n : Nat) (q : List Job) (s : Board) :=
   ∃ v, Scoped v ∧ Reads n v q ∧ Valid v s
 
-theorem Execute.sound (h : Execute n q s) : Feasible n q s := by
-  induction h with
-  | finish r =>
-    obtain ⟨v,c,b⟩ := r.sound
-    exact ⟨v,c,by simp [Reads],b⟩
-  | var l _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+theorem Advance.back {P : List Job → Board → Prop} (good : ∀ q s, P q s → Feasible n q s)
+    (h : Advance n P q s) : Feasible n q s := by
+  cases h with
+  | var l ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     rw [readCons] at p
     exact ⟨v,c,readCons.mpr ⟨p.1 _ _ (.var (by simp [l])),p.2⟩,b⟩
-  | beta _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+  | beta ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     simp only [readCons,Interprets,env,List.map_cons,List.map_map,push,readMove] at p
     obtain ⟨u,t,g,l⟩ := p
     exact ⟨_,c.pull up,readCons.mpr ⟨g _ _ (.app (.lam (c 0) t) u),l⟩,(validMove _ _ _).mp b⟩
-  | callFn _ _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+  | callFn _ ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     simp only [readCons,Interprets,env,List.map_map,push,readMove] at p
     obtain ⟨f,u,g,l⟩ := p
     obtain ⟨a,t⟩ := validCons.mp b
     rw [show v 2 = .arr (v 0) (v 1) from a] at f
     exact ⟨_,c.pull up,readCons.mpr ⟨g _ _ (.app f u),l⟩,(validMove _ _ _).mp t⟩
-  | lambda _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+  | lambda ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     simp only [readCons,Interprets,env,List.map_cons,List.map_map,push,readMove] at p
     obtain ⟨t,l⟩ := p
     obtain ⟨a,w⟩ := validCons.mp b
@@ -66,14 +64,14 @@ theorem Execute.sound (h : Execute n q s) : Feasible n q s := by
     simp only [Holds,read] at a
     rw [Interprets,Function.comp_apply,a]
     exact .lam (c 0) t
-  | send _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+  | send ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     rw [readMove] at p
     rw [validMove] at b
     refine ⟨_,c.pull _,readCons.mpr ⟨?_,p⟩,b⟩
     simp [Interprets,link]
-  | publish _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+  | publish ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     simp only [readCons,Interprets,env,List.map_map,push,readMove] at p
     obtain ⟨g,l⟩ := p
     obtain ⟨a,t⟩ := validCons.mp b
@@ -82,8 +80,8 @@ theorem Execute.sound (h : Execute n q s) : Feasible n q s := by
     simp only [Holds,read] at a
     rw [Interprets,Function.comp_apply,a]
     exact .gen t.1 g
-  | request _ ih =>
-    obtain ⟨v,c,p,b⟩ := ih
+  | request ih =>
+    obtain ⟨v,c,p,b⟩ := good _ _ ih
     simp only [readCons,Interprets,push,readMove] at p
     obtain ⟨g,l⟩ := p
     simp only [validCons,Holds,read,liftBoard,validMove] at b
@@ -95,8 +93,41 @@ theorem Execute.sound (h : Execute n q s) : Feasible n q s := by
     rw [betaClose (c 0)] at op
     exact g Γ z (y ▸ op)
 
+theorem Round.board (h : Round n P d q s) : Fits s := by
+  induction d generalizing q s with
+  | zero => rw [Round] at h; exact h.2.fits
+  | succ d ih =>
+    rw [Round] at h
+    obtain ⟨_,a,b,k⟩ := h
+    by_cases busy : ∃ m t u, s.Perm (m :: t) ∧ Challenge u m t
+    · obtain ⟨m,t,u,e,l⟩ := busy
+      obtain ⟨v,c,p⟩ := (k e l).back (fun _ _ z => ih z)
+      exact ⟨v,c,(validPerm e).mpr p⟩
+    · exact (resting a b busy).fits
+
+theorem Round.service (h : Round n P d q s) : Service n P q s := by
+  cases d <;> rw [Round] at h <;> exact h.1
+
+/-- For the converse the observer selects the first remaining program
+job until none is left, then exercises the board. -/
+theorem Win.sound (k : Nat) (q : List Job) (s : Board) (h : Win n k q s) : Feasible n q s := by
+  induction k generalizing q s with
+  | zero =>
+    rw [Win] at h
+    obtain ⟨rfl,p⟩ := h
+    obtain ⟨v,c,b⟩ := p.sound
+    exact ⟨v,c,by simp [Reads],b⟩
+  | succ k ih =>
+    rw [Win] at h
+    obtain ⟨_,p⟩ := h
+    cases q with
+    | nil =>
+      obtain ⟨v,c,b⟩ := p.board
+      exact ⟨v,c,by simp [Reads],b⟩
+    | cons => exact (p.service (.refl _)).back ih
+
 theorem Accept.sound (h : Accept n t) : Typable n t := by
-  obtain ⟨v,c,p,_⟩ := Execute.sound h
+  obtain ⟨v,c,p,_⟩ := Win.sound _ _ _ h
   exact ⟨_,_,cleanMap (e := List.range (slots t)) c,(readCons.mp p).1⟩
 
 end FrontierResearch.Batch

@@ -69,27 +69,27 @@ inductive Challenge : Option Reply → Msg → Board → Prop where
   | clash : post x u ∈ s → u ≠ w → Challenge (some u) (post x w) s
   | copy : (Active s x ∨ Active s y) → Challenge none (replay i x r y) s
 
-/-- One response. P tests the residual board. Only the endpoints forced by
+/-- One response. P receives the address change and residual board. Only the endpoints forced by
 actual deliveries, meetings or redirects may be merged. -/
-inductive Answer (P : Board → Prop) : Option Reply → Msg → Board → Prop where
+inductive Answer (P : (Nat → Nat) → Board → Prop) : Option Reply → Msg → Board → Prop where
   | meet : post x (call c d) ∈ s →
-      P (s.map (Msg.move (connect a b c d))) → Answer P (some (call c d)) (post x (call a b)) s
-  | intercept : P ((post x (token i) :: s).map (Msg.move (link y r))) →
+      P (connect a b c d) (s.map (Msg.move (connect a b c d))) → Answer P (some (call c d)) (post x (call a b)) s
+  | intercept : P (link y r) ((post x (token i) :: s).map (Msg.move (link y r))) →
       Answer P none (replay i x r y) s
   | pass : (∃ k, post x (token k) ∈ s ∨ post y (token k) ∈ s) →
-      P ((probe i 0 x :: s).map (Msg.move (link y x))) →
+      P (link y x) ((probe i 0 x :: s).map (Msg.move (link y x))) →
       Answer P none (replay i x r y) s
   | calls : (∃ a b, post x (call a b) ∈ s ∨ post y (call a b) ∈ s) →
-      P (post (up x) (call 0 1) :: post (up y) (call 2 3) ::
+      P up (post (up x) (call 0 1) :: post (up y) (call 2 3) ::
         replay i 0 (up r) 2 :: replay i 1 (up r) 3 :: liftBoard s) →
       Answer P none (replay i x r y) s
   | seals : (∃ k a, post x (hideKey k a) ∈ s ∨ post y (hideKey k a) ∈ s) →
       j = newKey (replay i x r y :: s) →
-      P (post (up x) (hideKey j 0) :: post (up y) (hideKey j 1) ::
+      P up (post (up x) (hideKey j 0) :: post (up y) (hideKey j 1) ::
         probe j 0 (up r) :: replay i 0 (up r) 1 :: liftBoard s) →
       Answer P none (replay i x r y) s
   | compare : post x (hideKey i a) ∈ s →
-      P (post 0 (token j) :: probe j 0 (up x) :: replay i (up a) 0 (up b) :: liftBoard s) →
+      P up (post 0 (token j) :: probe j 0 (up x) :: replay i (up a) 0 (up b) :: liftBoard s) →
       Answer P (some (hideKey i a)) (post x (hideKey j b)) s
 
 /-- Every round permits all inspections. The observer controls the order,
@@ -99,7 +99,7 @@ def Play : Nat → Board → Prop
   | d+1, s =>
     (∀ x, Acc (Next s) x) ∧
     (∀ {i b x}, probe i b x ∈ s → ¬Leak s i b x) ∧
-    ∀ {m t u}, s.Perm (m :: t) → Challenge u m t → Answer (Play d) u m t
+    ∀ {m t u}, s.Perm (m :: t) → Challenge u m t → Answer (fun _ => Play d) u m t
 
 def Runs (s : Board) := ∃ d, Play d s
 

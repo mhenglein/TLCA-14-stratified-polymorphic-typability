@@ -22,7 +22,7 @@ theorem scheduleMeet (cv : Scoped v) (s0 : Valid v s)
   have t : v x = .arr (v c) (v d) := s0 _ live
   obtain ⟨l,r⟩ := Ty.arr.inj (z.symm.trans t)
   apply Answer.meet live
-  apply ih _ _ cv
+  apply ih _ _ _ (valueConnect l r) cv
   · rwa [validMove,valueConnect l r]
   · simp only [costMove,valueConnect l r,costCons,fee]
     have := positive (v x)
@@ -63,7 +63,7 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
     · subst k
       rw [src,replaceHit] at e
       apply Answer.intercept
-      apply ih _ _ cv
+      apply ih _ _ _ (valueLink e.symm) cv
       · rw [validMove,valueLink e.symm]
         exact validCons.mpr ⟨src,s0⟩
       · rw [costMove,valueLink e.symm]
@@ -77,7 +77,7 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
       rcases vis with u|u
       · exact .inl (activeToken s0 u src)
       · exact .inr (activeToken s0 u (e.symm.trans src))
-    · apply ih _ _ cv
+    · apply ih _ _ _ (valueLink e.symm) cv
       · rw [validMove,valueLink e.symm]
         exact validCons.mpr ⟨miss,s0⟩
       · rw [costMove,valueLink e.symm]
@@ -103,15 +103,16 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
 
 /-- The choice of conflict, its orientation and the choice of a replay
 all belong to the observer. The seal key is computed, never guessed. -/
-theorem respond (cv : Scoped v) (h : Valid v s) (ih : Below v s P)
+theorem respond {P : (Nat → Nat) → Board → Prop} (cv : Scoped v) (h : Valid v s)
+    (ih : ∀ w f t k, w ∘ f = free k ∘ v → Scoped w → Valid w t → cost w t < cost v s → P f t)
     (e : s.Perm (m :: t)) (d : Challenge u m t) : Answer P u m t := by
   let k := newKey (m :: t)
   let w := free k ∘ v
   have cw : Scoped w := fun x => freeClosed (cv x)
   have h0 : Valid w (m :: t) := fun z a => freeHolds ((validPerm e).mp h z a) (newBound a)
   have small : Below w (m :: t) P := by
-    intro p b c q lt
-    apply ih p b c q
+    intro p f b a c q lt
+    apply ih p f b k a c q
     have eq : cost v s = cost v (m :: t) := tallyPerm e (fee v)
     rw [eq,← freeCost (k := k) (v := v)]
     exact lt
@@ -125,7 +126,7 @@ theorem respond (cv : Scoped v) (h : Valid v s) (ih : Below v s P)
     · exact (ne (congrArg token (Ty.atom.inj f))).elim
   | copy a => exact scheduleActive cw p a hm (fun _ => freeFresh _) small
 
-theorem noAnswer (a : Answer (fun _ => False) u m s) : False := by
+theorem noAnswer (a : Answer (fun _ _ => False) u m s) : False := by
   cases a <;> contradiction
 
 theorem byDeadline (d : Nat) (c : Scoped v) (h : Valid v s)
@@ -137,13 +138,13 @@ theorem byDeadline (d : Nat) (c : Scoped v) (h : Valid v s)
   | zero =>
     apply resting h.stops safe
     rintro ⟨m,t,u,e,r⟩
-    exact noAnswer (respond c h (fun _ _ _ _ k => by omega) e r)
+    exact noAnswer (respond c h (fun _ _ _ _ _ _ _ k => by omega) e r)
   | succ d ih =>
     rw [Play]
     refine ⟨h.stops,safe,?_⟩
     intro m t u e r
     apply respond c h _ e r
-    intro w b cw ok lt
+    intro w _ b _ _ cw ok lt
     apply ih cw ok (by omega)
     intro i k x p z
     exact Nat.not_lt.mpr (show depth i (w x) ≤ k from ok _ p) (ok.leak z)

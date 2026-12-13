@@ -111,11 +111,11 @@ theorem newBound {m : Msg} (h : m ∈ s) : m.key < newKey s := by
   rw [tallyPerm (List.perm_cons_erase h),List.map_cons,List.sum_cons]
   omega
 
-theorem Answer.back {P : Board → Prop} (good : ∀ t, P t → Fits t)
+theorem Answer.back {P : (Nat → Nat) → Board → Prop} (good : ∀ f t, P f t → Fits t)
     (h : Answer P u m s) : Fits (m :: s) := by
   cases h with
   | @meet s x a b l r m ih =>
-    obtain ⟨v,c,d⟩ := good _ ih
+    obtain ⟨v,c,d⟩ := good _ _ ih
     let w := v ∘ connect l r a b
     have t : Valid w s := (validMove _ _ _).mp d
     have l1 : w l = w a := congrArg v inputEq
@@ -123,8 +123,8 @@ theorem Answer.back {P : Board → Prop} (good : ∀ t, P t → Fits t)
     refine ⟨w,fun _ => c _,validCons.mpr ⟨?_,t⟩⟩
     rw [Holds,read,l1,r1]
     exact t _ m
-  | @intercept x i s y r ih =>
-    obtain ⟨v,c,d⟩ := good _ ih
+  | @intercept y r x i s ih =>
+    obtain ⟨v,c,d⟩ := good _ _ ih
     let w := v ∘ link y r
     have q : Valid w (post x (token i) :: s) := (validMove _ _ _).mp d
     have e : w y = w r := congrArg v linkEq
@@ -132,14 +132,14 @@ theorem Answer.back {P : Board → Prop} (good : ∀ t, P t → Fits t)
     refine ⟨w,fun _ => c _,validCons.mpr ⟨?_,g⟩⟩
     rw [Holds,e,show w x = .atom i from f,replaceHit]
   | @pass s x y i r _ ih =>
-    obtain ⟨v,c,d⟩ := good _ ih
+    obtain ⟨v,c,d⟩ := good _ _ ih
     let w := v ∘ link y x
     have q : Valid w (probe i 0 x :: s) := (validMove _ _ _).mp d
     have e : w y = w x := congrArg v linkEq
     obtain ⟨f,g⟩ := validCons.mp q
     exact ⟨w,fun _ => c _,validCons.mpr ⟨(replaceMiss f).trans e.symm,g⟩⟩
   | calls _ ih =>
-    obtain ⟨v,c,d⟩ := good _ ih
+    obtain ⟨v,c,d⟩ := good _ _ ih
     simp only [validCons,Holds,read] at d
     obtain ⟨f,g,a,b,t⟩ := d
     refine ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨?_,(validMove _ _ _).mp t⟩⟩
@@ -149,14 +149,14 @@ theorem Answer.back {P : Board → Prop} (good : ∀ t, P t → Fits t)
     have ne : i ≠ j := by
       rw [eq]
       exact Nat.ne_of_lt (newBound (m := replay i x r y) (s := replay i x r y :: s) List.mem_cons_self)
-    obtain ⟨v,c,d⟩ := good _ ih
+    obtain ⟨v,c,d⟩ := good _ _ ih
     simp only [validCons,Holds,read] at d
     obtain ⟨f,g,a,b,t⟩ := d
     refine ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨?_,(validMove _ _ _).mp t⟩⟩
     simp only [Holds,Function.comp_apply,f,g]
     exact congrArg Ty.all ((replaceBind _ ne a).trans (congrArg (Ty.close _ 0) b))
   | @compare s x i a j b m ih =>
-    obtain ⟨v,c,d⟩ := good _ ih
+    obtain ⟨v,c,d⟩ := good _ _ ih
     simp only [validCons,Holds,read,liftBoard,validMove] at d
     obtain ⟨f,g,a1,t⟩ := d
     have eq : v (up x) = .all ((v (up a)).close i 0) := t _ m
@@ -188,7 +188,7 @@ theorem Play.sound (d : Nat) (s : Board) (h : Play d s) : Fits s := by
     rw [Play] at h
     by_cases busy : ∃ m t u, s.Perm (m :: t) ∧ Challenge u m t
     · obtain ⟨m,t,u,e,k⟩ := busy
-      obtain ⟨v,c,p⟩ := (h.2.2 e k).back ih
+      obtain ⟨v,c,p⟩ := (h.2.2 e k).back (fun _ => ih)
       exact ⟨v,c,(validPerm e).mpr p⟩
     · exact (resting h.1 h.2.1 busy).fits
 

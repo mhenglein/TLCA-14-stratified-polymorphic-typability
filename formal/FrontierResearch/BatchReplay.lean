@@ -4,8 +4,8 @@ namespace FrontierResearch.Batch
 open Ty Msg Reply
 
 /-- Only smaller boards need a response within the remaining deadline. -/
-def Below (v : Val) (s : Board) (P : Board → Prop) :=
-  ∀ w t, Scoped w → Valid w t → cost w t < cost v s → P t
+def Below (v : Val) (s : Board) (P : (Nat → Nat) → Board → Prop) :=
+  ∀ w f t, w ∘ f = v → Scoped w → Valid w t → cost w t < cost v s → P f t
 
 theorem replaceScope (c : a.ok (.scope d)) (h : Closed r) :
     (replace i r a).ok (.scope d) := by
@@ -29,6 +29,8 @@ theorem expose (c : Closed (.all a)) (h : Closed r) (e : replace i r (.all a) = 
   rw [← e,eq]
   exact congrArg Ty.all (replaceBind _ ne fr)
 
+theorem moreCancel : more v a b c d ∘ up = v := rfl
+
 @[simp] theorem moreUp : more v a b c d (up x) = v x := rfl
 
 theorem scheduleCalls (cv : Scoped v) (s0 : Valid v s)
@@ -39,7 +41,7 @@ theorem scheduleCalls (cv : Scoped v) (s0 : Valid v s)
   have c : Closed (.arr A B) := src ▸ cv x
   have d : Closed (.arr C D) := dst ▸ cv y
   apply Answer.calls vis
-  apply ih _ _ (cv.moreNames c.1 c.2 d.1 d.2)
+  apply ih _ up _ moreCancel (cv.moreNames c.1 c.2 d.1 d.2)
   · simp only [validCons,validLift,Holds,read,moreUp]
     exact ⟨src,dst,l,t,s0⟩
   simp only [costCons,costLift,fee,moreUp,src,dst,weight]
@@ -65,7 +67,7 @@ theorem scheduleSeals (cv : Scoped v) (s0 : Valid v s)
   rw [src] at e
   obtain ⟨p,q,l,t,h,g,b⟩ := expose (src ▸ cv x) (cv r) e ne fa f
   apply Answer.seals vis rfl
-  · apply ih _ _ (cv.moreNames l t l t)
+  · apply ih _ up _ moreCancel (cv.moreNames l t l t)
     · simp only [validCons,validLift,Holds,read,moreUp]
       exact ⟨src.trans (congrArg Ty.all h),g,f,b,s0⟩
     simp only [costCons,costLift,fee,moreUp,src,h,g,weight,weightClose]
@@ -82,7 +84,7 @@ theorem scheduleCompare (cv : Scoped v) (s0 : Valid v s)
   obtain ⟨g,f⟩ := (compareKeys (cv a) (cv b)).mp eq
   apply Answer.compare live
   have c : Closed (.atom j) := True.intro
-  apply ih _ _ (cv.moreNames c c c c)
+  apply ih _ up _ moreCancel (cv.moreNames c c c c)
   · simp only [validCons,validLift,Holds,read,moreUp,t,depth]
     exact ⟨rfl,g,f,s0⟩
   simp only [costCons,costLift,fee,moreUp,z,weight,weightClose]

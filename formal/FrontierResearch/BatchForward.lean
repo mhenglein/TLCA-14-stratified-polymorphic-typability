@@ -3,19 +3,6 @@ import FrontierResearch.BatchRead
 namespace FrontierResearch.Batch
 open Ty Job Msg Reply
 
-/-- The size drops on every program step, including every request
-or publication. Replay later has its own existence argument. -/
-def loadTerm (n : Nat) : Term → Nat
-  | .var _ => blockLimit n + 2
-  | .lam t => loadTerm n t + blockLimit n + 1
-  | .app t u => loadTerm n t + loadTerm n u + 3 * blockLimit n + 2
-
-def loadJob (n : Nat) : Job → Nat
-  | run _ t _ d => loadTerm n t + d
-  | forward _ _ d => d+1
-
-def load (n : Nat) (q : List Job) := (q.map (loadJob n)).sum
-
 @[simp] theorem loadCons : load n (j :: q) = loadJob n j + load n q := by simp [load]
 
 @[simp] theorem loadMove (f : Nat → Nat) (q : List Job) :
@@ -49,8 +36,8 @@ theorem plansMove {q : List Job} :
 @[simp] theorem protectMore : Valid (more v a b c d) (protect i e) ↔
     Clean (.fresh i) (e.map v) := readProtect
 
-def Shorter (n : Nat) (q : List Job) :=
-  ∀ w t b, Scoped w → Plans n w t → Valid w b → load n t < load n q → Execute n t b
+def Shorter (n : Nat) (q : List Job) (P : List Job → Board → Prop) :=
+  ∀ w t b, Scoped w → Plans n w t → Valid w b → load n t < load n q → P t b
 
 theorem properReserve : Proper n (fun x => .atom (reserve k x)) := fun _ => ⟨True.intro,True.intro⟩
 
@@ -82,15 +69,15 @@ theorem freePlan (h : Prepared n v j) : Prepared n (free k ∘ v) j := by
 
 theorem resume (c : Scoped v) (h : Prepared n v (forward x y d))
     (p : Plans n v q) (s0 : Valid v s)
-    (fr : ∀ x, (v x).ok (.fresh (newKey s))) (ih : Shorter n (forward x y d :: q)) :
-    Execute n (forward x y d :: q) s := by
+    (fr : ∀ x, (v x).ok (.fresh (newKey s))) (ih : Shorter n (forward x y d :: q) P) :
+    Advance n P (forward x y d :: q) s := by
   obtain ⟨tr,j,r,le⟩ := h
   generalize ex : v x = X at r
   generalize ey : v y = Y at r
   cases r with
   | nil =>
     have keep := valueLink (ex.trans ey.symm)
-    apply Execute.send
+    apply Advance.send
     apply ih v _ _ c
     · rwa [plansMove,keep]
     · rwa [validMove,keep]
@@ -111,7 +98,7 @@ theorem resume (c : Scoped v) (h : Prepared n v (forward x y d))
     have key : depth i inner ≤ n := by rw [← levelClose ci,eq]; exact l
     have repl : replace i u inner = openAt u 0 b := by
       rw [replace,← betaClose (u := u) (x := i) ci,eq]
-    apply Execute.request
+    apply Advance.request
     apply ih _ _ _ (c.moreNames ci cu co ci)
     · simp only [plansCons,Prepared,moreUp,plansPush]
       rw [ey]
