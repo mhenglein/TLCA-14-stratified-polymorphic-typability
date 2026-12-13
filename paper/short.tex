@@ -124,7 +124,8 @@ without assuming a normalization theorem for System F.
 Giannini and Ronchi Della Rocca posed the term-characterization
 question~\cite{tlca} in the setting of their work on type
 inference~\cite{tacs,inco}. We use the displayed rule in~\cite{tlca}.
-The conventions of the full journal text have not been verified.
+The \repo{sources/README.md}{source notes} explain the corrected volume
+number. We have not verified the conventions of the full journal text.
 We make no priority claim.
 
 Use Curry-style System F with atoms, arrows and universal types.
@@ -139,7 +140,8 @@ and the elimination
 Take the maximum of one plus the number of enclosing arrows over the
 free occurrences of $b$ in $A$, with empty maximum zero. Both arrow
 branches count, quantifiers add no depth, and inner binders shadow names.
-The substitution avoids capture and $T$ is arbitrary.
+Call this elimination an \emph{opening}. The substitution avoids
+capture and $T$ is arbitrary.
 Membership in $\T_n$ means that some such $\Gamma,A$ exist. Increasing
 $n$ only relaxes the test. The prose about normal forms at one in
 \cite{tlca} cannot be literal under this rule. Even at zero $I\,I$ is
@@ -172,19 +174,21 @@ Indeed no image introduces a free $b$ and paths to old occurrences
 are unchanged. Thus induction reuses the same sequence of rules, with
 freshness preserved for generalizations.
 
-To reduce a proof reserve a new atom $o$. Delete every quantifier of
-level zero or above $n$, replacing its bound occurrences by $o$.
+To reduce a proof reserve a new atom $o$. Delete each quantifier whose
+level $j$ satisfies $j=0$ or $j>n$. Replace its bound occurrences by $o$.
 Use the same map on all types in the proof. Paths to retained occurrences
 keep their arrow depths. The map therefore commutes with opening a
-retained binder when also applied to the replacement. Work up from
-the leaves. Reapply lookup and the two arrow rules. At a deleted
+retained binder when also applied to the replacement. Now induct on
+the original proof, first reducing each immediate premise. Reapply lookup and the two arrow rules. At a deleted
 generalization substitute $o$ for the generalized name throughout the
 already reduced premise. Freshness leaves the mapped context unchanged.
 A deleted elimination was necessarily vacuous. Keep each retained
 generalization and each retained elimination, except when the latter
 would immediately follow a generalization. Then substitute the trimmed
 replacement throughout the proof just before generalization. This
-does not create another such pair.
+does not create another such pair. Each recursive call was on a strict
+subproof. The substitution just proved acts once on a reduced proof and
+requires no further normalization.
 
 In the resulting proof each term rule is followed, towards the root,
 by openings and then generalizations, either group possibly empty.
@@ -212,14 +216,16 @@ Abstract leading binders as usual.
 Suppose $n\le k+1$ and $(\lam p.N)\,P_{k+1}\in\T_n$. Two disjoint
 subterms $p\,U$ and $p\,V$ reached from the root of $N$ by application
 edges alone may exchange their arguments without losing membership.
+Both displayed heads refer to the outer $p$. The arguments may themselves
+use $p$. Rename inner binders apart to avoid capture.
 \end{lemma}
 \begin{proof}
 Use the reduced proof just constructed. There is one context $\Gamma$
 at the term rule for the root redex. For some $S$, this rule types the
 projection at $S$ and uses the body proof in $\Gamma,p:S$. Let $F$ be
 the type given to $y$ at its abstraction in the projection. Thus $S$
-is an arrow $F\to G$ preceded by zero or more generalizations. These
-generalizations form its outer prefix.
+is of the form $\forall b_1\ldots b_r.(F\to G)$. These $r\ge0$
+quantifiers form its \emph{outer prefix}.
 
 Every free atom of $F$ occurs in the result type of the lookup of $y$.
 It survives all openings there because opening substitutes only for
@@ -354,8 +360,7 @@ Both lengths occur and the result is always $I$.
 
 \subsection{A negative control}\label{sec:loop}
 
-For completeness, the rejection of $\Omega$ in \cref{ex:loop}
-uses just the following argument from~\cite{descent}. In a type $A$
+We recall the argument from~\cite{descent} excluding $\Omega$. In a type $A$
 follow arrow domains, skipping quantifiers, until reaching a variable.
 Write $d(A)$ for the number of arrows traversed. In a use of $x:A$,
 generalization and opening cannot decrease $d(A)$. They can extend
@@ -379,13 +384,45 @@ before it reaches an arrow. Its path would have length $d(A)$,
 giving the same contradiction. This shows $\Omega\notin\T_n$
 for every $n$.
 
-\section{Scope and verification}
+\section{What a direct test would have to decide}
 
-Take $k=n-1$ in \cref{ex:loop}. The two images agree on maximal lengths,
+\begin{definition}
+Let $\mathcal S_k$ consist of the closed terms with exactly one redex,
+at the root, such that no reduction is infinite, every finite reduction
+has length at most $k+5$, and all maximal reductions end at $I$ with
+lengths exactly $k+4$ and $k+5$, both attained.
+\end{definition}
+
+The definition uses only terms and ordinary reduction. In particular
+it imposes no typing condition on the first reduct and makes no
+reference to the construction of $\hiding{k}{M}$.
+
+\begin{corollary}\label{cor:transfer}
+Fix $n\ge2$. Suppose a predicate $P$ on terms agrees with membership
+in $\T_n$ on $\mathcal S_{n-1}$. Then for every term $M$,
+\[
+ P(\hiding{n-1}{M}) \quad\Longleftrightarrow\quad M\in\T_n .
+\]
+\end{corollary}
+\begin{proof}
+The image lies in the required class by \cref{thm:main}. Its order
+test in \eqref{eq:order} reduces to that of $M$ since $n+1>n$.
+\end{proof}
+
+This leaves a sharp distinction between the two orders of operations
+on the root. First contracting it separates the two calls and gives
+a term that always passes at one. First exchanging their initial
+arguments, when the bound permits, exposes the entire input under
+ordinary reduction. This second operation needs the link from the
+passive call to the very binder used in the active one.
+
+Take $I$ and $\Omega$ from \cref{ex:loop} with $k=n-1$. The two images agree on maximal lengths,
 answer and positive-order membership of all proper subterms and strict
-reducts. Yet they differ at $n$. The exchange in \cref{lem:necessary}
-exploits the binding links in the original term. Finding an exact test
-on arbitrary terms by direct operations of this kind remains open.
+reducts. Yet they differ at $n$. A test may still inspect the complete
+syntax of either image. Finding an exact criterion by direct operations
+on arbitrary terms remains open.
+
+\section{Formal verification}
 
 Lean 4.33.1 checks these results without the auxiliary machine or colouring
 theorem. Closing covers all free indices, including gaps. No size bound
@@ -424,7 +461,6 @@ from the \repo{README.md}{project root} for fresh kernel replay and the
 propositional extensionality, classical choice and quotient soundness.
 Codex developed this paper and its Lean proofs.
 
-\small
 \begin{thebibliography}{9}
 \bibitem{tlca}
 \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.

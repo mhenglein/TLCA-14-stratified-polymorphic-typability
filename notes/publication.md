@@ -8,9 +8,9 @@ The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-pol
 
 [One redex suffices for stratified typability](../output/pdf/short.pdf) is the eighteenth manuscript. [Source](../paper/short.tex) · [Independent review](../reviews/short.md) · [Research record](../research/approaches/A018.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/138)
 
-The six pages were rendered and inspected individually. The offline rebuild from a clean extraction matched the published layout text, URL sequence and 72 dpi images. The final log had no unresolved citation or reference, missing glyph, overfull box or underfull box. All seventeen earlier sources and PDFs, the package script, instructions and license are unchanged. The extracted sources reproduced the archive byte for byte.
+The seven pages were rendered and inspected individually. The offline rebuild from a clean extraction matched the published layout text, URL sequence and 72 dpi images. The final log had no unresolved citation or reference, missing glyph, overfull box or underfull box. All seventeen earlier sources and PDFs, the package script, instructions and license are unchanged. The extracted sources reproduced the archive byte for byte.
 
-There are 119 pages and 741 URL annotations. Of these 621 target repository files. All 543 linked Lean declaration names match their lines across 284 file revisions. These counts include split links. The repository check does not certify external site availability.
+There are 120 pages and 744 URL annotations. Of these 624 target repository files. All 543 linked Lean declaration names match their lines across 284 file revisions. These counts include split links. The repository check does not certify external site availability.
 
 ## First-argument descent
 
