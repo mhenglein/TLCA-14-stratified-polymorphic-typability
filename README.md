@@ -1,4 +1,8 @@
-# Finite tables for stratified polymorphic typability
+# TLCA 14. Stratified polymorphic typability
+
+**Open here.** We have an exact finite-table representation. Its admissibility conditions still encode typing operations. The [current investigation](research/approaches/A005.md) asks what the use of an argument forces at each order.
+
+## Finite tables
 
 [Four-page paper](output/pdf/tables.pdf) · [Lean theorem](formal/FrontierResearch/Tables.lean#L262) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Verification](docs/reproduction.md)
 

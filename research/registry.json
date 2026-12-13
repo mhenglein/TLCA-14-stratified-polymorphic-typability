@@ -172,6 +172,21 @@
       "reviews": [
         "reviews/tables.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "Trace duplicated arguments through their uses",
+      "status": "active",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-14-interaction",
+      "next_step": "Test whether the projection obstruction survives all legal changes to a shared argument.",
+      "depends_on": [
+        "C003"
+      ],
+      "evidence": [
+        "notes/operational.md"
+      ],
+      "reviews": []
     }
   ]
 }

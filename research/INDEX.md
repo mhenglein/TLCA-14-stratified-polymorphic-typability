@@ -22,6 +22,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-tables
   - Next: See C005 for the theorem and limits.
 
+- [A005: Trace duplicated arguments through their uses](../research/approaches/A005.md) (active)
+  - Owner: Codex TLCA-14-interaction
+  - Next: Test whether the projection obstruction survives all legal changes to a shared argument.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
