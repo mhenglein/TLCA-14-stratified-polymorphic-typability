@@ -91,18 +91,15 @@ Run `python3 experiments/order_two.py` with stock Python. Compare [the expected 
 
 ## Paper
 
-With Tectonic 0.17.0 and Poppler, run
+Use Tectonic 0.17.0 with Python 3.11 or later. From the repository root or the extracted [source package](../output/tlca14-latex.zip) run
 
 ```sh
-set -e
-mkdir -p output/pdf
-for source in paper/*.tex; do
-  tectonic -o output/pdf "$source"
-  pdfinfo -url "output/pdf/$(basename "$source" .tex).pdf"
-done
+python3 scripts/build_papers.py
 ```
 
-Build [Normal partners](../paper/partners.tex) with `tectonic -o output/pdf paper/partners.tex`. Build [Comparing two calls](../paper/columns.tex) with `tectonic -o output/pdf paper/columns.tex`. Build the [binding paper](../paper/binding.tex) with `tectonic -o output/pdf paper/binding.tex`. Build the main [LaTeX source](../paper/local.tex) with `tectonic -o output/pdf paper/local.tex`. For an offline build with resources already cached add `--only-cached`. References, diagrams and macros are in the individual sources. Compare rendered pages and links since PDF metadata can vary. The [current paper](../output/pdf/local.pdf) links to the [integrated declarations](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c). The [entire catalogue](../README.md#papers) pairs each PDF with its editable source.
+The [builder](../scripts/build_papers.py) compiles the [complete catalogue](../README.md#papers) one article at a time in a fresh directory. It checks the final TeX logs and writes the PDFs to `output/pdf/`. For an offline build after caching the TeX resources add `--offline`. The first build may fetch Tectonic resources. Use `python3 scripts/build_papers.py --package` to recreate the downloadable ZIP. It includes the script, license, instructions and every editable paper, with each article's definitions and bibliography in its own source. It needs no Lean files.
+
+For only the main paper run `tectonic -o output/pdf paper/local.tex` from a checkout. [Main PDF](../output/pdf/local.pdf) · [Source](../paper/local.tex) · [Combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c) · [Package checks](../notes/publication.md). Compare pages, text, renders and link targets since PDF metadata can vary.
 
 The [cutoff](../output/pdf/cutoff.pdf), [contact](../output/pdf/contact.pdf), [game](../output/pdf/game.pdf), [sharing](../output/pdf/sharing.pdf), [contextual](../output/pdf/observation.pdf), [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at their respective proof revisions. The formal check does not need TeX.
 
@@ -110,4 +107,4 @@ Earlier results have separate [path](../results/paths-check.json) and [table](..
 
 ## Projection theorem
 
-The current check includes [the tree theorem](../formal/FrontierResearch/Trees.lean#L129). See the [63-declaration receipt](../results/projection-check.json), [formal log](../results/projection-formal.txt) and [proof source](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/70e434cde31ab680e5a347e4d280fe9d89a83120). Run `tectonic -o output/pdf paper/projections.tex` to render the three-page [paper](../output/pdf/projections.pdf). The PDF links to the proof at that revision.
+The current check includes [the tree theorem](../formal/FrontierResearch/Trees.lean#L129). See the [63-declaration receipt](../results/projection-check.json), [formal log](../results/projection-formal.txt) and [proof source](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/70e434cde31ab680e5a347e4d280fe9d89a83120). Run `tectonic -o output/pdf paper/projections.tex` to render the [projection paper](../output/pdf/projections.pdf). The PDF links to the proof at that revision.

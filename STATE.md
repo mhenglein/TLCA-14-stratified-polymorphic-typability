@@ -2,6 +2,10 @@
 
 13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
+## Publication
+
+[All sixteen articles](README.md#papers) have editable LaTeX sources and individual PDFs. Use the [standalone ZIP](output/tlca14-latex.zip) or [build from the repository](docs/reproduction.md#paper). See the [edition checks](notes/publication.md), [reviews](reviews/publication.md) and [standing publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper). The proofs and their audit are unchanged from [the last research release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/7cdc63be5e69ca6d84defa48c37153d9cece9a23).
+
 ## Which closed normal terms can share with the identity?
 
 [Normal partners](output/pdf/partners.pdf) · [LaTeX](paper/partners.tex) · [Order two](formal/FrontierResearch/HeadBalance.lean#L91) · [Order three](formal/FrontierResearch/ThirdExact.lean#L31) · [Review](reviews/partners.md) · [Receipt](results/partners-check.json) · [Fresh replay](results/partners-formal.txt)
@@ -77,7 +81,7 @@ The test reads uncalled bindings. The earlier [negative result](research/claims/
 - [C009](research/claims/C009.md) reads the least order from two lambda counts when D A stops after two root steps. It also settles this use of every normal abstraction at order two.
 - [C013](research/claims/C013.md) gives an obstruction for arbitrary k-argument calls returned under k lambdas. For eta expansions it gives the exact order and reduction length, including all maximal paths.
 - [C014](research/claims/C014.md) proves that every strong reduct preserves membership and that a direct one-use step is reversible in every context.
-- [C015](research/claims/C015.md) shows why an arbitrary single use can still cost unboundedly many orders. See the [two-page note](output/pdf/single.pdf) and [independent review](reviews/contractions.md).
+- [C015](research/claims/C015.md) shows why an arbitrary single use can still cost unboundedly many orders. See the [one-use theorem](output/pdf/single.pdf) and [independent review](reviews/contractions.md).
 
 ## Structural milestone
 

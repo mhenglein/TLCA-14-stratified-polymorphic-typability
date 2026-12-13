@@ -59,6 +59,8 @@ For $k\ge0$ put $E_k=\lambda x.\lambda z_1\ldots z_k.x\,z_1\cdots z_k$. The uniq
 
 \section{Conventions and scope}\label{sec:p1s2}
 
+Write $b^j\to c$ for $j$ successive domains $b$ followed by $c$, with $b^0\to c=c$.
+
 Use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 rule} of Giannini and Ronchi Della Rocca. In Curry-style System F, eliminate $\forall a.B$ at any type if every free occurrence of $a$ in $B$ lies below fewer than $n$ arrows. Count both branches, ignoring quantifiers. The level is one plus the maximum such depth, or zero for absence. Generalize only when the atom is absent from the context. Write $T_n$ for terms admitting some type in some finite context and $\ord$ for the least such $n$ when one exists. A threshold $s$ means membership exactly for $n\ge s$.
 
 Terms may be open. Rename bound variables to avoid capture. A quantifier shadows its name. A root step is marked $\epsilon$. See the \repo{sources/README.md}{source audit}. The theorems concern specific computations. The later contact procedure covers arbitrary terms using auxiliary states.
@@ -108,7 +110,7 @@ Every use of $y$ starts at $B$, so the invariant fixes its first-domain length $
 \section{Matching construction and reduction}\label{sec:p4}
 
 \begin{proof}[Proof of \Cref{th:2}]
-The lemma applies to $T=y\,y$ and $M_i=z_i$. It remains to construct a typing at $k+2$. The case $k=0$ is $D\,I$. For $k\ge1$, fix an atom $b$ and write $b^j\to c$ for $j$ successive domains $b$ followed by $c$. Put
+The lemma applies to $T=y\,y$ and $M_i=z_i$. It remains to construct a typing at $k+2$. The case $k=0$ is $D\,I$. For $k\ge1$, fix an atom $b$. Put
 \[
  F(a,c)=a\to (b^{k-1}\to c), \qquad
  S=\forall a.\forall c.\bigl(F(a,c)\to F(a,c)\bigr).
@@ -134,10 +136,20 @@ At positive orders a free head needs only that its arguments work. An erasing re
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
-We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
-Their earlier account discusses fixed-order inference~\cite{tacs}.
-We have not verified the detailed conventions of the journal article~\cite{inco}.
-The following links identify the Lean declarations used in the corresponding parts of the argument.
+We use the rule in~\cite{tlca}. The authors treated fixed-order inference in~\cite{tacs}. The journal conventions~\cite{inco} remain unverified.
+
+In \cref{th:1} the formal statement compares the displayed cost
+with every natural order $n$. Its first part assumes one root step from
+$A\,A$ to $Z$ and normality of $Z$. Neither closedness nor normality of
+$A$ is a premise there. The second part assumes a normal abstraction
+and asks whether such a root step has a normal target of cost at most two.
+Here normality excludes a step at any address, even under a binder.
+
+For \cref{th:2} the chain argument establishes that every next contraction
+is forced. The maximality result separately rules out divergence and fixes
+both the length and endpoint of every terminating run to a normal form.
+The last two declarations in the list below concern erasure and the merging
+of free variables, respectively.
 
 \begingroup
 \small\raggedright
@@ -168,10 +180,7 @@ The following links identify the Lean declarations used in the corresponding par
 \end{description}
 \endgroup
 
-The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
-Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
-compare their axiom sets with the published inventory and replay the kernel checks.
-Codex developed the manuscript and formalization.
+In the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{repository}, \texttt{python3 scripts/check\_formal.py} verifies the axiom list and replays the Lean 4.33.1 proofs. Codex developed the paper and formalization.
 
 \begin{thebibliography}{9}
 \bibitem{tlca}

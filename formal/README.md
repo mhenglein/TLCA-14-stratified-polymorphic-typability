@@ -20,7 +20,7 @@ Run `(cd formal && lake build FrontierResearch.BindingLimit)` from the root. The
 
 - [View](FrontierResearch/BindingView.lean#L20) and [Tests](FrontierResearch/BindingTest.lean#L19) define the observations. [The receiver](FrontierResearch/BindingReceiver.lean#L81) and [the typing at two](FrontierResearch/BindingGood.lean#L41) separate a single swap.
 - [boundary](FrontierResearch/BindingLimit.lean#L94) quantifies over all labels, every fixed n ≥ 2 and exact predicates on closed terms. Injective labels recover syntax. This direction is informational.
-- [queryLowerBound](FrontierResearch/BindingLimit.lean#L130) quantifies over arbitrary lists of exact [input probes](FrontierResearch/BindingProbes.lean#L14). The adaptive argument on [page 5](../output/pdf/binding.pdf#page=5) is in prose.
+- [queryLowerBound](FrontierResearch/BindingLimit.lean#L130) quantifies over arbitrary lists of exact [input probes](FrontierResearch/BindingProbes.lean#L14). The adaptive argument in [Section 5](../output/pdf/binding.pdf#page=5) is in prose.
 
 ## Start here
 
@@ -40,7 +40,7 @@ From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1,
 
 ## Earlier bound and early test
 
-From this directory run `lake build FrontierResearch.ContactEarly && lake env lean --run EarlyExamples.lean`. [Early.verdict](FrontierResearch/ContactEarly.lean) checks contradictions on the input and at most one reduct. On a miss it uses [the smaller limit](FrontierResearch/ContactTight.lean) on the original term. See [the examples](EarlyExamples.lean) and [the four-page proof](../output/pdf/early.pdf).
+From this directory run `lake build FrontierResearch.ContactEarly && lake env lean --run EarlyExamples.lean`. [Early.verdict](FrontierResearch/ContactEarly.lean) checks contradictions on the input and at most one reduct. On a miss it uses [the smaller limit](FrontierResearch/ContactTight.lean) on the original term. See [the examples](EarlyExamples.lean) and [the proof of early rejection](../output/pdf/early.pdf).
 
 - [Early.never](FrontierResearch/ContactEarlyExact.lean#L25) rules out every budget on a hit. [Early.exactVerdict](FrontierResearch/ContactEarlyExact.lean#L30) and [Early.agrees](FrontierResearch/ContactEarlyExact.lean#L37) justify the combined decision.
 - [Walk.tightExact](FrontierResearch/ContactCutExact.lean#L8) proves completeness from this cutoff onwards. [Walk.strictlySmaller](FrontierResearch/ContactTightCompare.lean#L28) compares both bounds.
@@ -51,7 +51,7 @@ From this directory run `lake build FrontierResearch.ContactEarly && lake env le
 
 From this directory, run `lake build FrontierResearch.ContactCutoff && lake env lean --run CutoffExamples.lean`. The [nine-module driver](FrontierResearch/ContactCutoff.lean#L22) uses only n and the term. The [examples](CutoffExamples.lean) include the exact scan endpoint and an open term. [Rebuild the historical proof](../notes/cutoff.md) without the colouring or graph files.
 
-- [verdictExact](FrontierResearch/ContactCutExact.lean#L29) and [rejection](FrontierResearch/ContactCutExact.lean#L39) give both answers. [cutoffExact](FrontierResearch/ContactCutExact.lean#L25) applies at every k at or above the bound. See [the four-page paper](../output/pdf/cutoff.pdf).
+- [verdictExact](FrontierResearch/ContactCutExact.lean#L29) and [rejection](FrontierResearch/ContactCutExact.lean#L39) give both answers. [cutoffExact](FrontierResearch/ContactCutExact.lean#L25) applies at every k at or above the bound. See [the proof of the cutoff](../output/pdf/cutoff.pdf).
 - [Job processing](FrontierResearch/ContactCutJobs.lean#L8) reaches a board with no replay. [One simultaneous cut](FrontierResearch/ContactCutBoard.lean#L89) bounds the cost. [Responses](FrontierResearch/ContactTiming.lean#L156) and [earlier inspections](FrontierResearch/ContactTiming.lean#L140) fit the budget. [Test cases](FrontierResearch/ContactCutControls.lean) include nonterminating input terms. The machine itself terminates mathematically, with no practical runtime guarantee.
 
 ## Inspect the original budget test

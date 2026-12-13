@@ -145,9 +145,19 @@ induction on $T$. In particular substitution at a different atom cannot
 introduce an occurrence of $a$. This argument also preserves reducedness
 when every substituted type is reduced.
 
-Reserve a fresh atom $o$ and rename free atoms away from it. Drop each
-quantifier of level zero or greater than $n$, replacing its bound occurrences
-by $o$. Keep the others. Bound names are chosen distinct. Dropping a binder
+Reserve a fresh atom $o$ and rename free atoms away from it. Choose distinct bound names as well. On the renamed types
+define $\pi$ recursively, leaving atoms fixed and mapping both children
+of an arrow. At a quantifier use
+\[
+ \pi(\forall a.T)=
+ \begin{cases}
+  \forall a.\pi(T) & 0<\ell_a(T)\le n,\\
+  \pi(T)[o/a] & \text{otherwise}.
+ \end{cases}
+\]
+Measure the level in the original body. With indices, a reference to
+a deleted binder becomes $o$, one crossing it decreases by one, and a
+reference bound nearer its occurrence stays unchanged. Dropping a binder
 changes no arrow on a path to a surviving occurrence. Opening a retained
 binder commutes with this map if we map the replacement as well. Indeed,
 old occurrences keep their arrow depths and no free name in the replacement
@@ -190,8 +200,9 @@ premises. The lambda binding $p$ is used at an arrow, so its assumption
 $p:S$ has precisely the type assigned to $P_{k+1}$. Let $F$ be the first
 domain of $S$ below its leading quantifiers.
 
-Before generalizing $S$, every free atom of $F$ persists in the returned
-variable. Opening a binder within $F$ cannot remove a free occurrence,
+If $F$ has no free atoms, the leading prefix cannot affect it. Otherwise,
+before generalizing $S$, consider each free atom of $F$. It persists in
+the returned variable. Opening a binder within $F$ cannot remove a free occurrence,
 and generalization while the variable is in scope cannot bind it. The
 $k+1$ enclosing abstractions place that occurrence below at least $k+1$
 arrows. Binding it in the leading prefix would therefore cost at least
@@ -217,9 +228,10 @@ level test. At generalization the context is unchanged. At each application
 the other premise still supplies the same domain. This proves
 $\Delta\vdash_n p\,I\,I^k:A$. In particular we never require $R$ or $A$
 to equal $F$, nor do we infer a result type from the partial call.
-Substitute
-the projection for $p$ in these derivations and the receiver proof. Contract
-its $k+1$ applications in each call by \cref{lem:joint}. The common $A$ may
+Substitute the projection for $p$ in these two derivations and the receiver
+proof. We now have $P_{k+1}\,V\,I^k$ and $P_{k+1}\,I\,I^k$, both at $A$.
+The partial call $p\,I$ supplied only the premise $I:F$. Contract the
+$k+1$ applications of each full call using \cref{lem:joint}. The common $A$ may
 change, but both results and the receiver domain change together. Drop
 the unused assumption for $f$ by induction on the proofs. This gives
 $\J_n(V)$.

@@ -113,7 +113,7 @@ Induct on the path tree. At a hit the index $d$ points through exactly the inter
 Conversely, mark all occurrences being abstracted or opened. Collapse maximal untouched subtrees to skips. In an opening, local closure of the boxed type excludes indices beyond the outer binder. Absence of a hit on a branch therefore gives exactly the required scope test.
 \end{proof}
 
-\begin{proof}
+\begin{proof}[Proof of \Cref{th:1}]
 A passing marking has a filling by \Cref{lm:1}. Induct up the term. The three start conditions give lookup, abstraction and application. \Cref{lm:2} permits each successive edit, including the freshness check. Conversely, traverse a derivation. Each term rule supplies its start condition. Each quantifier rule appends one edit by \Cref{lm:2}. Use the actual subtrees as port names to obtain a filling. \Cref{lm:1} gives acceptance.
 \end{proof}
 

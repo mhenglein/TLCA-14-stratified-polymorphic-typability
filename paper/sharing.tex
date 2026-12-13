@@ -62,9 +62,10 @@ The context may bind free names at the chosen occurrence and may have any number
 
 Take $R=D\,P_4$. The \repo{output/pdf/projections.pdf}{projection theorem} gives least order five for $R$. But $S=P_4\,P_4$ already has a simple type. Choose any simple type for the argument and give the function that first domain. The ignored input of $E$ can also be typed at zero.
 \[
-\begin{array}{c|ccccc}
- \text{program} & B_1 & B_2 & B_3 & B_4 & B_5\\ \hline
- \text{least order among }n\ge2 & 2&3&4&5&5
+\begin{array}{@{}lccccc@{}}
+ \toprule
+ \text{program} & B_1 & B_2 & B_3 & B_4 & B_5\\ \midrule
+ \text{least order among }n\ge2 & 2&3&4&5&5\\ \bottomrule
 \end{array}
 \]
 For instance at order three, $B_2$ passes and $B_3$ fails although both can run to the same $S$. \Crefrange{sec:p2}{sec:p4} prove the theorem. \Cref{sec:p5} reduces every term to one in which each current redex takes $P_n$.
@@ -78,7 +79,7 @@ Normalize the typing proof, without reducing the program. As proved in the \repo
 
 At an application whose function is a lambda, the function proof starts and ends with an arrow. No opening can start at the first arrow and a final generalization could not end at the second. Thus the domain at the lambda is exactly the type supplied by its argument. We can use this fact at any depth. Substituting an argument proof into the body also gives preservation under every strong beta step.
 
-\paragraph{What $P_m$ can accept.}
+\subsection{What a projection can accept}
 Write $W_0(X)=X$ and $W_{j+1}(X)=\forall b.(b\to W_j(X))$ with $b$ fresh. For any well-scoped type $X$, even one containing quantifiers,
 \[
  P_m:X\to W_{m-1}(X).
@@ -89,7 +90,7 @@ Indeed return the first input and generalize the domain of each ignored input at
 \]
 opens at cost $m+1$. The returned occurrence lies below all $m$ arrows.
 
-\subsection{Why that cost cannot be avoided}
+\subsection{Why that cost cannot be avoided}\label{sec:projection}
 Suppose $n\le m$ and $P_m$ has any type $Q$. Look past its leading quantifiers to the first domain $X$. Every use of $p:Q$ as a function takes \emph{exactly} $X$. Here is the invariant from the \repo{output/pdf/projections.pdf}{projection lemma}. Every free atom of the first domain occurs below at least $m$ arrows in the result type of the projection. At the outer lambda the variable is returned under $m-1$ more lambdas. While it is in the context, generalization cannot bind any atom of its type. Opening cannot remove a free atom.
 
 Above the outer lambda, generalizing an atom of the first domain therefore produces a binder of cost at least $m+1$. Every legal opening misses the domain. It also leaves the costs of inner binders unchanged, since its replacement adds no references to them. This proves both assertions inductively. At a use of $p$, further generalization cannot bind an atom of $Q$. If a function use exists, its domain $X$ is well scoped.
@@ -104,7 +105,7 @@ Suppose $A:X$ in $\Gamma$ and $M:Y$ in $\Gamma,x:X$. Give $P_m$ type $X\to W_{m-
 The extra $p\,A$ has type $W_{m-1}(X)$. Give the unused $w$ this domain and weaken the body proof. Now abstract $p$ and apply to $P_m$. The result has the required $Y$. This direction works at every $m$.
 
 \paragraph{From $B_m$ to $R$.}
-Let $Q$ be the type actually supplied to $p$ and $X$ its first domain. Contract the inner erasing redex in its proof. Keep the proof of its argument $p\,A$. Strip any final type rules from the proof of $p\,A$. At the application, Fact 3 forces its argument premise to be $\Gamma,p:Q\vdash A:X$. Substitute the actual proof of $P_m:Q$ in this premise. Since $p$ is fresh for $A$, we have $\Gamma\vdash A:X$. In particular $X$ is well scoped. This step still works when there are no occurrences of $x$.
+Let $Q$ be the type actually supplied to $p$ and $X$ its first domain. Contract the inner erasing redex in its proof. Keep the proof of its argument $p\,A$. Strip any final type rules from the proof of $p\,A$. At the application, \cref{sec:projection} forces its argument premise to be $\Gamma,p:Q\vdash A:X$. Substitute the actual proof of $P_m:Q$ in this premise. Since $p$ is fresh for $A$, we have $\Gamma\vdash A:X$. In particular $X$ is well scoped. This step still works when there are no occurrences of $x$.
 
 \begin{lemma}[Replacement]
 Change the assumption $p:Q$ to $x:X$. At each inserted call replace $p\,A$ by $P_m\,x$. Keep the call's result type, all remaining arguments and all surrounding rules.

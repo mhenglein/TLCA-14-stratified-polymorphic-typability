@@ -1,0 +1,159 @@
+{
+  "archive": "output/tlca14-latex.zip",
+  "archive_sha256": "82a13932fb405f1f59321543889c095f88382143ac316a7a4db9067f7215c118",
+  "checks": [
+    "standalone_package",
+    "archive_reproduction",
+    "compile_offline",
+    "page_count",
+    "layout_text",
+    "url_sequence",
+    "ppm_72dpi"
+  ],
+  "papers": [
+    {
+      "source": "paper/binding.tex",
+      "pdf": "output/pdf/binding.pdf",
+      "pages": 6,
+      "urls": 43,
+      "tex_sha256": "e8fd55ae490d001bcaefeb71d7cc3a2eaa2cdcf30fcc3869a59c5e72021fcd39",
+      "pdf_sha256": "b8ffb488d2de0edfc88b891c8564bb4a72dbbba275955f2c15f71e60d1403fa8",
+      "ppm_72dpi_sha256": "049a1ba6774883ce767ba08b10bdbf5f97bf41110c6e864790e71d9be015cc8b"
+    },
+    {
+      "source": "paper/columns.tex",
+      "pdf": "output/pdf/columns.pdf",
+      "pages": 7,
+      "urls": 66,
+      "tex_sha256": "e9e452c8ee61fec4777b14b54e785b0a6ec91c68ad64651ba0470b37e5cafc35",
+      "pdf_sha256": "0806059447ccd24d64d986607e72c9941a148fafeda35ff1343dd6b37cfd1781",
+      "ppm_72dpi_sha256": "70887d42cf1c7ea1ff11cc4c422eb94f206a297c692a5d430b104e1aa6c315d2"
+    },
+    {
+      "source": "paper/contact.tex",
+      "pdf": "output/pdf/contact.pdf",
+      "pages": 11,
+      "urls": 64,
+      "tex_sha256": "6e155b748b5481b56af5646d648bf37866a9e0c019bca6b99972e03f5a1f6158",
+      "pdf_sha256": "f4f929058e822024ed989977023c4fb31797a88bd9332c3a580b5ce2d2046721",
+      "ppm_72dpi_sha256": "d7b2102ed4920d947f0fb80f342403cde2c8db3e6ed6b59d4d83a5810461d12f"
+    },
+    {
+      "source": "paper/cutoff.tex",
+      "pdf": "output/pdf/cutoff.pdf",
+      "pages": 5,
+      "urls": 32,
+      "tex_sha256": "522aa9bae646769c605972f47ca9b56b5db9204f85dc57ca2613586ceb882c04",
+      "pdf_sha256": "0214dfd3fb671c34362e7bca787aadb350acaad72a09f1975d84a1d8c716d18a",
+      "ppm_72dpi_sha256": "8c282235dec862d58a7c2e0162c650c2d1b9087d3bea8e5ad5116b38292baf3a"
+    },
+    {
+      "source": "paper/early.tex",
+      "pdf": "output/pdf/early.pdf",
+      "pages": 5,
+      "urls": 41,
+      "tex_sha256": "bf211736d31263b5a7afa475f744e9fd36ccfb2b9a5e255b81ce370ffad8043b",
+      "pdf_sha256": "f05cc27228a3ec65c08ff2cb11eae33ac253bf0e56b3cb2730a18b83998042e0",
+      "ppm_72dpi_sha256": "00eeacc11ee342391b0f767bf638de7b31e35c30b05bab6dfb5fc28c0cfc9f5c"
+    },
+    {
+      "source": "paper/game.tex",
+      "pdf": "output/pdf/game.pdf",
+      "pages": 10,
+      "urls": 40,
+      "tex_sha256": "07a0d73fb97fc20f6192d1ec10635ee0b33fd3a90462764274dccec588df27c4",
+      "pdf_sha256": "05018ba26e660c31a21fae337746de9d9f7bbae0a50603fcb610dcc754801f88",
+      "ppm_72dpi_sha256": "38bfbcb431545ce2d568e6c8d20bf67621b6011c3794e30c1da07dd83da937d1"
+    },
+    {
+      "source": "paper/local.tex",
+      "pdf": "output/pdf/local.pdf",
+      "pages": 13,
+      "urls": 72,
+      "tex_sha256": "002463d8b0dbf92a32a370a47adbec623d87a381fa54c7894b39768366a1964c",
+      "pdf_sha256": "5a5cd8c3081a22e1e5f2a4d8d39c7d55ddde5a4f36db4f07c140515e9857027e",
+      "ppm_72dpi_sha256": "aa6eea282f21fdbed6c5413e40da5545a1e1a3f9bebf85f2045e46338dc043a9"
+    },
+    {
+      "source": "paper/observation.tex",
+      "pdf": "output/pdf/observation.pdf",
+      "pages": 6,
+      "urls": 40,
+      "tex_sha256": "48d01b8ae9b351cdf741f2b4923398de90deacd42b9d286c32e11da3ec692203",
+      "pdf_sha256": "4a5116aecfd3cf58a6b851a1bf1e8159de0277322534d609c5a2e9f15a3df3ba",
+      "ppm_72dpi_sha256": "4044688de533dcfee9abfc6347588752e235f3c06f5923c4d5f9f05dc7cc6985"
+    },
+    {
+      "source": "paper/operations.tex",
+      "pdf": "output/pdf/operations.pdf",
+      "pages": 5,
+      "urls": 31,
+      "tex_sha256": "9e162c888b1a9a177b6948adfc8dfce7dd316c68705170c6019bf79f9168f789",
+      "pdf_sha256": "612988c68fc0e4050caac2a9f40066b75ab8fc1385c59682368402f15c765819",
+      "ppm_72dpi_sha256": "c50b18d180b7e336615f6714f657394ea406c5e2f92a4f0025d9e4a43307ab0e"
+    },
+    {
+      "source": "paper/partners.tex",
+      "pdf": "output/pdf/partners.pdf",
+      "pages": 6,
+      "urls": 36,
+      "tex_sha256": "385f0469986e4fa522c80ae364b4ad3216a95cd406a480d8b821f59228cca4fe",
+      "pdf_sha256": "2cf9cf122628919080a10279682aeefbb27c6295aaddcd9cc1dd91fde33b9cee",
+      "ppm_72dpi_sha256": "d75160e15e380ce85a960eb1635f6bce25dab22bfb8743ed8af2e985e82a6bc4"
+    },
+    {
+      "source": "paper/paths.tex",
+      "pdf": "output/pdf/paths.pdf",
+      "pages": 5,
+      "urls": 25,
+      "tex_sha256": "597c50a1165df5872c9779327fd803c549254bb64b9f83963dde3aa264cad3ff",
+      "pdf_sha256": "431232490cb7bcb8c12876c8f93be60362866e7f98b3e4faa9e90bd42d783674",
+      "ppm_72dpi_sha256": "e427216e1be0c6213b90796f3ed22ccca176894a67921bf293de6ba96d0a03e0"
+    },
+    {
+      "source": "paper/projections.tex",
+      "pdf": "output/pdf/projections.pdf",
+      "pages": 4,
+      "urls": 19,
+      "tex_sha256": "33f44d9f2e31523a37ed3c1ed1b6806dab7ba02d6b7b1bb2891fd7606e15abbb",
+      "pdf_sha256": "59a7656fcb0cda5277794e7d8e3e218a6f15683d8581291f3257e1a35ca58eb6",
+      "ppm_72dpi_sha256": "c99f336e6367f5025d0452b7bb9bd36503ea91a01dcda8934d9061d19bfcb04c"
+    },
+    {
+      "source": "paper/sharing.tex",
+      "pdf": "output/pdf/sharing.pdf",
+      "pages": 6,
+      "urls": 47,
+      "tex_sha256": "961c03d937aa24da71ac1d0d129174ed2bb8d936e47fe0acd30d6c38917ddefb",
+      "pdf_sha256": "391e8b23ab49fec4d3ce083230d9aefe5a295771c439bc450647f4451865fd43",
+      "ppm_72dpi_sha256": "fa5961a1c6b8f7705160d481fb90afeed0feb28aa33c32f09181c5c582b72201"
+    },
+    {
+      "source": "paper/single.tex",
+      "pdf": "output/pdf/single.pdf",
+      "pages": 3,
+      "urls": 21,
+      "tex_sha256": "96fd42b074001705e7235f322bb4e2d60e6cdab5e7da766e34daa7e96f792904",
+      "pdf_sha256": "71e41a0c19e7b6a8017c14fdac5300a56e907ce69ca7295647b86f49647fde62",
+      "ppm_72dpi_sha256": "809328f7b7809023025ea7097bf2eb63230918b9e808424f8755734858c29e3b"
+    },
+    {
+      "source": "paper/tables.tex",
+      "pdf": "output/pdf/tables.pdf",
+      "pages": 5,
+      "urls": 25,
+      "tex_sha256": "5c608866efa6ee04685bad10957b7028192230afca2342e0b7cc07413fafb5cb",
+      "pdf_sha256": "845401d8f65708d96532c1f8e2be7b98e2977db349eb5d63420f363b6b54468c",
+      "ppm_72dpi_sha256": "07ae446a56ef41e0447b1b8e9a9bb048fd8d9e97e738447d06c0a521250ff383"
+    },
+    {
+      "source": "paper/walks.tex",
+      "pdf": "output/pdf/walks.pdf",
+      "pages": 9,
+      "urls": 50,
+      "tex_sha256": "ff5916d40dae1a8f70c951e8d9d66465bec966cfed76e49992a37b338540c094",
+      "pdf_sha256": "515fe61dfa6293d46fb945e576707249afabcb615afda87aca7e607ff55bf90b",
+      "ppm_72dpi_sha256": "7f2aa608d6a9566a4a365010595184ec33354a8284f0cee21097a9a3df7d0cb9"
+    }
+  ]
+}

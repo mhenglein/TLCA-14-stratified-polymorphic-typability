@@ -87,7 +87,7 @@ The root is the only redex. Each resulting call takes exactly $r+1+k$ steps to i
 We use a normalization lemma for typing proofs (details in \cref{sec:p5}). Remove quantifiers that bind nothing or cost too much to open, replacing their bound occurrences by a spare atom after renaming. This preserves the paths to other variables and commutes with allowed opening. Cancel generalization followed by opening by substituting throughout the premise. Hence a reduced proof ends, above each syntax rule, in openings followed by generalizations. At an abstraction there can be no opening. If an abstraction must have an arrow type, the abstraction rule supplies that arrow directly.
 
 \subsection{The selected domain}
-Suppose $M\in\Ty$ and $n\le k+1$. In a reduced proof let $T$ be the type supplied by $S$ to $p$. Consider any such reduced proof. Skip leading quantifiers before each arrow. Follow $r$ result branches and take the next domain $A$. It is independent of every quantifier crossed. Each free atom in $A$ occurs at level greater than $n$ in $T$.
+Suppose $M\in\Ty$ and $n\le k+1$. In a reduced proof let $T$ be the type supplied by $S$ to $p$. Skip leading quantifiers before each arrow. Follow $r$ result branches and take the next domain $A$. It is independent of every quantifier crossed. Each free atom in $A$ occurs at level greater than $n$ in $T$.
 
 Indeed, at the binder returning its input, every free atom of its domain persists at the returned variable. A generalization cannot bind it there, since the assumption contains it. Opening cannot remove it. The $k+1$ arrows put it at level at least $k+2$. Each earlier abstraction increases this level. No retained generalization along this path can bind such an atom. Internal quantifiers of $A$ stay intact. This proves the assertion by induction.
 
@@ -120,7 +120,7 @@ Let $\wait{0}{X}=X$ and $\wait{j+1}{X}=\forall b.(b\to\wait{j}{X})$ with fresh $
 
 \section{The number of separate tests}\label{sec:p4}
 
-Fix $n\ge2$ and $h\ge2$. Use $m=n-1$ and rows of length $L=h+n-1$. Allow the selector $S_i$ to pick any of the first $h$ positions. Write $F$ for the whole abstraction on the left. Exactly $L-i-1\ge n-1$ inputs follow choice $i$. Since $m>0$, neither order exception applies. \Cref{th:1} says $F\,S_i$ fails exactly when column $i$ disagrees. Every term is closed. Its syntax has at most $6+L(2n+7)$ nodes counting a variable as one.
+Fix $n\ge2$ and $h\ge2$. Use $m=n-1$ and rows of length $L=h+n-1$. Allow the selector $S_i$ to pick any of the first $h$ positions. Write $F$ for the whole abstraction on the left. Exactly $L-i-1\ge n-1$ inputs follow choice $i$. Since $m>0$ and $n\le (L-i-1)+1$, neither exception applies. \Cref{th:1} says $F\,S_i$ fails exactly when column $i$ disagrees. Every term is closed. Its syntax has at most $6+L(2n+7)$ nodes counting a variable as one.
 
 \subsection{The detector}
 A pair of predicates raises an alarm when one holds on the whole function and the other holds on the whole argument. Each can inspect every binding link on its side. The pair must never reject a typable application. Before testing, the detector may inspect everything and replace the rows by two \emph{rows of the same length over the same alphabet $\{I,V\}$}. The selector stays fixed. Each previously agreeing eligible column must still agree. Repeated changes compose to one such change. This includes swapping a column's entries or copying either to both sides. Preserving all eligible agreements is necessary and sufficient for preserving positive answers for all $h$ selectors.
@@ -134,7 +134,8 @@ Exactly $h$ pairs are necessary and sufficient for a sound and complete detector
 \end{theorem}
 
 \begin{proof}
-For each $i$, take rows differing only at $i$ and select $i$. After any allowed changes, each other selector still gives a positive. Hence the function itself passes. The selector passes too, as witnessed by identical rows. Every strong one-step reduct passes at zero by \Cref{th:1}. Any sound later test must therefore stay silent. One pair must raise an alarm at the root. Its right predicate must exclude every other selector, since the very same modified function passes with each of them. Distinct $i$ require distinct pairs. Conversely pair $i$ requires a left side of the prescribed form with a disagreement at $i$, and the exact selector $S_i$ on the right.
+For each $i$, take rows differing only at $i$ and select $i$. After any allowed changes, each other selector still gives a positive. Hence the function itself passes. The selector passes too, as witnessed by identical rows. Every strong one-step reduct passes at zero by \Cref{th:1}. Any sound later test must therefore stay silent. One pair must raise an alarm at the root. Its right predicate must exclude every other selector, since the very same modified function passes with each of them. Distinct $i$ require distinct pairs.
+For sufficiency, let $L_i$ recognize exactly the prescribed functions whose rows disagree at $i$. Let $R_i$ recognize just $S_i$. Each pair $(L_i,R_i)$ is sound by \cref{th:1}. Every negative input selects a disagreement. Leaving both rows unchanged witnesses rejection by that pair, so the $h$ pairs are complete.
 \end{proof}
 
 \subsection{One message}
@@ -207,10 +208,7 @@ Use the \repo{research/claims/C019.md}{selector lemma}. At $n\le k+1$ both calls
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
-We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
-Their earlier account discusses fixed-order inference~\cite{tacs}.
-We have not verified the detailed conventions of the journal article~\cite{inco}.
-The following links identify the Lean declarations used in the corresponding parts of the argument.
+The proofs use the displayed rule~\cite{tlca}. See \cref{sec:p2} for the scope of the comparison with~\cite{tacs,inco}.
 
 \begingroup
 \small\raggedright
@@ -279,10 +277,7 @@ The following links identify the Lean declarations used in the corresponding par
 \end{description}
 \endgroup
 
-The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
-Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
-compare their axiom sets with the published inventory and replay the kernel checks.
-Codex developed the manuscript and formalization.
+In the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{repository}, \texttt{python3 scripts/check\_formal.py} verifies the axiom list and replays the Lean 4.33.1 proofs. Codex developed the paper and formalization.
 
 \begin{thebibliography}{9}
 \bibitem{tlca}

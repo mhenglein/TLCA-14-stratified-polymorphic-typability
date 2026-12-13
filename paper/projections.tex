@@ -39,8 +39,8 @@ Put $D=\lambda x.x\,x$. If $I=\lambda y.y$, then $D\,I$ first works at order two
 \begin{theorem}\label{th:1}
 Let $P_m=\lambda x_1\ldots x_m.x_1$ for $m\ge1$. Take any application tree $T$ with at least two leaves, all labelled $x$. Its only rule for joining two trees $L,R$ is application $(L\,R)$. For every $n\ge0$,
 \[
- {\quad (\lambda x.T)\,P_m\text{ is typable at order }n
- \quad\Longleftrightarrow\quad m+1\le n .\quad}
+ (\lambda x.T)\,P_m\text{ is typable at order }n
+ \quad\Longleftrightarrow\quad m+1\le n .
 \]
 The lower bound holds for \emph{any} body containing $x\,x$ with both occurrences bound by the displayed $\lambda x$, even in a discarded argument. Taking $T=x\,x$ separates consecutive orders from one onwards. $D$ alone separates zero from one. Thus every inclusion is strict.
 \end{theorem}
@@ -61,27 +61,47 @@ The formalization counts ignored arguments. The parameter $k$ corresponds to $P_
 
 Write $A=\forall\vec a.H$, stripping all leading quantifiers. Let $F$ be the first domain of $H$ if it is an arrow, or $H$ itself if it is a variable. Set $F_A=F$ and $E(A)=\FV(F_A)\setminus\{a_1,\ldots,a_j\}$, where $j$ is the prefix length. Call $A$ \emph{locked} when every $a_i$ occurring in $F$ has level greater than $n$ in $H$. Use distinct binder names throughout. Let $\ct A$ count all arrows. Set $w(A)=1+\ct F$ for an arrow head and $w(A)=0$ otherwise. Always $w(A)\le\ct A$.
 
-\begin{proof}[The obstruction to self-application]
-\emph{A locked assumption prevents a self-call.} Suppose $x:A$ is in the context and $A$ is locked. In any use $x:B$ the type stays locked, the width stays $w(A)$ and $\ct B\ge\ct A$. Also $E(B)\subseteq\FV(A)$.
+\begin{lemma}\label{lm:lock}
+A variable with a locked assumption cannot be applied to itself.
+\end{lemma}
+\begin{proof} Suppose $x:A$ is in the context and $A$ is locked. In any use $x:B$ the type stays locked, the width stays $w(A)$ and $\ct B\ge\ct A$. Also $E(B)\subseteq\FV(A)$.
 
 Induct along the quantifier rules after lookup. Generalization cannot touch that domain, by freshness for $x:A$. Elimination can open only a binder absent from that domain. This also covers a variable head, so opening cannot turn it into an arrow. Substitution preserves old arrows and the depths of occurrences of every other bound variable. Inserted types avoid capture. These facts preserve all four assertions.
 
 At the application step for $x\,x$ the two uses have types $U\to V$ and $U$. The function use forces $w(A)=1+\ct U$. The argument use gives $\ct U\ge\ct A$, a contradiction. Every subterm has a subderivation. Rename term binders apart so the two occurrences still refer to the outer assumption.
 
-\par\emph{The requirement survives abstraction.} At the arrow introduction for $\lambda x.M$ with this self-call, the domain must therefore be unlocked. Use the following substitution fact. If $A$ is unlocked, then $A[U/c]$ is unlocked for any free name $c$. Indeed, take a witnessing binder \emph{inside} $A$. Its occurrence in $F_A$ persists, even for a variable head. Its arrow paths stay the same since substitution changes other leaves and avoids capture. Its level stays at most $n$. An outer generalization only binds an external name. An outer elimination applies the substitution fact. Thus whenever the abstraction has an arrow type its domain is unlocked.
+\end{proof}
 
-\par\emph{The projection forces a lock if $n\le m$.} Take any derivation for $P_m$. At its outer arrow introduction let the domain be $A$. Fix $a\in\FV(A)$, excluding variables bound inside $A$. Lookup gives this occurrence in the returned $x_1$. No generalization can bind $a$ while $x_1:A$ is present. Elimination acts on bound occurrences and leaves this free one in place. Each abstraction adds an arrow above it, giving level at least $m+1$.
+\begin{lemma}\label{lm:domain}
+If $M$ contains a self-call $x\,x$ of the indicated binder, every
+arrow type of $\lambda x.M$ has an unlocked domain.
+\end{lemma}
+\begin{proof} At the arrow introduction for $\lambda x.M$ with this self-call, the domain must therefore be unlocked. Use the following substitution fact. If $A$ is unlocked, then $A[U/c]$ is unlocked for any free name $c$. Indeed, take a witnessing binder \emph{inside} $A$. Its occurrence in $F_A$ persists, even for a variable head. Its arrow paths stay the same since substitution changes other leaves and avoids capture. Its level stays at most $n$. An outer generalization only binds an external name. An outer elimination applies the substitution fact. Thus whenever the abstraction has an arrow type its domain is unlocked.
+
+\end{proof}
+
+\begin{lemma}\label{lm:projection}
+If $n\le m$, every type of $P_m$ is locked.
+\end{lemma}
+\begin{proof} Take any derivation for $P_m$. At its outer arrow introduction let the domain be $A$. If $A$ has no free atom, the lock condition is vacuous. Otherwise consider each $a\in\FV(A)$ in turn. Lookup gives this occurrence in the returned $x_1$. No generalization can bind $a$ while $x_1:A$ is present. Elimination acts on bound occurrences and leaves this free one in place. Each abstraction adds an arrow above it, giving level at least $m+1$.
+
+Maintain two facts above this last arrow introduction. The type is locked, and every name free in the first domain after accounting for leading binders has level at least $m+1$ in the whole type. Initially there are no leading binders and the returned occurrence gives the level bound. Generalizing a name in the first domain therefore creates a binder too deep to open. Generalizing another name leaves the domain alone. Opening an eligible binder cannot affect the domain, by locking. Existing free occurrences persist, and substitution cannot capture any other binder's occurrences. This proves both facts by induction.
+
 \end{proof}
 
 \section{Completing the lower bound}\label{sec:p3}
-
-Maintain two facts above this last arrow introduction. The type is locked, and every name free in the first domain after accounting for leading binders has level at least $m+1$ in the whole type. Initially there are no leading binders and step 3 gives the level bound. Generalizing a name in the first domain therefore creates a binder too deep to open. Generalizing another name leaves the domain alone. Opening an eligible binder cannot affect the domain, by locking. Existing free occurrences persist, and substitution cannot capture any other binder's occurrences. This proves both facts by induction.
-
-At the application step the domain of $\lambda x.M$ must be exactly the type assigned to $P_m$. Step 2 requires it to be unlocked, but we just proved that every such type is locked. This proves the projection obstruction. Every nontrivial tree has an application of two leaves, for instance an application of maximum depth. So the bound applies to every tree in the theorem.
+\begin{proof}[Necessity in \Cref{th:1}]
+Suppose $n\le m$. At the application step the domain of $\lambda x.M$ must be exactly the type assigned to $P_m$. By \cref{lm:domain} it must be unlocked, contradicting \cref{lm:projection}. This proves the projection obstruction. Every nontrivial tree has an application of two leaves, for instance an application of maximum depth. So the bound applies to every tree in the theorem.
+\end{proof}
 
 \section{Why the threshold suffices}\label{sec:p3s2}
 
-Let $k=m-1$. Define $W_0(A)=A$ and $W_{r+1}(A)=\forall b.b\to W_r(A)$ with $b$ fresh. Put $S=\forall a.a\to W_k(a)$. Give $P_m$ type $S$ by assigning its first parameter $a$ and each ignored parameter a distinct fresh name. Generalize the latter immediately after each corresponding abstraction. Generalize $a$ last.
+\begin{proof}[Sufficiency and strictness in \Cref{th:1}]
+Let $k=m-1$ and $b$ be fresh. Define
+\[
+ W_0(A)=A,\qquad W_{r+1}(A)=\forall b.b\to W_r(A),\qquad
+ S=\forall a.a\to W_k(a).
+\] Give $P_m$ type $S$ by assigning its first parameter $a$ and each ignored parameter a distinct fresh name. Generalize the latter immediately after each corresponding abstraction. Generalize $a$ last.
 
 For $n\ge m+1$, a term of type $S$ can consume an argument of any type $A$ and return $W_k(A)$. This costs $m+1$ since the deepest $a$ lies under $m$ arrows. A term of type $W_{r+1}(S)$ can consume any argument and return $W_r(S)$ at cost two. Under $x:S$ give $T$ type $W_{p(T)}(S)$ where
 \[
@@ -91,9 +111,10 @@ For $n\ge m+1$, a term of type $S$ can consume an argument of any type $A$ and r
  p(L)-1&p(L)>0.
  \end{cases}
 \]
-Induct on the tree using these two operations and $W_k(W_r(S))=W_{k+r}(S)$ up to renaming. Abstraction and application now give the required typing. For $m=3$, $p(x\,x)=2$, $p((x\,x)\,x)=1$ and $p(x\,(x\,x))=4$. Both trees need order four.\par
+Induct on the tree using these two operations and $W_k(W_r(S))=W_{k+r}(S)$ up to renaming. Abstraction and application now give the required typing. For $m=3$, $p(x\,x)=2$, $p((x\,x)\,x)=1$ and $p(x\,(x\,x))=4$. Both trees need order four.
 
-Finally at zero only unused binders open, so $D$ is excluded by step 1. At one give $x$ type $B=\forall a.a$ and open the first copy to $B\to B$. This proves the remaining separation.
+Finally at zero only unused binders open, so $D$ is excluded by \cref{lm:lock}. At one give $x$ type $B=\forall a.a$ and open the first copy to $B\to B$. This proves the remaining separation.
+\end{proof}
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 

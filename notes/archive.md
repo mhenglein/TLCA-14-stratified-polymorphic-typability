@@ -2,6 +2,8 @@
 
 13 December 2026 · [#106](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/106) · [starting main](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/8dfd9b559c3a9d3efb9d5a0b6187a98024674a77)
 
+For the current edition, see the [publication record](publication.md). The checks below refer to the linked historical revision.
+
 ## Publication
 
 All thirteen existing papers already used editable LaTeX as their only source. Their references and macros are in each file. There were no duplicate Markdown papers or generated Markdown PDFs to retire. The [main PDF](../output/pdf/local.pdf) and [source](../paper/local.tex) retain their public paths. The binding paper adds a separate result.

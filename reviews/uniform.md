@@ -8,7 +8,7 @@ The component branch left out the aggregate imports and the central audit as pla
 
 ## Ordinary first reading
 
-The first reader reconstructed the locked domain, the common input, all four ordinary typings and the contradiction. They requested explicit coverage of nested quantifiers, atom shadowing and one shared environment. In the [appendix](../output/pdf/observation.pdf#page=5) we follow domains through **all** quantifiers. The initial leaf in the induction is free, so no internal binder binds that atom. Renaming avoids capture. In Lean the definition of [tip](../formal/FrontierResearch/Uniform.lean#L13) distinguishes free atoms and bound indices even when their printed numbers coincide. Generalization closes only free atoms. The proof uses the same context throughout.
+The first reader reconstructed the locked domain, the common input, all four ordinary typings and the contradiction. They requested explicit coverage of nested quantifiers, atom shadowing and one shared environment. In the [appendix](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/7cdc63be5e69ca6d84defa48c37153d9cece9a23/output/pdf/observation.pdf#page=5) we follow domains through **all** quantifiers. The initial leaf in the induction is free, so no internal binder binds that atom. Renaming avoids capture. In Lean the definition of [tip](../formal/FrontierResearch/Uniform.lean#L13) distinguishes free atoms and bound indices even when their printed numbers coincide. Generalization closes only free atoms. The proof uses the same context throughout.
 
 Two qualifications to the first reading matter.
 

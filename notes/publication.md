@@ -1,0 +1,52 @@
+# LaTeX article edition
+
+13 December 2026 · [Release record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) · [Previous edition](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/7cdc63be5e69ca6d84defa48c37153d9cece9a23/paper) · [All papers](../README.md#papers) · [Review](../reviews/publication.md) · [Checksums and render checks](../results/publication.json)
+
+All sixteen manuscripts are independent LaTeX articles. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. This edition adds no research claim.
+
+## Build and compare
+
+With Python 3.11+ and Tectonic 0.17.0, run `python3 scripts/build_papers.py` in the root or in the extracted [source ZIP](../output/tlca14-latex.zip). The builder compiles serially. Use `--offline` with cached resources. Use `--package` to build just the ZIP.
+
+The following repeats the comparison with Poppler. Run from a clean checkout, with resources cached. The PDF file hashes identify the copies published here. The rebuild compares observable content because timestamps and PDF metadata may change.
+
+```sh
+set -e
+temp=$(mktemp -d "${TMPDIR:-/tmp}/TLCA-14-publication.XXXXXXXX")
+python3 -m zipfile -e output/tlca14-latex.zip "$temp"
+(cd "$temp" && python3 scripts/build_papers.py --offline)
+python3 - "$temp" <<'PY'
+from pathlib import Path
+from subprocess import check_output as run
+import hashlib, json, sys
+root = Path(sys.argv[1])
+manifest = json.loads(Path("results/publication.json").read_text())
+digest = lambda data: hashlib.sha256(data).hexdigest()
+assert digest(Path(manifest["archive"]).read_bytes()) == manifest["archive_sha256"]
+for entry in manifest["papers"]:
+    src, pdf = (Path(entry[k]) for k in ("source", "pdf"))
+    assert (root / src).read_bytes() == src.read_bytes()
+    assert digest(src.read_bytes()) == entry["tex_sha256"]
+    assert digest(pdf.read_bytes()) == entry["pdf_sha256"]
+    def read(p):
+        pages = next(line for line in run(["pdfinfo", p]).splitlines()
+                     if line.startswith(b"Pages:"))
+        urls = [line.split()[-1] for line in run(["pdfinfo", "-url", p]).splitlines()[1:]
+                if line.strip()]
+        return (int(pages.split()[1]), run(["pdftotext", "-layout", p, "-"]),
+                urls, digest(run(["pdftoppm", "-r", "72", p])))
+    data = read(pdf)
+    assert data == read(root / pdf)
+    assert (data[0], len(data[2])) == (entry["pages"], entry["urls"])
+    print(src, data[0], data[3])
+PY
+```
+
+## Checks for this edition
+
+- We built the complete catalogue from a clean package on macOS with Python 3.12.5 and Tectonic 0.17.0. Following the final edits to the columns and operations papers, we rebuilt those two again from a new extraction. The other fourteen sources, the script and their checked PDFs matched the previous build byte for byte. Repacking the extracted sources gave the same archive on this toolchain.
+- All 106 pages matched the distributed copies by text, external URL sequence and 72 dpi page renders with Poppler 26.11.0. We inspected the render of each page and rechecked changed pages. No final log reported an unresolved citation, reference, missing glyph, overfull box or underfull box.
+- We compared every source and PDF with its predecessor. The PDF files retain every distinct prior URL target. Across 652 URL annotations (including split links), 540 target repository blobs. We checked their revisions, paths and line ranges. The 478 declaration links name declarations at the indicated lines, checked against 261 distinct source snapshots. Other annotations include bibliography and project links. This comparison does not certify the availability of every third-party site.
+- We updated current references by subject and page. Historical reviews with page-specific links now point to the earlier edition. [Independent readers](../reviews/publication.md) checked readability, mathematical scope, examples and the correspondence of selected results to Lean.
+
+The [earlier archive report](archive.md) describes a different revision. Individual articles retain their scope and proof revisions, so the reader can distinguish earlier results from later improvements.

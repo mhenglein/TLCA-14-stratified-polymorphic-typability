@@ -36,7 +36,7 @@ Let $D=\lambda x.x\,x$, $I=\lambda x.x$ and $P_m=\lambda x_1\ldots x_m.x_1$ for 
 \begin{theorem}\label{th:1}
 For every positive order $n$ and finite term $M$, open or closed, the following procedure terminates and accepts exactly when $\Gamma\vdash_n M:A$ for some finite context and type.
 \begin{enumerate}
-\item Scan all subterms for the contradictions in \cref{sec:p2}. Repeat on the result of one beta step if possible. Take the first redex in preorder, visiting the function before the argument and entering lambdas. Reject on a hit.
+\item Scan all subterms for the contradictions in \cref{sec:p2}. If possible, take one beta step and check the result once. Take the first redex in preorder, visiting the function before the argument and entering lambdas. Reject on a hit.
 \item Otherwise run the original contact test on $M$ at budgets $1$ through $K'$ below. Accept on the first success. Reject if none succeeds.
 \end{enumerate}
 Each $k\ge K'$ also suffices by itself. For every input $K'$ is strictly smaller than the \repo{output/pdf/cutoff.pdf}{previous bound}.
@@ -45,12 +45,13 @@ Each $k\ge K'$ also suffices by itself. For every input $K'$ is strictly smaller
 \subsection{The new bound}
 Count syntax nodes $N$, one per variable occurrence, abstraction or application. Count calls $C$ and sends $S$ by the following traversal, adding contributions from the indicated children.
 \[
-\begin{array}{l|cc|l}
-\text{node} & C&S&\text{visit next}\\\hline
+\begin{array}{@{}lccl@{}}
+\toprule
+\text{node} & C&S&\text{visit next}\\\midrule
 x&0&1&\text{none}\\
 \lambda x.b&1&0& b\\
 (\lambda x.b)\,a&0&1& b,a\\
-f\,a\ \text{otherwise}&1&1& f,a
+f\,a\ \text{otherwise}&1&1& f,a\\ \bottomrule
 \end{array}
 \]
 Put $r=2^{n-1}-1$ and $E=C\max(1,r)+2Sr$. Then

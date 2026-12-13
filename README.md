@@ -1,6 +1,6 @@
 # TLCA 14 · Which terms are typable at each order?
 
-[Read the main paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Reproduce](docs/reproduction.md) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html)
+[Read the main paper](output/pdf/local.pdf) · [Editable LaTeX](paper/local.tex) · [All sources (ZIP)](output/tlca14-latex.zip) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Reproduce](docs/reproduction.md) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html)
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
@@ -14,7 +14,7 @@ Giannini and Ronchi Della Rocca already reported inference at each fixed order. 
 
 ## The experiment
 
-Let I = λz.z, D = λx.x x and P = λy.λz.y. Both D I and D P reduce to normal forms. At two D I passes and D P fails. D P passes at three. [Why sharing matters](output/pdf/local.pdf#page=9)
+Let I = λz.z, D = λx.x x and P = λy.λz.y. Both D I and D P reduce to normal forms. At two D I passes and D P fails. D P passes at three. [Why sharing matters](output/pdf/local.pdf#page=11)
 
 1. Give each binding an address. Inspect bodies and arguments, including those ordinary evaluation discards.
 2. Track calls and copy requests. Both uses of x in D share one address. Counters limit how far requests can split.
@@ -38,7 +38,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 
 ## Papers
 
-Run `tectonic -o output/pdf paper/local.tex` for the main paper or `tectonic -o output/pdf paper/columns.tex` for the two-call result. [Build all](docs/reproduction.md#paper) · [Archive checks](notes/archive.md)
+[Download the standalone LaTeX sources](output/tlca14-latex.zip). With Python 3.11+ and Tectonic 0.17.0, run `python3 scripts/build_papers.py` at the root or inside the extracted package. [Build instructions](docs/reproduction.md#paper) · [Publication checks](notes/publication.md) · [Reader reports](reviews/publication.md)
 
 | Paper | Editable source | PDF |
 | --- | --- | --- |
@@ -69,4 +69,4 @@ The [colouring theorem](research/claims/C007.md) is separate from this proof. Th
 
 </details>
 
-Codex developed the proofs, checker and papers. Separate Codex readers reviewed the [decision](reviews/local.md), [observation](reviews/binding.md) [two-call](reviews/columns.md) and [normal partner](reviews/partners.md) results. [Cite the exact revision](CITATION.cff) and credit the original authors separately.
+Codex developed the proofs, checker and papers. Separate Codex readers reviewed the [decision](reviews/local.md), [observation](reviews/binding.md), [two-call](reviews/columns.md) and [normal partner](reviews/partners.md) results. [Cite the exact revision](CITATION.cff) and credit the original authors separately.

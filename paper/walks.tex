@@ -51,17 +51,17 @@ An unbounded family of finite tables could enumerate all possible type data. Her
 
 We follow the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 rule} of Giannini and Ronchi Della Rocca. Use ordinary Curry-style System F with lookup, abstraction, application and generalization of a type variable absent from the context. From $\forall a.B$ one may take $B[U/a]$ with \emph{any} type $U$ provided $\lv_a(B)\le n$. For each free occurrence of $a$ count one plus the number of enclosing arrows on either branch. Take the maximum, zero for absence. Quantifiers add no depth. Rename to avoid capture. Typability allows any context and result.
 
-The authors already distinguished fixed-order inference from characterization in their \href{https://www.academia.edu/120219366/Type_inference_in_polymorphic_type_discipline}{1991 introduction}. The result here is structural. A \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0d7ee87edc090e7ab46e57ece78b69dfeea35966/output/pdf/operations.pdf}{separate paper} treats specific reductions. The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} discuss the order-one wording and limits of the journal comparison.
+The authors distinguish fixed-order inference from characterization in their \href{https://www.academia.edu/120219366/Type_inference_in_polymorphic_type_discipline}{introduction}~\cite[pp.~18--19]{tacs}. A \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0d7ee87edc090e7ab46e57ece78b69dfeea35966/output/pdf/operations.pdf}{separate paper} treats specific reductions. The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} discuss the order-one wording and limits of the journal comparison.
 
 \subsection{Syntax alone}
 For fixed $n$ one can run the test as a finite set of rules on the term itself. Regard each private vertex as a state at its syntax node. Each letter specifies a fixed subset of local states and links. Child and binder links follow the syntax. Names for joins can be taken as pairs of a node and a slot in its letter, by the fresh-name argument in \cref{sec:p4}. Thus the test can use position equality alone for dot names. A ban at an enclosing binder uses the ancestor relation, obtained by following parent edges.
 
 \begin{remark}[A limit]
-No one such finite test can cover the union of the orders. Every System F derivation uses a finite maximum level, and unrestricted Curry-style typability is \href{https://www.sciencedirect.com/science/article/pii/S0168007298000475}{undecidable by Wells}. This says nothing about the practical cost for a single order.
+No one such finite test can cover the union of the orders. Every System F derivation uses a finite maximum level, and unrestricted Curry-style typability is undecidable by Wells~\cite{wells}. This says nothing about the practical cost for a single order.
 \end{remark}
 
 \paragraph{Structure of the proof.}
-\Crefrange{sec:p2}{sec:p4} give the test and proof. \Cref{sec:p5} specializes to order two. \Crefrange{sec:p6}{sec:p7} detail the lemmas and low orders.
+We prove \cref{th:1} in \crefrange{sec:p3}{sec:p4}, after specifying the test in \cref{sec:p2}. \Cref{sec:p5} specializes to order two. \Crefrange{sec:p6}{sec:p7} detail the lemmas and low orders.
 
 \section{A test on a coloured syntax tree}\label{sec:p2}
 
@@ -117,8 +117,6 @@ The final predicate uses only sites printed in the link list. Restricting a fill
 \subsection{Checking on positions}
 Treat slots as roles. For each pair $r,s$ of roles store pairs of positions $x,y$ joined by a $J$-walk from $(x,r)$ to $(y,s)$. Start with equality and ties. Close by composition and matching children. Induction on insertions proves soundness and induction on the grammar proves completeness.
 
-The verification section lists the declarations for matching, walks and local links.
-
 \section{Why every typing fits this alphabet}\label{sec:p4}
 
 \subsection{Erase unused and inaccessible binders}
@@ -129,7 +127,7 @@ In particular, erasing a quantifier preserves every occurrence below it that ref
 \subsection{Remove detours}
 Keep the invariant that no generalization is followed immediately by elimination. Substitution of any locally closed type with live binders for a free atom preserves this invariant and the levels of all existing binders. Induct on rules, choosing a new name at a generalization fresh for the substituted context and premise type. When adding an elimination to a derivation ending in generalization, specialize the premise instead. This cancels the pair without adding rules. Together with the preceding pruning step this proves normalization.
 
-\subsection{Bound the local choices}
+\subsection{Bound the local choices}\label{sec:prefix}
 Above each syntax rule there are now openings followed by closings. In a consecutive prefix of quantifiers, each needs its own leaf at arrow depth less than $n$. Removing unary nodes leaves a binary tree, so at most $B$ binders can occur in such a prefix. This bounds closings. Opening a binder shortens the prefix by one unless the prefix ends in the very variable being opened. In that case the whole type is $\forall a.a$, since no other prefix binder could be live. Open it directly to the result of the remaining openings. This bounds openings too, even for arbitrarily large replacements.
 
 Mark all paths to the target. Count unused shallow references in each subtree, meaning external references below fewer than $n$ arrows. On a marked path a unary edge consumes a reference of its own. At a fork, the sibling can contribute at most $B_{n-1}$ more. Thus a path with $r$ forks has length at most $r(1+B_{n-1})\le H$ (\Cref{lm:4}). Record openings in forward order and closings in reverse.
@@ -150,7 +148,7 @@ Thus a prefix has at most two binders. Write $*$ for a root hit, $L$ and $R$ for
  (),\quad (*),\quad (L),\quad (R),\quad (LR),\quad
  (UL),\quad (UR),\quad (UL,R),\quad (UR,L).
 \]
-Indeed two live binders must claim opposite leaves. The outer opening must go through the inner binder, excluding $(L,R)$ and $(R,L)$. Opening one leaves the other's occurrence unchanged. For joins start at the final prefix and peel off the new binders from outside in, replacing their leaves by atoms. The same alternatives apply. A single operation may leave a second binder in place, giving $(UL)$ or $(UR)$. If no arrow follows the prefix, step 3 leaves at most one root hit. Restriction to these lists cannot create false positives since each is allowed in the general alphabet. This sharper bound is an ordinary proof. The uniform Lean bound permits 211 lists per direction.
+Indeed two live binders must claim opposite leaves. The outer opening must go through the inner binder, excluding $(L,R)$ and $(R,L)$. Opening one leaves the other's occurrence unchanged. For joins start at the final prefix and peel off the new binders from outside in, replacing their leaves by atoms. The same alternatives apply. A single operation may leave a second binder in place, giving $(UL)$ or $(UR)$. If no arrow follows the prefix, the prefix argument in \cref{sec:prefix} leaves at most one root hit. Restriction to these lists cannot create false positives since each is allowed in the general alphabet. This sharper bound is an ordinary proof. The uniform Lean bound permits 211 lists per direction.
 
 \begin{example}
 For $(\lambda x.x\,x)(\lambda y.y)$ place a join $(LR)$ at $\lambda y.y$ and a split $(LR)$ at the function occurrence of $x$. Leave everything else empty. The join identifies the two ends of the identity's fork with the same dot. The split sends the two marked positions to one common vertex. The application ties this vertex to the unchanged argument copy. All arrows point down after matching. The elementary test without marks would force a fork to contain itself. See the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/output/pdf/projections.pdf}{separate proof of the exact projection thresholds}.
@@ -217,10 +215,7 @@ Each opening shortens the leading block except when opening its final leaf. Any 
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
-We use the displayed rule of Giannini and Ronchi Della Rocca~\cite{tlca}.
-Their earlier account discusses fixed-order inference~\cite{tacs}.
-We have not verified the detailed conventions of the journal article~\cite{inco}.
-The following links identify the Lean declarations used in the corresponding parts of the argument.
+We use the display in~\cite{tlca}. The journal conventions~\cite{inco} remain unverified.
 
 \begingroup
 \small\raggedright
@@ -271,10 +266,7 @@ The following links identify the Lean declarations used in the corresponding par
 \end{description}
 \endgroup
 
-The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{project repository} uses Lean 4.33.1.
-Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
-compare their axiom sets with the published inventory and replay the kernel checks.
-Codex developed the manuscript and formalization.
+In the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability}{repository}, \texttt{python3 scripts/check\_formal.py} verifies the axiom list and replays the Lean 4.33.1 proofs. Codex developed the paper and formalization.
 
 \begin{thebibliography}{9}
 \bibitem{tlca}
@@ -291,5 +283,10 @@ In \emph{TACS 1991}, pp.~18--37, 1991.
 P.~Giannini and S.~Ronchi Della Rocca.
 \href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
 \emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{wells}
+J.~B. Wells.
+\href{https://www.sciencedirect.com/science/article/pii/S0168007298000475}{Typability and type checking in System F are equivalent and undecidable}.
+\emph{Annals of Pure and Applied Logic} 98(1--3), 111--156, 1999.
 \end{thebibliography}
 \end{document}

@@ -1,6 +1,6 @@
 # From one derivation to one finite table
 
-This appendix expands the completeness direction on page 3 of the [paper](../output/pdf/tables.pdf). A derivation is an input to the proof only. The table generator receives the order alone.
+This appendix expands the completeness direction in the [proof of the table theorem](../output/pdf/tables.pdf#page=3). A derivation is an input to the proof only. The table generator receives the order alone.
 
 ## Names and local tests
 

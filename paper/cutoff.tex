@@ -122,7 +122,6 @@ Earlier jobs retain the old call paths under renaming, so a bound on all paths a
 
 \begin{proof}[Completion of the proof]
 Every attempt is finite, including all wrong branches, by recursion on its budget. The scan tries at most $K$ budgets. If none succeeds, completeness at $K$ excludes a typing. The unrestricted loop would keep trying on $\Omega=(\lambda x.x\,x)(\lambda x.x\,x)$. We prove no bound on unrestricted play. At $n=2$, even $I\,I$ has $N=5$, $R=90$ and $K=6+80\cdot48^{90}$. This is a termination guarantee, with no claim of practical worst-case speed.
-
 \end{proof}
 
 \section{Formal verification and reproducibility}\label{sec:verification}

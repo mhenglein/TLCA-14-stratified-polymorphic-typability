@@ -121,6 +121,10 @@ Initially and after each job the player announces a finite allowance for challen
 
 \section{Why the board suffices}\label{sec:p4}
 
+We prove \cref{th:1} in \crefrange{sec:p4}{sec:p6}.
+First we characterize the boards that can withstand every challenge.
+We then read a typing from a winning play and construct a strategy from a typing.
+
 \begin{example}[A play at order two]
 For $D\,I$ at $n=2$ the initial redex shares one address $x$. Directly using $x$ in both places of $x\,x$ without a request gives $x:\call xo$ for some $o$, an infinite walk. Instead run $I$ first and publish once at $x$. The identity connects its input and return. We now have $x:\seal ip$ and $p:\call hh$. In $x\,x$ send the argument directly and request once for the function. After sends the new traffic is
 \[
