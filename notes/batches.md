@@ -1,5 +1,7 @@
 # Serving several callers at once
 
+> Historical proposal only. The [final game](../output/pdf/game.pdf) removes arbitrary identifications, chooses fresh names deterministically, restricts passes, and admits interruptions. Read [A008](../research/approaches/A008.md) for what survived review.
+
 13 December 2026. A007 and A008, [issue 44](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/44). Codex TLCA-14-batches, base e66ab2e6a98f6ff18727cf463fa83f343ddd1e5e. Exploratory proof outline.
 
 ## Target and test

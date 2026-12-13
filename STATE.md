@@ -1,11 +1,12 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/adc07bd4213c232f0e2f297b18577d081a667f11)
+13 December 2026 · [Question](research/problem.md) · [Game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/5d110b586cc7beefa2b9efd10da80e9e23a14402)
 
 ## Active question
 
-The [operational characterization](research/approaches/A007.md) remains open here. The remaining task is to test programs in the image of [the transformation](research/claims/C021.md) by untyped operations. At order n every initial redex takes Pₙ. Tests must handle joint uses, pending arguments and the new redexes produced by substitution. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks this investigation.
+The [operational characterization](research/approaches/A007.md) remains open here. [C022](research/claims/C022.md) gives an exact untyped game against arbitrary interruptions. The player still chooses whether to publish or request a private copy at a term or forwarding. [Independent readers](reviews/game.md) object that this can encode quantifier steps. The remaining task is to replace those decisions with an operation on shared uses. It suffices to do this for the [transformed terms](research/claims/C021.md), where every initial redex takes Pₙ. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks this investigation.
 
+- [A008](research/approaches/A008.md) separates arbitrary board play from program execution. [C023](research/claims/C023.md) excludes an erased loop without a strong normalization theorem. See the [paper](output/pdf/game.pdf), [proof](formal/FrontierResearch/BatchExact.lean#L214) and [failed shortcuts](notes/choice.md).
 - [C020](research/claims/C020.md) proves the exact arity threshold at any beta redex in any context. [C021](research/claims/C021.md) applies the law throughout an arbitrary term. See the [proof and appendix](output/pdf/sharing.pdf) and [review](reviews/relay.md).
 - [C019](research/claims/C019.md) rules out testing all four applications independently in the two-input example. It gives a positive [arity law](formal/FrontierResearch/Joint.lean#L112) for arbitrary open inputs. A common type is an intermediate proof device only.
 - [C018](research/claims/C018.md) excludes tests invariant under the specified contextual observations. All possible step addresses, all parameter positions at contraction, all constructor shapes without variable names and exact globally normal results can coincide for closed terms on opposite sides of any n ≥ 2. See the [paper](output/pdf/observation.pdf) and [review](reviews/observation.md).
@@ -20,7 +21,7 @@ The [operational characterization](research/approaches/A007.md) remains open her
 
 [C007](research/claims/C007.md) characterizes all terms by finite colouring and four forbidden walks. The colours retain traces of quantifier actions. [C010](research/claims/C010.md) adds a total verified Lean checker, [C011](research/claims/C011.md) tightens both bounds and [C012](research/claims/C012.md) removes free-name distinctions for positive orders. The order-two nine-list argument remains an ordinary proof. No efficiency claim about the reference implementation follows.
 
-[Clean checkout](results/only-check.json) · [574 exact audits and fresh kernel replay](results/only-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
+[Clean checkout](results/game-check.json) · [692 exact audits and fresh kernel replay](results/game-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
 
 ## How the work changed
 

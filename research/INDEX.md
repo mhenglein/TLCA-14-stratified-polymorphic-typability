@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-origins
   - Next: Give an untyped test for the image of the projection transformation, where all current redexes at n take Pₙ.
 
+- [A008: Sharing under interruption](../research/approaches/A008.md) (completed)
+  - Owner: Codex TLCA-14-batches
+  - Next: Keep the game as a milestone and pursue a choice-free test of the sharing itself in A007.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -119,6 +123,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C021: Every redex present can take the very same projection](../research/claims/C021.md) (established)
   - Owner: Codex TLCA-14-origins
   - Next: Decide the image of this transformation by an independent operational property.
+
+- [C022: Exact play against every interruption](../research/claims/C022.md) (established)
+  - Owner: Codex TLCA-14-batches
+  - Next: Independently explain the remaining publication and request choices.
+
+- [C023: The ignored loop loses at every order](../research/claims/C023.md) (established)
+  - Owner: Codex TLCA-14-batches
+  - Next: Check any proposed operational test on this erasing redex.
 
 ## Experiments
 

@@ -655,6 +655,87 @@
       "reviews": [
         "reviews/relay.md"
       ]
+    },
+    {
+      "id": "A008",
+      "title": "Sharing under interruption",
+      "status": "completed",
+      "path": "research/approaches/A008.md",
+      "owner": "Codex TLCA-14-batches",
+      "next_step": "Keep the game as a milestone and pursue a choice-free test of the sharing itself in A007.",
+      "depends_on": [
+        "A007"
+      ],
+      "evidence": [
+        "notes/batches.md",
+        "notes/forced.md",
+        "notes/challenges.md",
+        "notes/private.md",
+        "notes/interleave.md",
+        "notes/choice.md",
+        "notes/game-paper.md",
+        "paper/game.tex"
+      ],
+      "reviews": [
+        "reviews/game.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Exact play against every interruption",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "Codex TLCA-14-batches",
+      "next_step": "Independently explain the remaining publication and request choices.",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BatchMachine.lean",
+        "formal/FrontierResearch/BatchProgram.lean",
+        "formal/FrontierResearch/BatchValue.lean",
+        "formal/FrontierResearch/BatchSound.lean",
+        "formal/FrontierResearch/BatchWeight.lean",
+        "formal/FrontierResearch/BatchFresh.lean",
+        "formal/FrontierResearch/BatchReplay.lean",
+        "formal/FrontierResearch/BatchComplete.lean",
+        "formal/FrontierResearch/BatchRead.lean",
+        "formal/FrontierResearch/BatchForward.lean",
+        "formal/FrontierResearch/BatchExact.lean",
+        "formal/FrontierResearch/BatchChecks.lean",
+        "formal/FrontierResearch/Slots.lean",
+        "formal/FrontierResearch/Normalize.lean",
+        "formal/FrontierResearch/Capacity.lean",
+        "formal/FrontierResearch/Blocks.lean",
+        "notes/game-checks.md",
+        "paper/game.tex",
+        "results/game-check.json",
+        "results/game-formal.txt"
+      ],
+      "reviews": [
+        "reviews/game.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "The ignored loop loses at every order",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "Codex TLCA-14-batches",
+      "next_step": "Check any proposed operational test on this erasing redex.",
+      "depends_on": [
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BatchOmega.lean",
+        "formal/FrontierResearch/Maximal.lean",
+        "notes/batch-omega.md",
+        "results/game-check.json",
+        "results/game-formal.txt"
+      ],
+      "reviews": [
+        "reviews/game.md"
+      ]
     }
   ]
 }

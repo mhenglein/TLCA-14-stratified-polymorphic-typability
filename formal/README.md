@@ -2,7 +2,16 @@
 
 From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Start with the general reduction
+## Read the game
+
+Start at [Accept](FrontierResearch/BatchProgram.lean#L88) and [exactRun](FrontierResearch/BatchExact.lean#L214). Compare the rules with the [paper](../output/pdf/game.pdf). The game is a logical predicate. The executable decision below uses the structural theorem.
+
+1. [BatchMachine](FrontierResearch/BatchMachine.lean) gives the board. [BatchProgram](FrontierResearch/BatchProgram.lean) adds arbitrary jobs and interruptions.
+2. [BatchValue](FrontierResearch/BatchValue.lean) introduces the proof invariant. [BatchSound](FrontierResearch/BatchSound.lean) reads back a valuation. [BatchWeight](FrontierResearch/BatchWeight.lean), [BatchFresh](FrontierResearch/BatchFresh.lean) and [BatchReplay](FrontierResearch/BatchReplay.lean) justify responses in [BatchComplete](FrontierResearch/BatchComplete.lean#L155).
+3. [BatchRead](FrontierResearch/BatchRead.lean#L73) inverts the private choices. [BatchForward](FrontierResearch/BatchForward.lean) prepares sends. [BatchExact](FrontierResearch/BatchExact.lean#L141) handles interruptions. The proof imports [Slots](FrontierResearch/Slots.lean), normalization and bounds independently of the colouring and graph modules.
+4. [BatchChecks](FrontierResearch/BatchChecks.lean) tests scope, looping walks and thresholds. [BatchOmega](FrontierResearch/BatchOmega.lean#L109) excludes an ignored loop. See the [review](../reviews/game.md) for the remaining objection.
+
+## Read the general reduction
 
 [Relay](FrontierResearch/Relay.lean#L15) defines the program and the two replacements. [RelayRun](FrontierResearch/RelayRun.lean#L130) gives its path to the ordinary result. [RelayProof](FrontierResearch/RelayProof.lean#L188) states the sharp threshold inside any context. Its parameter k is the arity minus one.
 
@@ -21,7 +30,7 @@ From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1,
 ## Read the structural theorem
 
 1. [Support](FrontierResearch/Support.lean#L80) states membership and exclusion. [Alphabet](FrontierResearch/Alphabet.lean) enumerates the colourings. [Assemble](FrontierResearch/Assemble.lean#L58) draws links. [Direct](FrontierResearch/Direct.lean#L21) gives the four failures.
-2. [Normalize](FrontierResearch/Normalize.lean#L117), [Capacity](FrontierResearch/Capacity.lean#L94), [Blocks](FrontierResearch/Blocks.lean#L84) and [Local](FrontierResearch/Local.lean#L123) prove uniform bounds. [Colouring](FrontierResearch/Colouring.lean#L107) combines the directions.
+2. [Normalize](FrontierResearch/Normalize.lean#L117), [Capacity](FrontierResearch/Capacity.lean#L94), [Blocks](FrontierResearch/Blocks.lean#L84) and [Local](FrontierResearch/Local.lean#L123) prove uniform bounds. [Colouring](FrontierResearch/Colouring.lean#L79) combines the directions.
 3. [Saturate](FrontierResearch/Saturate.lean) computes the least closures. [Conflict](FrontierResearch/Conflict.lean#L39) and [Decide](FrontierResearch/Decide.lean#L48) give the executable decision. [OneFree](FrontierResearch/OneFree.lean#L102) reduces free slots at positive orders. Use `cd formal && lake exe check-colours` for [examples](CheckExamples.lean). No proof imports the executable.
 
 ## Trust boundary

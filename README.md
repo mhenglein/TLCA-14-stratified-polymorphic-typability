@@ -1,8 +1,16 @@
 # TLCA 14. What determines a term’s least order?
 
-[Sharing a beta step](output/pdf/sharing.pdf) · [What can a reduction observe?](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
+[Sharing under interruption](output/pdf/game.pdf) · [Sharing a beta step](output/pdf/sharing.pdf) · [What can a reduction observe?](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
 
-**The general operational question remains open here.** We have reduced it to the case where every current redex takes the same projection. A separate [verified colouring test](research/claims/C010.md) decides membership for every order and term. Its colours retain information about quantifier operations.
+At order two, (λx.x x) I passes and (λx.x x) (λa b.a) fails, where I = λz.z. Both normalize. Can the way a term uses its argument explain the difference?
+
+**We have an exact game for all orders. The stronger operational question remains open here.** A separate [verified colouring test](research/claims/C010.md) decides membership. Both criteria retain information about quantifier operations.
+
+## One source, two uses
+
+The [game](output/pdf/game.pdf) runs a shared argument once. An observer can demand a reply before its clients have all run. Directly connecting both uses of x in x x makes the input point back to the call itself. A private copy can break the cycle. For I, one redirect serves both ends of the call. The order-two probe sees a private key after just one call. [Page 4](output/pdf/game.pdf#page=4) shows the moves.
+
+[Lean proves](formal/FrontierResearch/BatchExact.lean#L214) that the player can answer every interruption exactly when the original term is typable. It covers open terms, pending jobs, uncalled bodies and erased arguments. No colouring theorem is imported. Two choices still correspond directly to generalizing and instantiating a type. [Independent review](reviews/game.md) explains why we treat this as a milestone. The missing step is to explain uniform sharing without choosing those operations.
 
 ## One argument for every redex
 
@@ -70,7 +78,7 @@ With Python 3.11 or later, Lake and Lean 4.33.1, run this from the repository ro
 python3 scripts/check_formal.py
 ```
 
-For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/only-check.json), [kernel log](results/only-formal.txt), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
+For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/game-check.json), [kernel log](results/game-formal.txt), [game review](reviews/game.md), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
 
 All results use the [displayed TLCA rule](research/problem.md). The [source notes](sources/README.md) discuss the order-one discrepancy and the limits of comparison with the 1994 article. No priority or external endorsement is claimed.
 

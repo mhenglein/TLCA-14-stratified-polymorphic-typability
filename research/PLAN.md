@@ -35,3 +35,7 @@ See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths
 [C019](claims/C019.md) tests the proposed repair of allowing every mixed application in the two slots of D. All four can work at zero. The original choice can still cost m+1. The proof gives a positive arity law. A further all-term criterion must explain why the same choice is required before the two uses separate.
 
 [C020](claims/C020.md) transports the original membership through a substitution using one projection. It also proves a sharp alternative above that arity. [C021](claims/C021.md) turns every term into a beta-convertible one in which all existing redexes take exactly Pₙ, preserving and reflecting membership in every context. This reduces the operational target to evaluating that image. A proof for that image would suffice without a further general inverse for an arbitrary argument.
+
+## Interruption and uniformity
+
+[A008](approaches/A008.md) studies copying from an initially unannotated program, with an observer allowed to interrupt at any step. [C022](claims/C022.md) proves an exact equivalence and [C023](claims/C023.md) excludes an ignored loop. [Review](../reviews/game.md) retains the objection that two private moves directly reflect the quantifier rules. [The next test](../notes/choice.md) must retain joint use and see latent bindings without replaying those moves. Neither the colouring theorem nor the game is counted as settling that stronger target.
