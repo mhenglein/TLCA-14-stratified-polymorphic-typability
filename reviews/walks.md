@@ -22,6 +22,12 @@ The first mathematical reader tried to reconstruct the argument from the problem
 
 The revision adds the matching grammar, simultaneous scope argument, four detailed lemmas and the low-order derivations. It distinguishes a simultaneous hit from two successive entries. The reader preferred a formal proof of the smaller palette or removing it. We retain the elementary specialization as an explicit paper corollary, with a proof in both directions. The audited theorem uses the larger alphabet and is independent of this sharpening. We similarly give the polynomial verification argument on paper only.
 
+## Independent rereading of the expanded argument
+
+A further reader used only the TLCA display and the seven-page draft, without opening Lean or the program. The reader found the shared identity example coherent and no counterexample to the nine lists or to the general test. They still requested more detail on erasure, normalization and the bounds B and H, and questioned whether the order-one statement could refer to normalizable terms. This was a qualified reading, not an endorsement of completeness.
+
+Pages 4 and 7 now explicitly count the unary gaps, give the two introduction cases under erasure, and spell out the induction compressing chains of openings. These are the [path height](../formal/FrontierResearch/Local.lean#L110), [pruned introduction](../formal/FrontierResearch/Normalize.lean#L80) and [compression](../formal/FrontierResearch/Blocks.lean#L44) lemmas checked separately in Lean. Page 6 rules out the proposed reading using the two-step reduction D I → I I → I and [belowTwo](../formal/FrontierResearch/Low.lean#L141). The last adjustments are the integrator's response. We cannot verify the authors' historical intent.
+
 ## Software and proof checks
 
 The [order-two checker](../experiments/order_two.py) uses direct ties and equality closure on integer sites. The proof uses private common parents, matched walks and well-founded reconstruction. The integrator checked the root, lambda and function restrictions against the normalized blocks and the monotonicity needed for pruning. [E001](../experiments/records/E001.md) exercises both sides of the projection threshold. Its [output](../results/order-two.txt) agrees byte for byte with the clean run. No finite batch of examples establishes the theorem.
