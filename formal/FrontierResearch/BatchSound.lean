@@ -66,10 +66,6 @@ theorem Outcome.within (p : Outcome s k x a) (e : i ≠ k) (t : ¬Leak s i d x) 
     rw [depth,depthClose _ g]
     exact l fun h => t (.inside m g h)
 
-def Msg.key : Msg → Nat
-  | probe i _ _ | replay i _ _ _ => i
-  | post _ _ => 0
-
 theorem tallyPerm {s t : Board} (e : s.Perm t) (f : Msg → Nat) :
     (s.map f).sum = (t.map f).sum := by
   induction e with
@@ -110,18 +106,16 @@ theorem inputEq : connect a b c d a = connect a b c d c := by
 
 theorem outputEq : connect a b c d b = connect a b c d d := linkEq
 
-theorem Fits.moveBack (h : Fits (s.map (Msg.move f))) : Fits s := by
-  obtain ⟨v,c,d⟩ := h
-  exact ⟨v ∘ f,fun _ => c _,(validMove _ _ _).mp d⟩
+theorem newBound {m : Msg} (h : m ∈ s) : m.key < newKey s := by
+  unfold newKey
+  rw [tallyPerm (List.perm_cons_erase h),List.map_cons,List.sum_cons]
+  omega
 
-theorem Runs.sound (h : Runs s) : Fits s := by
-  induction h with
-  | done q => exact q.fits
-  | perm e _ ih =>
-    obtain ⟨v,c,d⟩ := ih
-    exact ⟨_,c,(validPerm e).mpr d⟩
-  | @meet s x a b l r m _ ih =>
-    obtain ⟨v,c,d⟩ := ih
+theorem Answer.back {P : Board → Prop} (good : ∀ t, P t → Fits t)
+    (h : Answer P u m s) : Fits (m :: s) := by
+  cases h with
+  | @meet s x a b l r m ih =>
+    obtain ⟨v,c,d⟩ := good _ ih
     let w := v ∘ connect l r a b
     have t : Valid w s := (validMove _ _ _).mp d
     have l1 : w l = w a := congrArg v inputEq
@@ -129,37 +123,40 @@ theorem Runs.sound (h : Runs s) : Fits s := by
     refine ⟨w,fun _ => c _,validCons.mpr ⟨?_,t⟩⟩
     rw [Holds,read,l1,r1]
     exact t _ m
-  | @intercept s x y i r _ _ ih =>
-    obtain ⟨v,c,d⟩ := ih
+  | @intercept x i s y r ih =>
+    obtain ⟨v,c,d⟩ := good _ ih
     let w := v ∘ link y r
     have q : Valid w (post x (token i) :: s) := (validMove _ _ _).mp d
     have e : w y = w r := congrArg v linkEq
     obtain ⟨f,g⟩ := validCons.mp q
     refine ⟨w,fun _ => c _,validCons.mpr ⟨?_,g⟩⟩
     rw [Holds,e,show w x = .atom i from f,replaceHit]
-  | @pass s x y i r _ _ ih =>
-    obtain ⟨v,c,d⟩ := ih
+  | @pass s x y i r _ ih =>
+    obtain ⟨v,c,d⟩ := good _ ih
     let w := v ∘ link y x
     have q : Valid w (probe i 0 x :: s) := (validMove _ _ _).mp d
     have e : w y = w x := congrArg v linkEq
     obtain ⟨f,g⟩ := validCons.mp q
     exact ⟨w,fun _ => c _,validCons.mpr ⟨(replaceMiss f).trans e.symm,g⟩⟩
-  | calls _ _ ih =>
-    obtain ⟨v,c,d⟩ := ih
+  | calls _ ih =>
+    obtain ⟨v,c,d⟩ := good _ ih
     simp only [validCons,Holds,read] at d
     obtain ⟨f,g,a,b,t⟩ := d
     refine ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨?_,(validMove _ _ _).mp t⟩⟩
     simp only [Holds,Function.comp_apply,f,g,replace,sub]
     exact congr (congrArg Ty.arr a) b
-  | seals _ ne _ ih =>
-    obtain ⟨v,c,d⟩ := ih
+  | @seals s x y j i r _ eq ih =>
+    have ne : i ≠ j := by
+      rw [eq]
+      exact Nat.ne_of_lt (newBound (m := replay i x r y) (s := replay i x r y :: s) List.mem_cons_self)
+    obtain ⟨v,c,d⟩ := good _ ih
     simp only [validCons,Holds,read] at d
     obtain ⟨f,g,a,b,t⟩ := d
     refine ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨?_,(validMove _ _ _).mp t⟩⟩
     simp only [Holds,Function.comp_apply,f,g]
     exact congrArg Ty.all ((replaceBind _ ne a).trans (congrArg (Ty.close _ 0) b))
-  | @compare s x i a j b m _ ih =>
-    obtain ⟨v,c,d⟩ := ih
+  | @compare s x i a j b m ih =>
+    obtain ⟨v,c,d⟩ := good _ ih
     simp only [validCons,Holds,read,liftBoard,validMove] at d
     obtain ⟨f,g,a1,t⟩ := d
     have eq : v (up x) = .all ((v (up a)).close i 0) := t _ m
@@ -167,5 +164,36 @@ theorem Runs.sound (h : Runs s) : Fits s := by
     rw [f] at a1
     exact ⟨v ∘ up,fun _ => c _,validCons.mpr ⟨eq.trans (congrArg Ty.all
       ((compareKeys (c (up a)) (c (up b))).mpr ⟨g,a1⟩)),t⟩⟩
+
+theorem resting (term : ∀ x, Acc (Next s) x)
+    (safe : ∀ {i b x}, probe i b x ∈ s → ¬Leak s i b x)
+    (h : ¬ ∃ m t u, s.Perm (m :: t) ∧ Challenge u m t) : Quiet s := by
+  refine ⟨?_,?_,term,safe⟩
+  · intro x u w l r
+    apply Classical.byContradiction
+    intro ne
+    have live := (List.mem_erase_of_ne (a := post x u) (b := post x w) (by simp [ne])).mpr l
+    exact h ⟨_,_,_,List.perm_cons_erase r,.clash live ne⟩
+  · intro i x r y l
+    constructor
+    · rintro ⟨a,k⟩
+      exact h ⟨_,_,_,List.perm_cons_erase l,.copy (.inl ⟨a,(List.mem_erase_of_ne (by simp)).mpr k⟩)⟩
+    · rintro ⟨a,k⟩
+      exact h ⟨_,_,_,List.perm_cons_erase l,.copy (.inr ⟨a,(List.mem_erase_of_ne (by simp)).mpr k⟩)⟩
+
+theorem Play.sound (d : Nat) (s : Board) (h : Play d s) : Fits s := by
+  induction d generalizing s with
+  | zero => exact Quiet.fits h
+  | succ d ih =>
+    rw [Play] at h
+    by_cases busy : ∃ m t u, s.Perm (m :: t) ∧ Challenge u m t
+    · obtain ⟨m,t,u,e,k⟩ := busy
+      obtain ⟨v,c,p⟩ := (h.2.2 e k).back ih
+      exact ⟨v,c,(validPerm e).mpr p⟩
+    · exact (resting h.1 h.2.1 busy).fits
+
+theorem Runs.sound (h : Runs s) : Fits s := by
+  obtain ⟨d,t⟩ := h
+  exact Play.sound d _ t
 
 end FrontierResearch.Batch

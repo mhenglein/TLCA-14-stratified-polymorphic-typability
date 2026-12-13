@@ -18,10 +18,10 @@ theorem valueConnect {v : Val} (h : v a = v c) (g : v b = v d) :
 
 theorem scheduleMeet (cv : Scoped v) (s0 : Valid v s)
     (live : post x (call c d) ∈ s) (z : v x = .arr (v a) (v b))
-    (ih : Below v (post x (call a b) :: s)) : Runs (post x (call a b) :: s) := by
+    (ih : Below v (post x (call a b) :: s) P) : Answer P (some (call c d)) (post x (call a b)) s := by
   have t : v x = .arr (v c) (v d) := s0 _ live
   obtain ⟨l,r⟩ := Ty.arr.inj (z.symm.trans t)
-  apply Runs.meet live
+  apply Answer.meet live
   apply ih _ _ cv
   · rwa [validMove,valueConnect l r]
   · simp only [costMove,valueConnect l r,costCons,fee]
@@ -52,7 +52,8 @@ theorem activeSeal (s0 : Valid v s) (h : Active s x) (e : v x = .all A) :
 
 theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
     (vis : Active s x ∨ Active s y) (e : replace i (v r) (v x) = v y)
-    (ih : Below v (replay i x r y :: s)) : Runs (replay i x r y :: s) := by
+    (fr : ∀ u, (v u).ok (.fresh (newKey (replay i x r y :: s))))
+    (ih : Below v (replay i x r y :: s) P) : Answer P none (replay i x r y) s := by
   cases src : v x with
   | ref j =>
     have a : Closed (.ref j) := src ▸ cv x
@@ -61,7 +62,7 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
     by_cases hit : k = i
     · subst k
       rw [src,replaceHit] at e
-      apply Runs.intercept vis
+      apply Answer.intercept
       apply ih _ _ cv
       · rw [validMove,valueLink e.symm]
         exact validCons.mpr ⟨src,s0⟩
@@ -71,7 +72,7 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
         omega
     have miss : depth i (v x) ≤ 0 := by simp [src,depth,Ne.symm hit]
     rw [replaceMiss miss] at e
-    apply Runs.pass
+    apply Answer.pass
     · refine ⟨k,?_⟩
       rcases vis with u|u
       · exact .inl (activeToken s0 u src)
@@ -93,51 +94,62 @@ theorem scheduleActive (cv : Scoped v) (s0 : Valid v s)
       exact ⟨_,_,.inr u⟩
   | all a =>
     have dst : v y = .all (replace i (v r) a) := by rw [← e,src]; rfl
-    apply scheduleSeals cv s0 _ src e ih
+    apply scheduleSeals cv s0 _ fr src e ih
     rcases vis with m | m
     · obtain ⟨_,_,u⟩ := activeSeal s0 m src
       exact ⟨_,_,.inl u⟩
     · obtain ⟨_,_,u⟩ := activeSeal s0 m dst
       exact ⟨_,_,.inr u⟩
 
-theorem schedule (cv : Scoped v) (h : Valid v s) (ih : Below v s) : Runs s := by
-  by_cases bad : ∃ x u w, post x u ∈ s ∧ post x w ∈ s ∧ u ≠ w
-  · obtain ⟨x,u,w,p,q,ne⟩ := bad
-    have e := (show v x = read v u from h _ p).symm.trans (h _ q)
-    have l := List.perm_cons_erase q
-    have live := (List.mem_erase_of_ne (a := post x u) (b := post x w) (by simp [ne])).mpr p
-    apply Runs.perm l
-    have t := (validCons.mp ((validPerm l).mp h)).2
-    cases u <;> cases w <;> simp only [read] at e <;> try contradiction
-    · exact scheduleMeet cv t live (h _ q) (ih.perm l)
-    · exact scheduleCompare cv t live (h _ q) (ih.perm l)
-    · exact (ne (congrArg token (Ty.atom.inj e))).elim
-  by_cases busy : ∃ i x r y, replay i x r y ∈ s ∧ (Active s x ∨ Active s y)
-  · obtain ⟨i,x,r,y,m,b⟩ := busy
-    have l := List.perm_cons_erase m
-    apply Runs.perm l
-    apply scheduleActive cv (validCons.mp ((validPerm l).mp h)).2 _ (h _ m)
-      (ih.perm l)
-    rcases b with ⟨u,z⟩ | ⟨u,z⟩
-    · exact .inl ⟨u,(List.mem_erase_of_ne (by simp)).mpr z⟩
-    · exact .inr ⟨u,(List.mem_erase_of_ne (by simp)).mpr z⟩
-  refine .done ⟨?_,?_,h.stops,?_⟩
-  · intro x u w r t
-    exact Classical.byContradiction fun n => bad ⟨x,u,w,r,t,n⟩
-  · intro i x r y m
-    exact ⟨fun z => busy ⟨i,x,r,y,m,.inl z⟩,fun z => busy ⟨i,x,r,y,m,.inr z⟩⟩
-  · intro i d x m t
-    exact Nat.not_lt.mpr (show depth i (v x) ≤ d from h _ m) (h.leak t)
+/-- The choice of conflict, its orientation and the choice of a replay
+all belong to the observer. The seal key is computed, never guessed. -/
+theorem respond (cv : Scoped v) (h : Valid v s) (ih : Below v s P)
+    (e : s.Perm (m :: t)) (d : Challenge u m t) : Answer P u m t := by
+  let k := newKey (m :: t)
+  let w := free k ∘ v
+  have cw : Scoped w := fun x => freeClosed (cv x)
+  have h0 : Valid w (m :: t) := fun z a => freeHolds ((validPerm e).mp h z a) (newBound a)
+  have small : Below w (m :: t) P := by
+    intro p b c q lt
+    apply ih p b c q
+    have eq : cost v s = cost v (m :: t) := tallyPerm e (fee v)
+    rw [eq,← freeCost (k := k) (v := v)]
+    exact lt
+  obtain ⟨hm,p⟩ := validCons.mp h0
+  cases d with
+  | @clash _ x l r a ne =>
+    have f := (show w x = read w l from p _ a).symm.trans hm
+    cases l <;> cases r <;> simp only [read] at f <;> try contradiction
+    · exact scheduleMeet cw p a hm small
+    · exact scheduleCompare cw p a hm small
+    · exact (ne (congrArg token (Ty.atom.inj f))).elim
+  | copy a => exact scheduleActive cw p a hm (fun _ => freeFresh _) small
 
-/-- Every valuation admits a finite run. No choice of equal channels
-is made here. A collision itself forces both mergers. -/
-theorem complete (c : Scoped v) (h : Valid v s) : Runs s := by
-  suffices ∀ d w t, Scoped w → Valid w t → cost w t = d → Runs t from this _ v s c h rfl
-  intro d
-  induction d using Nat.strongRecOn with
-  | ind d ih =>
-    rintro w t g l rfl
-    exact schedule g l fun _ _ cu ok k => ih _ k _ _ cu ok rfl
+theorem noAnswer (a : Answer (fun _ => False) u m s) : False := by
+  cases a <;> contradiction
+
+theorem byDeadline (d : Nat) (c : Scoped v) (h : Valid v s)
+    (le : cost v s ≤ d) : Play d s := by
+  have safe : ∀ {i b x}, probe i b x ∈ s → ¬Leak s i b x := by
+    intro i b x p t
+    exact Nat.not_lt.mpr (show depth i (v x) ≤ b from h _ p) (h.leak t)
+  induction d generalizing s v with
+  | zero =>
+    apply resting h.stops safe
+    rintro ⟨m,t,u,e,r⟩
+    exact noAnswer (respond c h (fun _ _ _ _ k => by omega) e r)
+  | succ d ih =>
+    rw [Play]
+    refine ⟨h.stops,safe,?_⟩
+    intro m t u e r
+    apply respond c h _ e r
+    intro w b cw ok lt
+    apply ih cw ok (by omega)
+    intro i k x p z
+    exact Nat.not_lt.mpr (show depth i (w x) ≤ k from ok _ p) (ok.leak z)
+
+theorem complete (c : Scoped v) (h : Valid v s) : Runs s :=
+  ⟨cost v s,byDeadline _ c h (Nat.le_refl _)⟩
 
 theorem exactBoard : Runs s ↔ Fits s :=
   ⟨Runs.sound,fun ⟨_,c,h⟩ => complete c h⟩
