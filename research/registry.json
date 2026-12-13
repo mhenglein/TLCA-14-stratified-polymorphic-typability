@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Find a joint criterion for arbitrary closed normal entries before generalizing C039.",
+      "next_step": "Test the identity against arbitrary closed normal second entries at two, then address arbitrary pairs.",
       "depends_on": [
         "C016",
         "C017",
@@ -1394,7 +1394,9 @@
       ],
       "evidence": [
         "research/claims/C039.md",
-        "research/claims/C040.md"
+        "research/claims/C040.md",
+        "research/claims/C041.md",
+        "research/claims/C042.md"
       ],
       "reviews": []
     },
@@ -1474,6 +1476,78 @@
       ],
       "reviews": [
         "reviews/columns.md"
+      ]
+    },
+    {
+      "id": "A015",
+      "title": "Compare two result paths across all uses of the identity",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Try arbitrary second entries at order two, starting with the identity as first input.",
+      "depends_on": [
+        "C019",
+        "C039",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/tails.md",
+        "notes/etaorders.md",
+        "paper/columns.tex",
+        "output/pdf/columns.pdf",
+        "results/tails-check.json",
+        "results/tails-formal.txt"
+      ],
+      "reviews": [
+        "reviews/tails.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "The exact two-row test without a size restriction",
+      "status": "established",
+      "path": "research/claims/C041.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Test the case of a call to the outer binder instead of the second one.",
+      "depends_on": [
+        "C039",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailPair.lean",
+        "formal/FrontierResearch/TailGap.lean",
+        "formal/FrontierResearch/TailColumns.lean",
+        "notes/tails.md",
+        "paper/columns.tex",
+        "output/pdf/columns.pdf",
+        "results/tails-check.json",
+        "results/tails-formal.txt"
+      ],
+      "reviews": [
+        "reviews/tails.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "Matching arguments give a sharp order for sharing with the identity",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Decide which further sequences of arguments allow joint use.",
+      "depends_on": [
+        "C013",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailEta.lean",
+        "notes/etaorders.md",
+        "paper/columns.tex",
+        "output/pdf/columns.pdf",
+        "results/tails-check.json",
+        "results/tails-formal.txt"
+      ],
+      "reviews": [
+        "reviews/tails.md"
       ]
     }
   ]

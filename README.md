@@ -4,7 +4,7 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
-**A direct test for two shared calls.** In [this family](research/claims/C039.md), one function picks the same position from two rows. Normalize the calls separately. For n ≥ 2, the term passes if the answers agree or n is at least the number of trailing inputs plus two. Every first reduct already passes at zero. [Paper and appendix](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/ColumnExact.lean#L110)
+**A direct test for two shared calls.** Let one selector pick from two rows of identities and constants returning a fixed projection. For n ≥ 2 [compare the two answers](research/claims/C041.md). Accept if they agree or n is at least the number of trailing inputs plus two. If the projection is the identity, order three also suffices. [Paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/TailColumns.lean#L47) · [What changes when each binder is used](research/claims/C042.md)
 
 **[Remaining question](research/questions/Q002.md).** A direct test for arbitrary terms without the machine is open. [Losing binding links](research/claims/C037.md) can hide the answer. Even with full links, [a fixed finite list of separate tests](research/claims/C040.md) on the two sides cannot detect every failure. A joint comparison can do more.
 
@@ -28,7 +28,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/columns-check.json) · [Fresh replay](results/columns-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/tails-check.json) · [Fresh replay](results/tails-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 

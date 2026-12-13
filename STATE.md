@@ -2,9 +2,15 @@
 
 13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
+## How many arguments return to the same binder?
+
+[Revised paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/TailColumns.lean#L47) · [Reader checks](reviews/tails.md) · [Clean check](results/tails-check.json) · [Replay](results/tails-formal.txt)
+
+[A015](research/approaches/A015.md) removes the size restriction in the two-row test. [C041](research/claims/C041.md) isolates the only extra positive case and proves that a surplus of binders over supplied arguments can prevent sharing at every order. [C042](research/claims/C042.md) computes the sharp order when each fresh argument is passed back once in order. These are direct tests on two families. [Q002](research/questions/Q002.md) remains open. [Integration](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/121) · [Order-two follow-up](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/124)
+
 ## Two shared calls with full binding links
 
-[Paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/ColumnExact.lean#L110) · [Independent checks](reviews/columns.md) · [Proof receipt](results/columns-check.json) · [Kernel replay](results/columns-formal.txt)
+[First paper](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/69cdfa50422cfb4274854c2398d440c8d0fdb36d/output/pdf/columns.pdf) · [LaTeX](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/69cdfa50422cfb4274854c2398d440c8d0fdb36d/paper/columns.tex) · [Lean](formal/FrontierResearch/ColumnExact.lean#L110) · [Independent checks](reviews/columns.md) · [Proof receipt](results/columns-check.json) · [Kernel replay](results/columns-formal.txt)
 
 [A014](research/approaches/A014.md) gives a direct answer for two fully supplied calls sharing a selector. [C039](research/claims/C039.md) compares two normal answers before applying one to the other. The formula is exact at each n ≥ 2 under the stated restriction on entries and length. [C040](research/claims/C040.md) rules out every fixed finite list of separate failure tests, even allowing full links and mixing columns. It gives a matching upper bound for each width.
 

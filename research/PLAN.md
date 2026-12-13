@@ -69,3 +69,7 @@ The remaining question is whether an operation on full binding links, simpler th
 ## Direct use of binding links
 
 [A014](approaches/A014.md) starts from [Q002](questions/Q002.md). For a fully applied selector, run both calls separately and compare the results. [C039](claims/C039.md) proves when this works on two fixed choices of entry. [C040](claims/C040.md) measures how many separate failure tests the same examples require. Neither result closes Q002. Keep the [working paper](../output/pdf/columns.pdf), [editable source](../paper/columns.tex) and their verification together. The next case is two arbitrary closed normal entries. Check agreement as well as disagreement before proposing a general rule.
+
+## The two result paths
+
+[A015](approaches/A015.md) checks what happens when the selected answers have unequal forms. The [unrestricted row sizes](claims/C041.md) and [matching arguments](claims/C042.md) use the same common-input calculation. Keep the order bound distinct from the obstruction that holds at every order. The next test fixes one input to the identity and permits any closed normal second input at order two. See [#124](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/124). Continue to test closed pairs and shared contexts before moving to a general rule.

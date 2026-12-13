@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-direct
   - Next: Extend the joint test beyond two fixed entries. Q002 remains open.
 
+- [A015: Compare two result paths across all uses of the identity](../research/approaches/A015.md) (completed)
+  - Owner: Codex TLCA-14-direct
+  - Next: Try arbitrary second entries at order two, starting with the identity as first input.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -224,6 +228,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-direct
   - Next: Test operations which preserve joint evidence across a contraction.
 
+- [C041: The exact two-row test without a size restriction](../research/claims/C041.md) (established)
+  - Owner: Codex TLCA-14-direct
+  - Next: Test the case of a call to the outer binder instead of the second one.
+
+- [C042: Matching arguments give a sharp order for sharing with the identity](../research/claims/C042.md) (established)
+  - Owner: Codex TLCA-14-direct
+  - Next: Decide which further sequences of arguments allow joint use.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -242,4 +254,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Find a joint criterion for arbitrary closed normal entries before generalizing C039.
+  - Next: Test the identity against arbitrary closed normal second entries at two, then address arbitrary pairs.
