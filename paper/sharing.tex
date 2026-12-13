@@ -1,0 +1,153 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{153B52}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{pale}{HTML}{ECF6F4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Sharing a beta step through a projection}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Sharing a beta step \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/adc07bd4213c232f0e2f297b18577d081a667f11/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/adc07bd4213c232f0e2f297b18577d081a667f11/#1}{#2}}
+\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\many}{\underbrace{I\cdots I}_{m-1}}
+\newcommand{\ok}[1]{\mathsf{T}_n(#1)}
+\newcommand{\feed}[1]{p\,#1\,I\cdots I}
+\newcommand{\pr}[1]{P_m\,#1\,I\cdots I}
+\begin{document}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Sharing a beta step through a projection\par}
+\medskip
+The function $D=\lambda x.x\,x$ takes one input and uses it twice. If we substitute that input first, the two copies can be typed independently. Can we perform the substitution and still keep the original sharing requirement?
+
+One simple program does this for \emph{every} beta redex. It uses only the identity $I=\lambda z.z$ and the first projection $P_m=\lambda x_1\ldots x_m.x_1$ with $m\ge1$. Start with $R=(\lambda x.M)\,A$ and its result $S=M[x:=A]$. Rename $x$ away from $A$ and choose $p,w$ fresh. Put
+\[
+ E=(\lambda w.S)\,A,\qquad
+ B_m=\bigl(\lambda p.(\lambda w.M[x:=p\,A\,\many])\,(p\,A)\bigr)\,P_m .
+\]
+Every copy calls the same $p$. The extra call $p\,A$ keeps a check on the input even if $M$ ignores $x$. Substitution is simultaneous and avoids capture.
+
+\boxline{\textbf{Theorem.} Write $\ok{T}$ for membership at order $n$ under the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 rule}. For all $n\ge2$, every $m\ge1$, all open or closed $M,A$ and every one-hole lambda context $C$,
+\[
+ \ok{C[B_m]}\quad\Longleftrightarrow\quad
+ \begin{cases}
+ \ok{C[R]} & n\le m,\\
+ \ok{C[E]} & n>m .
+ \end{cases}
+\]
+There is always a strong beta path $B_m\longrightarrow^* S$.}
+
+The context may bind free names at the chosen occurrence and may have any number of arguments waiting. The number and position of uses of $x$ are unrestricted. The very same term $B_m$ has both behaviours at different orders. Lean uses $k=m-1$. See \code{Relay}{pass}{15}, \code{Relay}{retain}{19} and \code{RelayProof}{threshold}{188}.
+
+\hd{Example}
+Take $R=D\,P_4$. The \repo{output/pdf/projections.pdf}{projection theorem} gives least order five for $R$. But $S=P_4\,P_4$ already has a simple type. Choose any simple type for the argument and give the function that first domain. The ignored input of $E$ can also be typed at zero.
+\[
+\begin{array}{c|ccccc}
+ \text{program} & B_1 & B_2 & B_3 & B_4 & B_5\\ \hline
+ \text{least order among }n\ge2 & 2&3&4&5&5
+\end{array}
+\]
+For instance at order three, $B_2$ passes and $B_3$ fails although both can run to the same $S$. Pages 2--4 prove the theorem. Page 5 reduces every term to one in which each current redex takes $P_n$.
+
+\newpage
+\hd{Three facts used in the proof}
+Use Curry-style System F with unrestricted capture-free replacements. An opening of $\forall a.T$ is legal if the greatest number of surrounding arrows at any free occurrence of $a$ in $T$, plus one, is at most $n$. Absence has level zero. Both branches count. Quantifiers add no depth. Generalization requires freshness for the whole context. Membership allows any result and any finite context. See \code{Syntax}{Deriv}{66} and the \repo{sources/README.md}{source audit}.
+
+\sub{1. An actual redex has a common input.}
+Normalize the typing proof, without reducing the program. As proved in the \repo{output/pdf/walks.pdf}{normalization lemma}, remove vacuous or unusable quantifiers consistently at all equal types and cancel generalization followed by opening. Cancellation specializes the entire premise, renaming fresh atoms when necessary. Now the type rules above each syntax rule consist of openings followed by generalizations.
+
+At an application whose function is a lambda, the function proof starts and ends with an arrow. No opening can start at the first arrow and a final generalization could not end at the second. Thus the domain at the lambda is exactly the type supplied by its argument. See \code{Normalize}{normalize}{117} and \code{RelayProof}{bodyAt}{6}. We can use this fact at any depth. Substituting an argument proof into the body also gives preservation under every strong beta step (\code{Contract}{Deriv.plug}{35}, \code{Contract}{Typable.step}{69}).
+
+\sub{2. What $P_m$ can accept.}
+Write $W_0(X)=X$ and $W_{j+1}(X)=\forall b.(b\to W_j(X))$ with $b$ fresh. For any well-scoped type $X$, even one containing quantifiers,
+\[
+  P_m:X\to W_{m-1}(X).
+\]
+Indeed return the first input and generalize the domain of each ignored input at its own lambda. Each ignored input opens at cost two. Thus $p:X\to W_{m-1}(X)$ can take an $A:X$ and $m-1$ identities, producing $X$. If we also generalize the first input using a fresh atom $a$, the resulting scheme
+\[
+   Q_m=\forall a.(a\to W_{m-1}(a))
+\]
+opens at cost $m+1$. The returned occurrence lies below all $m$ arrows. See \code{Switch}{monoFirst}{85}, \code{Switch}{trailType}{98} and \code{Trees}{startCall}{62}.
+
+\sub{3. Why that cost cannot be avoided.}
+Suppose $n\le m$ and $P_m$ has any type $Q$. Look past its leading quantifiers to the first domain $X$. Every use of $p:Q$ as a function takes \emph{exactly} $X$. By the \repo{output/pdf/projections.pdf}{projection lemma}, any atom in the first domain must survive in the return below at least $m$ arrows. A leading binder that could change that domain costs too much. Generalization cannot capture a free atom of $Q$. Opening with a well-scoped type adds no references to intervening binders. If there is an actual function use, its domain is well scoped, so $X$ is too. See \code{Return}{firstLocked}{126} and \code{Exchange}{sameInput}{34}.
+
+\newpage
+\hd{When the projection has at least $n$ inputs}
+Work at the selected occurrence in a normalized proof. Write $\Gamma$ for the actual surrounding assumptions and $Y$ for the required type at the application rule. Any type rules above that application will be put back later.
+
+\sub{From $R$ to $B_m$.}
+Suppose $A:X$ in $\Gamma$ and $M:Y$ in $\Gamma,x:X$. Give $P_m$ type $X\to W_{m-1}(X)$ and give $p$ that same type. In the enlarged context the call $\feed{A}$ has type $X$. Substitute this proof for every use of $x$ in the proof of $M$. Use simultaneous substitution, shifting free variables under lambdas and choosing fresh atoms at generalizations (\code{Contract}{Deriv.fill}{8}). It is valid even for occurrences inside an argument that will itself be shared.
+
+The extra $p\,A$ has type $W_{m-1}(X)$. Give the unused $w$ this domain and weaken the body proof. Now abstract $p$ and apply to $P_m$. The result has the required $Y$. See \code{RelayProof}{encode}{16}. This direction works at every $m$.
+
+\sub{From $B_m$ to $R$.}
+Let $Q$ be the type actually supplied to $p$ and $X$ its first domain. Contract the inner erasing redex in its proof. Keep the proof of its argument $p\,A$. Fact 3 gives $A:X$ there. Substituting the actual $P_m$ for $p$ gives $A:X$ in $\Gamma$, since $p$ is fresh for $A$. In particular $X$ is well scoped. This step still works when there are no occurrences of $x$.
+
+\boxline{\textbf{The key replacement.} Change the assumption $p:Q$ to $x:X$. At each inserted call replace $p\,A$ by $P_m\,x$. Keep the call's result type, all remaining arguments and all surrounding rules.}
+
+Here is the induction justifying that replacement. The lookup of $p$ can use the actual projection proof weakened into the local context. Replay every opening or generalization used on that lookup. Its function domain was $X$, so the new argument $x$ fits by lookup. Other variable lookups stay unchanged. Rebuild applications from their two children. Under an abstraction shift the selected slot, keep the new inner assumption and weaken the projection proof. At a generalization any atom fresh for the original context stays fresh, because every free atom of $X$ already occurs in $Q$. An opening has the same body and cost. This covers all rules. See \code{Relay}{changeCopies}{67}, \code{Relay}{Change.replay}{94} and \code{RelayProof}{decode}{40}.
+
+We now have a proof at $Y$ of
+\[
+  (\lambda x.M[x:=\pr{x}])\,A.
+\]
+Restore the surrounding proof first. Then reduce each $\pr{x}$ to $x$, even under lambdas. This recovers $C[R]$ by strong subject reduction.
+
+\newpage
+\hd{When the projection has fewer than $n$ inputs}
+\sub{From $E$ to $B_m$.}
+At the selected occurrence of $E$ keep the proof of the ignored argument $A$. Contract the erasing redex in the normalized proof to obtain $S:Y$. Introduce $p:Q_m$ from page 2. This scheme contains no free atoms. At each substituted copy of $A$ use the type $X$ that this copy has in the proof of $S$. Open $Q_m$ at $X$ and then use the $m-1$ ignored inputs. The call $\feed{A}$ has type $X$. The opening costs $m+1\le n$.
+
+Formally mark the occurrences created by substitution, leaving unrelated occurrences untouched. Induct on the proof. Replace a selected subproof by its call, replaying any final type rules. Rebuild applications independently. Under a binder shift the marked occurrence and $p$. Consequently the type chosen for one copy may depend on local assumptions. Give the extra $p\,A$ its own opening using the saved proof. Introduce $w$ as on page 3, abstract $p$ and supply $P_m$. See \code{Relay}{insertCopies}{159}, \code{Relay}{Insert.replay}{178} and \code{RelayProof}{release}{66}.
+
+\sub{From $B_m$ to $E$.}
+Recover a proof of $A$ from the extra call by supplying $P_m$ for $p$. Here we only need its actual type at that occurrence. Contract the erasing redex in the body proof and supply $P_m$ there too. Rebuild the eraser with the recovered $A$ as input. This gives the required $Y$ before contracting the remaining calls $\pr{A}$. Restore the surrounding proof and reduce those calls inside it. This gives $C[E]$. The argument works at every arity. See \code{RelayProof}{retainInput}{85}.
+
+\sub{Contexts and execution.}
+In all four cases put back applications, abstractions and type rules above the chosen site. Each uses the same premise type and assumptions. In the two reverse directions the last ordinary contractions may take place beneath any of them. See \code{RelayProof}{backward}{127} and \code{RelayProof}{Move.iff}{153}. Independently, $B_m$ reaches $S$ by first discarding $p\,A$, supplying $P_m$, then reducing each inserted projection call without evaluating $A$. This proves existence of a path (\code{RelayRun}{execute}{130}). \hfill$\square$
+
+\sub{Sharpness.}
+For any $n>m$ take $R=D\,P_{n+1}$. This needs $n+2$ by \code{Trees}{projectionOrder}{142}, while $E$ works at zero as in the example. And at any $n\ge2$, putting that $R$ in the ignored position of $(\lambda x.I)\,R$ shows why the extra $p\,A$ matters. Omitting it loses the entire obstruction. See \code{RelayProof}{sharp}{199} and \code{RelayProof}{erasureControl}{213}.
+
+The theorem tells us how to carry sharing through an arbitrary substitution. Deciding when the resulting shared calls succeed by untyped operations alone remains open. The \repo{output/pdf/observation.pdf}{contextual tests} explain why simply trying every ordinary run or testing copies independently can miss this requirement.
+\newpage
+\hd{Appendix. One argument for every redex}
+At order two it suffices to study programs in which every redex takes $\lambda a b.a$. The same reduction works at every higher order. This gives a smaller domain on which to seek an operational test.
+
+\boxline{\textbf{Corollary.} For each $n\ge2$ there is a total transformation $F_n$ of open and closed terms. In $F_n(T)$ every subterm $(\lambda x.M)\,A$ has $A=P_n$ up to bound renaming. Also $F_n(T)$ is beta convertible to $T$, and for every context $C$,
+\[
+ \ok{C[T]}\quad\Longleftrightarrow\quad\ok{C[F_n(T)]}.
+\]
+The restriction concerns redexes present before any step is taken.}
+
+\sub{Removing the extra eraser.}
+Let $q,w$ be fresh. In any context we may replace
+\[
+   (\lambda w.Y)\,Z \qquad\text{by}\qquad
+   (\lambda q.q\,Y\,Z\,\underbrace{I\cdots I}_{n-2})\,P_n .
+\]
+Both sides reach $Y$. For membership from left to right contract the eraser in the normalized proof. Keep the proof of $Z$. Give $P_n$ the required result type as first domain and the independently quantified ignored inputs of page 2. The call to $q$ thus accepts $Y$, $Z$ and the remaining identities.
+
+Conversely recover a proof of $Z$ inside the call by substituting $P_n$ for $q$. Use this proof to put the \emph{whole right side} in place of $Y$ in the eraser on the left, with $Z$ as the ignored argument. Rebuild the surrounding proof. Reduce the right side inside this eraser to $Y$. See \code{Drop}{runDrop}{87} and \code{Drop}{dropSame}{142}.
+
+\sub{The transformation.}
+Traverse the original syntax from the children up. Keep variables, abstractions and applications whose function child is not a lambda, transforming their children. At each original redex write $M,A$ for the transformed body and argument. Use $B_n$ and then the eraser replacement just proved. This gives
+\[
+  (\lambda p.(\lambda q.q\,M'\,(p\,A)\,\underbrace{I\cdots I}_{n-2})\,P_n)\,P_n,
+  \qquad M'=M[x:=p\,A\,\underbrace{I\cdots I}_{n-1}].
+\]
+Do not recurse into new code. Both replacements preserve membership in every context. They also preserve beta convertibility, by the common reductions. Compose these equivalences along the traversal. See \code{Only}{compile}{12} and \code{Only}{preserves}{152}.
+
+The outer constructor remains a lambda exactly when it was one originally. No inserted call turns a variable into a lambda. Under binders shift the free slots as usual. Any earlier redex argument $P_n$ stays fixed because it is closed. Thus the only new redexes at this step have the required arguments. See \code{Only}{restrict}{104} and \code{Only}{reduction}{164}.\hfill$\square$
+
+The outputs for $D\,I$ and $D\,P_n$ both meet the restriction. Only the former belongs (\code{Only}{controls}{175}). An operational test on this image would settle the general question.
+\end{document}
