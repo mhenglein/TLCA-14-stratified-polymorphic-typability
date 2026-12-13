@@ -1,7 +1,7 @@
 import FrontierResearch.ContactWalkPick
 
 /-! A streaming version of the fixed scheduler's first event.  The prefix
-records messages already skipped, while the remaining board is scanBoardned in
+records messages already skipped, while the remaining board is scanned in
 its original order.  Thus no list of all splits is constructed. -/
 namespace FrontierResearch.Contact.Walk
 open Msg Reply
