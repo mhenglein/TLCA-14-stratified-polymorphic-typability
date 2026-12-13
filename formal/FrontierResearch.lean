@@ -1,4 +1,5 @@
 import FrontierResearch.Tables
 import FrontierResearch.Controls
 import FrontierResearch.OneFree
-import FrontierResearch.Buried
+import FrontierResearch.Mixed
+import FrontierResearch.Hidden
