@@ -294,7 +294,7 @@
       "status": "active",
       "path": "research/approaches/A007.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Handle scope when a use is buried inside an argument to a shared function. Treat all pending arguments.",
+      "next_step": "Exercise unused binding links. Prove a sufficient test for joint use of a computed argument with arbitrary pending arguments.",
       "depends_on": [
         "C006",
         "C007"
@@ -306,12 +306,19 @@
         "notes/eta.md",
         "notes/maximal.md",
         "notes/contract.md",
-        "notes/buried.md"
+        "notes/buried.md",
+        "notes/exchange.md",
+        "notes/mixed.md",
+        "notes/silent.md",
+        "notes/contexts.md",
+        "notes/observation.md"
       ],
       "reviews": [
         "reviews/traces.md",
         "reviews/operations.md",
-        "reviews/contractions.md"
+        "reviews/contractions.md",
+        "reviews/exchange.md",
+        "reviews/observation.md"
       ]
     },
     {
@@ -493,6 +500,79 @@
       ],
       "reviews": [
         "reviews/contractions.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Exchanging two first inputs works exactly up to the projection arity",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Test exchange at computed arguments other than projections.",
+      "depends_on": [
+        "C006",
+        "C008",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Exchange.lean",
+        "formal/FrontierResearch/Switch.lean",
+        "notes/exchange.md",
+        "paper/observation.tex",
+        "results/observation-check.json",
+        "results/observation-formal.txt"
+      ],
+      "reviews": [
+        "reviews/exchange.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Two independent order-two tests can miss an unbounded joint cost",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Require a candidate criterion to handle demands created by reductions inside the body.",
+      "depends_on": [
+        "C016",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Mixed.lean",
+        "notes/mixed.md",
+        "paper/observation.tex",
+        "results/observation-check.json",
+        "results/observation-formal.txt"
+      ],
+      "reviews": [
+        "reviews/exchange.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "Even all contextual computations can miss the order of a closed term",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Consider tests of individual subterms or extra operations that exercise dormant binders.",
+      "depends_on": [
+        "C016",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Ground.lean",
+        "formal/FrontierResearch/Silent.lean",
+        "formal/FrontierResearch/Contextual.lean",
+        "formal/FrontierResearch/Hidden.lean",
+        "notes/silent.md",
+        "notes/contexts.md",
+        "notes/observation.md",
+        "paper/observation.tex",
+        "results/observation-check.json",
+        "results/observation-formal.txt"
+      ],
+      "reviews": [
+        "reviews/observation.md"
       ]
     }
   ]

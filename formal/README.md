@@ -8,6 +8,8 @@ From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1,
 2. [Composition](FrontierResearch/Composition.lean) and [Traces](FrontierResearch/Traces.lean) prove the erasure laws and the limits of observing addresses. [Passive](FrontierResearch/Passive.lean#L99) and [Active](FrontierResearch/Active.lean#L138) prove the two-count test and its order-two converse.
 3. [Spine](FrontierResearch/Spine.lean#L255) gives the lower bound for a returned call, [Eta](FrontierResearch/Eta.lean#L129) the matching construction, [EtaRun](FrontierResearch/EtaRun.lean#L124) the forced steps, and [Maximal](FrontierResearch/Maximal.lean#L61) all finite and infinite path claims.
 4. [Contract](FrontierResearch/Contract.lean#L69) transports the result through all strong steps. [LinearHead](FrontierResearch/LinearHead.lean#L87) inverts a class of one-use contractions. [Buried](FrontierResearch/Buried.lean#L142) gives the unbounded loss for a single use deeper in a term.
+5. [Exchange](FrontierResearch/Exchange.lean#L159) permits a new operation on projection calls. [Switch](FrontierResearch/Switch.lean#L177) proves its exact range and [Mixed](FrontierResearch/Mixed.lean#L149) disproves the independent test of both inputs.
+6. [Ground](FrontierResearch/Ground.lean) preserves closure. [Silent](FrontierResearch/Silent.lean#L185) defines the observations and [Contextual](FrontierResearch/Contextual.lean#L151) proves the guard lemma for all contexts. [Hidden](FrontierResearch/Hidden.lean#L75) exhibits the closed pair and rules out an invariant test at every n ≥ 2.
 
 ## Read the structural theorem
 

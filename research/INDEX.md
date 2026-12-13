@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
   - Owner: Codex TLCA-14-origins
-  - Next: Handle scope when a use is buried inside an argument to a shared function. Treat all pending arguments.
+  - Next: Exercise unused binding links. Prove a sufficient test for joint use of a computed argument with arbitrary pending arguments.
 
 ## Claims
 
@@ -95,6 +95,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C015: A single nonduplicating step can lose arbitrarily many orders](../research/claims/C015.md) (established)
   - Owner: Codex TLCA-14-origins
   - Next: Test any proposed inverse under intervening binders against this family.
+
+- [C016: Exchanging two first inputs works exactly up to the projection arity](../research/claims/C016.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Test exchange at computed arguments other than projections.
+
+- [C017: Two independent order-two tests can miss an unbounded joint cost](../research/claims/C017.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Require a candidate criterion to handle demands created by reductions inside the body.
+
+- [C018: Even all contextual computations can miss the order of a closed term](../research/claims/C018.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Consider tests of individual subterms or extra operations that exercise dormant binders.
 
 ## Experiments
 

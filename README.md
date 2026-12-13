@@ -1,8 +1,20 @@
 # TLCA 14. What determines a term’s least order?
 
-[Four-page paper](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
+[What can a reduction observe?](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
 
 **The general operational question remains open here.** The results below describe specific reductions. A separate [verified colouring test](research/claims/C010.md) decides membership for every order and term. Its colours retain information about quantifier operations.
+
+## Even testing in every context can miss the order
+
+Consider P = λu v.u and L = λu v.v. The only difference is which binder supplies the last leaf. Put I = λz.z, D = λx.x x and E(A) = (λw.I) A. Use P and L as the input U below.
+
+    W(U) = E(λf.E((λx.f (x U) (D (x L I))) P))
+
+**W(P) needs order three. W(L) needs two.** Place them in any untyped context. At every step the constructor trees agree if we omit variable indices. Every possible strong beta step matches, including its address and every occurrence of its parameter in the body. All globally normal results agree exactly up to renaming bound variables.
+
+The [four-page proof](output/pdf/observation.pdf) and [Lean theorem](formal/FrontierResearch/Hidden.lean#L75) give such a pair at **every n ≥ 2**, of orders n+1 and two. This rules out [any classifier](formal/FrontierResearch/Hidden.lean#L83) invariant under these observations. It leaves room to inspect an uncalled binder or test a subterm separately.
+
+One extra operation helps. In (λx.M) Pₘ with Pₘ = λx₁…xₘ.x₁, [exchange](research/claims/C016.md) the inputs to two disjoint calls x U and x V reached in M through applications alone. This preserves membership for all such terms exactly when n ≤ m. The order of operations matters. First reducing a receiver can expose two choices whose [joint cost](research/claims/C017.md) is unbounded even when both work independently at two.
 
 ## The same steps can cost different amounts
 
@@ -45,7 +57,7 @@ With Python 3.11 or later, Lake and Lean 4.33.1, run this from the repository ro
 python3 scripts/check_formal.py
 ```
 
-For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/step-check.json), [kernel log](results/step-formal.txt), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
+For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/observation-check.json), [kernel log](results/observation-formal.txt), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
 
 All results use the [displayed TLCA rule](research/problem.md). The [source notes](sources/README.md) discuss the order-one discrepancy and the limits of comparison with the 1994 article. No priority or external endorsement is claimed.
 

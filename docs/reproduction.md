@@ -17,9 +17,9 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-[Clean source receipt](../results/step-check.json) · [Formal log](../results/step-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/412988f545bdecbb88ed9699b968a7938da5fb18)
+[Clean source receipt](../results/observation-check.json) · [Formal log](../results/observation-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4eafe9e6fef47d88dbe87e34e800c3abd74d1851)
 
-That revision has 45 infrastructure tests, one registered experiment, 374 exact axiom checks and 49 replayed proof modules. The later two-page note and ledger updates are outside that manifest. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
+That revision has 45 infrastructure tests, one registered experiment, 467 exact axiom checks and 56 replayed proof modules. The four-page contextual paper and later ledger updates are outside that manifest. The [previous receipt](../results/step-check.json) covers 374 declarations through the one-use example. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
 
 ## Compiled controls
 
@@ -34,13 +34,13 @@ Run `python3 experiments/order_two.py` with stock Python. Compare [the expected 
 With Tectonic 0.17.0 and Poppler, run
 
 ```sh
-for paper in operations single walks; do
+for paper in observation operations single walks; do
   tectonic -o output/pdf "paper/$paper.tex"
   pdfinfo -url "output/pdf/$paper.pdf"
 done
 ```
 
-The [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at the proof revision. The formal check does not need TeX.
+The [contextual](../output/pdf/observation.pdf), [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at their respective proof revisions. The formal check does not need TeX.
 
 Earlier results have separate [path](../results/paths-check.json) and [table](../results/tables-check.json) receipts. Their source files are [paths.tex](../paper/paths.tex) and [tables.tex](../paper/tables.tex). Their experiment manifests were empty.
 
