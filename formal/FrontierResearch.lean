@@ -26,3 +26,4 @@ import FrontierResearch.BindingLimit
 import FrontierResearch.ColumnLimitSize
 import FrontierResearch.TailColumns
 import FrontierResearch.ThirdExact
+import FrontierResearch.FirstExact
