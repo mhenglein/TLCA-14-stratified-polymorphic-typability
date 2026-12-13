@@ -1,4 +1,4 @@
-import FrontierResearch.PrefixAgreement
+import FrontierResearch.LastSlotAgreement
 
 namespace FrontierResearch.Prefix
 open Ty Term Redirect
@@ -46,15 +46,19 @@ def fill (y : Nat) (v : Term) : Nat → Term
 
 /-- At each extra application reproduce the original openings of the
 target. Only the discarded domains are allowed to differ. -/
-theorem complete (s : Call i (j+k) t) (w : Core n Γ t r)
+theorem completeWith (spare : Nat) (small : spare ≤ 1) (s : Call i (j+k) t) (w : Core n Γ t r)
     (c : Clean (.scope 0) Γ) (e : Γ[i]? = some p) (m : Trim n p)
     (a : Offer n j Γ p v) (z : Γ[y]? = some bottom) (pos : 1 ≤ n)
-    (le : n ≤ d+k+1) (l : j+1+(d+k) ≤ p.rightLen) :
+    (le : n ≤ d+k+1+spare) (l : j+1+(d+k)+spare ≤ p.rightLen) :
     ∃ r', Deriv n Γ (fill y v k) r' ∧ Trim n r' ∧ Aligned d r r' := by
   induction k generalizing t r d with
   | zero =>
     obtain ⟨_,o,b⟩ := a
-    exact ⟨_,b,(o.keep (c _ (List.mem_of_getElem? e)) m).2,agree (record s w e) o le l⟩
+    refine ⟨_,b,(o.keep (c _ (List.mem_of_getElem? e)) m).2,?_⟩
+    have cases' : spare = 0 ∨ spare = 1 := by omega
+    rcases cases' with rfl | rfl
+    · exact agree (record s w e) o le l
+    · exact LastSlot.agreeMore (record s w e) o le l
   | succ k ih =>
     cases s with
     | more call =>
@@ -68,5 +72,12 @@ theorem complete (s : Call i (j+k) t) (w : Core n Γ t r)
         | arr gap =>
           obtain ⟨ca,ma⟩ := q.keep (u.closed c) m'
           exact ⟨_,.app (replay q u) (fromLeaf (.var z) pos ca.1),ma.2,gap⟩
+
+theorem complete (s : Call i (j+k) t) (w : Core n Γ t r)
+    (c : Clean (.scope 0) Γ) (e : Γ[i]? = some p) (m : Trim n p)
+    (a : Offer n j Γ p v) (z : Γ[y]? = some bottom) (pos : 1 ≤ n)
+    (le : n ≤ d+k+1) (l : j+1+(d+k) ≤ p.rightLen) :
+    ∃ r', Deriv n Γ (fill y v k) r' ∧ Trim n r' ∧ Aligned d r r' :=
+  completeWith 0 (by decide) s w c e m a z pos le l
 
 end FrontierResearch.Prefix
