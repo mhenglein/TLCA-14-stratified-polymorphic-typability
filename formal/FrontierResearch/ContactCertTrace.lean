@@ -11,7 +11,7 @@ theorem stopped (e : expand n (q,s) = none) : Finishes n q s := by
     cases q with
     | cons => contradiction
     | nil =>
-      rw [children] at e
+      rw [children,firstEvent_eq] at e
       split at e
       · rename_i t
         apply Finishes.done (resting (readySafe a) ?_)
@@ -31,7 +31,7 @@ theorem backward (e : expand n (q,s) = some ys) (m : (r,b) ∈ ys)
       have step := entered.mp (Option.mem_toList.mp m)
       exact .enter (.refl _) (lotSize _ _) (lotSize _ _) step h
     | nil =>
-      rw [children] at e
+      rw [children,firstEvent_eq] at e
       split at e
       · contradiction
       · rename_i p
@@ -68,7 +68,7 @@ theorem fromRunWith (inspect : ∀ b, Safe b → ready b (b.length+1) = true)
         obtain ⟨r,b⟩ := y
         exact .step eq (Option.mem_toList.mpr e) (ih (by simpa only [e] using a))
     | nil =>
-      rw [children] at eq
+      rw [children,firstEvent_eq] at eq
       cases e : pick s with
       | none => rw [e] at eq; exact .stop eq
       | some y =>

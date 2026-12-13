@@ -1,4 +1,5 @@
 import FrontierResearch.ContactWalk
+import FrontierResearch.ContactFirst
 
 /-! The schedule viewed as a transition function on untyped positions.
 Absence of a demand is success. A demand with no valid answer is failure. -/
@@ -11,7 +12,7 @@ def start (t : Term) : Position := ([initial t],[])
 def children (n : Nat) (s : Board) : List Job → Option (List Position)
   | j :: q => some (enter (early n s) (late n s) q s j).toList
   | [] =>
-    match pick s with
+    match firstEvent s with
     | none => none
     | some (m,t,u) => some ((actions n (early n s) t m u).map fun b => ([],b))
 
