@@ -32,7 +32,7 @@ CUT = {
     "ContactCutBoard": [("theorem oneMessage ", "end Frontier")],
     "ContactAddressCut": [("theorem compressed ", "end Frontier")],
 }
-ROOTS = ("Contact.Local.exactDecision", "Contact.Local.failureIff")
+ROOTS = ("Contact.Local.exactDecision", "Contact.Local.certificateExact")
 CHECKS = """
 #check_failure FrontierResearch.Typable
 #check_failure FrontierResearch.Ty
@@ -77,7 +77,7 @@ def source():
 
     add("ContactLocalRun")
     out.append(CHECKS)
-    add("ContactLocalExact")
+    add("ContactLocalTotal")
     out.append(BARRIERS)
     for root in ROOTS:
         out.append("#print axioms FrontierResearch." + root)
