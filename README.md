@@ -1,6 +1,6 @@
 # TLCA 14. What determines a term’s least order?
 
-[Four-page paper](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
+[Four-page paper](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
 
 **The general operational question remains open here.** The results below describe specific reductions. A separate [verified colouring test](research/claims/C010.md) decides membership for every order and term. Its colours retain information about quantifier operations.
 
@@ -23,6 +23,14 @@ Let Eₖ = λx.λz₁…zₖ.x z₁ … zₖ. For every k ≥ 0, the [least orde
 
 The [lower bound](formal/FrontierResearch/Spine.lean#L255) holds for arbitrary terms in the k argument positions and any outer body containing the shared self-call. The upper bound uses the arguments of Eₖ in order. The missing step is to explain when all calls to a shared input can succeed together, including calls with more arguments waiting.
 
+## When can a step be reversed?
+
+A [direct use](research/claims/C014.md) as the head or one whole argument of a call preserves the exact orders in any context. This fails when the use is buried inside another argument. For Pₘ = λx₁…xₘ.x₁, the step below uses x exactly once.
+
+    (λx.D (λa.f (x a))) Pₘ   →   D (λa.f (Pₘ a))
+
+The least order falls from **m+1 to two**, even after binding f to close both terms. The [two-page proof](output/pdf/single.pdf) explains why. [Lean checks](formal/FrontierResearch/Buried.lean#L142) both thresholds and the step. This bounds what we may infer by reversing reductions.
+
 ## A separate structural theorem
 
 For fixed n put a letter from a [finite alphabet](formal/FrontierResearch/Alphabet.lean#L57) on each syntax node. Follow the fixed links of the coloured syntax. Reject a clash, a cycle, a forbidden mark or an escaping reference. [C007](research/claims/C007.md) proves that some colouring passes exactly when the term belongs. [C011](research/claims/C011.md) reduces both list length and path height to two at order two. [C012](research/claims/C012.md) permits identifying all free names at positive orders.
@@ -37,7 +45,7 @@ With Python 3.11 or later, Lake and Lean 4.33.1, run this from the repository ro
 python3 scripts/check_formal.py
 ```
 
-For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/operational-check.json), [kernel log](results/operational-formal.txt), [operational review](reviews/operations.md) and [checker review](reviews/checker.md).
+For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/step-check.json), [kernel log](results/step-formal.txt), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
 
 All results use the [displayed TLCA rule](research/problem.md). The [source notes](sources/README.md) discuss the order-one discrepancy and the limits of comparison with the 1994 article. No priority or external endorsement is claimed.
 

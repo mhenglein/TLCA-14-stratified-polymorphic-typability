@@ -17,9 +17,9 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-[Clean source receipt](../results/operational-check.json) · [Formal log](../results/operational-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/b90cb554947d76ab4b8b5118883ae46f1a1fc120)
+[Clean source receipt](../results/step-check.json) · [Formal log](../results/step-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/412988f545bdecbb88ed9699b968a7938da5fb18)
 
-That revision has 44 infrastructure tests, one registered experiment, 349 exact axiom checks and 46 replayed proof modules. The later helper-coverage test, papers and ledger are outside that manifest. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
+That revision has 45 infrastructure tests, one registered experiment, 374 exact axiom checks and 49 replayed proof modules. The later two-page note and ledger updates are outside that manifest. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
 
 ## Compiled controls
 
@@ -34,13 +34,13 @@ Run `python3 experiments/order_two.py` with stock Python. Compare [the expected 
 With Tectonic 0.17.0 and Poppler, run
 
 ```sh
-for paper in operations walks; do
+for paper in operations single walks; do
   tectonic -o output/pdf "paper/$paper.tex"
   pdfinfo -url "output/pdf/$paper.pdf"
 done
 ```
 
-The [operational](../output/pdf/operations.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at the proof revision. The formal check does not need TeX.
+The [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at the proof revision. The formal check does not need TeX.
 
 Earlier results have separate [path](../results/paths-check.json) and [table](../results/tables-check.json) receipts. Their source files are [paths.tex](../paper/paths.tex) and [tables.tex](../paper/tables.tex). Their experiment manifests were empty.
 

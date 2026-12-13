@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
   - Owner: Codex TLCA-14-origins
-  - Next: Characterize arbitrary shared calls with a pending argument list. Keep obligations on erased subterms.
+  - Next: Handle scope when a use is buried inside an argument to a shared function. Treat all pending arguments.
 
 ## Claims
 
@@ -87,6 +87,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C013: Exact costs of eta expansions and a lower bound for returned calls](../research/claims/C013.md) (established)
   - Owner: Codex TLCA-14-origins
   - Next: Separate the number of returned lambdas from the number of arguments in the call.
+
+- [C014: Every strong step preserves membership and direct one-use steps reflect it](../research/claims/C014.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Test extensions beyond direct call positions against C015.
+
+- [C015: A single nonduplicating step can lose arbitrarily many orders](../research/claims/C015.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Test any proposed inverse under intervening binders against this family.
 
 ## Experiments
 

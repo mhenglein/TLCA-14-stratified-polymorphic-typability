@@ -1,6 +1,6 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Operational paper](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/b90cb554947d76ab4b8b5118883ae46f1a1fc120)
+13 December 2026 · [Question](research/problem.md) · [Operational paper](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/412988f545bdecbb88ed9699b968a7938da5fb18)
 
 ## Active question
 
@@ -9,12 +9,14 @@ The [operational characterization](research/approaches/A007.md) remains open her
 - [C008](research/claims/C008.md) proves composition laws and excludes tests that see only addresses and terminal terms.
 - [C009](research/claims/C009.md) reads the least order from two lambda counts when D A stops after two root steps. It also settles this use of every normal abstraction at order two.
 - [C013](research/claims/C013.md) gives an obstruction for arbitrary k-argument calls returned under k lambdas. For eta expansions it gives the exact order and reduction length, including all maximal paths.
+- [C014](research/claims/C014.md) proves that every strong reduct preserves membership and that a direct one-use step is reversible in every context.
+- [C015](research/claims/C015.md) shows why an arbitrary single use can still cost unboundedly many orders. See the [two-page note](output/pdf/single.pdf) and [independent review](reviews/contractions.md).
 
 ## Structural milestone
 
 [C007](research/claims/C007.md) characterizes all terms by finite colouring and four forbidden walks. The colours retain traces of quantifier actions. [C010](research/claims/C010.md) adds a total verified Lean checker, [C011](research/claims/C011.md) tightens both bounds and [C012](research/claims/C012.md) removes free-name distinctions for positive orders. The order-two nine-list argument remains an ordinary proof. No efficiency claim about the reference implementation follows.
 
-[Clean checkout](results/operational-check.json) · [349 exact audits and fresh kernel replay](results/operational-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
+[Clean checkout](results/step-check.json) · [374 exact audits and fresh kernel replay](results/step-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
 
 ## How the work changed
 
