@@ -59,3 +59,9 @@ A reader objected to defining a policy by the continuations that win. [C027](cla
 The eight steps in [A012](approaches/A012.md) under [#83](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/83) lead to [C034](claims/C034.md). Count distinct addresses after launch. Decrease counters on child replays to guarantee termination. Check every answer to certify a loss. The [bounds](claims/C035.md) and [default checker](claims/C036.md) are separate consequences. Keep the colouring theorem as independent history.
 
 For [#98](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/98) and every future paper update, publish editable LaTeX and a matching PDF on public main. Include all local inputs, a reproducible build command and direct README links to each source and PDF. Build from clean source, inspect the render and verify files and links on GitHub before closing publication. Label unfinished results and Lean coverage explicitly.
+
+## Information in ordinary reduction
+
+[A013](approaches/A013.md) tests whether more detailed contextual computations can replace the machine of [C034](claims/C034.md). [C037](claims/C037.md) identifies the exact boundary for pointwise index labels. [C038](claims/C038.md) proves that adding a bounded number of exact binding queries cannot repair even one ambiguity. Preserve the [main paper](../output/pdf/local.pdf) and [companion](../output/pdf/binding.pdf) as separate results. See [archive verification](../notes/archive.md).
+
+The remaining question is whether an operation on full binding links, simpler than the contact machine, yields an exact classifier. Any proposed rule should explain both forced sharing and the failure of the converse in [C017](claims/C017.md). No general impossibility claim follows.

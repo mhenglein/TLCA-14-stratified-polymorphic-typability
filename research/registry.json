@@ -1306,13 +1306,91 @@
     {
       "id": "A013",
       "title": "Binding information in ordinary reductions",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A013.md",
       "owner": "Codex TLCA-14-observe",
-      "next_step": "Test transpositions under all contextual reductions.",
+      "next_step": "Use the obstruction tests in Q002.",
       "depends_on": [
         "C016",
         "C018"
+      ],
+      "evidence": [
+        "notes/binding.md",
+        "paper/binding.tex",
+        "output/pdf/binding.pdf",
+        "results/binding-check.json",
+        "results/binding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/binding.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "Contextual reductions with variable labels determine membership exactly for injective labels",
+      "status": "established",
+      "path": "research/claims/C037.md",
+      "owner": "Codex TLCA-14-observe",
+      "next_step": "Test any proposed exact binding operation against Q002.",
+      "depends_on": [
+        "C003",
+        "C006",
+        "C014",
+        "C016",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BindingView.lean",
+        "formal/FrontierResearch/BindingTest.lean",
+        "formal/FrontierResearch/BindingReceiver.lean",
+        "formal/FrontierResearch/BindingGood.lean",
+        "formal/FrontierResearch/BindingLimit.lean",
+        "notes/binding.md",
+        "paper/binding.tex",
+        "output/pdf/binding.pdf",
+        "results/binding-check.json",
+        "results/binding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/binding.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "A linear lower bound for exact input queries after any collision",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "Codex TLCA-14-observe",
+      "next_step": "Test any proposed exact binding operation against Q002.",
+      "depends_on": [
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BindingProbes.lean",
+        "formal/FrontierResearch/BindingLimit.lean",
+        "notes/binding.md",
+        "paper/binding.tex",
+        "output/pdf/binding.pdf",
+        "results/binding-check.json",
+        "results/binding-formal.txt"
+      ],
+      "reviews": [
+        "reviews/binding.md"
+      ]
+    },
+    {
+      "id": "Q002",
+      "title": "Can a direct test use full binding links without the auxiliary machine?",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "unassigned",
+      "next_step": "Specify which joint operations on binder links a direct test may use.",
+      "depends_on": [
+        "C016",
+        "C017",
+        "C034",
+        "C037",
+        "C038"
       ],
       "evidence": [],
       "reviews": []

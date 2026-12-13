@@ -2,13 +2,21 @@
 
 13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
+## What ordinary reduction can determine
+
+[Companion paper](output/pdf/binding.pdf) · [LaTeX](paper/binding.tex) · [The two Lean theorems](formal/FrontierResearch/BindingLimit.lean#L94) · [Proof checks](notes/binding.md) · [Independent readings](reviews/binding.md) · [Archive checks](notes/archive.md)
+
+Fix n ≥ 2. Even after watching every step in every surrounding program, a rule that merges two possible variable indices can miss the answer. This holds for [the observations in C037](research/claims/C037.md), which reveal all binder counts, all repeated uses and exact whole normal forms. A linear number of [additional exact queries](research/claims/C038.md) is sometimes necessary in this model.
+
+[The remaining question](research/questions/Q002.md) is whether a simpler method can use the exact binding links. It is open. The new result restricts a class of tests. It leaves the positive result below intact.
+
 ## Terminating local decision
 
 [The operational test](research/claims/C034.md) decides every finite open or closed term at every positive order under the displayed rule. Every term launches. Rejection is equivalent to a finite tree closing every response. The default [checker](formal/LocalCheck.lean) gives a reason. It removes identities and uses proved positive and negative tests before falling back to the local machine.
 
-[The eight stages](research/approaches/A012.md) cover loss trees, incremental layers, shortcuts, compression, the local decision, cost, standalone replay and publication. [The full verification](results/local-check.json) includes [1,272 audits and fresh replay](results/local-formal.txt). The [standalone build](results/local-standalone.txt) omits colouring, prior deadline drivers and the old games. [Measurements](experiments/records/E002.md) separate a full result from an interrupted search.
+[The eight stages](research/approaches/A012.md) cover loss trees, incremental layers, shortcuts, compression, the local decision, cost, standalone replay and publication. [The original verification](results/local-check.json) includes [1,272 audits and fresh replay](results/local-formal.txt). The [standalone build](results/local-standalone.txt) omits colouring, prior deadline drivers and the old games. [Measurements](experiments/records/E002.md) separate a full result from an interrupted search.
 
-The test reads uncalled bindings. The earlier [negative result](research/claims/C018.md) limits what some ordinary reduction observations can tell us. The next question is whether fixed-order membership has shorter certificates or a better worst-case upper bound, especially at two. No matching lower bound or priority claim is made. See [source limits](sources/README.md).
+The test reads uncalled bindings. The earlier [negative result](research/claims/C018.md) limits what some ordinary reduction observations can tell us. The next question is whether fixed-order membership has shorter certificates or a better worst-case upper bound, especially at two. There is no matching time lower bound or priority claim. See [source limits](sources/README.md).
 
 [Integration record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/83) · [Publication record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/98). Future paper edits must follow the [LaTeX publication plan](research/PLAN.md#local-decisions-and-publication).
 

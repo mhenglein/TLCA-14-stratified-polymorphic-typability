@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Ordinary reduction
+
+Run `(cd formal && lake build FrontierResearch.BindingLimit)` from the root. The proof uses [the displayed typing rules](FrontierResearch/Syntax.lean#L66) and [exchange](FrontierResearch/Switch.lean#L80) independently of colouring and the contact test.
+
+- [View](FrontierResearch/BindingView.lean#L20) and [Tests](FrontierResearch/BindingTest.lean#L19) define the observations. [The receiver](FrontierResearch/BindingReceiver.lean#L81) and [the typing at two](FrontierResearch/BindingGood.lean#L41) separate a single swap.
+- [boundary](FrontierResearch/BindingLimit.lean#L94) quantifies over all labels, every fixed n ≥ 2 and exact predicates on closed terms. Injective labels recover syntax. This direction is informational.
+- [queryLowerBound](FrontierResearch/BindingLimit.lean#L130) quantifies over arbitrary lists of exact [input probes](FrontierResearch/BindingProbes.lean#L14). The adaptive argument on [page 5](../output/pdf/binding.pdf#page=5) is in prose.
+
 ## Start here
 
 From the root run `python3 scripts/standalone.py`. This generates and replays [one proof file](../scripts/standalone.py) with only Lean core. It omits the old games, clock drivers and colouring proof. Use `--emit Local.lean` to retain a new file.

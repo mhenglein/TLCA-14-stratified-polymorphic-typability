@@ -33,7 +33,9 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-The [local decision receipt](../results/local-check.json) at [4f9147d](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c) and [kernel log](../results/local-formal.txt) cover 45 tests, E001, 1,272 exact axiom sets and fresh replay of 171 modules. Subsequent changes cover publication and release documentation. See [the verification notes](../notes/local.md).
+The [binding receipt](../results/binding-check.json) at [ae4d748](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/ae4d748f4e7357f166052dbf28846bf088f17e29) and [replay](../results/binding-formal.txt) cover the full formal tree including [C037](../research/claims/C037.md) and [C038](../research/claims/C038.md). To build just the companion proof, run `(cd formal && lake build FrontierResearch.BindingLimit)`. See [the dependency and axiom notes](../notes/binding.md).
+
+The [local decision receipt](../results/local-check.json) at [4f9147d](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c) and [kernel log](../results/local-formal.txt) cover 45 tests, E001, 1,272 exact axiom sets and fresh replay of 171 modules. See [the verification notes](../notes/local.md).
 
 [Early rejection receipt](../results/early-check.json) · [Kernel log](../results/early-formal.txt) · [Checked revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4ff6a4c45e5e9846488d5876ca719ca0c8652d83)
 
@@ -94,7 +96,7 @@ for source in paper/*.tex; do
 done
 ```
 
-Build just the current [LaTeX source](../paper/local.tex) with `tectonic -o output/pdf paper/local.tex`. For an offline build with resources already cached add `--only-cached`. References, diagrams and macros are in the individual sources. Compare rendered pages and links since PDF metadata can vary. The [current paper](../output/pdf/local.pdf) links to the [integrated declarations](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c). The [entire catalogue](../README.md#papers) pairs each PDF with its editable source.
+Build the [companion](../paper/binding.tex) with `tectonic -o output/pdf paper/binding.tex`. Build the main [LaTeX source](../paper/local.tex) with `tectonic -o output/pdf paper/local.tex`. For an offline build with resources already cached add `--only-cached`. References, diagrams and macros are in the individual sources. Compare rendered pages and links since PDF metadata can vary. The [current paper](../output/pdf/local.pdf) links to the [integrated declarations](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4f9147d5d69d6c7253a8fd10fe48d1594ae5757c). The [entire catalogue](../README.md#papers) pairs each PDF with its editable source.
 
 The [cutoff](../output/pdf/cutoff.pdf), [contact](../output/pdf/contact.pdf), [game](../output/pdf/game.pdf), [sharing](../output/pdf/sharing.pdf), [contextual](../output/pdf/observation.pdf), [operational](../output/pdf/operations.pdf), [one-use](../output/pdf/single.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at their respective proof revisions. The formal check does not need TeX.
 

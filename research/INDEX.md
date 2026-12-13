@@ -54,9 +54,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cert
   - Next: Study shorter order-two witnesses and worst-case bounds for fixed-order membership.
 
-- [A013: Binding information in ordinary reductions](../research/approaches/A013.md) (active)
+- [A013: Binding information in ordinary reductions](../research/approaches/A013.md) (completed)
   - Owner: Codex TLCA-14-observe
-  - Next: Test transpositions under all contextual reductions.
+  - Next: Use the obstruction tests in Q002.
 
 ## Claims
 
@@ -204,6 +204,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cert
   - Next: Can other reversible redexes be detected cheaply?
 
+- [C037: Contextual reductions with variable labels determine membership exactly for injective labels](../research/claims/C037.md) (established)
+  - Owner: Codex TLCA-14-observe
+  - Next: Test any proposed exact binding operation against Q002.
+
+- [C038: A linear lower bound for exact input queries after any collision](../research/claims/C038.md) (established)
+  - Owner: Codex TLCA-14-observe
+  - Next: Test any proposed exact binding operation against Q002.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -219,3 +227,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q001: Does the projection family separate every adjacent pair?](../research/questions/Q001.md) (resolved)
   - Owner: Codex TLCA-14-interaction
   - Next: Use the answer in C006.
+
+- [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
+  - Owner: unassigned
+  - Next: Specify which joint operations on binder links a direct test may use.
