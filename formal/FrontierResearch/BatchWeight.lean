@@ -50,7 +50,6 @@ theorem representatives (v : Val) :
     congr
 
 /-- Readdress once to reserve four genuinely fresh slots for an interaction. -/
-def up (x : Nat) := x+4
 def more (v : Val) (a b c d : Ty) : Val
   | 0 => a
   | 1 => b
@@ -68,7 +67,6 @@ theorem Scoped.moreNames (h : Scoped v) (l : Closed a) (r : Closed b)
   | 3 => exact q
   | x+4 => exact h x
 
-def liftBoard (s : Board) := s.map (Msg.move up)
 
 @[simp] theorem costLift : cost (more v a b c d) (liftBoard s) = cost v s :=
   costMove up s _

@@ -71,4 +71,8 @@ inductive Runs : Board → Prop where
       Runs (post z (token j) :: probe j 0 x :: replay i a z b :: s) →
       Runs (post x (hideKey j b) :: s)
 
+def up (x : Nat) := x+4
+
+def liftBoard (s : Board) := s.map (Msg.move up)
+
 end FrontierResearch.Batch
