@@ -294,7 +294,7 @@
       "status": "active",
       "path": "research/approaches/A007.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Explain calls to a duplicated argument beyond the two-step boundary, with pending arguments and erased subterms.",
+      "next_step": "Characterize arbitrary shared calls with a pending argument list. Keep obligations on erased subterms.",
       "depends_on": [
         "C006",
         "C007"
@@ -302,10 +302,13 @@
       "evidence": [
         "notes/traces.md",
         "notes/passive.md",
-        "notes/active.md"
+        "notes/active.md",
+        "notes/eta.md",
+        "notes/maximal.md"
       ],
       "reviews": [
-        "reviews/traces.md"
+        "reviews/traces.md",
+        "reviews/operations.md"
       ]
     },
     {
@@ -350,6 +353,98 @@
       ],
       "reviews": [
         "reviews/traces.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "A verified decision and a separate witness check",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Compare individual witnesses with operational examples. Keep performance separate from correctness.",
+      "depends_on": [
+        "C007",
+        "C011",
+        "C012"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Decide.lean",
+        "formal/FrontierResearch/Conflict.lean",
+        "notes/checker.md",
+        "results/check-colours.txt",
+        "results/operational-check.json",
+        "results/operational-formal.txt"
+      ],
+      "reviews": [
+        "reviews/checker.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "Tighter uniform list and path bounds",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Investigate whether the nine-list proof can also be formalized at two.",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Capacity.lean",
+        "formal/FrontierResearch/Local.lean",
+        "notes/bounds.md",
+        "results/operational-check.json",
+        "results/operational-formal.txt"
+      ],
+      "reviews": [
+        "reviews/checker.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "Arbitrary free renaming at positive orders",
+      "status": "established",
+      "path": "research/claims/C012.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Use the one-slot reduction only at positive orders.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneFree.lean",
+        "notes/free.md",
+        "results/operational-check.json",
+        "results/operational-formal.txt"
+      ],
+      "reviews": [
+        "reviews/checker.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "Exact costs of eta expansions and a lower bound for returned calls",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Separate the number of returned lambdas from the number of arguments in the call.",
+      "depends_on": [
+        "C006",
+        "C008",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Spine.lean",
+        "formal/FrontierResearch/Eta.lean",
+        "formal/FrontierResearch/EtaRun.lean",
+        "formal/FrontierResearch/Maximal.lean",
+        "paper/operations.tex",
+        "notes/eta.md",
+        "notes/maximal.md",
+        "results/operational-check.json",
+        "results/operational-formal.txt"
+      ],
+      "reviews": [
+        "reviews/operations.md"
       ]
     }
   ]

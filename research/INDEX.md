@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
   - Owner: Codex TLCA-14-origins
-  - Next: Explain calls to a duplicated argument beyond the two-step boundary, with pending arguments and erased subterms.
+  - Next: Characterize arbitrary shared calls with a pending argument list. Keep obligations on erased subterms.
 
 ## Claims
 
@@ -71,6 +71,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C009: The order from two lambda counts](../research/claims/C009.md) (established)
   - Owner: Codex TLCA-14-origins
   - Next: Use as a control for A007. Preserve the hypotheses on the observed computation.
+
+- [C010: A verified decision and a separate witness check](../research/claims/C010.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Compare individual witnesses with operational examples. Keep performance separate from correctness.
+
+- [C011: Tighter uniform list and path bounds](../research/claims/C011.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Investigate whether the nine-list proof can also be formalized at two.
+
+- [C012: Arbitrary free renaming at positive orders](../research/claims/C012.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Use the one-slot reduction only at positive orders.
+
+- [C013: Exact costs of eta expansions and a lower bound for returned calls](../research/claims/C013.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Separate the number of returned lambdas from the number of arguments in the call.
 
 ## Experiments
 

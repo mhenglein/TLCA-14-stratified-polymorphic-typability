@@ -6,7 +6,7 @@ From a clean checkout with Lean and Lake 4.33.1 and Python 3.11 or later on PATH
 python3 scripts/check_formal.py
 ```
 
-This standalone check requires only [formal](../formal) and [the checker](../scripts/check_formal.py) in their original relative locations. Lean uses its bundled libraries. The script checks the runtime, compiles, compares each named theorem's axioms against [the exact sets](../formal/audit.json) and runs leanchecker on each source module. The root import file exports the modules and adds no theorems.
+This standalone check requires only [formal](../formal) and [the checker](../scripts/check_formal.py) in their original relative locations. Lean uses its bundled libraries. The script checks the runtime, compiles, compares each named theorem's axioms against [the exact sets](../formal/audit.json) and checks the replay output against each source module. It then runs leanchecker with --fresh on the aggregate and its imported constants. Both checks use the same Lean kernel.
 
 For a new local clone, all infrastructure checks and a source manifest, choose a new directory outside the checkout.
 
@@ -17,9 +17,13 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-[Clean source receipt](../results/walks-check.json) · [Formal log](../results/walks-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2cb22ff2dad2f77ec160deb66535042070da47f9)
+[Clean source receipt](../results/operational-check.json) · [Formal log](../results/operational-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/b90cb554947d76ab4b8b5118883ae46f1a1fc120)
 
-The proof revision has 43 infrastructure tests, one registered experiment and 194 audited declarations. The receipt records source hashes for that revision. Later paper and record changes are outside that manifest. The check uses an installed toolchain.
+That revision has 44 infrastructure tests, one registered experiment, 349 exact axiom checks and 46 replayed proof modules. The later helper-coverage test, papers and ledger are outside that manifest. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
+
+## Compiled controls
+
+Run `cd formal && lake exe check-colours` from the repository root. The program exercises six graph probes, the zero-order decision, witness mismatch and the shared identity. Compare [the recorded run](../results/check-colours.txt). A first run also compiles the native executable. None of this code is imported as proof evidence. The underlying function is total in Lean. A timeout in a real run is inconclusive.
 
 ## Order two
 
@@ -27,7 +31,16 @@ Run `python3 experiments/order_two.py` with stock Python. Compare [the expected 
 
 ## Paper
 
-Run `tectonic -o output/pdf paper/walks.tex` with Tectonic 0.17.0, then `pdfinfo -url output/pdf/walks.pdf` to inspect the annotation targets. The [paper](../output/pdf/walks.pdf) links to declarations at the proof revision. The formal check does not need TeX.
+With Tectonic 0.17.0 and Poppler, run
+
+```sh
+for paper in operations walks; do
+  tectonic -o output/pdf "paper/$paper.tex"
+  pdfinfo -url "output/pdf/$paper.pdf"
+done
+```
+
+The [operational](../output/pdf/operations.pdf) and [structural](../output/pdf/walks.pdf) papers link to declarations at the proof revision. The formal check does not need TeX.
 
 Earlier results have separate [path](../results/paths-check.json) and [table](../results/tables-check.json) receipts. Their source files are [paths.tex](../paper/paths.tex) and [tables.tex](../paper/tables.tex). Their experiment manifests were empty.
 

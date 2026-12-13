@@ -1,13 +1,19 @@
 # Standalone proof
 
-From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. This requires only this directory and [the script](../scripts/check_formal.py) in their original relative locations. Lean uses its bundled libraries. Run `cd formal && lake build` to build without the audit.
+From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Reading order
+## Read the operational results
 
-1. Compare [Deriv](FrontierResearch/Syntax.lean#L66) with [the problem](../research/problem.md). See [structural and obstructionCover](FrontierResearch/Support.lean#L75-L87) for the final statements.
-2. [Alphabet](FrontierResearch/Alphabet.lean) enumerates the colourings. [Assemble](FrontierResearch/Assemble.lean#L58), [Colour](FrontierResearch/Colour.lean) and [Local](FrontierResearch/Local.lean) draw the links. [Direct](FrontierResearch/Direct.lean#L21) gives the four obstructions. [Closure](FrontierResearch/Closure.lean#L27) defines matching.
-3. [Normalize](FrontierResearch/Normalize.lean#L117), [Capacity](FrontierResearch/Capacity.lean#L72) and [Blocks](FrontierResearch/Blocks.lean#L84) provide the uniform bounds. [Colouring](FrontierResearch/Colouring.lean#L107) combines both directions. [Walks](FrontierResearch/Walks.lean), Direct and Support remove the auxiliary witnesses.
-4. [Controls](FrontierResearch/Controls.lean), [Low](FrontierResearch/Low.lean) and [Trees](FrontierResearch/Trees.lean) check the boundaries independently. The theorem describes finite colourings and logical walk predicates. The [order-two script](../experiments/order_two.py) is separate.
-5. [Beta](FrontierResearch/Beta.lean) models strong beta reduction. [Composition](FrontierResearch/Composition.lean) treats free heads and erasure. [Traces](FrontierResearch/Traces.lean) proves the obstruction. Read [Passive](FrontierResearch/Passive.lean) for the two counts and [Active](FrontierResearch/Active.lean) for normal abstractions at order two.
+1. Compare [Deriv](FrontierResearch/Syntax.lean#L66) with the [displayed problem](../research/problem.md). [Beta](FrontierResearch/Beta.lean#L46) gives strong reduction with addresses. [Transport](FrontierResearch/Transport.lean) handles free assumptions.
+2. [Composition](FrontierResearch/Composition.lean) and [Traces](FrontierResearch/Traces.lean) prove the erasure laws and the limits of observing addresses. [Passive](FrontierResearch/Passive.lean#L99) and [Active](FrontierResearch/Active.lean#L138) prove the two-count test and its order-two converse.
+3. [Spine](FrontierResearch/Spine.lean#L255) gives the lower bound for a returned call, [Eta](FrontierResearch/Eta.lean#L129) the matching construction, [EtaRun](FrontierResearch/EtaRun.lean#L124) the forced steps, and [Maximal](FrontierResearch/Maximal.lean#L61) all finite and infinite path claims.
 
-The [audit](AxiomAudit.lean) checks the exact [per-declaration lists](audit.json). The script replays the proof modules with leanchecker. The only axioms used across the list are propext, Classical.choice and Quot.sound.
+## Read the structural theorem
+
+1. [Support](FrontierResearch/Support.lean#L80) states membership and exclusion. [Alphabet](FrontierResearch/Alphabet.lean) enumerates the colourings. [Assemble](FrontierResearch/Assemble.lean#L58) draws links. [Direct](FrontierResearch/Direct.lean#L21) gives the four failures.
+2. [Normalize](FrontierResearch/Normalize.lean#L117), [Capacity](FrontierResearch/Capacity.lean#L94), [Blocks](FrontierResearch/Blocks.lean#L84) and [Local](FrontierResearch/Local.lean#L123) prove uniform bounds. [Colouring](FrontierResearch/Colouring.lean#L107) combines the directions.
+3. [Saturate](FrontierResearch/Saturate.lean) computes the least closures. [Conflict](FrontierResearch/Conflict.lean#L39) and [Decide](FrontierResearch/Decide.lean#L48) give the executable decision. [OneFree](FrontierResearch/OneFree.lean#L102) reduces free slots at positive orders. Use `cd formal && lake exe check-colours` for [examples](CheckExamples.lean). No proof imports the executable.
+
+## Trust boundary
+
+[The audit](AxiomAudit.lean) checks the [exact lists](audit.json). Only propext, Classical.choice and Quot.sound appear across the audited declarations. The script checks replay coverage for every source module in FrontierResearch and runs `leanchecker --fresh` on the aggregate. Both use Lean’s kernel. See [reproduction details](../docs/reproduction.md).

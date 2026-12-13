@@ -1,0 +1,9 @@
+Commit c95f79177d6545618345b2f33c1f621007184f63
+cd formal && LEAN_NUM_THREADS=2 lake exe check-colours
+PASS graph predicates
+PASS zero accepts I I
+PASS zero excludes D
+PASS wrong term
+PASS wrong order
+PASS shared identity
+PASS unmarked sharing fails
