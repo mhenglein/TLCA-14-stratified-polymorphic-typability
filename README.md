@@ -1,6 +1,6 @@
 # TLCA 14. A terminating test for stratified typability
 
-[Four-page stopping proof](output/pdf/cutoff.pdf) · [Machine rules](output/pdf/contact.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean theorem](formal/FrontierResearch/ContactCutExact.lean#L12) · [Run the test](docs/reproduction.md) · [Review](reviews/cutoff.md)
+[Four-page stopping proof](output/pdf/cutoff.pdf) · [Machine rules](output/pdf/contact.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean theorem](formal/FrontierResearch/ContactCutExact.lean#L29) · [Run the test](docs/reproduction.md) · [Review](reviews/cutoff.md)
 
 Let I = λz.z and D = λx.x x. Both D I and D (λa b.a) normalize. **D I needs order two. D (λa b.a) needs three.** The two uses of x must agree on how to copy the input and return of the same call.
 
@@ -10,7 +10,7 @@ Let I = λz.z and D = λx.x x. Both D I and D (λa b.a) normalize. **D I needs o
 
 The earlier [experiment](research/claims/C027.md) could keep trying bigger budgets forever on a negative input. [The cutoff](research/claims/C028.md) tells it when to stop. Count N syntax nodes. Put B = 2^(n−1) and R = 2N(B+1)(2^n−1). A single test at K = N + 16N · 48^R + 1 is conclusive. The driver tries budgets from one through K so it can stop early.
 
-The [proof](formal/FrontierResearch/ContactCutBoard.lean#L75) bounds the work left just after reading the term. It uses type values to justify the bound. The program itself never constructs them. The [isolated build](notes/cutoff.md) checks the proof with all colouring modules absent.
+The [proof](formal/FrontierResearch/ContactCutBoard.lean#L89) bounds the work left just after reading the term. It uses type values to justify the bound. The program itself never constructs them. The [isolated build](notes/cutoff.md) checks the proof with all colouring modules absent.
 
 **The bound is very loose.** At order two, I I succeeds at ten. The general limit is 6 + 80 · 48^90. A timeout in an actual run means unknown. See [proved no cases](formal/FrontierResearch/ContactCutControls.lean#L13) for D (λa b.a), Ω and an ignored Ω.
 
@@ -70,7 +70,7 @@ If A is a normal abstraction, [order two](formal/FrontierResearch/Active.lean#L1
 
 Let Eₖ = λx.λz₁…zₖ.x z₁ … zₖ. For every k ≥ 0, the [least order](formal/FrontierResearch/Eta.lean#L129) of D Eₖ is k+2. Independently, [every maximal reduction](formal/FrontierResearch/Maximal.lean#L61) ends at Eₖ after k+2 steps. Equality with length is special to this family.
 
-The [lower bound](formal/FrontierResearch/Spine.lean#L255) holds for arbitrary terms in the k argument positions and any outer body containing the shared self-call. The upper bound uses the arguments of Eₖ in order. The [contact rules](output/pdf/contact.pdf#page=3) keep the two sides of every copy linked even with more arguments waiting. See also the [self-application paper](output/pdf/operations.pdf).
+The [lower bound](formal/FrontierResearch/Spine.lean#L274) holds for arbitrary terms in the k argument positions and any outer body containing the shared self-call. The upper bound uses the arguments of Eₖ in order. The [contact rules](output/pdf/contact.pdf#page=3) keep the two sides of every copy linked even with more arguments waiting. See also the [self-application paper](output/pdf/operations.pdf).
 
 ## When can a step be reversed?
 

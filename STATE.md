@@ -2,11 +2,17 @@
 
 13 December 2026 · [Question](research/problem.md) · [Stopping proof](output/pdf/cutoff.pdf) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/28df5d084b8bc3a2c48a91c0caea91caf5a2f915)
 
-## The stopping rule
+## Smaller cutoff and early rejection
 
-[C028](research/claims/C028.md) proves exact acceptance and rejection. The driver tries increasing budgets up to a computable function of the order and syntax size. The [Lean proof](formal/FrontierResearch/ContactCutExact.lean#L8) applies at every budget from that threshold on. It covers every finite term at every positive order under the displayed rule. The [new driver](formal/FrontierResearch/ContactCutoff.lean#L22) always stops. The original unbounded retry loop would run forever on Ω.
+[A011](research/approaches/A011.md) · [Integration 77](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/77) · [Four-page paper](output/pdf/early.pdf) · [Lean](formal/FrontierResearch/ContactEarlyExact.lean#L30) · [Run and isolation](notes/early.md)
 
-[A010](research/approaches/A010.md) records the one-time compression and timing argument. The [isolation test](notes/cutoff.md) builds the theorem with no colouring files. [Seven checks](results/cutoff-run.txt) ran, and [Lean proved negative cases](formal/FrontierResearch/ContactCutControls.lean#L13) without exhaustive evaluation. The next practical question is whether simple failures can give short certificates.
+[C029](research/claims/C029.md) replaces the size-only budget by a strictly smaller bound for every input. On I I at order two the exponent falls from 90 to 7. [C030](research/claims/C030.md) detects contradictions including an erased loop. [C031](research/claims/C031.md) adds order checks and a bounded beta preview. It rejects D P₂ at two without invoking the search. The default preview can miss a negative hidden behind two reductions. The exact fallback can still take impractical time. Codex TLCA-14-early owns integration while clean replay and reviews are pending.
+
+## The earlier stopping rule
+
+[C028](research/claims/C028.md) proves exact acceptance and rejection. The driver tries increasing budgets up to a computable function of the order and syntax size. The [Lean proof](formal/FrontierResearch/ContactCutExact.lean#L25) applies at every budget from that threshold on. It covers every finite term at every positive order under the displayed rule. The [new driver](formal/FrontierResearch/ContactCutoff.lean#L22) always stops. The original unbounded retry loop would run forever on Ω.
+
+[A010](research/approaches/A010.md) records the one-time compression and timing argument. The [isolation test](notes/cutoff.md) builds the theorem with no colouring files. [Seven checks](results/cutoff-run.txt) ran, and [Lean proved negative cases](formal/FrontierResearch/ContactCutControls.lean#L13) without exhaustive evaluation. A011 gives sufficient early checks for several families.
 
 ## Operational result
 

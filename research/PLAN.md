@@ -49,3 +49,7 @@ A reader objected to defining a policy by the continuations that win. [C027](cla
 ## Stopping without colouring
 
 [C028](claims/C028.md) bounds the charge at the one point where no jobs remain and no replay has started. [The proof](../formal/FrontierResearch/ContactCutExact.lean) gives an exact answer at every budget above the threshold, including the threshold itself. The [finite scan](../formal/FrontierResearch/ContactCutoff.lean) can stop on an earlier success.
+
+## A smaller stopping rule and early rejection
+
+[A011](approaches/A011.md) proves a [strictly smaller threshold](claims/C029.md) from the exact job counts and the endpoints of each transmission. [Truth clashes](claims/C030.md) apply at all orders. [The new driver](claims/C031.md) also checks order-dependent sharing and the first reduct. It retains the original input for a complete search when the preview is inconclusive. A general way to detect unavoidable failure during a partial contact run remains open.

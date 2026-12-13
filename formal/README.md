@@ -6,8 +6,8 @@ From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1,
 
 From this directory, run `lake build FrontierResearch.ContactCutoff && lake env lean --run CutoffExamples.lean`. The [nine-module driver](FrontierResearch/ContactCutoff.lean#L22) uses only n and the term. The [examples](CutoffExamples.lean) include the exact scan endpoint and an open term. [Rebuild the proof](../notes/cutoff.md) without the colouring or graph files.
 
-- [verdictExact](FrontierResearch/ContactCutExact.lean#L12) and [rejection](FrontierResearch/ContactCutExact.lean#L22) give both answers. [cutoffExact](FrontierResearch/ContactCutExact.lean#L8) applies at every k at or above the bound. See [the four-page paper](../output/pdf/cutoff.pdf).
-- [Job processing](FrontierResearch/ContactCutJobs.lean#L8) reaches a board with no replay. [One simultaneous cut](FrontierResearch/ContactCutBoard.lean#L75) bounds the cost. [Responses](FrontierResearch/ContactTiming.lean#L137) and [earlier inspections](FrontierResearch/ContactTiming.lean#L121) fit the budget. [Test cases](FrontierResearch/ContactCutControls.lean) include nonterminating input terms. The machine itself terminates mathematically, with no practical runtime guarantee.
+- [verdictExact](FrontierResearch/ContactCutExact.lean#L29) and [rejection](FrontierResearch/ContactCutExact.lean#L39) give both answers. [cutoffExact](FrontierResearch/ContactCutExact.lean#L25) applies at every k at or above the bound. See [the four-page paper](../output/pdf/cutoff.pdf).
+- [Job processing](FrontierResearch/ContactCutJobs.lean#L8) reaches a board with no replay. [One simultaneous cut](FrontierResearch/ContactCutBoard.lean#L89) bounds the cost. [Responses](FrontierResearch/ContactTiming.lean#L156) and [earlier inspections](FrontierResearch/ContactTiming.lean#L140) fit the budget. [Test cases](FrontierResearch/ContactCutControls.lean) include nonterminating input terms. The machine itself terminates mathematically, with no practical runtime guarantee.
 
 ## Inspect the original budget test
 
@@ -35,9 +35,9 @@ Start at [Accept](FrontierResearch/BatchProgram.lean#L88) and [exactRun](Frontie
 
 ## Other operational results
 
-1. Compare [Deriv](FrontierResearch/Syntax.lean#L66) with the [displayed problem](../research/problem.md). [Beta](FrontierResearch/Beta.lean#L46) gives strong reduction with addresses. [Transport](FrontierResearch/Transport.lean) handles free assumptions.
+1. Compare [Deriv](FrontierResearch/Syntax.lean#L66) with the [displayed problem](../research/problem.md). [Beta](FrontierResearch/Beta.lean#L33) gives strong reduction with addresses. [Transport](FrontierResearch/Transport.lean) handles free assumptions.
 2. [Composition](FrontierResearch/Composition.lean) and [Traces](FrontierResearch/Traces.lean) prove the erasure laws and the limits of observing addresses. [Passive](FrontierResearch/Passive.lean#L99) and [Active](FrontierResearch/Active.lean#L138) prove the two-count test and its order-two converse.
-3. [Spine](FrontierResearch/Spine.lean#L255) gives the lower bound for a returned call, [Eta](FrontierResearch/Eta.lean#L129) the matching construction, [EtaRun](FrontierResearch/EtaRun.lean#L124) the forced steps, and [Maximal](FrontierResearch/Maximal.lean#L61) all finite and infinite path claims.
+3. [Spine](FrontierResearch/Spine.lean#L274) gives the lower bound for a returned call, [Eta](FrontierResearch/Eta.lean#L129) the matching construction, [EtaRun](FrontierResearch/EtaRun.lean#L124) the forced steps, and [Maximal](FrontierResearch/Maximal.lean#L61) all finite and infinite path claims.
 4. [Contract](FrontierResearch/Contract.lean#L69) transports the result through all strong steps. [LinearHead](FrontierResearch/LinearHead.lean#L87) inverts a class of one-use contractions. [Buried](FrontierResearch/Buried.lean#L142) gives the unbounded loss for a single use deeper in a term.
 5. [Exchange](FrontierResearch/Exchange.lean#L159) permits a new operation on projection calls. [Switch](FrontierResearch/Switch.lean#L177) proves its exact range and [Mixed](FrontierResearch/Mixed.lean#L149) disproves the independent test of both inputs.
 6. [Ground](FrontierResearch/Ground.lean) preserves closure. [Silent](FrontierResearch/Silent.lean#L185) defines the observations and [Contextual](FrontierResearch/Contextual.lean#L151) proves the guard lemma for all contexts. [Hidden](FrontierResearch/Hidden.lean#L75) exhibits the closed pair and rules out an invariant test at every n ≥ 2.

@@ -94,7 +94,8 @@
       "evidence": [
         "formal/FrontierResearch/Low.lean",
         "results/paths-check.json",
-        "paper/paths.tex"
+        "paper/paths.tex",
+        "formal/FrontierResearch/Tables.lean"
       ],
       "reviews": [
         "reviews/source.md",
@@ -909,7 +910,7 @@
       "status": "completed",
       "path": "research/approaches/A010.md",
       "owner": "Codex TLCA-14-cutoff",
-      "next_step": "Seek early checkable reasons for rejection without spending the full worst-case budget.",
+      "next_step": "See C029 for a smaller cutoff and C031 for early rejection.",
       "depends_on": [
         "A009"
       ],
@@ -933,7 +934,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "Codex TLCA-14-cutoff",
-      "next_step": "Seek early checkable reasons for rejection without spending the full worst-case budget.",
+      "next_step": "See C029 for a smaller cutoff and C031 for early rejection.",
       "depends_on": [
         "C024",
         "C027"
@@ -964,6 +965,119 @@
       "reviews": [
         "reviews/cutoff.md"
       ]
+    },
+    {
+      "id": "A011",
+      "title": "Smaller budgets and earlier failures",
+      "status": "active",
+      "path": "research/approaches/A011.md",
+      "owner": "Codex TLCA-14-early",
+      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "research/claims/C029.md",
+        "research/claims/C030.md",
+        "research/claims/C031.md",
+        "paper/early.tex",
+        "output/pdf/early.pdf",
+        "notes/early.md",
+        "formal/EarlyExamples.lean",
+        "results/early-run.txt",
+        "scripts/early_isolation.py",
+        "results/early-isolation.txt"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C029",
+      "title": "A strictly smaller cutoff using only endpoints",
+      "status": "supported",
+      "path": "research/claims/C029.md",
+      "owner": "Codex TLCA-14-early",
+      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "depends_on": [
+        "C024",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactCutInterior.lean",
+        "formal/FrontierResearch/ContactCutChain.lean",
+        "formal/FrontierResearch/ContactCutLayers.lean",
+        "formal/FrontierResearch/ContactCutRepair.lean",
+        "formal/FrontierResearch/ContactCutBoard.lean",
+        "formal/FrontierResearch/ContactCutJobs.lean",
+        "formal/FrontierResearch/ContactCutTests.lean",
+        "formal/FrontierResearch/ContactCutExact.lean",
+        "formal/FrontierResearch/ContactTight.lean",
+        "formal/FrontierResearch/ContactTightCompare.lean",
+        "formal/FrontierResearch/ContactTiming.lean",
+        "paper/early.tex",
+        "output/pdf/early.pdf",
+        "notes/early.md",
+        "formal/EarlyExamples.lean",
+        "results/early-run.txt",
+        "scripts/early_isolation.py",
+        "results/early-isolation.txt"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C030",
+      "title": "A syntax test for contradictions at every order",
+      "status": "supported",
+      "path": "research/claims/C030.md",
+      "owner": "Codex TLCA-14-early",
+      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "depends_on": [
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactClash.lean",
+        "formal/FrontierResearch/ContactClashProof.lean",
+        "formal/FrontierResearch/BatchOmega.lean",
+        "paper/early.tex",
+        "output/pdf/early.pdf",
+        "notes/early.md",
+        "formal/EarlyExamples.lean",
+        "results/early-run.txt",
+        "scripts/early_isolation.py",
+        "results/early-isolation.txt"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C031",
+      "title": "Early refutations and an exact fallback",
+      "status": "supported",
+      "path": "research/claims/C031.md",
+      "owner": "Codex TLCA-14-early",
+      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "depends_on": [
+        "C009",
+        "C013",
+        "C029",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactEarly.lean",
+        "formal/FrontierResearch/ContactEarlyShape.lean",
+        "formal/FrontierResearch/ContactEarlyBarriers.lean",
+        "formal/FrontierResearch/ContactEarlyExact.lean",
+        "formal/FrontierResearch/ContactEarlyTests.lean",
+        "formal/FrontierResearch/TermSubst.lean",
+        "formal/FrontierResearch/Spine.lean",
+        "formal/FrontierResearch/Contract.lean",
+        "paper/early.tex",
+        "output/pdf/early.pdf",
+        "notes/early.md",
+        "formal/EarlyExamples.lean",
+        "results/early-run.txt",
+        "scripts/early_isolation.py",
+        "results/early-isolation.txt"
+      ],
+      "reviews": []
     }
   ]
 }

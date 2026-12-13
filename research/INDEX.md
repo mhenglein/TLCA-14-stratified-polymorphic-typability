@@ -44,7 +44,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A010: A cutoff for the contact machine](../research/approaches/A010.md) (completed)
   - Owner: Codex TLCA-14-cutoff
-  - Next: Seek early checkable reasons for rejection without spending the full worst-case budget.
+  - Next: See C029 for a smaller cutoff and C031 for early rejection.
+
+- [A011: Smaller budgets and earlier failures](../research/approaches/A011.md) (active)
+  - Owner: Codex TLCA-14-early
+  - Next: Check the combined revision in a clean checkout and finish two independent readings.
 
 ## Claims
 
@@ -158,7 +162,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: The contact machine has a computable rejection bound](../research/claims/C028.md) (established)
   - Owner: Codex TLCA-14-cutoff
-  - Next: Seek early checkable reasons for rejection without spending the full worst-case budget.
+  - Next: See C029 for a smaller cutoff and C031 for early rejection.
+
+- [C029: A strictly smaller cutoff using only endpoints](../research/claims/C029.md) (supported)
+  - Owner: Codex TLCA-14-early
+  - Next: Check the combined revision in a clean checkout and finish two independent readings.
+
+- [C030: A syntax test for contradictions at every order](../research/claims/C030.md) (supported)
+  - Owner: Codex TLCA-14-early
+  - Next: Check the combined revision in a clean checkout and finish two independent readings.
+
+- [C031: Early refutations and an exact fallback](../research/claims/C031.md) (supported)
+  - Owner: Codex TLCA-14-early
+  - Next: Check the combined revision in a clean checkout and finish two independent readings.
 
 ## Experiments
 

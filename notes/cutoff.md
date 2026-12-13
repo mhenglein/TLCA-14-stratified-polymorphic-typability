@@ -10,7 +10,7 @@
 
 ## Reproduce the isolation check
 
-Use the repository root and Lean 4.33.1. The following block was run with a task-specific temporary directory. It leaves the small test project in that directory for inspection. [Recorded output](../results/cutoff-isolation.txt) omits Lake's progress lines. The unknown identifiers are the expected output of successful `#check_failure` commands.
+Use the [historical checkout](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/bc88268746d5b6e45e4e67d6828f9b998b1203bb) and Lean 4.33.1 for this exact module list. For the current tree use the [new isolation check](early.md). The following block was run with a task-specific temporary directory. It leaves the small test project in that directory for inspection. [Recorded output](../results/cutoff-isolation.txt) omits Lake's progress lines. The unknown identifiers are the expected output of successful `#check_failure` commands.
 
 ```sh
 (
