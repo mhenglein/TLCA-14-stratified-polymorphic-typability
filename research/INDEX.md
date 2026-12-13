@@ -6,11 +6,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Source and low orders](../research/approaches/A001.md) (active)
+  - Owner: Codex TLCA-14-ports
+  - Next: Verify journal definitions.
+
+- [A002: Paths of substitution and acyclic wiring](../research/approaches/A002.md) (active)
+  - Owner: Codex TLCA-14-ports
+  - Next: Prove graph reconstruction and extraction.
+
+- [A003: Independent operational attack](../research/approaches/A003.md) (active)
+  - Owner: Codex TLCA-14-ports
+  - Next: Test a term invariant.
 
 ## Claims
 
-No records yet.
+- [C001: A closed redex at order zero](../research/claims/C001.md) (supported)
+  - Owner: Codex TLCA-14-ports
+  - Next: Check against Lean and the source.
 
 ## Experiments
 

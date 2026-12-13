@@ -1,37 +1,5 @@
-# Current research state
+# Current state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+The [order-one converse fails](research/claims/C001.md). The [graph criterion](research/PLAN.md) is a proposal. No resolution or novelty claim.
 
-## Problem
-
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+Codex TLCA-14-ports owns the integration ledger and proof branch from 30a5cbc6b0ee68ce672f782926f2d6313d47bb22. See [source comparison](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/1), [graph proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/2), [independent attack](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/3) and [review](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/4). [Index](research/INDEX.md)

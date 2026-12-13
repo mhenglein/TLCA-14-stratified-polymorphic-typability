@@ -1,4 +1,55 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Source and low orders",
+      "status": "active",
+      "path": "research/approaches/A001.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Verify journal definitions.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Paths of substitution and acyclic wiring",
+      "status": "active",
+      "path": "research/approaches/A002.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Prove graph reconstruction and extraction.",
+      "depends_on": [],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A003",
+      "title": "Independent operational attack",
+      "status": "active",
+      "path": "research/approaches/A003.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Test a term invariant.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "A closed redex at order zero",
+      "status": "supported",
+      "path": "research/claims/C001.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Check against Lean and the source.",
+      "depends_on": [],
+      "evidence": [
+        "research/approaches/A001.md"
+      ],
+      "reviews": []
+    }
+  ]
 }
