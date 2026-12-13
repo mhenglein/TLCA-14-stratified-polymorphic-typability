@@ -1,88 +1,83 @@
-import FrontierResearch.SquareRun
+import FrontierResearch.SquareType
 
 namespace FrontierResearch.Square
-open Term Ty Hide Descent
+open Term Hide Silent
 
-/-- The result of supplying I to the payload. -/
-def result := waitFor 1 answer
-def receiver := Ty.arr (.arr bottom result) (.arr port result)
-def output := Ty.arr receiver (.arr port result)
-def instanceAt (a : Ty) := Ty.arr (.arr a output) output
+/-- The four actual reductions preserve the answer in both directions
+for arbitrary, possibly open, F and B, even with free variables in common. -/
+theorem reverseFour (pos : 1 ≤ n) :
+    Typable n (exposed f b) ↔ Typable n (.app (value f b) (value f b)) :=
+  ⟨fun d => (separate pos).mpr (extract pos d),fun d => d.steps (expose f b)⟩
 
-theorem outputClosed : Closed output := by
-  have r : Closed result := waitClosed 1 (b := answer) ⟨Nat.zero_lt_one,Nat.zero_lt_one⟩
-  have b : Closed port := ⟨⟨Nat.zero_lt_one,Nat.zero_lt_one⟩,r⟩
-  exact ⟨⟨⟨Nat.zero_lt_one,r⟩,b,r⟩,b,r⟩
+/-- Both active parameters occur exactly once, as heads of binary calls.
+The list for each is measured from the root of its own body. -/
+def Form (v : Term) :=
+  Scoped 0 v ∧ Final v ∧ ∃ r, v = .lam (.lam r) ∧
+    Uses 0 (.lam r) = [[.body,.fn,.arg,.body,.fn,.fn]] ∧
+    Uses 0 r = [[.fn,.fn]]
 
-theorem receiverType (n : Nat) : Deriv n [] applyI receiver :=
-  .lam outputClosed.1.1 (.lam outputClosed.2.1
-    (.app (a := polyId) (.var rfl) (weakenClosed (identityType n))))
+theorem form (cf : Scoped 0 f) (cb : Scoped 0 b) (nf : Final f) (nb : Final b) :
+    Form (value f b) := by
+  have f0 : f.shift = f := cf.keepRen (by simp)
+  have b0 : b.shift = b := cb.keepRen (by simp)
+  let r := Term.app (.app (.var 0) (.lam (.app (.app (.var 2) (.var 0)) (.lam f)))) b
+  have e : value f b = .lam (.lam r) := by
+    simp only [value,body,shell,arm,Term.discard,f0,b0]
+    rfl
+  have lift {d t} (s : Scoped 0 t) : Scoped d t :=
+    (scopedIff _).mpr (Nat.le_trans ((scopedIff _).mp s) (Nat.zero_le _))
+  have a : Final (.lam (.app (.app (.var 2) (.var 0)) (.lam f))) :=
+    ((Final.var.app .var rfl).app nf.lam rfl).lam
+  rw [e]
+  refine ⟨⟨⟨by simp [Scoped],⟨by simp [Scoped],by simp [Scoped]⟩,lift (d := 4) cf⟩,lift cb⟩,
+    ((Final.var.app a rfl).app nb rfl).lam.lam,r,rfl,?_,?_⟩ <;>
+    simp [r,Uses,outsideEmpty cf (Nat.zero_le _),outsideEmpty cb (Nat.zero_le _)]
 
-/-- The input variable z can supply any first domain a. -/
-theorem flexible (pos : 2 ≤ n) (h : Typable n t) (ca : Closed a) :
-    Deriv n [] (value t) (instanceAt a) := by
-  let Γ := [bottom,receiver,Ty.arr a output]
-  have z := fromLeaf (show Deriv n Γ (.var 0) bottom from .var rfl) (by omega) ca
-  have p : Deriv n Γ (.var 2) (.arr a output) := .var rfl
-  have c := Deriv.app (.app (.app p z) (weakenClosed (receiverType n)))
-    (weakenClosed (payloadType pos h))
-  exact .lam ⟨ca,outputClosed⟩ (.lam outputClosed.1
-    (.app (a := .arr bottom result) (.var rfl) (.lam Nat.zero_lt_one c)))
+def translate (t : Term) := value (payload t) ident
 
-/-- Two syntactically equal copies can choose different domains. -/
-theorem separate (pos : 2 ≤ n) :
-    Typable n (.app (value t) (value t)) ↔ Typable n t := by
-  refine ⟨recover (by omega),fun h => ?_⟩
-  have a : Closed (.atom 0) := True.intro
-  exact ⟨[],_,by simp [Clean],.app (flexible pos h (a := .arr (.atom 0) output)
-    ⟨a,outputClosed⟩) (flexible pos h a)⟩
+theorem image (t : Term) : Form (translate t) :=
+  form (payloadForm t).1 Nat.zero_lt_one (payloadForm t).2.1 (.lam .var)
 
-def scheme := Ty.all (instanceAt (.ref 0))
+theorem ready (pos : 2 ≤ n) :
+    Typable n (.app (payload t) ident) ↔ Typable n t :=
+  ⟨unpack (by omega),fun h =>
+    ⟨[],_,by simp [Clean],.app (payloadType pos h) (identityType n)⟩⟩
 
-theorem share (pos : 3 ≤ n) (h : Typable n t) :
-    Typable n (.app dup (value t)) := by
-  have gen : Deriv n [] (value t) scheme :=
-    .gen (x := 0) (a := instanceAt (.atom 0)) (by simp [Clean])
-      (flexible (by omega) h True.intro)
-  have s : Deriv n [scheme] (.var 0) scheme := .var rfl
-  have f : Deriv n [scheme] (.var 0) (instanceAt (.arr (.atom 0) output)) :=
-    .inst (u := .arr (.atom 0) output) (b := instanceAt (.ref 0))
-      s pos ⟨True.intro,outputClosed⟩
-  have u : Deriv n [scheme] (.var 0) (instanceAt (.atom 0)) :=
-    .inst (u := .atom 0) (b := instanceAt (.ref 0)) s pos True.intro
-  have c : Clean (.scope 0) [] := by simp [Clean]
-  exact ⟨[],_,c,.app (.lam (gen.closed c) (.app f u)) gen⟩
+/-- One and the same closed normal form works for all orders from two up. -/
+theorem square (pos : 2 ≤ n) :
+    Typable n (.app (translate t) (translate t)) ↔ Typable n t :=
+  (separate (by omega)).trans (ready pos)
 
-theorem shared :
-    Typable n (.app dup (value t)) ↔ 3 ≤ n ∧ Typable n t := by
-  refine ⟨fun h => ?_,fun h => share h.1 h.2⟩
-  have call : Follow 0 1 (body t) := .body (.arg (.body (.fn (.fn .call))))
-  have p : 3 ≤ n := barrier .here call h
-  exact ⟨p,(separate (by omega)).mp (h.step .root)⟩
+theorem diagonal :
+    Typable n (.app dup (translate t)) ↔ 3 ≤ n ∧ Typable n t := by
+  rw [translate,shared]
+  exact ⟨fun h => ⟨h.1,unpack (by have := h.1; omega) h.2⟩,
+    fun h => ⟨h.1,(ready (by have := h.1; omega)).mpr h.2⟩⟩
 
-/-- A direct test on identical normal operands would suffice. -/
 theorem transfer (pos : 2 ≤ n) (p : Term → Prop)
-    (test : ∀ v, Scoped 0 v → Final v → (p v ↔ Typable n (.app v v))) (t : Term) :
-    p (value t) ↔ Typable n t :=
-  (test _ (closed t) (normal t).lam).trans (separate pos)
+    (test : ∀ v, Form v → (p v ↔ Typable n (.app v v))) (t : Term) :
+    p (translate t) ↔ Typable n t :=
+  (test _ (image t)).trans (square pos)
 
 theorem transferShared (pos : 3 ≤ n) (p : Term → Prop)
-    (test : ∀ v, Scoped 0 v → Final v → (p v ↔ Typable n (.app dup v))) (t : Term) :
-    p (value t) ↔ Typable n t := by
-  rw [test _ (closed t) (normal t).lam,shared,and_iff_right pos]
+    (test : ∀ v, Form v → (p v ↔ Typable n (.app dup v))) (t : Term) :
+    p (translate t) ↔ Typable n t := by
+  rw [test _ (image t),diagonal,and_iff_right pos]
 
 theorem controls :
-    Typable 2 (.app (value ident) (value ident)) ∧
-    ¬ Typable 2 (.app dup (value ident)) ∧ Typable 3 (.app dup (value ident)) ∧
-    Typable 2 (.app (value (.var 4)) (value (.var 4))) ∧
-    ∀ n, ¬ Typable n (.app (value (.app dup dup)) (value (.app dup dup))) := by
+    Typable 2 (.app (translate ident) (translate ident)) ∧
+    ¬ Typable 2 (.app dup (translate ident)) ∧ Typable 3 (.app dup (translate ident)) ∧
+    Typable 1 (.app (value (.var 0) (.var 0)) (value (.var 0) (.var 0))) ∧
+    Typable 2 (.app (translate (.var 4)) (translate (.var 4))) ∧
+    ∀ n, ¬ Typable n (.app (translate (.app dup dup)) (translate (.app dup dup))) := by
   have i : Typable 2 ident := ⟨[],_,by simp [Clean],identityType 2⟩
   have v : Typable 1 (.var 4) := normalOne (k := 5) (.head (.var (by decide)))
-  refine ⟨(separate (by decide)).mpr i,fun h => ?_,
-    share (by decide) (monotone (by decide) i),
-    (separate (by decide)).mpr (monotone (by decide) v),?_⟩
-  · exact Nat.not_succ_le_self _ (shared.mp h).1
+  have openCall : Typable 1 (.app (.var 0) (.var 0)) :=
+    normalOne (k := 1) (.head (.app (.var Nat.zero_lt_one) (.head (.var Nat.zero_lt_one))))
+  refine ⟨(square (by decide)).mpr i,fun h => Nat.not_succ_le_self _ (diagonal.mp h).1,
+    diagonal.mpr ⟨by decide,monotone (by decide) i⟩,(separate (by decide)).mpr openCall,
+    (square (by decide)).mpr (monotone (by decide) v),?_⟩
   intro n h
-  exact noLoop (n+2) ((separate (by omega)).mp (monotone (by omega) h))
+  exact noLoop (n+2) ((square (by omega)).mp (monotone (by omega) h))
 
 end FrontierResearch.Square

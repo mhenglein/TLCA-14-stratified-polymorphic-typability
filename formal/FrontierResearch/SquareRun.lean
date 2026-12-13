@@ -3,63 +3,74 @@ import FrontierResearch.HiddenExact
 namespace FrontierResearch.Square
 open Term Hide Silent
 
-def applyI : Term := .lam (.lam (.app (.var 0) ident))
+/-- λz. x z (λa.f), λu. u (λz. x z (λa.f)) b, then λx over that body.
+Shift both operands through every new binder, even for open inputs. -/
+def arm (f x : Term) : Term :=
+  .lam (.app (.app x.shift (.var 0)) f.shift.discard)
 
-def triple (p z b : Term) : Term := .app (.app (.app p z) applyI) b
+def shell (f b x : Term) : Term :=
+  .lam (.app (.app (.var 0) (arm f.shift x.shift)) b.shift)
 
-/-- λp u. u (λz. p z A B). The argument B is closed even for open t. -/
-def body (t : Term) : Term :=
-  .lam (.app (.var 0) (.lam (triple (.var 2) (.var 0) (payload t))))
+def body (f b : Term) := shell f.shift b.shift (.var 0)
+def value (f b : Term) := Term.lam (body f b)
 
-def value (t : Term) := Term.lam (body t)
+theorem throughRen (t : Term) (ρ : Nat → Nat) :
+    t.shift.ren (liftIndex ρ) = (t.ren ρ).shift := by
+  unfold Term.shift
+  rw [renComp,renComp]
+  rfl
 
-theorem closed (t : Term) : Scoped 0 (value t) := by
-  have h : Scoped 3 (payload t) :=
-    (scopedIff _).mpr (Nat.le_trans ((scopedIff _).mp (payloadForm t).1) (by decide))
-  exact ⟨by simp [Scoped],⟨⟨by simp [Scoped],by simp [Scoped]⟩,
-    by simp [Scoped,applyI,ident]⟩,h⟩
+theorem throughSub (t : Term) (σ : Nat → Term) :
+    t.shift.subst (liftTerms σ) = (t.subst σ).shift :=
+  renSub t (τ := σ) (π := Nat.succ) (ρ := Nat.succ) (fun _ => rfl)
 
-theorem normal (t : Term) : Final (body t) := by
-  have a : Final applyI := (Final.var.app (.lam .var) rfl).lam.lam
-  have b := ((Final.var (i := 2) |>.app (Final.var (i := 0)) rfl).app a rfl).app
-    (payloadForm t).2.1 rfl
-  exact (Final.var.app b.lam rfl).lam
+theorem lifted (f b : Term) : (value f b).shift = value f.shift b.shift := by
+  change (value f b).ren Nat.succ = _
+  simp only [value,body,shell,arm,Term.discard,ren,throughRen,liftIndex]
 
-theorem once (t : Term) : Uses 0 (body t) = [[.body,.arg,.body,.fn,.fn,.fn]] := by
-  simp [body,triple,Uses,outsideEmpty (payloadForm t).1 (Nat.zero_le _),
-    outsideEmpty (show Scoped 0 applyI from by simp [Scoped,applyI,ident]) (Nat.zero_le _)]
+theorem applyValue (f b x : Term) :
+    Beta (.app (value f b) x) [] (shell f b x) := by
+  have p := Beta.root (b := body f b) (u := x)
+  simp only [body,shell,arm,Term.discard,subst,throughSub,eraseArgument,liftTerms,single] at p
+  exact p
 
-def stage (t : Term) : Term :=
-  .lam (.app (.var 0) (.lam (triple (value t) (.var 0) (payload t))))
+theorem applyShell (f b x y : Term) :
+    Beta (.app (shell f b x) y) [] (.app (.app y (arm f x)) b) := by
+  have p := Beta.root (b := .app (.app (.var 0) (arm f.shift x.shift)) b.shift) (u := y)
+  simp only [arm,Term.discard,subst,throughSub,eraseArgument,single] at p
+  exact p
 
-theorem first (t : Term) : OnlyRoot (.app (value t) (value t)) (stage t) := by
-  suffices e : (body t).subst (single (value t)) = stage t by
-    rw [← e]
-    exact onlyBeta (normal t) (normal t).lam
-  have f : (value t).shift = value t := (closed t).keepRen (by simp)
-  have a : Scoped 0 applyI := by simp [Scoped,applyI,ident]
-  simp only [body,triple,subst,liftTerms,single,f,
-    (payloadForm t).1.keepSub (by simp),a.keepSub (by simp),stage]
+theorem inside (f b : Term) :
+    Steps 3 (.app (.app (value f b) (.var 0)) f.discard) (.app f b) := by
+  have p := Beta.root (b := f.shift) (u := arm f (.var 0))
+  rw [eraseArgument] at p
+  exact .cons (.fn (applyValue ..)) (.cons (applyShell ..) (.cons (.fn p) .nil))
 
-/-- The call reached inside the two lambdas. -/
-theorem force (t : Term) :
-    Steps 4 (triple (value t) (.var 0) (payload t)) (.app (payload t) ident) := by
-  refine .cons (.fn (.fn .root)) (.cons (.fn .root) (.cons (.fn .root) (.cons .root ?_)))
-  exact .nil
+def exposed (f b : Term) : Term :=
+  .lam (.app (.app (.var 0) (.lam (.app f.shift.shift b.shift.shift))) b.shift)
 
-theorem expose (t : Term) :
-    Steps 5 (.app (value t) (value t))
-      (.lam (.app (.var 0) (.lam (.app (payload t) ident)))) := by
-  suffices ∀ {k u v}, Steps k u v →
-      Steps k (.lam (.app (.var 0) (.lam u))) (.lam (.app (.var 0) (.lam v))) from
-    .cons (first t).1 (this (force t))
-  intro k u v h
+theorem expose (f b : Term) :
+    Steps 4 (.app (value f b) (value f b)) (exposed f b) := by
+  refine .cons (applyValue ..) ?_
+  unfold shell arm exposed
+  rw [lifted,lifted]
+  suffices ∀ {k s t}, Steps k s t →
+      Steps k (.lam (.app (.app (.var 0) (.lam s)) b.shift))
+        (.lam (.app (.app (.var 0) (.lam t)) b.shift)) from
+    this (inside _ _)
+  intro k s t h
   induction h with
   | nil => exact .nil
-  | cons s _ ih => exact .cons (.body (.arg (.body s))) ih
+  | cons s _ ih => exact .cons (.body (.fn (.arg (.body s)))) ih
 
-theorem recover (pos : 1 ≤ n) (h : Typable n (.app (value t) (value t))) :
-    Typable n t :=
-  unpack pos (h.steps (expose t)).body.argument.body
+theorem extract (pos : 1 ≤ n) (h : Typable n (exposed f b)) : Typable n (.app f b) := by
+  have strip {t} (d : Typable n (Term.shift t)) : Typable n t := by
+    obtain ⟨_,_,c,r⟩ := d
+    exact ⟨_,_,leavesClean _,Uniform.shiftBack pos r c⟩
+  exact strip (strip h.body.function.argument.body)
+
+theorem recover (pos : 1 ≤ n) (h : Typable n (.app (value f b) (value f b))) :
+    Typable n (.app f b) :=
+  extract pos (h.steps (expose f b))
 
 end FrontierResearch.Square
