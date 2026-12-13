@@ -10,7 +10,7 @@
 \fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
 \fancyhead[R]{\small\color{ink}13 December 2026}
 \fancyfoot[L]{\small\color{ink}Sharing under interruption \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 9}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 10}
 \renewcommand{\headrulewidth}{0.3pt}
 \linespread{1.035}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -207,4 +207,43 @@ First, any simultaneous substitution by trimmed types without dangling reference
 Now induct on the given derivation. Lookup and both arrow rules commute with $p$. At generalization of $i$, if retained, generalize the shifted $i$ in the pruned premise. Otherwise replace the shifted $i$ by zero throughout that premise. Freshness fixes the pruned context. At elimination of a retained binder apply the preceding opening lemma with the pruned replacement. A deleted binder eligible for elimination has level zero, so the pruned premise already has the desired conclusion. This completes the induction.
 
 Finally a closing followed by an opening is excluded. Apply the prefix count and compression on p.~6 to each block independently, preserving both endpoints. An empty initial board permits the arbitrary trimmed context and result values required to start the invariant of Appendix B, even for polymorphic free variables. \hfill\code{BatchExact}{start}{182}
+
+\newpage
+\hd{Appendix D \quad Checking the details}
+\sub{Trace ledger}
+Each row first shifts all old addresses by four. Apply links from left to right before the next row. $x$ is shown after these links.
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Allocation & $x$ & Subsequent links, including meetings and redirects\\
+\midrule
+Redex & 0 & $1\to4$\\
+Publish & 4 & None\\
+Identity & 8 & $0\to1$\\
+Application & 0 & $12\to0,\ 1\to16$\\
+Request & 4 & $2\to6$\\
+Compare & 8 & None\\
+First copy & 12 & $0\to17,\ 1\to17,\ 2\to4,\ 3\to4$\\
+Second copy & 13 & $0\to8,\ 1\to8,\ 2\to16,\ 3\to32,\ 16\to13,\ 32\to13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Uniformity}
+For every $k,q,s$, a win with $k$ job steps left implies that some valuation $V$ satisfies all messages of $s$ and, for every member of $q$,
+\[
+\begin{aligned}
+ \run etx &\implies V(e)\vdash_n t:V_x,\\
+ \send xy &\implies \forall \Delta,u,\quad
+ (\Delta\vdash_n u:V_x)\Rightarrow(\Delta\vdash_n u:V_y).
+\end{aligned}
+\]
+Here $V(e)$ maps the address list pointwise. At $k=0$ the queue is empty. At $k+1$ choose any pending job and apply the induction hypothesis to its successor, or use the board lemma if none remain. This is \code{BatchRead}{Win.sound}{113}.
+
+For the forward step with overlapping links, if $V_a=V_c$ the first map $f$ has $V\circ f=V$. Thus $V_b=V_d$ implies $V_{f(b)}=V_{f(d)}$ for the second link. Old probe levels are unchanged because $\rho$ fixes their keys and is injective. To copy a seal, open both endpoints at the reserved $j$. Their bodies still satisfy the replay equation because $j$ differs from its key and is fresh for the redirect. Reclosing recovers both values. See \code{BatchReplay}{scheduleSeals}{52}.
+
+\sub{Two counting arguments}
+Induct on the opening chain. At $\forall i.i$ replace the whole nonempty chain by one opening at its final trimmed type. Otherwise opening a live prefix of length $l$ leaves length $l-1$ by the leaf argument on p.~6. Induction compresses the suffix to at most $l-1$, so prefixing the first step suffices. See \code{Blocks}{Opens.compress}{44}.
+
+In Appendix A use the reduced proof throughout. Any leading binder reaching $U$ would also reach the returned variable below two arrows. Its level in the whole body would exceed two. Trimming excludes it. Each opening leaves $U$ unchanged. Generalization after lookup cannot touch $U$ since its free names occur in the assumption $A$. Hence the domain stays fixed in the function use, and substitution at leaves never removes arrows in the argument use.
 \end{document}
