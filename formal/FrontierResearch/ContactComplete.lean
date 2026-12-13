@@ -10,7 +10,7 @@ theorem respond (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
   cases c with
   | clash q ne => exact clash p tail (tail _ q) head ne
   | send q => exact send pos p tail (tail _ q) head
-  | copy a => exact copy p tail a head
+  | copy _ => exact copy p tail head
 
 theorem deadline (pos : 1 ≤ n) (d : Nat) (p : Proper n v) (h : Strong n v s)
     (le : cost v s ≤ d) : Play n d s := by

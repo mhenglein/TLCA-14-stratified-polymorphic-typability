@@ -4,21 +4,22 @@ namespace FrontierResearch.Contact
 open Ty Fixed Msg Reply
 
 theorem zipKeys {xs ys : List Nat} (nd : xs.Nodup) (len : xs.length = ys.length) :
-    ∃ f : Nat → Nat, xs.map f = ys := by
+    xs.map (wire xs ys) = ys := by
   induction xs generalizing ys with
-  | nil => exact ⟨id,by simpa using (List.eq_nil_of_length_eq_zero len.symm).symm⟩
+  | nil => cases ys <;> simp_all
   | cons i xs ih =>
     cases ys with
     | nil => simp at len
     | cons j ys =>
       obtain ⟨ne,d⟩ := List.nodup_cons.mp nd
-      obtain ⟨f,e⟩ := ih d (by simpa using len)
-      let g := fun x => if x = i then j else f x
-      have eq : xs.map g = xs.map f := by
+      have e := ih (ys := ys) d (by simpa using len)
+      let g := wire (i :: xs) (j :: ys)
+      have eq : xs.map g = xs.map (wire xs ys) := by
         apply List.map_congr_left
         intro k m
-        exact if_neg (by rintro rfl; exact ne m)
-      exact ⟨g,by rw [List.map_cons,eq,e]; simp [g]⟩
+        unfold g; rw [wire,if_neg (by rintro rfl; exact ne m)]
+      change (i :: xs).map g = _
+      rw [List.map_cons,eq,e]; simp [g,wire]
 
 theorem expose (e : view xs A = .arr a b) (fr : Away xs A) (f : Nat → Nat)
     (names : xs.map f = ks) :
@@ -43,8 +44,10 @@ theorem meet (p : Proper n v) (h : Strong n v s)
     New n (Win n v (some (call srcs a b)) (post x (call js c d)) s) := by
   apply fresh n (srcs ++ js) [v a,v b,v c,v d]
   intro ks size sep _ fr
-  obtain ⟨f,ef⟩ := zipKeys i.1 (i.2.trans size.2.symm)
-  obtain ⟨g,eg⟩ := zipKeys j.1 (j.2.trans size.2.symm)
+  let f := wire srcs ks
+  have ef := zipKeys i.1 (i.2.trans size.2.symm)
+  let g := wire js ks
+  have eg := zipKeys j.1 (j.2.trans size.2.symm)
   have l := expose ei fi f ef
   have r := expose ej fj g eg
   let A := (v a).sub (table srcs (atom ∘ f))
@@ -63,8 +66,8 @@ theorem meet (p : Proper n v) (h : Strong n v s)
     rcases q with rfl | rfl | rfl | rfl <;> rw [atUp] <;>
       exact Nat.le_of_eq (fr _ (by simp) _ m)
   · simp only [meeting,costAppend,costCarriers,costGuard,costMove,w,moreUp,costCons,fee]
-    have l1 := @costTwin w srcs (cell ∘ f) (up a) (up b) 0 1
-    have l2 := @costTwin w js (cell ∘ g) (up c) (up d) 0 1
+    have l1 := @costTwin w srcs (cell ∘ wire srcs ks) (up a) (up b) 0 1
+    have l2 := @costTwin w js (cell ∘ wire js ks) (up c) (up d) 0 1
     simp only [w,atUp,show w 0 = A from rfl,show w 1 = B from rfl] at l1 l2
     have := pairMass ei
     have := pairMass ej

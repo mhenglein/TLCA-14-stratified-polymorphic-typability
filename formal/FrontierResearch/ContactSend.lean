@@ -25,7 +25,8 @@ theorem sendCall (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
   intro ks size _ _ fr
   have f1 := fr (v x) (by simp)
   have f2 := fr (view js (v y)) (by simp)
-  obtain ⟨f,ef⟩ := zipKeys i.1 (i.2.trans size.2.symm)
+  let f := wire srcs ks
+  have ef := zipKeys i.1 (i.2.trans size.2.symm)
   let A := (v a).sub (table srcs (atom ∘ f))
   let B := (v b).sub (table srcs (atom ∘ f))
   have z : view ks (v x) = .arr A B := (expose ei fi f ef).symm

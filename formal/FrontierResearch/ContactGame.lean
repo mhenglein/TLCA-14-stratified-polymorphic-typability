@@ -85,24 +85,45 @@ def copying (ks srcs : List Nat) (r : Nat → Nat) (x y : Nat) (s : Board) :=
   post (up x) (call ks 0 1) :: post (up y) (call ks 2 3) ::
     (twin srcs (up ∘ r) 0 1 2 3 ++ guard ks 0 (srcs.map (up ∘ r)) ++ s.map move)
 
+/-- The slot of each key is fixed by its position. -/
+def wire : List Nat → List Nat → Nat → Nat
+  | i :: xs, j :: ys, x => if x = i then j else wire xs ys x
+  | _, _, x => x
+
+inductive Signal where
+  | branch
+  | name (i : Nat)
+  | free
+
+def signal : Reply → Signal
+  | call .. => .branch
+  | token i => .name i
+  | star => .free
+
+def Shows (s : Board) (x : Nat) (k : Signal) :=
+  ∀ u, post x u ∈ s → signal u = k
+
+def Both (s : Board) (x y : Nat) (k : Signal) := Shows s x k ∧ Shows s y k
+
 /-- The observer removes only the challenged message. The remaining list s
 is retained by every rule. Equality itself is a replay with no redirects. -/
 inductive Answer (n : Nat) (ks : List Nat) : Option Reply → Msg → Board → Board → (Nat → Nat) → Prop where
-  | meet : srcs.Nodup → js.Nodup → srcs.map f = ks → js.map g = ks →
+  | meet : srcs.Nodup → js.Nodup → srcs.map (wire srcs ks) = ks →
+      js.map (wire js ks) = ks →
       (∀ i ∈ srcs, i ∉ ks) → (∀ j ∈ js, j ∉ ks) →
       Answer n ks (some (call srcs a b)) (post x (call js c d)) s
-        (meeting ks srcs js f g a b c d s) up
+        (meeting ks srcs js (wire srcs ks) (wire js ks) a b c d s) up
   | absorb : Answer n ks (some star) (transmit js x y) s s id
   | pass : i ∉ js → Answer n ks (some (token i)) (transmit js x y) s (post y (token i) :: s) id
   | release : i ∈ js → Answer n ks (some (token i)) (transmit js x y) s (post y star :: s) id
   | serve : Answer n ks (some (call srcs a b)) (transmit js x y) s (sending n ks js x y s) up
-  | intercept : i ∈ srcs → Answer n ks none (replay srcs x r y) s
+  | intercept : Shows s x (.name i) → i ∈ srcs → Answer n ks none (replay srcs x r y) s
       (post x (token i) :: replay [] y id (r i) :: s) id
-  | echo : (post x (token i) ∈ s ∨ post y (token i) ∈ s) → i ∉ srcs →
+  | echo : Both s x y (.name i) → i ∉ srcs →
       Answer n ks none (replay srcs x r y) s (post x (token i) :: post y (token i) :: s) id
-  | stars : (post x star ∈ s ∨ post y star ∈ s) →
+  | stars : Both s x y .free →
       Answer n ks none (replay srcs x r y) s (post x star :: post y star :: s) id
-  | calls : (∃ js a b, post x (call js a b) ∈ s ∨ post y (call js a b) ∈ s) →
+  | calls : Both s x y .branch →
       (∀ k ∈ ks, k ∉ srcs) →
       Answer n ks none (replay srcs x r y) s (copying ks srcs r x y s) up
 

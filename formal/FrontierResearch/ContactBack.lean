@@ -77,7 +77,7 @@ theorem Answer.back (pos : 1 ≤ n) (size : Size n ks) (ch : Challenge u m s)
       rw [Holds,a,show _ = Ty.atom _ from t _ p]
       exact releaseToken m
   | serve => exact sendingBack c size h
-  | intercept i =>
+  | intercept _ i =>
     simp only [validCons,Holds,read,tableNil,subId] at h
     obtain ⟨a,e,l⟩ := h
     rw [Function.comp_id]
