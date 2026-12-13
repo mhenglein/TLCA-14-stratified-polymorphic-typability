@@ -294,13 +294,63 @@
       "status": "active",
       "path": "research/approaches/A007.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Test addressed reduction traces, then refine with the origin of each copy and the costs of erased arguments.",
+      "next_step": "Explain calls to a duplicated argument beyond the two-step boundary, with pending arguments and erased subterms.",
       "depends_on": [
         "C006",
         "C007"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "notes/traces.md",
+        "notes/passive.md",
+        "notes/active.md"
+      ],
+      "reviews": [
+        "reviews/traces.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "The same two beta addresses and endpoint allow unbounded gaps",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Use as a control for A007. Preserve the hypotheses on the observed computation.",
+      "depends_on": [
+        "C003",
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Transport.lean",
+        "formal/FrontierResearch/Composition.lean",
+        "formal/FrontierResearch/Beta.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "results/ops-check.json",
+        "results/ops-formal.txt"
+      ],
+      "reviews": [
+        "reviews/traces.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "The order from two lambda counts",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Use as a control for A007. Preserve the hypotheses on the observed computation.",
+      "depends_on": [
+        "C006",
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Passive.lean",
+        "formal/FrontierResearch/Active.lean",
+        "results/ops-check.json",
+        "results/ops-formal.txt"
+      ],
+      "reviews": [
+        "reviews/traces.md"
+      ]
     }
   ]
 }

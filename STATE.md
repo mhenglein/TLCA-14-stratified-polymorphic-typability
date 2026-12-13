@@ -4,7 +4,9 @@
 
 ## Active question
 
-The [operational characterization](research/approaches/A007.md) is open here. C007 is a structural milestone. Its colours retain bounded traces of quantifier actions. We now seek a criterion on untyped execution itself, including copies and erasures. See [issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) for ownership and [issue 14](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/14) for the first falsification test.
+The [operational characterization](research/approaches/A007.md) is open here. C007 remains a structural milestone. [C008](research/claims/C008.md) separates indistinguishable address traces and proves open-term composition laws. [C009](research/claims/C009.md) determines the order from two arities when duplication by self-application stops in two root steps. At order two it settles that use of every normal abstraction. The [combined check](results/ops-check.json) covers 258 audited declarations and [kernel replay](results/ops-formal.txt).
+
+The unresolved case is the interaction of multiple uses in an arbitrary head redex with pending arguments. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks this investigation. [Issue 18](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/18) covers the separate verified checker. See the [operational review](reviews/traces.md) for scope.
 
 ## Structural result
 

@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
   - Owner: Codex TLCA-14-origins
-  - Next: Test addressed reduction traces, then refine with the origin of each copy and the costs of erased arguments.
+  - Next: Explain calls to a duplicated argument beyond the two-step boundary, with pending arguments and erased subterms.
 
 ## Claims
 
@@ -63,6 +63,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C007: A fixed finite colouring and four forbidden walks](../research/claims/C007.md) (established)
   - Owner: Codex TLCA-14-walks
   - Next: Keep the bounded colouring theorem separate from the paper cost bound and any reduction-only conjecture.
+
+- [C008: The same two beta addresses and endpoint allow unbounded gaps](../research/claims/C008.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Use as a control for A007. Preserve the hypotheses on the observed computation.
+
+- [C009: The order from two lambda counts](../research/claims/C009.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Use as a control for A007. Preserve the hypotheses on the observed computation.
 
 ## Experiments
 

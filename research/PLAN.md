@@ -21,3 +21,7 @@ See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths
 ## Finite colouring result
 
 [A006](approaches/A006.md) records the pre-implementation route, tests, intermediate claims and the replacement of the quotient-based endpoint after review. [C007](claims/C007.md) proves necessity and sufficiency for all terms. [E001](../experiments/records/E001.md) checks the worked examples with a separate program. See the [new paper](../output/pdf/walks.pdf), [critical review](../reviews/walks.md) and [fresh proof receipt](../results/walks-check.json). A description by reduction alone would be a different result.
+
+## Operational work
+
+[A007](approaches/A007.md) tests which observations can explain sharing. [C008](claims/C008.md) rules out addresses and final forms alone. [C009](claims/C009.md) reads the exact order on a two-step family and settles order two for sharing any normal abstraction by D. The next target is a reconstruction principle for arbitrary shared calls. The [checker project](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/18) separately addresses the gap between a logical structural test and executable verification.
