@@ -1094,6 +1094,175 @@
       "reviews": [
         "reviews/early.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Check failure before computing a bound",
+      "status": "active",
+      "path": "research/approaches/A012.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Complete independent readings and verify the integrated proof and publication.",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "notes/local-route.md",
+        "research/claims/C032.md",
+        "research/claims/C033.md",
+        "research/claims/C034.md",
+        "research/claims/C035.md",
+        "research/claims/C036.md",
+        "experiments/records/E002.md",
+        "paper/local.tex",
+        "output/pdf/local.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C032",
+      "title": "Finite loss trees and incremental search",
+      "status": "supported",
+      "path": "research/claims/C032.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Test equality up to fresh names on reachable states.",
+      "depends_on": [
+        "C027",
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactCert.lean",
+        "formal/FrontierResearch/ContactCertDecision.lean",
+        "formal/FrontierResearch/ContactCertExact.lean",
+        "formal/FrontierResearch/ContactCertTests.lean",
+        "formal/FrontierResearch/ContactCertTrace.lean",
+        "formal/FrontierResearch/ContactCertTree.lean",
+        "formal/FrontierResearch/ContactBudget.lean",
+        "formal/FrontierResearch/ContactBudgetTests.lean",
+        "formal/FrontierResearch/ContactFirst.lean",
+        "formal/FrontierResearch/ContactFront.lean",
+        "formal/FrontierResearch/ContactInspect.lean",
+        "formal/FrontierResearch/ContactReuse.lean",
+        "paper/local.tex",
+        "output/pdf/local.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C033",
+      "title": "A single cut per distinct address",
+      "status": "supported",
+      "path": "research/claims/C033.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Find a smaller sufficient set of root weights.",
+      "depends_on": [
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactAddress.lean",
+        "formal/FrontierResearch/ContactAddressCut.lean",
+        "formal/FrontierResearch/ContactAddressExact.lean",
+        "formal/FrontierResearch/ContactAddressInit.lean",
+        "formal/FrontierResearch/ContactAddressPrice.lean",
+        "formal/FrontierResearch/ContactHeight.lean",
+        "paper/local.tex",
+        "output/pdf/local.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C034",
+      "title": "A total local experiment with complete rejection certificates",
+      "status": "supported",
+      "path": "research/claims/C034.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Test whether a purely local rule can avoid the initial address count.",
+      "depends_on": [
+        "C024",
+        "C025",
+        "C032",
+        "C033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactLocal.lean",
+        "formal/FrontierResearch/ContactLocalCost.lean",
+        "formal/FrontierResearch/ContactLocalExact.lean",
+        "formal/FrontierResearch/ContactLocalFit.lean",
+        "formal/FrontierResearch/ContactLocalLabel.lean",
+        "formal/FrontierResearch/ContactLocalPick.lean",
+        "formal/FrontierResearch/ContactLocalPreserve.lean",
+        "formal/FrontierResearch/ContactLocalRun.lean",
+        "formal/FrontierResearch/ContactLocalSound.lean",
+        "scripts/standalone.py",
+        "paper/local.tex",
+        "output/pdf/local.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C035",
+      "title": "Depth, branching and total positions",
+      "status": "supported",
+      "path": "research/claims/C035.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Find lower bounds for short witnesses or a better complexity upper bound at order two.",
+      "depends_on": [
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactCost.lean",
+        "formal/FrontierResearch/ContactCostBound.lean",
+        "formal/FrontierResearch/ContactCostTree.lean",
+        "formal/FrontierResearch/ContactWidth.lean",
+        "paper/local.tex",
+        "output/pdf/local.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C036",
+      "title": "Reversible identity removal and an explained decision",
+      "status": "supported",
+      "path": "research/claims/C036.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Can other reversible redexes be detected cheaply?",
+      "depends_on": [
+        "C003",
+        "C009",
+        "C014",
+        "C031",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactStrip.lean",
+        "formal/FrontierResearch/ContactStripExact.lean",
+        "formal/FrontierResearch/ContactAccept.lean",
+        "formal/FrontierResearch/ContactAcceptExact.lean",
+        "formal/FrontierResearch/ContactCheck.lean",
+        "formal/FrontierResearch/ContactCheckExact.lean",
+        "formal/FrontierResearch/ContactChecks.lean",
+        "formal/LocalCheck.lean",
+        "paper/local.tex",
+        "output/pdf/local.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E002",
+      "title": "Twelve controlled local searches",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "Codex TLCA-14-cert",
+      "next_step": "Use these controls when changing the execution strategy.",
+      "depends_on": [
+        "C035",
+        "C036"
+      ],
+      "evidence": [
+        "formal/ContactBench.lean",
+        "scripts/bench.py",
+        "results/local-bench.csv"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -15,3 +15,9 @@ import FrontierResearch.ContactWalkPrefix
 import FrontierResearch.ContactCutControls
 import FrontierResearch.ContactCutTests
 import FrontierResearch.ContactEarlyTests
+import FrontierResearch.ContactCertDecision
+import FrontierResearch.ContactBudgetTests
+import FrontierResearch.ContactReuse
+import FrontierResearch.ContactAddressExact
+import FrontierResearch.ContactCostBound
+import FrontierResearch.ContactCheckExact
