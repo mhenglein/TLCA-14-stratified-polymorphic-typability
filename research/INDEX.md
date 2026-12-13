@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-direct
   - Next: Try arbitrary second entries at order two, starting with the identity as first input.
 
+- [A016: Leave the second normal input completely unspecified](../research/approaches/A016.md) (completed)
+  - Owner: Codex TLCA-14-direct
+  - Next: Study two arbitrary inputs and the first unrestricted internal subtrees at four.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -236,6 +240,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-direct
   - Next: Decide which further sequences of arguments allow joint use.
 
+- [C043: The identity is the unique closed normal partner at two](../research/claims/C043.md) (established)
+  - Owner: Codex TLCA-14-direct
+  - Next: Determine what further tests on the supplied arguments make balance sufficient.
+
+- [C044: At three the extra closed normal partners are exactly the Church numerals](../research/claims/C044.md) (established)
+  - Owner: Codex TLCA-14-direct
+  - Next: Find a necessary and sufficient grammar at four, starting with swapped arguments.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -254,4 +266,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Test the identity against arbitrary closed normal second entries at two, then address arbitrary pairs.
+  - Next: Test the role of internal subtrees at four, then remove the fixed identity and address arbitrary shared calls.

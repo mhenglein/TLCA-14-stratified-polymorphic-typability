@@ -72,4 +72,8 @@ The remaining question is whether an operation on full binding links, simpler th
 
 ## The two result paths
 
-[A015](approaches/A015.md) checks what happens when the selected answers have unequal forms. The [unrestricted row sizes](claims/C041.md) and [matching arguments](claims/C042.md) use the same common-input calculation. Keep the order bound distinct from the obstruction that holds at every order. The next test fixes one input to the identity and permits any closed normal second input at order two. See [#124](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/124). Continue to test closed pairs and shared contexts before moving to a general rule.
+[A015](approaches/A015.md) checks what happens when the selected answers have unequal forms. The [unrestricted row sizes](claims/C041.md) and [matching arguments](claims/C042.md) use the same common-input calculation. Keep the order bound distinct from the obstruction that holds at every order. The next test fixed one input to the identity and permitted any closed normal second input at order two. See [#124](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/124). Continue to test closed pairs and shared contexts before moving to a general rule.
+
+## Arbitrary closed normal second inputs
+
+[A016](approaches/A016.md) uses both extreme paths of one domain. At two [C043](claims/C043.md) leaves only the identity. At three [C044](claims/C044.md) adds exactly the Church numerals. See the [paper](../output/pdf/partners.pdf), [source](../paper/partners.tex) and [proof review](../reviews/partners.md). At four the interior branches are no longer determined by these paths. Check whether they can be handled by a direct operation on terms. Retain the general target of [Q002](questions/Q002.md), including pairs without a fixed identity and arbitrary receivers.

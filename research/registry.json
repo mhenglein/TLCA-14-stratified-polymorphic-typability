@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Test the identity against arbitrary closed normal second entries at two, then address arbitrary pairs.",
+      "next_step": "Test the role of internal subtrees at four, then remove the fixed identity and address arbitrary shared calls.",
       "depends_on": [
         "C016",
         "C017",
@@ -1396,7 +1396,9 @@
         "research/claims/C039.md",
         "research/claims/C040.md",
         "research/claims/C041.md",
-        "research/claims/C042.md"
+        "research/claims/C042.md",
+        "research/claims/C043.md",
+        "research/claims/C044.md"
       ],
       "reviews": []
     },
@@ -1548,6 +1550,79 @@
       ],
       "reviews": [
         "reviews/tails.md"
+      ]
+    },
+    {
+      "id": "A016",
+      "title": "Leave the second normal input completely unspecified",
+      "status": "completed",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Study two arbitrary inputs and the first unrestricted internal subtrees at four.",
+      "depends_on": [
+        "C019",
+        "C041",
+        "C042",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/head-balance.md",
+        "notes/three.md",
+        "paper/partners.tex",
+        "output/pdf/partners.pdf",
+        "results/partners-check.json",
+        "results/partners-formal.txt"
+      ],
+      "reviews": [
+        "reviews/partners.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "The identity is the unique closed normal partner at two",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Determine what further tests on the supplied arguments make balance sufficient.",
+      "depends_on": [
+        "C019",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HeadBalance.lean",
+        "notes/head-balance.md",
+        "paper/partners.tex",
+        "output/pdf/partners.pdf",
+        "results/partners-check.json",
+        "results/partners-formal.txt"
+      ],
+      "reviews": [
+        "reviews/partners.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "At three the extra closed normal partners are exactly the Church numerals",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Find a necessary and sufficient grammar at four, starting with swapped arguments.",
+      "depends_on": [
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ThirdLeft.lean",
+        "formal/FrontierResearch/ThirdShape.lean",
+        "formal/FrontierResearch/ThirdNormal.lean",
+        "formal/FrontierResearch/ThirdExact.lean",
+        "notes/three.md",
+        "paper/partners.tex",
+        "output/pdf/partners.pdf",
+        "results/partners-check.json",
+        "results/partners-formal.txt"
+      ],
+      "reviews": [
+        "reviews/partners.md"
       ]
     }
   ]

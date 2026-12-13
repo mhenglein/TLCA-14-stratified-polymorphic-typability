@@ -2,6 +2,14 @@
 
 13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
+## Which closed normal terms can share with the identity?
+
+[Normal partners](output/pdf/partners.pdf) · [LaTeX](paper/partners.tex) · [Order two](formal/FrontierResearch/HeadBalance.lean#L91) · [Order three](formal/FrontierResearch/ThirdExact.lean#L31) · [Review](reviews/partners.md) · [Receipt](results/partners-check.json) · [Fresh replay](results/partners-formal.txt)
+
+[A016](research/approaches/A016.md) fixes the receiver to self-application and the first entry to I. [C043](research/claims/C043.md) proves that only I can occupy the other position at two once there is a trailing argument. [C044](research/claims/C044.md) shows that for two or more trailing arguments the list at three adds exactly the Church numerals, including zero. No size bound applies.
+
+[Q002](research/questions/Q002.md) remains open. At order four two short extreme paths may leave arbitrarily large internal branches. Can a direct test handle those branches? An arbitrary pair also removes the fixed identity used here. [Integration](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/127)
+
 ## How many arguments return to the same binder?
 
 [Revised paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/TailColumns.lean#L47) · [Reader checks](reviews/tails.md) · [Clean check](results/tails-check.json) · [Replay](results/tails-formal.txt)

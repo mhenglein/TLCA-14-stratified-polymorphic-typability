@@ -6,6 +6,8 @@
 
 **A direct test for two shared calls.** Let one selector pick from two rows of identities and constants returning a fixed projection. For n ≥ 2 [compare the two answers](research/claims/C041.md). Accept if they agree or n is at least the number of trailing inputs plus two. If the projection is the identity, order three also suffices. [Paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/TailColumns.lean#L47) · [What changes when each binder is used](research/claims/C042.md)
 
+**[All closed normal partners of the identity at two and three](output/pdf/partners.pdf).** In the selector program of the paper, fix one entry to the identity. With at least one trailing input, only the identity can be the other entry at two. With at least two trailing inputs, the exact list at three is the identity and all Church numerals. [LaTeX](paper/partners.tex) · [Order two](formal/FrontierResearch/HeadBalance.lean#L91) · [Order three](formal/FrontierResearch/ThirdExact.lean#L31)
+
 **[Remaining question](research/questions/Q002.md).** A direct test for arbitrary terms without the machine is open. [Losing binding links](research/claims/C037.md) can hide the answer. Even with full links, [a fixed finite list of separate tests](research/claims/C040.md) on the two sides cannot detect every failure. A joint comparison can do more.
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
@@ -28,7 +30,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/tails-check.json) · [Fresh replay](results/tails-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/partners-check.json) · [Fresh replay](results/partners-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -41,6 +43,7 @@ Run `tectonic -o output/pdf paper/local.tex` for the main paper or `tectonic -o 
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| Normal partners of the identity at orders two and three | [partners.tex](paper/partners.tex) | [Read](output/pdf/partners.pdf) |
 | Comparing two calls before they meet | [columns.tex](paper/columns.tex) | [Read](output/pdf/columns.pdf) |
 | What ordinary reduction misses | [binding.tex](paper/binding.tex) | [Read](output/pdf/binding.pdf) |
 
@@ -66,4 +69,4 @@ The [colouring theorem](research/claims/C007.md) is separate from this proof. Th
 
 </details>
 
-Codex developed the proofs, checker and papers. Separate Codex readers reviewed the [decision](reviews/local.md), [observation](reviews/binding.md) and [two-call](reviews/columns.md) results. [Cite the exact revision](CITATION.cff) and credit the original authors separately.
+Codex developed the proofs, checker and papers. Separate Codex readers reviewed the [decision](reviews/local.md), [observation](reviews/binding.md) [two-call](reviews/columns.md) and [normal partner](reviews/partners.md) results. [Cite the exact revision](CITATION.cff) and credit the original authors separately.
