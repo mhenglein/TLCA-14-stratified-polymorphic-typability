@@ -39,3 +39,9 @@ See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths
 ## Interruption and uniformity
 
 [A008](approaches/A008.md) studies copying from an initially unannotated program, with an observer allowed to interrupt at any step. [C022](claims/C022.md) proves an exact equivalence and [C023](claims/C023.md) excludes an ignored loop. [Review](../reviews/game.md) retains the objection that two private moves directly reflect the quantifier rules. [The next test](../notes/choice.md) must retain joint use and see latent bindings without replaying those moves. Neither the colouring theorem nor the game is counted as settling that stronger target.
+
+## From interruption to a fixed experiment
+
+[A009](approaches/A009.md) fixes the number of private keys at each order and reserves a receiver before splitting any job. [C024](claims/C024.md) proves that one success implies robust service. [C025](claims/C025.md) proves that only a backwards replay at an idle source can need a choice. [C026](claims/C026.md) removes the nested budgets and gives a single history-free policy for all schedules.
+
+A reader objected to defining a policy by the continuations that win. [C027](claims/C027.md) removes this dependence. At a given step budget, execute one schedule and try the finite replies. The term belongs precisely when some budget succeeds. See the [paper](../output/pdf/contact.pdf), [isolated execution](../notes/walk.md), [disagreement record](../reviews/contact.md) and [receipt](../results/contact-check.json). A useful bound on negative searches within this machine would be a separate strengthening.

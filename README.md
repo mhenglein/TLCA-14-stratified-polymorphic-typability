@@ -1,16 +1,24 @@
-# TLCA 14. What determines a term’s least order?
+# TLCA 14. One successful run suffices
 
-[Sharing under interruption](output/pdf/game.pdf) · [Sharing a beta step](output/pdf/sharing.pdf) · [What can a reduction observe?](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Two-page note on one use](output/pdf/single.pdf) · [Structural paper](output/pdf/walks.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean guide](formal/README.md) · [Reproduce](docs/reproduction.md)
+[Paper](output/pdf/contact.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean theorem](formal/FrontierResearch/ContactWalkExact.lean#L86) · [Run the test](docs/reproduction.md) · [Review](reviews/contact.md)
 
-At order two, (λx.x x) I passes and (λx.x x) (λa b.a) fails, where I = λz.z. Both normalize. Can the way a term uses its argument explain the difference?
+Let I = λz.z and D = λx.x x. Both D I and D (λa b.a) normalize. **D I needs order two. D (λa b.a) needs three.** The two uses of x must agree on how to copy the input and return of the same call.
 
-**We have an exact game for all orders. The stronger operational question remains open here.** A separate [verified colouring test](research/claims/C010.md) decides membership. Both criteria retain information about quantifier operations.
+**For every n ≥ 2, a finite lambda term M is typable at n exactly when [detect n k M](formal/FrontierResearch/ContactWalk.lean#L18) succeeds for some natural number k.** This includes every open term. In fact all sufficiently large budgets work on a positive input. A failed budget is inconclusive. The [same proof](research/claims/C027.md) covers order one under the displayed rule.
 
-## One source, two uses
+## What runs
 
-The [game](output/pdf/game.pdf) runs a shared argument once. An observer can demand a reply before its clients have all run. Directly connecting both uses of x in x x makes the input point back to the call itself. A private copy can break the cycle. For I, one redirect serves both ends of the call. The order-two probe sees a private key after just one call. [Page 4](output/pdf/game.pdf#page=4) shows the moves.
+Start with M and an empty board. Each redex runs its argument once at a shared address. Run the pending jobs, including bodies under lambdas and discarded inputs. For each call keep its input and return linked by a common table. At order two there are two private keys per call. The first message that can act goes next. The source fixes every forward reply. Only when an answer arrives before the source speaks can the test need to try several routes. It checks all of them. A branch succeeds if the messages settle, call paths end and no private key is visible too deep.
 
-[Lean proves](formal/FrontierResearch/BatchExact.lean#L214) that the player can answer every interruption exactly when the original term is typable. It covers open terms, pending jobs, uncalled bodies and erased arguments. No colouring theorem is imported. Two choices still correspond directly to generalizing and instantiating a type. [Independent review](reviews/game.md) explains why we treat this as a milestone. The missing step is to explain uniform sharing without choosing those operations.
+[The executable](formal/FrontierResearch/ContactWalk.lean) takes the order, budget and term alone. The [isolated build](notes/walk.md) runs with no types, derivations, colours or game policy in scope. Try [nine checks](formal/WalkExamples.lean) with Lean 4.33.1.
+
+```sh
+(cd formal && lake build FrontierResearch.ContactWalk && lake env lean --run WalkExamples.lean)
+```
+
+[Example output](results/contact-walk.txt) includes D I at budget 53. A separate [48-step execution](results/contact-run.txt) uses another schedule. At steps 16 and 29 the two sides of one call redirect to the same address. Change only the last choice at step 43 and a protected token becomes visible. Run `python3 scripts/contact_example.py` to see the difference.
+
+[One successful run](research/claims/C024.md) also guarantees [one strategy against all schedules](research/claims/C026.md). That strategy permits lookahead. The executable test needs no such strategy. This is an extended machine. It can see uncalled binding links that [ordinary observations can miss](research/claims/C018.md). The [earlier game](output/pdf/game.pdf) and [colouring theorem](output/pdf/walks.pdf) remain distinct milestones.
 
 ## One argument for every redex
 
@@ -21,7 +29,7 @@ The proof uses a [rule for an arbitrary beta step](research/claims/C020.md). Giv
 - At m ≥ n the result has exactly the membership of the original redex.
 - At m < n it has exactly the membership of the ordinary result M[x := A] with A retained as an erased argument.
 
-The [four-page proof and appendix](output/pdf/sharing.pdf) give the complete construction. The outputs for D I and D Pₙ have the same restriction on redexes but differ in membership, where D = λx.x x and I = λz.z. The missing step is to test these [restricted programs](research/claims/C021.md) operationally.
+The [four-page proof and appendix](output/pdf/sharing.pdf) give the complete construction. The outputs for D I and D Pₙ have the same restriction on redexes but differ in membership, where D = λx.x x and I = λz.z. The [new test](research/claims/C027.md) covers all these [restricted programs](research/claims/C021.md) as well as the original terms.
 
 ## Even testing in every context can miss the order
 
@@ -54,7 +62,7 @@ If A is a normal abstraction, [order two](formal/FrontierResearch/Active.lean#L1
 
 Let Eₖ = λx.λz₁…zₖ.x z₁ … zₖ. For every k ≥ 0, the [least order](formal/FrontierResearch/Eta.lean#L129) of D Eₖ is k+2. Independently, [every maximal reduction](formal/FrontierResearch/Maximal.lean#L61) ends at Eₖ after k+2 steps. Equality with length is special to this family.
 
-The [lower bound](formal/FrontierResearch/Spine.lean#L255) holds for arbitrary terms in the k argument positions and any outer body containing the shared self-call. The upper bound uses the arguments of Eₖ in order. The missing step is to explain when all calls to a shared input can succeed together, including calls with more arguments waiting.
+The [lower bound](formal/FrontierResearch/Spine.lean#L255) holds for arbitrary terms in the k argument positions and any outer body containing the shared self-call. The upper bound uses the arguments of Eₖ in order. The [contact rules](output/pdf/contact.pdf#page=3) keep the two sides of every copy linked even with more arguments waiting. See also the [self-application paper](output/pdf/operations.pdf).
 
 ## When can a step be reversed?
 
@@ -78,7 +86,7 @@ With Python 3.11 or later, Lake and Lean 4.33.1, run this from the repository ro
 python3 scripts/check_formal.py
 ```
 
-For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/game-check.json), [kernel log](results/game-formal.txt), [game review](reviews/game.md), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
+For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/contact-check.json), [kernel log](results/contact-formal.txt), [contact review](reviews/contact.md), [game review](reviews/game.md), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
 
 All results use the [displayed TLCA rule](research/problem.md). The [source notes](sources/README.md) discuss the order-one discrepancy and the limits of comparison with the 1994 article. No priority or external endorsement is claimed.
 

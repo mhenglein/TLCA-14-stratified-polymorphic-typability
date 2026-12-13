@@ -30,13 +30,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-walks
   - Next: See C007 for the structural theorem and E001 for order two.
 
-- [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
+- [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (completed)
   - Owner: Codex TLCA-14-origins
-  - Next: Give an untyped test for the image of the projection transformation, where all current redexes at n take Pₙ.
+  - Next: See C027 for the extended machine and C018 for the limits of observations by ordinary reductions.
 
 - [A008: Sharing under interruption](../research/approaches/A008.md) (completed)
   - Owner: Codex TLCA-14-batches
-  - Next: Keep the game as a milestone and pursue a choice-free test of the sharing itself in A007.
+  - Next: Compare the two private decisions with the fixed traffic rules of A009.
+
+- [A009: Serving a shared call without choosing quantifier moves](../research/approaches/A009.md) (completed)
+  - Owner: Codex TLCA-14-combined
+  - Next: Study more economical schedules without losing the common redirect for both sides of a call.
 
 ## Claims
 
@@ -122,15 +126,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C021: Every redex present can take the very same projection](../research/claims/C021.md) (established)
   - Owner: Codex TLCA-14-origins
-  - Next: Decide the image of this transformation by an independent operational property.
+  - Next: Apply C027 directly or after this transformation. Compare budgets on both terms.
 
 - [C022: Exact play against every interruption](../research/claims/C022.md) (established)
   - Owner: Codex TLCA-14-batches
-  - Next: Independently explain the remaining publication and request choices.
+  - Next: Retain the original qualification. C024 and C027 replace the publication and request decisions.
 
 - [C023: The ignored loop loses at every order](../research/claims/C023.md) (established)
   - Owner: Codex TLCA-14-batches
   - Next: Check any proposed operational test on this erasing redex.
+
+- [C024: One safe terminal board suffices](../research/claims/C024.md) (established)
+  - Owner: Codex TLCA-14-combined
+  - Next: Use C027 to remove the arbitrary allocation, schedule and choice of trace.
+
+- [C025: The only routing choice is at a silent source](../research/claims/C025.md) (established)
+  - Owner: Codex TLCA-14-combined
+  - Next: Test whether scheduling more forward actions first can avoid some backward choices.
+
+- [C026: A single positional policy suffices for every schedule](../research/claims/C026.md) (established)
+  - Owner: Codex TLCA-14-combined
+  - Next: Compare the shortest-deadline policy with the executable schedule in C027.
+
+- [C027: A fixed, executable experiment characterizes every positive order](../research/claims/C027.md) (established)
+  - Owner: Codex TLCA-14-combined
+  - Next: Seek a direct budget for rejection without appealing to the separate structural decision.
 
 ## Experiments
 

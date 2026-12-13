@@ -2,13 +2,22 @@
 
 From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Read the game
+## Read and run the operational result
 
-Start at [Accept](FrontierResearch/BatchProgram.lean#L88) and [exactRun](FrontierResearch/BatchExact.lean#L214). Compare the rules with the [paper](../output/pdf/game.pdf). The game is a logical predicate. The executable decision below uses the structural theorem.
+[detect](FrontierResearch/ContactWalk.lean#L18) takes the order, budget and term. Read [detectExact](FrontierResearch/ContactWalkExact.lean#L86) and [stable](FrontierResearch/ContactWalkExact.lean#L96) beside [the paper](../output/pdf/contact.pdf). In `formal`, run `lake build FrontierResearch.ContactWalk && lake env lean --run WalkExamples.lean`. The [independent build](../notes/walk.md) needs only eight source modules. No negative conclusion follows from any one budget.
+
+1. [Input](FrontierResearch/Input.lean) supplies the syntax, slots and key count. [ContactGame](FrontierResearch/ContactGame.lean) defines calls, probes and traffic. [ContactProgram](FrontierResearch/ContactProgram.lean) adds the jobs. [ContactChoice](FrontierResearch/ContactChoice.lean) bounds the replies.
+2. [Selection](FrontierResearch/ContactWalkPick.lean), [actions](FrontierResearch/ContactWalkMove.lean), [inspection](FrontierResearch/ContactWalkSafe.lean) and the [driver](FrontierResearch/ContactWalk.lean) make the test executable. The [controls](WalkExamples.lean) require no input type information.
+3. [ContactTrace](FrontierResearch/ContactTrace.lean#L49) reverses the moves. [ContactWalkPrefix](FrontierResearch/ContactWalkPrefix.lean#L45) proves safety of earlier boards even with a final-only check. [FixedFlow](FrontierResearch/FixedFlow.lean#L150), [ContactLaunch](FrontierResearch/ContactLaunch.lean#L68) and [ContactComplete](FrontierResearch/ContactComplete.lean#L6) prepare the responses. [ContactExact](FrontierResearch/ContactExact.lean#L80) handles interruptions.
+4. [ContactClock](FrontierResearch/ContactClock.lean#L161) turns the strategy into a single deadline. [ContactWalkExact](FrontierResearch/ContactWalkExact.lean#L37) uses that deadline to justify the fixed schedule. Independently [ContactPolicy](FrontierResearch/ContactPolicy.lean#L118) and [ContactDecision](FrontierResearch/ContactDecision.lean#L52) prove the result for a history-free policy with lookahead.
+
+## Read the earlier game
+
+Start at [Accept](FrontierResearch/BatchProgram.lean#L88) and [exactRun](FrontierResearch/BatchExact.lean#L214). Compare the rules with the [paper](../output/pdf/game.pdf). This game still allows a player to choose quantifier actions. The contact machine supersedes it.
 
 1. [BatchMachine](FrontierResearch/BatchMachine.lean) gives the board. [BatchProgram](FrontierResearch/BatchProgram.lean) adds arbitrary jobs and interruptions.
 2. [BatchValue](FrontierResearch/BatchValue.lean) introduces the proof invariant. [BatchSound](FrontierResearch/BatchSound.lean) reads back a valuation. [BatchWeight](FrontierResearch/BatchWeight.lean), [BatchFresh](FrontierResearch/BatchFresh.lean) and [BatchReplay](FrontierResearch/BatchReplay.lean) justify responses in [BatchComplete](FrontierResearch/BatchComplete.lean#L155).
-3. [BatchRead](FrontierResearch/BatchRead.lean#L73) inverts the private choices. [BatchForward](FrontierResearch/BatchForward.lean) prepares sends. [BatchExact](FrontierResearch/BatchExact.lean#L141) handles interruptions. The proof imports [Slots](FrontierResearch/Slots.lean), normalization and bounds independently of the colouring and graph modules.
+3. [BatchRead](FrontierResearch/BatchRead.lean#L39) inverts the private choices. [BatchForward](FrontierResearch/BatchForward.lean) prepares sends. [BatchExact](FrontierResearch/BatchExact.lean#L141) handles interruptions. The proof imports [Slots](FrontierResearch/Slots.lean), normalization and bounds independently of the colouring and graph modules.
 4. [BatchChecks](FrontierResearch/BatchChecks.lean) tests scope, looping walks and thresholds. [BatchOmega](FrontierResearch/BatchOmega.lean#L109) excludes an ignored loop. See the [review](../reviews/game.md) for the remaining objection.
 
 ## Read the general reduction

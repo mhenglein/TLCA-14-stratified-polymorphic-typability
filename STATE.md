@@ -1,16 +1,22 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/5d110b586cc7beefa2b9efd10da80e9e23a14402)
+13 December 2026 · [Question](research/problem.md) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/a2135fda5535aba60278d8529f01cceb4c7885d7)
 
-## Active question
+## Operational result
 
-The [operational characterization](research/approaches/A007.md) remains open here. [C022](research/claims/C022.md) gives an exact untyped game against arbitrary interruptions. The player still chooses whether to publish or request a private copy at a term or forwarding. [Independent readers](reviews/game.md) object that this can encode quantifier steps. The remaining task is to replace those decisions with an operation on shared uses. It suffices to do this for the [transformed terms](research/claims/C021.md), where every initial redex takes Pₙ. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks this investigation.
+[C027](research/claims/C027.md) gives an exact executable experiment on the term for every n ≥ 1 under the [displayed rule](research/problem.md). Run pending jobs first, then select the first active message. A branch must reach silence with safety checked throughout. The experiment succeeds at some finite budget iff the original term is typable. The proof covers open inputs with no closure or normalization hypothesis.
+
+- [C024](research/claims/C024.md) reads a typing from even a loose successful trace and constructs replies from a reduced derivation. Every [successful prefix](formal/FrontierResearch/ContactWalkPrefix.lean#L45) is safe on any run ending in safe silence.
+- [C025](research/claims/C025.md) fixes the response except at a backward replay with a silent source. [C026](research/claims/C026.md) gives one policy and one finite deadline per accepted input against arbitrary interruption. The policy permits lookahead. [The executable](formal/FrontierResearch/ContactWalk.lean#L18) avoids it.
+- [A009](research/approaches/A009.md) records the repairs, [independent reviews](reviews/contact.md), [direct trace](results/contact-run.txt) and [isolated build](notes/walk.md). The operations can see inactive bindings. The exact theorem says nothing about an interpretation using ordinary beta steps alone. No bound for rejection by this search has been proved.
+
+## Earlier results
 
 - [A008](research/approaches/A008.md) separates arbitrary board play from program execution. [C023](research/claims/C023.md) excludes an erased loop without a strong normalization theorem. See the [paper](output/pdf/game.pdf), [proof](formal/FrontierResearch/BatchExact.lean#L214) and [failed shortcuts](notes/choice.md).
 - [C020](research/claims/C020.md) proves the exact arity threshold at any beta redex in any context. [C021](research/claims/C021.md) applies the law throughout an arbitrary term. See the [proof and appendix](output/pdf/sharing.pdf) and [review](reviews/relay.md).
 - [C019](research/claims/C019.md) rules out testing all four applications independently in the two-input example. It gives a positive [arity law](formal/FrontierResearch/Joint.lean#L112) for arbitrary open inputs. A common type is an intermediate proof device only.
 - [C018](research/claims/C018.md) excludes tests invariant under the specified contextual observations. All possible step addresses, all parameter positions at contraction, all constructor shapes without variable names and exact globally normal results can coincide for closed terms on opposite sides of any n ≥ 2. See the [paper](output/pdf/observation.pdf) and [review](reviews/observation.md).
-- [C016](research/claims/C016.md) gives a sharp exchange law for projections. [C017](research/claims/C017.md) shows that independent tests of the inputs miss an unbounded joint cost. See the [review](reviews/exchange.md). The next test must inspect unexecuted binding links or allow additional operations.
+- [C016](research/claims/C016.md) gives a sharp exchange law for projections. [C017](research/claims/C017.md) shows that independent tests of the inputs miss an unbounded joint cost. See the [review](reviews/exchange.md). A009 inspects unexecuted binding links.
 - [C008](research/claims/C008.md) proves composition laws and excludes tests that see only addresses and terminal terms.
 - [C009](research/claims/C009.md) reads the least order from two lambda counts when D A stops after two root steps. It also settles this use of every normal abstraction at order two.
 - [C013](research/claims/C013.md) gives an obstruction for arbitrary k-argument calls returned under k lambdas. For eta expansions it gives the exact order and reduction length, including all maximal paths.
@@ -21,17 +27,17 @@ The [operational characterization](research/approaches/A007.md) remains open her
 
 [C007](research/claims/C007.md) characterizes all terms by finite colouring and four forbidden walks. The colours retain traces of quantifier actions. [C010](research/claims/C010.md) adds a total verified Lean checker, [C011](research/claims/C011.md) tightens both bounds and [C012](research/claims/C012.md) removes free-name distinctions for positive orders. The order-two nine-list argument remains an ordinary proof. No efficiency claim about the reference implementation follows.
 
-[Clean checkout](results/game-check.json) · [692 exact audits and fresh kernel replay](results/game-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
+[Clean checkout](results/contact-check.json) · [952 exact audits and fresh replay of 110 modules](results/contact-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
 
 ## How the work changed
 
 - [C001](research/claims/C001.md) refutes the printed order-one converse with an ordinary redex. [C003](research/claims/C003.md) settles the two low orders under the displayed rules. [Source limits](sources/README.md) apply to comparison with the 1994 journal article.
 - [C002](research/claims/C002.md) and [C004](research/claims/C004.md) reduce inference to diagrams and forced identifications. [C005](research/claims/C005.md) gives unbounded finite tables. The earlier assessment that these answered the substantive question was too strong. See the [original objection](reviews/paper.md) and [table review](reviews/tables.md).
-- [C006](research/claims/C006.md) resolves [Q001](research/questions/Q001.md). Sharing an m-argument first projection in any nontrivial application tree costs exactly m+1. [C007 checks this family](formal/FrontierResearch/Controls.lean#L48) independently of any finite search for examples.
+- [C006](research/claims/C006.md) resolves [Q001](research/questions/Q001.md). Sharing an m-argument first projection in any nontrivial application tree costs exactly m+1. [C007 checks this family](formal/FrontierResearch/Controls.lean#L43) independently of any finite search for examples.
 - [A006](research/approaches/A006.md) removes both the unbounded tables and the freedom to propose an auxiliary graph. The test still uses deterministic finite sites at term positions.
 
 ## Scope and ownership
 
 The source comparison is limited to available evidence. We claim neither priority nor community endorsement. C018 concerns one specified observation model. It does not exclude an operational characterization using more information.
 
-See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.
+[Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks the operational work. [Integration 64](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/64) records the scoped handbacks and verification. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.

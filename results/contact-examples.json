@@ -1,0 +1,41 @@
+{
+  "revision": "a2135fda5535aba60278d8529f01cceb4c7885d7",
+  "checkout": "Clean separate clone at the proof revision",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "python": "3.12.5",
+  "status": "PASS",
+  "runs": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "FrontierResearch.ContactWalk"
+      ],
+      "cwd": "formal",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "WalkExamples.lean"
+      ],
+      "cwd": "formal",
+      "exit_code": 0,
+      "matches_file": "results/contact-walk.txt",
+      "sha256": "5b3ec853fa9cbcba1597f1d547eff1cd85bccf1802e155dee2ec8660c5259023"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/contact_example.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "matches_file": "results/contact-run.txt",
+      "sha256": "6628024f36e6e6e17b58517d6a1827dfaa01e6454f3291870843c506ef079c4b"
+    }
+  ]
+}

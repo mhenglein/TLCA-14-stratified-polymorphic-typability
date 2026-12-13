@@ -291,10 +291,10 @@
     {
       "id": "A007",
       "title": "Which facts about reduction determine the order?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A007.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Give an untyped test for the image of the projection transformation, where all current redexes at n take Pₙ.",
+      "next_step": "See C027 for the extended machine and C018 for the limits of observations by ordinary reductions.",
       "depends_on": [
         "C006",
         "C007"
@@ -638,7 +638,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Decide the image of this transformation by an independent operational property.",
+      "next_step": "Apply C027 directly or after this transformation. Compare budgets on both terms.",
       "depends_on": [
         "C020",
         "C018"
@@ -662,7 +662,7 @@
       "status": "completed",
       "path": "research/approaches/A008.md",
       "owner": "Codex TLCA-14-batches",
-      "next_step": "Keep the game as a milestone and pursue a choice-free test of the sharing itself in A007.",
+      "next_step": "Compare the two private decisions with the fixed traffic rules of A009.",
       "depends_on": [
         "A007"
       ],
@@ -686,7 +686,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "Codex TLCA-14-batches",
-      "next_step": "Independently explain the remaining publication and request choices.",
+      "next_step": "Retain the original qualification. C024 and C027 replace the publication and request decisions.",
       "depends_on": [
         "A008"
       ],
@@ -735,6 +735,172 @@
       ],
       "reviews": [
         "reviews/game.md"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "Serving a shared call without choosing quantifier moves",
+      "status": "completed",
+      "path": "research/approaches/A009.md",
+      "owner": "Codex TLCA-14-combined",
+      "next_step": "Study more economical schedules without losing the common redirect for both sides of a call.",
+      "depends_on": [
+        "A007",
+        "A008"
+      ],
+      "evidence": [
+        "notes/fixed.md",
+        "notes/contact.md",
+        "notes/route.md",
+        "notes/mint.md",
+        "notes/policy.md",
+        "notes/directrun.md",
+        "notes/bare.md",
+        "notes/walk.md",
+        "notes/article.md",
+        "paper/contact.tex",
+        "output/pdf/contact.pdf",
+        "results/contact-check.json",
+        "results/contact-formal.txt"
+      ],
+      "reviews": [
+        "reviews/contact.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "One safe terminal board suffices",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "Codex TLCA-14-combined",
+      "next_step": "Use C027 to remove the arbitrary allocation, schedule and choice of trace.",
+      "depends_on": [
+        "A009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Input.lean",
+        "formal/FrontierResearch/FixedPrefix.lean",
+        "formal/FrontierResearch/FixedSlots.lean",
+        "formal/FrontierResearch/FixedFlow.lean",
+        "formal/FrontierResearch/ContactGame.lean",
+        "formal/FrontierResearch/ContactProgram.lean",
+        "formal/FrontierResearch/ContactRead.lean",
+        "formal/FrontierResearch/ContactNames.lean",
+        "formal/FrontierResearch/ContactBack.lean",
+        "formal/FrontierResearch/ContactSound.lean",
+        "formal/FrontierResearch/ContactTrace.lean",
+        "formal/FrontierResearch/ContactStrong.lean",
+        "formal/FrontierResearch/ContactFuel.lean",
+        "formal/FrontierResearch/ContactReserve.lean",
+        "formal/FrontierResearch/ContactLift.lean",
+        "formal/FrontierResearch/ContactMeet.lean",
+        "formal/FrontierResearch/ContactSend.lean",
+        "formal/FrontierResearch/ContactReplay.lean",
+        "formal/FrontierResearch/ContactComplete.lean",
+        "formal/FrontierResearch/ContactLaunch.lean",
+        "formal/FrontierResearch/ContactExact.lean",
+        "formal/FrontierResearch/ContactChecks.lean",
+        "formal/FrontierResearch/ContactWalkPrefix.lean",
+        "notes/contact.md",
+        "notes/fixed.md",
+        "notes/mint.md",
+        "paper/contact.tex",
+        "output/pdf/contact.pdf",
+        "results/contact-check.json",
+        "results/contact-formal.txt"
+      ],
+      "reviews": [
+        "reviews/contact.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "The only routing choice is at a silent source",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "Codex TLCA-14-combined",
+      "next_step": "Test whether scheduling more forward actions first can avoid some backward choices.",
+      "depends_on": [
+        "A009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactGame.lean",
+        "formal/FrontierResearch/ContactProgram.lean",
+        "formal/FrontierResearch/ContactChoice.lean",
+        "formal/FrontierResearch/ContactFork.lean",
+        "notes/route.md",
+        "notes/directrun.md",
+        "scripts/contact_example.py",
+        "results/contact-run.txt",
+        "paper/contact.tex",
+        "output/pdf/contact.pdf",
+        "results/contact-check.json",
+        "results/contact-formal.txt"
+      ],
+      "reviews": [
+        "reviews/contact.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "A single positional policy suffices for every schedule",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "Codex TLCA-14-combined",
+      "next_step": "Compare the shortest-deadline policy with the executable schedule in C027.",
+      "depends_on": [
+        "C024",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContactClock.lean",
+        "formal/FrontierResearch/ContactPolicy.lean",
+        "formal/FrontierResearch/ContactDecision.lean",
+        "notes/policy.md",
+        "notes/bare.md",
+        "paper/contact.tex",
+        "output/pdf/contact.pdf",
+        "results/contact-check.json",
+        "results/contact-formal.txt"
+      ],
+      "reviews": [
+        "reviews/contact.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "A fixed, executable experiment characterizes every positive order",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "Codex TLCA-14-combined",
+      "next_step": "Seek a direct budget for rejection without appealing to the separate structural decision.",
+      "depends_on": [
+        "C024",
+        "C025",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Input.lean",
+        "formal/FrontierResearch/ContactGame.lean",
+        "formal/FrontierResearch/ContactProgram.lean",
+        "formal/FrontierResearch/ContactChoice.lean",
+        "formal/FrontierResearch/ContactWalkPick.lean",
+        "formal/FrontierResearch/ContactWalkMove.lean",
+        "formal/FrontierResearch/ContactWalkSafe.lean",
+        "formal/FrontierResearch/ContactWalk.lean",
+        "formal/FrontierResearch/ContactWalkExact.lean",
+        "formal/FrontierResearch/ContactWalkPrefix.lean",
+        "formal/WalkExamples.lean",
+        "notes/walk.md",
+        "results/contact-walk.txt",
+        "results/contact-examples.json",
+        "paper/contact.tex",
+        "output/pdf/contact.pdf",
+        "results/contact-check.json",
+        "results/contact-formal.txt"
+      ],
+      "reviews": [
+        "reviews/contact.md"
       ]
     }
   ]
