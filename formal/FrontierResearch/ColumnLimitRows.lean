@@ -14,7 +14,7 @@ structure Rows (n h : Nat) where
   left : u.length = width n h
   right : v.length = width n h
 
-def Rows.fn (r : Rows n h) := twice (width n h) r.u r.v
+def Rows.fn (r : Rows n h) := twice (n-1) r.u r.v
 def Rows.run (r : Rows n h) (i : Fin h) := Term.app r.fn (pick n i)
 def Rows.agree (r : Rows n h) (i : Fin h) := r.u[i.val]? = r.v[i.val]?
 
@@ -26,7 +26,7 @@ theorem Rows.split (r : Rows n h) (i : Fin h) :
       l.length = i.val ∧ w.length = width n h - (i.val+1) ∧
       l.length = l'.length ∧ w.length = w'.length ∧
       (r.agree i ↔ a = b) ∧
-      r.run i = test (width n h) l.length w.length (l ++ a :: w) (l' ++ b :: w') := by
+      r.run i = test (n-1) l.length w.length (l ++ a :: w) (l' ++ b :: w') := by
   have lu : i.val < r.u.length := by rw [r.left,width]; omega
   have lv : i.val < r.v.length := by rw [r.right,width]; omega
   have part : ∀ (u : List Bool) (p : i.val < u.length),
@@ -46,7 +46,7 @@ theorem Rows.split (r : Rows n h) (i : Fin h) :
 theorem Rows.lookup (pos : 2 ≤ n) (r : Rows n h) (i : Fin h) :
     Typable n (r.run i) ↔ r.agree i := by
   obtain ⟨l,w,s,t,a,b,_,len,p,q,eq,e⟩ := r.split i
-  have hi : w.length ≤ width n h := by omega
+  have hi : min (w.length+1) n ≤ n-1+1 := by omega
   have lo : ¬ w.length + 2 ≤ n := by unfold width at len; omega
   rw [e,eq,exactOrder pos l w s t p q hi,or_iff_left lo]
 

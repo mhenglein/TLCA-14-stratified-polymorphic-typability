@@ -7,7 +7,7 @@ open Term Ty Uniform Relay
 /-- Compare just the returned entries. The selected position need
 not be first. The two rows may differ everywhere else. -/
 theorem exactOrder (pos : 2 ≤ n) (l w l' w' : List Bool) (el : l.length = l'.length)
-    (ew : w.length = w'.length) (size : w.length ≤ m) (i j : Bool) :
+    (ew : w.length = w'.length) (size : min (w.length+1) n ≤ m+1) (i j : Bool) :
     Typable n (test m l.length w.length (l ++ i :: w) (l' ++ j :: w')) ↔
     i = j ∨ w.length + 2 ≤ n := by
   constructor
@@ -108,7 +108,7 @@ theorem answer (m : Nat) (l w l' w' : List Bool) (el : l.length = l'.length)
 /-- Uniform in the order. The right hand side only counts how long
 the returned input waits and compares two ordinary computations. -/
 theorem operational (pos : 2 ≤ n) (l w l' w' : List Bool) (el : l.length = l'.length)
-    (ew : w.length = w'.length) (size : w.length ≤ m) (i j : Bool) :
+    (ew : w.length = w'.length) (size : min (w.length+1) n ≤ m+1) (i j : Bool) :
     let t := test m l.length w.length (l ++ i :: w) (l' ++ j :: w')
     Typable n t ↔ sameAnswer t ∨ w.length + 2 ≤ n := by
   dsimp only
