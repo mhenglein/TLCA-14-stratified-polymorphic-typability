@@ -1,5 +1,5 @@
 import FrontierResearch.ContactLaunch
-
+import FrontierResearch.Slots
 namespace FrontierResearch.Contact
 open Ty Fixed Msg Reply Job
 

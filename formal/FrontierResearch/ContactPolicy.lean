@@ -129,4 +129,11 @@ theorem positional : Follows n d q s ↔ Within n d q s := by
       obtain ⟨r,b,p,w⟩ := chooseNow h e
       exact ⟨r,b,p,fun _ _ g => p.unique e g,ih.mpr w⟩
 
+/-- A single execution following the same history-free policy. -/
+inductive Executed (n : Nat) : List Job → Board → Prop where
+  | endRun : Quiet s → Executed n [] s
+  | next : Enabled q s a → Policy n q s a r b → Executed n r b → Executed n q s
+
+def FiniteTime (n : Nat) (t : Term) := ∃ d, Follows n d [initial t] []
+
 end FrontierResearch.Contact

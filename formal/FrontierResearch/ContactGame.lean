@@ -1,4 +1,4 @@
-import FrontierResearch.Capacity
+import FrontierResearch.Input
 
 /-! The contact rules inspect only calls, free tokens and traffic.
 The machine computes new names from the board. -/

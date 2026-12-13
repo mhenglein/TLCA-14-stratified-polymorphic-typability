@@ -1,10 +1,10 @@
-namespace FrontierResearch
+import FrontierResearch.Input
 
-inductive Term where
-  | var (i : Nat)
-  | lam (body : Term)
-  | app (fn arg : Term)
-  deriving DecidableEq
+/-! Curry typing for the displayed TLCA rule. The machine needs only
+the term grammar and two numerical functions from Input.
+-/
+
+namespace FrontierResearch
 
 /-- Bound references count universal binders, not arrows. -/
 inductive Ty where

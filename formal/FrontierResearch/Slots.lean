@@ -2,11 +2,11 @@ import FrontierResearch.Syntax
 
 namespace FrontierResearch
 
-/-- Exactly the number of initial slots the term can read. -/
-def slots : Term → Nat
-  | .var i => i+1
-  | .lam p => slots p - 1
-  | .app p q => max (slots p) (slots q)
+/-! Restrict a context to the initial slots used by the term.
+The machine uses the same number to allocate its free addresses.
+The counting function itself lives in Input, without this proof.
+Indices are zero-based, so unused lower slots can still be present.
+-/
 
 theorem cutEnv (h : Deriv n Γ t a) (le : slots t ≤ k) :
     Deriv n (Γ.take k) t a := by
