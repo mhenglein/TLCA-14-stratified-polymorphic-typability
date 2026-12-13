@@ -2,6 +2,12 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Two shared calls
+
+From the root run `(cd formal && lake build FrontierResearch.ColumnLimitSize)`. The [operational equivalence](FrontierResearch/ColumnExact.lean#L110) uses only [ordinary reduction](FrontierResearch/ColumnExact.lean#L88), the number of trailing inputs and the [two rows](FrontierResearch/ColumnRun.lean#L19) on its right side. [Concrete controls](FrontierResearch/ColumnControls.lean#L26) change a single binder link. The [earlier domain](FrontierResearch/ColumnDomain.lean#L59) survives each intervening arrow. [The common typing](FrontierResearch/ColumnNecessary.lean#L22) appears only in the proof.
+
+The [failure model](FrontierResearch/ColumnLimit.lean) has [a sharp lower bound](FrontierResearch/ColumnLimit.lean#L73) and [matching tests](FrontierResearch/ColumnLimitExact.lean#L30). [One message](FrontierResearch/ColumnLimitExact.lean#L38) must distinguish bit strings. [Input size](FrontierResearch/ColumnLimitSize.lean#L43) grows at most linearly at fixed n. See the [scope review](../reviews/columns.md).
+
 ## Ordinary reduction
 
 Run `(cd formal && lake build FrontierResearch.BindingLimit)` from the root. The proof uses [the displayed typing rules](FrontierResearch/Syntax.lean#L66) and [exchange](FrontierResearch/Switch.lean#L80) independently of colouring and the contact test.

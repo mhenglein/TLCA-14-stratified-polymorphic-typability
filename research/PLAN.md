@@ -65,3 +65,7 @@ For [#98](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability
 [A013](approaches/A013.md) tests whether more detailed contextual computations can replace the machine of [C034](claims/C034.md). [C037](claims/C037.md) identifies the exact boundary for pointwise index labels. [C038](claims/C038.md) proves that adding a bounded number of exact binding queries cannot repair even one ambiguity. Preserve the [main paper](../output/pdf/local.pdf) and [companion](../output/pdf/binding.pdf) as separate results. See [archive verification](../notes/archive.md).
 
 The remaining question is whether an operation on full binding links, simpler than the contact machine, yields an exact classifier. Any proposed rule should explain both forced sharing and the failure of the converse in [C017](claims/C017.md). No general impossibility claim follows.
+
+## Direct use of binding links
+
+[A014](approaches/A014.md) starts from [Q002](questions/Q002.md). For a fully applied selector, run both calls separately and compare the results. [C039](claims/C039.md) proves when this works on two fixed choices of entry. [C040](claims/C040.md) measures how many separate failure tests the same examples require. Neither result closes Q002. Keep the [working paper](../output/pdf/columns.pdf), [editable source](../paper/columns.tex) and their verification together. The next case is two arbitrary closed normal entries. Check agreement as well as disagreement before proposing a general rule.

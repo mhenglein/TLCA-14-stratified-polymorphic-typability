@@ -2,13 +2,21 @@
 
 13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
+## Two shared calls with full binding links
+
+[Paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/ColumnExact.lean#L110) · [Independent checks](reviews/columns.md) · [Proof receipt](results/columns-check.json) · [Kernel replay](results/columns-formal.txt)
+
+[A014](research/approaches/A014.md) gives a direct answer for two fully supplied calls sharing a selector. [C039](research/claims/C039.md) compares two normal answers before applying one to the other. The formula is exact at each n ≥ 2 under the stated restriction on entries and length. [C040](research/claims/C040.md) rules out every fixed finite list of separate failure tests, even allowing full links and mixing columns. It gives a matching upper bound for each width.
+
+[Issue 111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) stays open for arbitrary terms. Tests that compare full information from the two sides jointly are outside this lower bound. The immediate target is a direct condition for two arbitrary closed normal entries. [Proof work and release record](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/116)
+
 ## What ordinary reduction can determine
 
 [Companion paper](output/pdf/binding.pdf) · [LaTeX](paper/binding.tex) · [The two Lean theorems](formal/FrontierResearch/BindingLimit.lean#L94) · [Proof checks](notes/binding.md) · [Independent readings](reviews/binding.md) · [Archive checks](notes/archive.md)
 
 Fix n ≥ 2. Even after watching every step in every surrounding program, a rule that merges two possible variable indices can miss the answer. This holds for [the observations in C037](research/claims/C037.md), which reveal all binder counts, all repeated uses and exact whole normal forms. A linear number of [additional exact queries](research/claims/C038.md) is sometimes necessary in this model.
 
-[The remaining question](research/questions/Q002.md) is whether a simpler method can use the exact binding links. It is open. The new result restricts a class of tests. It leaves the positive result below intact.
+[Q002](research/questions/Q002.md) permits full binding information. The observation result limits a different class of tests.
 
 ## Terminating local decision
 

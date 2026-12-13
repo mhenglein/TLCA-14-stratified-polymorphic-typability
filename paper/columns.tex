@@ -10,7 +10,7 @@
 \fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
 \fancyhead[R]{\small\color{ink}13 December 2026}
 \fancyfoot[L]{\small\color{ink}Two shared calls \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 5}
 \renewcommand{\headrulewidth}{0.3pt}
 \linespread{1.155}
 \setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
@@ -60,7 +60,7 @@ $\lam a b c.c$ & $V,I$ & 0 & all\\
 \end{tabular}
 \end{center}
 
-In the middle case, contraction gives $(S\,I\,I\,V)\,(S\,I\,V\,I)$. The two sides return $I$ and $V$. If we finish the application, $I\,V$ returns $V$. The first step has already lost the order-three requirement. The comparison asks what happened on the two sides of that step.
+In the middle case, contraction gives $(S\,I\,I\,V)\,(S\,I\,V\,I)$. The two sides return $I$ and $V$. If we finish the application, $I\,V$ returns $V$. The first step has already lost the order-three requirement. We compare the two sides of its result.
 
 \sub{Scope}
 $\Ty$ means membership under the displayed \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA 14 rule} of Giannini and Ronchi Della Rocca (p.~2). Page 4 shows why any fixed finite set of separate tests of the function and argument misses some failure. The comparison above is joint. A direct rule of comparable simplicity for arbitrary terms remains open. The \repo{output/pdf/local.pdf}{earlier decision procedure} uses a separate machine.
@@ -74,10 +74,10 @@ The root is the only redex. Each resulting call takes exactly $r+1+k$ steps to i
 \code{ColumnRun}{routeChain}{95}\quad\code{ColumnExact}{answer}{91}
 
 \sub{Proof conventions}
-The following normalization lemma is used only in the proof. \code{Normalize}{normalize}{117} Remove quantifiers that bind nothing or cost too much to open, replacing their bound occurrences by a spare atom after renaming. This preserves the paths to other variables and commutes with allowed opening. Cancel generalization followed by opening by substituting throughout the premise. Hence a reduced proof ends, above each syntax rule, in openings followed by generalizations. At an abstraction there can be no opening. If an abstraction must have an arrow type, the abstraction rule supplies that arrow directly.
+We use a normalization lemma for typing proofs (details on p.~5). \code{Normalize}{normalize}{117} Remove quantifiers that bind nothing or cost too much to open, replacing their bound occurrences by a spare atom after renaming. This preserves the paths to other variables and commutes with allowed opening. Cancel generalization followed by opening by substituting throughout the premise. Hence a reduced proof ends, above each syntax rule, in openings followed by generalizations. At an abstraction there can be no opening. If an abstraction must have an arrow type, the abstraction rule supplies that arrow directly.
 
 \sub{The selected domain}
-Suppose $M\in\Ty$ and $n\le k+1$. In a reduced proof let $T$ be the type supplied by $S$ to $p$. Skip leading quantifiers before each arrow. Follow $r$ result branches and take the next domain $A$. It is independent of every quantifier crossed. Each free atom in $A$ occurs at level greater than $n$ in $T$.
+Suppose $M\in\Ty$ and $n\le k+1$. In a reduced proof let $T$ be the type supplied by $S$ to $p$. Consider any such reduced proof. Skip leading quantifiers before each arrow. Follow $r$ result branches and take the next domain $A$. It is independent of every quantifier crossed. Each free atom in $A$ occurs at level greater than $n$ in $T$.
 
 Indeed, at the binder returning its input, every free atom of its domain persists at the returned variable. A generalization cannot bind it there, since the assumption contains it. Opening cannot remove it. The $k+1$ arrows put it at level at least $k+2$. Each earlier abstraction only increases this level. No retained generalization along this path can bind such an atom. Internal quantifiers of $A$ stay intact. This proves the assertion by induction. \code{ColumnDomain}{rigid}{59}
 
@@ -91,10 +91,10 @@ Replace both selected arguments by one fresh variable $x:A$ and put $S$ at both 
  \Gamma\vdash_n D:A\to B,\qquad
  \Gamma\vdash_n U_r:A,\qquad \Gamma\vdash_n W_r:A .
 \]
-Here $A$ denotes the common type after any pruning. At each reduction normalize all three proofs with the same renaming and pruning before contracting in the first. \code{ColumnShare}{restoreCall}{77}\quad\code{ColumnNecessary}{joint}{22}
+Here $A$ denotes the common type after any pruning. Before each contraction, prune all three proofs identically and contract in the first. \code{ColumnShare}{restoreCall}{77}\quad\code{ColumnNecessary}{joint}{22}
 
 \sub{Why unequal entries fail}
-We recall the \repo{research/claims/C019.md}{common-type obstruction} for $I,V$ at $n\le m+1$. Count arrows along the leftmost path of $A$, skipping quantifiers. Opening never shortens it. Opening leading quantifiers of this common type cannot lengthen it either. To see why, expose a proposed binder as a fresh atom $a$ in both proofs. If it ends the leftmost path, it ends that of the first domain. The identity carries that atom to the end of the result's leftmost path. It stays free in the assumption, so no generalization can remove it. Openings at other leaves preserve that path. The result also types $P_{m+1}$. Its first domain forces $a$ below $m+1$ arrows by the projection argument on page 2. Thus the proposed opening costs too much. Repeating this argument keeps the length fixed for the function use of $x$ in $D$. Its domain has length one less, while the argument use cannot shorten. Contradiction. \code{Uniform}{deep}{98}\quad\code{Uniform}{incompatible}{162}
+Now $n\le k+1$ implies $n\le m+1$ by hypothesis. Use the \repo{research/claims/C019.md}{common-type obstruction} for $I,V$ (p.~5). Count arrows along the leftmost path of $A$, skipping quantifiers. Opening never shortens it. Opening leading quantifiers of this common type cannot lengthen it either. To see why, expose a proposed binder as a fresh atom $a$ in both proofs. If it ends the leftmost path, it ends that of the first domain. The identity carries that atom to the result's leftmost leaf. It stays free in the assumption, so no generalization can remove it. Openings at other leaves preserve that path. The result also types $P_{m+1}$. Its first domain forces $a$ below $m+1$ arrows by the projection argument on page 2. Thus the proposed opening costs too much. Repeating this argument keeps the length fixed for the function use of $x$ in $D$. The domain used there has length one less, while the argument use cannot shorten. Contradiction. \code{Uniform}{deep}{98}\quad\code{Uniform}{incompatible}{162}
 
 \sub{Why the other cases pass}
 Let $\wait{0}{X}=X$ and $\wait{j+1}{X}=\forall b.(b\to\wait{j}{X})$ with fresh $b$. Each ignored input costs two. Set $Q_s=\forall a.(a\to\wait{s}{a})$, a type of $P_{s+1}$. Give $I$ type $Q_0$ and $V$ type $\wait{1}{Q_m}$. Either can take the other or itself. For equal entries of type $X$, give $S$ type $\wait{r}{X\to\wait{k}{X}}$. For $n\ge k+2$ use $\wait{r}{Q_k}$ and open separately. After the root step each copy can fix every domain separately. Give the selected right term any simple type $Y$. Give the selected left term $Y\to Y$ for $I$, or $Y\to Z$ for $V$, with $Z$ a simple type of $P_{m+1}$. Each ignored input has its own simple type. This types the entire reduct at zero. \code{ColumnBuild}{joined}{53}\quad\code{ColumnBuild}{separate}{75}
@@ -103,16 +103,34 @@ Let $\wait{0}{X}=X$ and $\wait{j+1}{X}=\forall b.(b\to\wait{j}{X})$ with fresh $
 Fix $n\ge2$ and $h\ge2$. Use $m=n-1$ and rows of length $L=h+n-1$. Allow the selector $S_i$ to pick any of the first $h$ positions. Write $F$ for the whole abstraction on the left. At least $n-1$ inputs follow each choice. Theorem 1 says $F\,S_i$ fails exactly when column $i$ disagrees. Every term is closed. Its syntax has at most $6+L(2n+7)$ nodes counting a variable as one. \code{ColumnLimitRows}{indexed}{72}\quad\code{ColumnLimitSize}{linearSize}{43}
 
 \sub{The detector}
-A pair of predicates raises an alarm when one holds on the whole function and the other holds on the whole argument. Each can inspect every binding link on its side. The pair must never reject a typable application. Before testing, the detector may inspect everything and change the rows in any way that keeps every previously agreeing eligible column in agreement. It may repeat this step. This includes swapping a column's entries or copying either to both sides. Preserving all eligible agreements is necessary and sufficient for preserving positive answers for all $h$ selectors. \code{ColumnLimit}{mixSafe}{10}
+A pair of predicates raises an alarm when one holds on the whole function and the other holds on the whole argument. Each can inspect every binding link on its side. The pair must never reject a typable application. Before testing, the detector may inspect everything and replace the rows by two \emph{rows of the same length over the same alphabet $\{I,V\}$}. The selector stays fixed. Each previously agreeing eligible column must still agree. Repeated changes compose to one such change. This includes swapping a column's entries or copying either to both sides. Preserving all eligible agreements is necessary and sufficient for preserving positive answers for all $h$ selectors. \code{ColumnLimit}{mixSafe}{10}
 
-The detector can also inspect either side alone or take any strong beta step. Once it does so, allow any rejection test sound on the resulting term alone. This includes looking for a failing subterm after further reductions. It excludes keeping the original redex for a later joint test. Reject if \emph{any} permitted choice exposes failure.
+The detector can also inspect either side alone or take any strong beta step. Once it does so, allow any rejection test sound on the resulting term alone. This includes looking for a failing subterm after further reductions. It cannot keep the original redex for a later joint test. Reject if \emph{any} permitted choice exposes failure.
 
 \boxline{\textbf{Theorem 2.} Exactly $h$ pairs are necessary and sufficient on this family. Thus no fixed finite list of such pairs works on all terms, even for a single $n\ge2$.
 \quad\code{ColumnLimit}{needPairs}{73}\quad\code{ColumnLimitExact}{sharp}{30}}
 
 \sub{Proof}
-For each $i$, take rows differing only at $i$ and select $i$. After any allowed changes, each other selector still gives a positive. Hence the function itself passes. The selector passes too, as witnessed by identical rows. Every immediate reduct passes by Theorem 1. Any sound later test must therefore stay silent. One pair must raise an alarm at the root. Its right predicate must exclude every other selector, since the very same modified function passes with each of them. Distinct $i$ require distinct pairs. Conversely one pair per $i$ tests a disagreement at $i$ on the left and the exact selector $S_i$ on the right.
+For each $i$, take rows differing only at $i$ and select $i$. After any allowed changes, each other selector still gives a positive. Hence the function itself passes. The selector passes too, as witnessed by identical rows. Every immediate reduct passes by Theorem 1. Any sound later test must therefore stay silent. One pair must raise an alarm at the root. Its right predicate must exclude every other selector, since the very same modified function passes with each of them. Distinct $i$ require distinct pairs. Conversely pair $i$ requires a left side of the prescribed form with a disagreement at $i$, and the exact selector $S_i$ on the right.
 
 \sub{One message}
 With no preliminary changes, put $I$ everywhere on the first row and encode $h$ bits by $I,V$ on the second. A summary sent from the left before seeing the selector must distinguish all $2^h$ strings. Query a position where two strings differ. The answers differ there. This places no bound on a joint computation such as Theorem 1. \code{ColumnLimitExact}{distinguish}{38}
+\newpage\hd{Appendix \quad Three details of the proof}
+\sub{1 \quad Normalization preserves common types}
+Write $\pi$ for pruning. Shift every free type name up one, reserving zero. Retain a binder just when its level in its body lies in $[1,n]$. Renumber bound occurrences of survivors and replace the others by zero. The lemma is
+\[
+ \Gamma\vdash_n t:A\ \Longrightarrow\
+ \pi\Gamma\vdash_n t:\pi A\ \text{by a reduced proof}.
+\]
+A surviving occurrence has the same arrow ancestors. Under a quantifier the map of references extends by a new slot or skips a deleted slot. Thus induction on types gives unchanged levels for survivors and commutation with opening a survivor, using the pruned replacement. Replacement is capture-free, so no intervening binder changes status. \code{Prune}{pruneLevel}{55}\quad\code{Prune}{pruneOpen}{141}
+
+Induct on the typing proof. Lookup and arrows commute with $\pi$. At retained generalization the shifted name stays fresh. At deleted generalization substitute zero for that name throughout the premise. This fixes the context. At deleted elimination the level must be zero, hence the substitution was vacuous. Otherwise keep the opening, except immediately after generalization. Then substitute the pruned replacement throughout the premise, renaming other generalized variables fresh. This substitution preserves every bound level, and creates no new generalization or elimination step. Hence the proof remains reduced.
+\code{Normalize}{pruneIntro}{80}\quad\code{Normalize}{pruneElim}{101}\quad\code{Normalize}{Reduced.replace}{26}
+
+\sub{2 \quad The position inside a type}
+The selected domain $A$ is a whole type with no references to surrounding quantifiers. A quantifier internal to $A$ can refer to its own bound variables. Removing a quantifier above $A$ leaves all those references unchanged. After any $j\le r$ earlier arguments, \emph{every} type of that partial call from $p:T$ has $A$ at position $r-j$. Induct first over uses of $p$, then over applications. Lookup starts the invariant, an application drops one result arrow, and the two quantifier steps preserve $A$ as on page 3. \code{ColumnDomain}{Slot.unbind}{25}\quad\code{ColumnShare}{advance}{25}
+
+\sub{3 \quad Why both entries matter}
+$D$ alone is typable. At $x:Q_0$ open the function use at $Q_0$, giving $Q_0\to Q_0$, and keep the argument unchanged. For a common type of $I,V$ instead, opening each leading binder at its original fresh variable restores both reduced proofs. The tip argument on page 3 forbids a change of left length at this opening, hence at any replacement for that binder. Apply the lemma successively to the common type after each actual opening. The function use ends in an arrow, so it has no final generalization.
+\code{Uniform}{reopen}{82}\quad\code{Uniform}{oneOpen}{124}\quad\code{Uniform}{stable}{142}\quad\code{Uniform}{grows}{152}
 \end{document}

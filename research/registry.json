@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Specify which joint operations on binder links a direct test may use.",
+      "next_step": "Find a joint criterion for arbitrary closed normal entries before generalizing C039.",
       "depends_on": [
         "C016",
         "C017",
@@ -1392,8 +1392,89 @@
         "C037",
         "C038"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/claims/C039.md",
+        "research/claims/C040.md"
+      ],
       "reviews": []
+    },
+    {
+      "id": "A014",
+      "title": "Compare two shared calls using the actual binding links",
+      "status": "completed",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Extend the joint test beyond two fixed entries. Q002 remains open.",
+      "depends_on": [
+        "C014",
+        "C019",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/columns.md",
+        "paper/columns.tex",
+        "output/pdf/columns.pdf",
+        "results/columns-check.json",
+        "results/columns-formal.txt"
+      ],
+      "reviews": [
+        "reviews/columns.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "An exact two-call test by comparing the normal answers",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Test whether a direct rule can compare arbitrary normal entries.",
+      "depends_on": [
+        "C003",
+        "C014",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ColumnRun.lean",
+        "formal/FrontierResearch/ColumnDomain.lean",
+        "formal/FrontierResearch/ColumnShare.lean",
+        "formal/FrontierResearch/ColumnNecessary.lean",
+        "formal/FrontierResearch/ColumnBuild.lean",
+        "formal/FrontierResearch/ColumnExact.lean",
+        "formal/FrontierResearch/ColumnControls.lean",
+        "notes/columns.md",
+        "paper/columns.tex",
+        "output/pdf/columns.pdf",
+        "results/columns-check.json",
+        "results/columns-formal.txt"
+      ],
+      "reviews": [
+        "reviews/columns.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "A sharp lower bound on separate failure tests with full links",
+      "status": "established",
+      "path": "research/claims/C040.md",
+      "owner": "Codex TLCA-14-direct",
+      "next_step": "Test operations which preserve joint evidence across a contraction.",
+      "depends_on": [
+        "C039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ColumnLimitRows.lean",
+        "formal/FrontierResearch/ColumnLimit.lean",
+        "formal/FrontierResearch/ColumnLimitExact.lean",
+        "formal/FrontierResearch/ColumnLimitSize.lean",
+        "notes/columns.md",
+        "paper/columns.tex",
+        "output/pdf/columns.pdf",
+        "results/columns-check.json",
+        "results/columns-formal.txt"
+      ],
+      "reviews": [
+        "reviews/columns.md"
+      ]
     }
   ]
 }

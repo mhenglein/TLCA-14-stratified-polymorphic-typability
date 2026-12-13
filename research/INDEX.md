@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-observe
   - Next: Use the obstruction tests in Q002.
 
+- [A014: Compare two shared calls using the actual binding links](../research/approaches/A014.md) (completed)
+  - Owner: Codex TLCA-14-direct
+  - Next: Extend the joint test beyond two fixed entries. Q002 remains open.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -212,6 +216,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-observe
   - Next: Test any proposed exact binding operation against Q002.
 
+- [C039: An exact two-call test by comparing the normal answers](../research/claims/C039.md) (established)
+  - Owner: Codex TLCA-14-direct
+  - Next: Test whether a direct rule can compare arbitrary normal entries.
+
+- [C040: A sharp lower bound on separate failure tests with full links](../research/claims/C040.md) (established)
+  - Owner: Codex TLCA-14-direct
+  - Next: Test operations which preserve joint evidence across a contraction.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -230,4 +242,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Specify which joint operations on binder links a direct test may use.
+  - Next: Find a joint criterion for arbitrary closed normal entries before generalizing C039.
