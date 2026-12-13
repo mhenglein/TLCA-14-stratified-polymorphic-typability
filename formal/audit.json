@@ -7233,6 +7233,265 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.successful",
+      "module": "FrontierResearch.ContactWalkExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.eventual",
+      "module": "FrontierResearch.ContactWalkExact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.detectExact",
+      "module": "FrontierResearch.ContactWalkExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.stable",
+      "module": "FrontierResearch.ContactWalkExact",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.entered",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.accepts",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.offered",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.plainSound",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.copySound",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.actionSound",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.includePlain",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.actionComplete",
+      "module": "FrontierResearch.ContactWalkMove",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.posted",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.active",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.removed",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.offeredAt",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.triggered",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.event",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.selected",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.silent",
+      "module": "FrontierResearch.ContactWalkPick",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.massClose",
+      "module": "FrontierResearch.ContactWalkPrefix",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.massPack",
+      "module": "FrontierResearch.ContactWalkPrefix",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.smallChild",
+      "module": "FrontierResearch.ContactWalkPrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.tooDeep",
+      "module": "FrontierResearch.ContactWalkPrefix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.everyPrefix",
+      "module": "FrontierResearch.ContactWalkPrefix",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.finitePath",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.hidden",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.readySafe",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.gather",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.enoughPath",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.enoughProbe",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Contact.Walk.safeReady",
+      "module": "FrontierResearch.ContactWalkSafe",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

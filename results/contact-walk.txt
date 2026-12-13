@@ -1,0 +1,9 @@
+PASS cycle blocks silence
+PASS private token stays hidden
+PASS visible token exceeds budget
+PASS incompatible posts block silence
+PASS equal posts agree
+PASS open variable with a skipped slot
+PASS I I at order 2, budget 9 inconclusive
+PASS I I at order 2, budget 10 accepts
+PASS D I at order 2, budget 53 accepts

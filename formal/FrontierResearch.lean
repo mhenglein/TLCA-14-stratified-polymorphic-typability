@@ -10,3 +10,5 @@ import FrontierResearch.BatchOmega
 import FrontierResearch.ContactDecision
 import FrontierResearch.ContactFork
 import FrontierResearch.ContactChecks
+import FrontierResearch.ContactWalkExact
+import FrontierResearch.ContactWalkPrefix
