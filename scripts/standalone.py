@@ -11,11 +11,20 @@ import tempfile
 FORMAL = Path(__file__).resolve().parents[1] / "formal"
 # The exact local test needs neither the old clocks nor the reference walkers.
 OMIT = {"ContactClock", "ContactWalkExact", "ContactWalk", "ContactCutoff",
-        "ContactAddressPrice"}
+        "ContactAddressPrice", "BatchMachine", "BatchSound", "BatchWeight",
+        "BatchFresh"}
 # Omit whole blocks of historical declarations. Endpoints are exclusive.
 CUT = {
     "ContactCert": [("abbrev Position", "/-- A depth certificate"), ("def rejects ", "end Frontier")],
-    "ContactTight": [("def tightBound ", "end Frontier")],
+    "ContactTight": [("def sendMarks ", "end Frontier")],
+    "ContactAddress": [("def addressBound ", "end Frontier")],
+    "ContactGame": [("def Play ", "end Frontier")],
+    "ContactProgram": [("/-- The opponent", "def nodes "), ("def Wins ", "end Frontier")],
+    "ContactSound": [("theorem Play.sound ", "end Frontier")],
+    "Capacity": [("/-- Path bound", "end Frontier")],
+    # Keep the type substitution lemmas shared with the previous game.
+    "BatchValue": [("open Ty Msg Reply", "def replace "), ("def read ", "/-- Even")],
+    "BatchReplay": [("open Ty Msg Reply", "theorem replaceScope "), ("theorem expose ", "end Frontier")],
     "ContactTiming": [("theorem costMem ", "end Frontier")],
     "ContactTrace": [("theorem Play.finish ", "end Frontier")],
     "ContactComplete": [("theorem deadline ", "end Frontier")],
@@ -33,6 +42,11 @@ BARRIERS = """
 #check_failure FrontierResearch.Contact.Walk.tightVerdict
 #check_failure FrontierResearch.Contact.Walk.run
 #check_failure FrontierResearch.Contact.Walk.cutoff
+#check_failure FrontierResearch.Contact.Against
+#check_failure FrontierResearch.Contact.Play
+#check_failure FrontierResearch.Contact.Local.addressBound
+#check_failure FrontierResearch.Batch.Msg
+#check_failure FrontierResearch.pathLimit
 #check_failure FrontierResearch.Graph
 #check_failure FrontierResearch.Bad
 """
@@ -57,6 +71,8 @@ def source():
             i = src.index("\n" + start)
             j = src.index("\n" + end, i)
             src = src[:i] + src[j:]
+        if name in {"BatchValue", "BatchReplay"}:
+            src = src.replace("namespace FrontierResearch.Batch", "namespace FrontierResearch.Batch\nopen Ty")
         out.append(f"-- {name}.lean\nsection\n{src.strip()}\nend")
 
     add("ContactLocalRun")
