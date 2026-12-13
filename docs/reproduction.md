@@ -22,3 +22,7 @@ Inspect the top-level `formal`, `gate` and `infrastructure` fields and the forma
 ## Paper
 
 With Tectonic 0.17.0, run `tectonic -o output/pdf paper/tables.tex` and `tectonic -o output/pdf paper/paths.tex`. Use `pdfinfo -url output/pdf/tables.pdf` for annotation targets. The main paper links to the table proof. The path note links to its [earlier proof revision](../results/paths-check.json). The PDF is a reading copy. The check does not require TeX.
+
+## Projection theorem
+
+The current check includes [the tree theorem](../formal/FrontierResearch/Trees.lean#L129). See the [63-declaration receipt](../results/projection-check.json), [formal log](../results/projection-formal.txt) and [proof source](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/70e434cde31ab680e5a347e4d280fe9d89a83120). Run `tectonic -o output/pdf paper/projections.tex` to render the three-page [paper](../output/pdf/projections.pdf). The PDF links to the proof at that revision.
