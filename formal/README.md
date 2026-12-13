@@ -10,6 +10,7 @@ From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1,
 4. [Contract](FrontierResearch/Contract.lean#L69) transports the result through all strong steps. [LinearHead](FrontierResearch/LinearHead.lean#L87) inverts a class of one-use contractions. [Buried](FrontierResearch/Buried.lean#L142) gives the unbounded loss for a single use deeper in a term.
 5. [Exchange](FrontierResearch/Exchange.lean#L159) permits a new operation on projection calls. [Switch](FrontierResearch/Switch.lean#L177) proves its exact range and [Mixed](FrontierResearch/Mixed.lean#L149) disproves the independent test of both inputs.
 6. [Ground](FrontierResearch/Ground.lean) preserves closure. [Silent](FrontierResearch/Silent.lean#L185) defines the observations and [Contextual](FrontierResearch/Contextual.lean#L151) proves the guard lemma for all contexts. [Hidden](FrontierResearch/Hidden.lean#L75) exhibits the closed pair and rules out an invariant test at every n ≥ 2.
+7. [Joint](FrontierResearch/Joint.lean#L112) proves the arity law and [the four-choice example](FrontierResearch/Joint.lean#L155). [Uniform](FrontierResearch/Uniform.lean#L162) proves the obstruction by following only first domains.
 
 ## Read the structural theorem
 

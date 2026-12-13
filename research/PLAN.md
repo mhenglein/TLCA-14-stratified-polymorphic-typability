@@ -31,3 +31,5 @@ See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths
 [C014](claims/C014.md) proves preservation for arbitrary strong reduction and reversal at direct single uses, with any surrounding context. [C015](claims/C015.md) falsifies unrestricted one-use reversal. It is necessary to account for uses below other abstractions even when the step under investigation duplicates nothing.
 
 [C016](claims/C016.md) adds exchange to beta reduction and proves exactly when the stated projection rule is valid. [C017](claims/C017.md) falsifies the proposed test of two inputs in isolation. [C018](claims/C018.md) excludes any test invariant under the specified observations in all surrounding terms. The next target is a sufficiency argument for an enriched dynamics that can exercise a binding link even when ordinary reduction never uses it.
+
+[C019](claims/C019.md) tests the proposed repair of allowing every mixed application in the two slots of D. All four can work at zero. The original choice can still cost m+1. The proof gives a positive arity law. A further all-term criterion must explain why the same choice is required before the two uses separate.

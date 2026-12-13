@@ -17,9 +17,9 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-[Clean source receipt](../results/observation-check.json) · [Formal log](../results/observation-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4eafe9e6fef47d88dbe87e34e800c3abd74d1851)
+[Clean source receipt](../results/joint-check.json) · [Formal log](../results/joint-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/d698eaa6ced9fa1429285f28a6e112869558df82)
 
-That revision has 45 infrastructure tests, one registered experiment, 467 exact axiom checks and 56 replayed proof modules. The four-page contextual paper and later ledger updates are outside that manifest. The [previous receipt](../results/step-check.json) covers 374 declarations through the one-use example. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
+That revision has 45 infrastructure tests, one registered experiment, 499 exact axiom checks and 58 replayed proof modules. The later appendix and ledger updates are outside that manifest. The [contextual receipt](../results/observation-check.json) covers the first 467 audits. The [one-use receipt](../results/step-check.json) covers 374 declarations through the one-use example. The [earlier receipt](../results/operational-check.json) covers the 349 declarations through the eta theorem. The toolchain was installed already. [Earlier verification](../results/walks-check.json) covers the original colouring proof before the executable decision and smaller bounds.
 
 ## Compiled controls
 

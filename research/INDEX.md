@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
   - Owner: Codex TLCA-14-origins
-  - Next: Exercise unused binding links. Prove a sufficient test for joint use of a computed argument with arbitrary pending arguments.
+  - Next: Track one choice through all uses of a value before duplication, including calls to a computed argument under a binder.
 
 ## Claims
 
@@ -107,6 +107,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C018: Even all contextual computations can miss the order of a closed term](../research/claims/C018.md) (established)
   - Owner: Codex TLCA-14-origins
   - Next: Consider tests of individual subterms or extra operations that exercise dormant binders.
+
+- [C019: All four independent applications can pass at zero while sharing costs arbitrarily much](../research/claims/C019.md) (established)
+  - Owner: Codex TLCA-14-origins
+  - Next: Use this example to test whether a proposed operational account keeps a choice uniform through duplication.
 
 ## Experiments
 

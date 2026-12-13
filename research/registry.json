@@ -294,7 +294,7 @@
       "status": "active",
       "path": "research/approaches/A007.md",
       "owner": "Codex TLCA-14-origins",
-      "next_step": "Exercise unused binding links. Prove a sufficient test for joint use of a computed argument with arbitrary pending arguments.",
+      "next_step": "Track one choice through all uses of a value before duplication, including calls to a computed argument under a binder.",
       "depends_on": [
         "C006",
         "C007"
@@ -311,14 +311,16 @@
         "notes/mixed.md",
         "notes/silent.md",
         "notes/contexts.md",
-        "notes/observation.md"
+        "notes/observation.md",
+        "notes/uniform.md"
       ],
       "reviews": [
         "reviews/traces.md",
         "reviews/operations.md",
         "reviews/contractions.md",
         "reviews/exchange.md",
-        "reviews/observation.md"
+        "reviews/observation.md",
+        "reviews/uniform.md"
       ]
     },
     {
@@ -573,6 +575,30 @@
       ],
       "reviews": [
         "reviews/observation.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "All four independent applications can pass at zero while sharing costs arbitrarily much",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Use this example to test whether a proposed operational account keeps a choice uniform through duplication.",
+      "depends_on": [
+        "C016",
+        "C014",
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Uniform.lean",
+        "formal/FrontierResearch/Joint.lean",
+        "notes/uniform.md",
+        "paper/observation.tex",
+        "results/joint-check.json",
+        "results/joint-formal.txt"
+      ],
+      "reviews": [
+        "reviews/uniform.md"
       ]
     }
   ]

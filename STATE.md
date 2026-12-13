@@ -1,11 +1,12 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4eafe9e6fef47d88dbe87e34e800c3abd74d1851)
+13 December 2026 · [Question](research/problem.md) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/d698eaa6ced9fa1429285f28a6e112869558df82)
 
 ## Active question
 
 The [operational characterization](research/approaches/A007.md) remains open here. The unresolved case is the interaction of several uses of an input at a general head redex with a pending argument list. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks this investigation.
 
+- [C019](research/claims/C019.md) rules out testing all four applications independently in the two-input example. It gives a positive [arity law](formal/FrontierResearch/Joint.lean#L112) for arbitrary open inputs. A common type is an intermediate proof device only.
 - [C018](research/claims/C018.md) excludes tests invariant under the specified contextual observations. All possible step addresses, all parameter positions at contraction, all constructor shapes without variable names and exact globally normal results can coincide for closed terms on opposite sides of any n ≥ 2. See the [paper](output/pdf/observation.pdf) and [review](reviews/observation.md).
 - [C016](research/claims/C016.md) gives a sharp exchange law for projections. [C017](research/claims/C017.md) shows that independent tests of the inputs miss an unbounded joint cost. See the [review](reviews/exchange.md). The next test must inspect unexecuted binding links or allow additional operations.
 - [C008](research/claims/C008.md) proves composition laws and excludes tests that see only addresses and terminal terms.
@@ -18,7 +19,7 @@ The [operational characterization](research/approaches/A007.md) remains open her
 
 [C007](research/claims/C007.md) characterizes all terms by finite colouring and four forbidden walks. The colours retain traces of quantifier actions. [C010](research/claims/C010.md) adds a total verified Lean checker, [C011](research/claims/C011.md) tightens both bounds and [C012](research/claims/C012.md) removes free-name distinctions for positive orders. The order-two nine-list argument remains an ordinary proof. No efficiency claim about the reference implementation follows.
 
-[Clean checkout](results/observation-check.json) · [467 exact audits and fresh kernel replay](results/observation-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
+[Clean checkout](results/joint-check.json) · [499 exact audits and fresh kernel replay](results/joint-formal.txt) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
 
 ## How the work changed
 
