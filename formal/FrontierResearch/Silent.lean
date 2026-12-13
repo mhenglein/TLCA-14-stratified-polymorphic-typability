@@ -39,11 +39,6 @@ theorem outsideEmpty (h : Scoped d t) (le : d ≤ i) : Uses i t = [] := by
   | app f a ihf iha =>
     simp [Uses, ihf h.1 le, iha h.2 le]
 
-theorem scopedUses (h : Scoped d t) :
-    ∀ i, Uses (i+d) t = [] := by
-  intro i
-  exact outsideEmpty h (by omega)
-
 theorem firstScoped (k : Nat) : Scoped 0 (first k) := by
   unfold first
   have delayScoped : ∀ i k, Scoped (i+1) (delay i k) := by
@@ -77,96 +72,6 @@ theorem firstWrappedShape (k : Nat) : Shape (first k) (wrap k ident) := by
   | succ k =>
     simp only [first, delay, wrap, Shape]
     exact dshape 0 k
-
-inductive HoleRel (u v : Term) : Term → Term → Prop where
-  | hole : HoleRel u v u v
-  | var (i : Nat) : HoleRel u v (.var i) (.var i)
-  | lam {a b : Term} : HoleRel u v a b → HoleRel u v (.lam a) (.lam b)
-  | app {f g a b : Term} :
-      HoleRel u v f g → HoleRel u v a b → HoleRel u v (.app f a) (.app g b)
-
-theorem HoleRel.shape (huv : Shape u v) (h : HoleRel u v a b) : Shape a b := by
-  induction h with
-  | hole => exact huv
-  | var => trivial
-  | lam _ ih => exact ih
-  | app _ _ ihf iha => exact ⟨ihf,iha⟩
-
-theorem HoleRel.usesEq (hu : ∀ i, Uses i u = []) (hv : ∀ i, Uses i v = [])
-    (h : HoleRel u v a b) : ∀ i, Uses i a = Uses i b := by
-  induction h with
-  | hole => exact fun i => (hu i).trans (hv i).symm
-  | var j => intro i; simp [Uses]
-  | lam _ ih => intro i; simp [Uses, ih (i+1)]
-  | app _ _ ihf iha => intro i; simp [Uses, ihf i, iha i]
-
-theorem HoleRel.ren
-    (hu : ∀ ρ, u.ren ρ = u) (hv : ∀ ρ, v.ren ρ = v)
-    (h : HoleRel u v a b) : ∀ ρ, HoleRel u v (a.ren ρ) (b.ren ρ) := by
-  induction h with
-  | hole => intro ρ; simpa [hu ρ, hv ρ] using (HoleRel.hole : HoleRel u v u v)
-  | var j => intro ρ; exact .var (ρ j)
-  | lam _ ih => intro ρ; simpa only [Term.ren] using .lam (ih (Term.liftIndex ρ))
-  | app _ _ ihf iha => intro ρ; simpa only [Term.ren] using .app (ihf ρ) (iha ρ)
-
-theorem HoleRel.subst
-    (hur : ∀ ρ, u.ren ρ = u) (hvr : ∀ ρ, v.ren ρ = v)
-    (hu : ∀ σ, u.subst σ = u) (hv : ∀ σ, v.subst σ = v)
-    (h : HoleRel u v a b) {σ τ : Nat → Term}
-    (e : ∀ i, HoleRel u v (σ i) (τ i)) :
-    HoleRel u v (a.subst σ) (b.subst τ) := by
-  revert σ τ
-  induction h with
-  | hole =>
-    intro σ τ e
-    simpa [hu σ, hv τ] using (HoleRel.hole : HoleRel u v u v)
-  | var j =>
-    intro σ τ e
-    cases j with
-    | zero => simpa only [Term.subst, single] using e 0
-    | succ j => simpa only [Term.subst] using e (j+1)
-  | lam _ ih =>
-    intro σ τ e
-    simp only [Term.subst]
-    apply HoleRel.lam
-    apply ih
-    intro i
-    cases i with
-    | zero => exact .var 0
-    | succ i =>
-      simpa only [liftTerms] using (e i).ren hur hvr Nat.succ
-  | app _ _ ihf iha =>
-    intro σ τ e
-    simpa only [Term.subst] using
-      HoleRel.app (ihf (e := e)) (iha (e := e))
-
-theorem firstRenInvariant (k : Nat) : ∀ ρ, (first k).ren ρ = first k :=
-  firstRen k
-
-theorem wrappedIdentRenInvariant (k : Nat) :
-    ∀ ρ, (wrap k ident).ren ρ = wrap k ident := by
-  intro ρ
-  have hi : ∀ ρ, ident.ren ρ = ident := by
-    intro ρ
-    simp [ident, Term.ren, Term.liftIndex]
-  exact wrapRen _ hi k ρ
-
-theorem firstSubstAny (k : Nat) : ∀ σ, (first k).subst σ = first k := by
-  intro σ
-  exact Scoped.keepSub (firstScoped k) (by simp)
-
-theorem wrappedIdentSubstAny (k : Nat) :
-    ∀ σ, (wrap k ident).subst σ = wrap k ident := by
-  intro σ
-  exact Scoped.keepSub (wrappedIdentScoped k) (by simp)
-
-theorem firstSubst (k : Nat) (u : Term) :
-    (first k).subst (single u) = first k := by
-  exact firstSubstAny k (single u)
-
-theorem wrappedIdentSubst (k : Nat) (u : Term) :
-    (wrap k ident).subst (single u) = wrap k ident := by
-  exact wrappedIdentSubstAny k (single u)
 
 theorem firstFinal (k : Nat) : Final (first k) := (delayFinal 0 k).lam
 
@@ -204,47 +109,6 @@ def q2 (k : Nat) (u s : Term) : Term :=
 def envelope (q : Term) : Term := .lam (.app (.lam ident) q)
 
 def endpoint : Term := .lam ident
-
-theorem shell_eq (k : Nat) (u r : Term) : shell k u r = envelope (q0 k u r) := rfl
-
-inductive Protected (k : Nat) : Term → Term → Prop where
-  | before (r : Term) :
-      Protected k (envelope (q0 k (first k) r))
-        (envelope (q0 k (wrap k ident) r))
-  | middle (s : Term) :
-      Protected k (envelope (q1 k (first k) s))
-        (envelope (q1 k (wrap k ident) s))
-  | after (s : Term) :
-      Protected k (envelope (q2 k (first k) s))
-        (envelope (q2 k (wrap k ident) s))
-
-def Rel (k : Nat) (a b : Term) : Prop := a = b ∨ Protected k a b
-
-theorem qbodySubstFirst (k : Nat) (r : Term) :
-    (qbody (first k) r).subst (single (first k)) =
-      q1 k (first k) (r.subst (single (first k))) := by
-  change Term.app (Term.app (.var 0)
-      (Term.app (first k) ((first k).subst (single (first k)))))
-      (r.subst (single (first k))) = _
-  rw [firstSubst]
-  rfl
-
-theorem qbodySubstWrapped (k : Nat) (r : Term) :
-    (qbody (wrap k ident) r).subst (single (first k)) =
-      q1 k (wrap k ident) (r.subst (single (first k))) := by
-  change Term.app (Term.app (.var 0)
-      (Term.app (first k) ((wrap k ident).subst (single (first k)))))
-      (r.subst (single (first k))) = _
-  rw [wrappedIdentSubst]
-  rfl
-
-theorem qcallFirst (k : Nat) :
-    (delay 0 k).subst (single (first k)) = wrap k (first k) :=
-  delaySubstInvariant 0 k (first k) (firstRenInvariant k) _ rfl
-
-theorem qcallWrapped (k : Nat) :
-    (delay 0 k).subst (single (wrap k ident)) = wrap k (wrap k ident) :=
-  delaySubstInvariant 0 k (wrap k ident) (wrappedIdentRenInvariant k) _ rfl
 
 theorem qbodyStep (hu : Final u) (h : Beta (qbody u r) p t) :
     ∃ p' r', p = .arg :: p' ∧ Beta r p' r' ∧ t = qbody u r' := by
@@ -329,5 +193,119 @@ def Bisim (R : Term → Term → Prop) : Prop :=
         ∃ u, Beta a p u ∧ RedexUses a p = RedexUses b p ∧ R u v)
 
 def Same (a b : Term) : Prop := ∃ R, R a b ∧ Bisim R
+
+/-- The common second argument of f can be any term, at any stage.
+Only the first argument changes from x u to P u to a delayed u. -/
+inductive Stage where
+  | before (r : Term)
+  | middle (r : Term)
+  | after (r : Term)
+
+def play (k : Nat) (u : Term) : Stage → Term
+  | .before r => q0 k u r
+  | .middle r => q1 k u r
+  | .after r => q2 k u r
+
+theorem identicalShape (t : Term) : Shape t t := by
+  induction t with
+  | var => trivial
+  | app _ _ l r => exact ⟨l,r⟩
+  | lam _ h => exact h
+
+theorem playShape (h : Shape u v) (k : Nat) (i : Stage) :
+    Shape (play k u i) (play k v i) := by
+  cases i with
+  | before r => exact ⟨⟨⟨True.intro,True.intro,h⟩,identicalShape r⟩,identicalShape _⟩
+  | middle r => exact ⟨⟨True.intro,identicalShape _,h⟩,identicalShape r⟩
+  | after r =>
+    have z : Shape (wrap k u) (wrap k v) := by
+      induction k with
+      | zero => exact h
+      | succ _ l => exact l
+    exact ⟨⟨True.intro,z⟩,identicalShape r⟩
+
+theorem playedInput (k : Nat) (c : Scoped 0 u) :
+    (delay 0 k).subst (single u) = wrap k u :=
+  delaySubstInvariant 0 k u (fun _ => c.keepRen (by simp)) _ rfl
+
+theorem playRoot (k : Nat) (r : Term) (c : Scoped 0 u) :
+    (qbody u r).subst (single (first k)) = q1 k u (r.subst (single (first k))) := by
+  change Term.app (.app (.var 0) (.app (first k) (u.subst (single (first k))))) _ = _
+  rw [c.keepSub (by simp)]
+  rfl
+
+theorem playStep (i : Stage) (x : Scoped 0 u) (y : Scoped 0 v) (f : Final u)
+    (z : Beta (play k u i) p a) :
+    ∃ j, a = play k u j ∧ Beta (play k v i) p (play k v j) ∧
+      RedexUses (play k u i) p = RedexUses (play k v i) p := by
+  cases i with
+  | before r =>
+    rcases q0Step k f z with ⟨rfl,rfl⟩ | ⟨p',r',rfl,h,rfl⟩
+    · refine ⟨.middle (r.subst (single (first k))),playRoot k r x,?_,?_⟩
+      · rw [play,play,← playRoot k r y]; exact .root
+      · simp only [play,RedexUses,At,q0,qbody,Uses,outsideEmpty x (Nat.zero_le 0),
+          outsideEmpty y (Nat.zero_le 0)]
+    · exact ⟨.before r',rfl,.fn (.body (.arg h)),rfl⟩
+  | middle r =>
+    rcases q1Step k f (playedInput k x) z with ⟨p',r',rfl,h,rfl⟩ | ⟨rfl,rfl⟩
+    · exact ⟨.middle r',rfl,.arg h,rfl⟩
+    · refine ⟨.after r,rfl,?_,rfl⟩
+      rw [play,play,q2,← playedInput k y]
+      exact .fn (.arg .root)
+  | after r =>
+    obtain ⟨p',r',rfl,h,rfl⟩ := q2Step k f z
+    exact ⟨.after r',rfl,.arg h,rfl⟩
+
+/-- The same stage persists on the two sides until the inner erasure. -/
+def Paired (k : Nat) (u v a b : Term) : Prop :=
+  a = b ∨ ∃ i, a = envelope (play k u i) ∧ b = envelope (play k v i)
+
+theorem follows (x : Scoped 0 u) (y : Scoped 0 v) (f : Final u)
+    (s : Paired k u v a b) (e : Beta a p t) :
+    ∃ w, Beta b p w ∧ RedexUses a p = RedexUses b p ∧ Paired k u v t w := by
+  rcases s with rfl | ⟨i,rfl,rfl⟩
+  · exact ⟨_,e,rfl,.inl rfl⟩
+  rcases envelopeStep e with ⟨rfl,rfl⟩ | ⟨p',q,rfl,h,rfl⟩
+  · exact ⟨endpoint,.body .root,rfl,.inl rfl⟩
+  obtain ⟨j,rfl,b',d⟩ := playStep i x y f h
+  exact ⟨_,.body (.arg b'),d,.inr ⟨j,rfl,rfl⟩⟩
+
+theorem Paired.flip (s : Paired k u v a b) : Paired k v u b a := by
+  rcases s with rfl | ⟨i,rfl,rfl⟩
+  · exact .inl rfl
+  · exact .inr ⟨i,rfl,rfl⟩
+
+theorem pairedBisim (k : Nat) (x : Scoped 0 u) (y : Scoped 0 v) (f : Final u)
+    (g : Final v) (sh : Shape u v) : Bisim (Paired k u v) := by
+  intro a b s
+  refine ⟨?_,?_,?_,fun _ _ e => follows x y f s e,?_⟩
+  · rcases s with rfl | ⟨i,rfl,rfl⟩
+    · exact identicalShape _
+    · exact ⟨True.intro,playShape sh k i⟩
+  · rcases s with rfl | ⟨i,rfl,rfl⟩
+    · exact Iff.rfl
+    · exact ⟨fun h => (h (.body .root)).elim,fun h => (h (.body .root)).elim⟩
+  · intro h
+    rcases s with rfl | ⟨i,rfl,rfl⟩
+    · rfl
+    · exact (h (.body .root)).elim
+  · intro p w e
+    obtain ⟨_,z,l,d⟩ := follows y x g s.flip e
+    exact ⟨_,z,l.symm,d.flip⟩
+
+theorem silentPair (k : Nat) (r : Term) : Same (shell k (first k) r) (shell k (wrap k ident) r) :=
+  ⟨Paired k (first k) (wrap k ident),.inr ⟨.before r,rfl,rfl⟩,
+    pairedBisim k (firstScoped k) (wrappedIdentScoped k)
+      (firstFinal k) (wrappedIdentFinal k) (firstWrappedShape k)⟩
+
+/-- Every step label is defined at its reported address, even when
+the recorded list of occurrences is empty. -/
+theorem seesRedex (s : Beta t p u) :
+    ∃ b a, At t p = some (.app (.lam b) a) ∧ RedexUses t p = some (Uses 0 b) := by
+  induction s with
+  | root => exact ⟨_,_,rfl,rfl⟩
+  | body _ h | fn _ h | arg _ h =>
+    obtain ⟨b,a,e,w⟩ := h
+    exact ⟨b,a,e,w⟩
 
 end FrontierResearch.Silent

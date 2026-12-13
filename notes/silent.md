@@ -1,6 +1,6 @@
 # Silent bisimulation route
 
-Issue #32 · Codex TLCA-14-silent · base `412988f545bdecbb88ed9699b968a7938da5fb18`
+13 December 2026 · [Issue 32](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/32) · Codex TLCA-14-silent and TLCA-14-contexts · base `412988f545bdecbb88ed9699b968a7938da5fb18`
 
 ## Target
 
@@ -8,8 +8,8 @@ Define an operational predicate `Same` as the existence of a binary relation
 that is a strong-beta bisimulation. Related states must have the same unlabeled
 constructor tree, every beta step must use the same address in both states,
 and the contracted bodies must expose the same positions of de Bruijn index
-zero. Normal states must be matched in both directions and have equal terms.
-This is a term-only observation; it does not mention types or typability.
+zero, shifted under binders. Whole normal states must agree exactly in de Bruijn notation.
+This is a term-only observation. It does not mention types or typability.
 
 ## Route
 
@@ -21,13 +21,12 @@ This is a term-only observation; it does not mention types or typability.
    pending call. The only different component is the closed, normal argument
    `first k` versus `wrap k ident`; both have the same constructor shape and no
    beta steps. Reductions in arbitrary `r` are copied at the same address.
-4. Check the finite call spine explicitly: root contraction of `first k` and
-   its remaining lambda bodies are matched one-for-one, then the common
-   eraser contracts to the exact normal endpoint.
+4. Check the finite call spine. After the first projection consumes its first input, there are no further arguments on that branch. The remaining lambdas cover a normal term. The common eraser can fire at any stage.
 
-## Limits
+## Result
 
-The concrete theorem is for the requested pair and arbitrary `r`; it does not
-claim that equal constructor shape alone is sufficient for arbitrary terms.
-The relation records variable-use positions at each contracted redex, while
-ignoring variable names elsewhere.
+[The two-way simulation](../formal/FrontierResearch/Silent.lean#L296) takes an arbitrary common second argument r. There are three stages for the first argument of f. The selected occurrence is x U, then Pₘ U, then U under m−1 abstractions. U is closed and normal. It contributes no extra uses of the parameter of any surrounding redex. The second argument can take any step. If the projection is supplied, this also substitutes it into r identically on both sides.
+
+The initial component at a503b50 established the inversions of each stage. After handoff the integrator replaced exploratory hole relations with the three-stage proof. An attempted route using closure of arbitrary holes alone would not protect the head when its value is called. The eraser also keeps the whole state reducible until the difference is gone. See [the contextual extension](contexts.md).
+
+The observation omits variable names at individual leaves except for the supplied parameter when its redex is contracted. It retains full bindings at a globally normal state. This differs from inspecting the exact terms of all normal subexpressions.
