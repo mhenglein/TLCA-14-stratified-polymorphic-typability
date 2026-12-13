@@ -82,6 +82,10 @@ The remaining question is whether an operation on full binding links, simpler th
 
 [A017](approaches/A017.md) charges two units for entering a lambda supplied to the distinguished variable. [C045](claims/C045.md) settles the swapped input at every order. [C046](claims/C046.md) matches the bound for two nested iterates. The count cannot distinguish the identity from the swapped term, so the next direct test must compare requirements on the same input. Preserve both directions for arbitrary open terms in [Q002](questions/Q002.md). The [paper](../output/pdf/descent.pdf) and [review](../reviews/descent.md) separate the unrestricted obstruction from the restricted converse.
 
+## One closed redex
+
+[A018](approaches/A018.md) reduces the full question, even for open inputs, to a single closed redex whose computations have a fixed answer and two possible lengths. [C047](claims/C047.md) shows why a test of the contractum alone for membership cannot work. Seek a direct comparison of what the original body requires of the argument before the two calls separate. The [paper](../output/pdf/short.pdf) and [review](../reviews/short.md) keep this reduction separate from a decision on those redexes.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

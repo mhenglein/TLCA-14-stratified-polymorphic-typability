@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/a6f34f1740d6c79261186f897f7abbb4a7049ada/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/a6f34f1740d6c79261186f897f7abbb4a7049ada/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\hiding}[2]{H_{#1}(#2)}
+\newcommand{\idty}{\mathsf{Id}}
+\newcommand{\spl}[1]{[#1]_a}
+\title{One redex suffices for stratified typability}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an order $n\ge2$ in the displayed Giannini--Ronchi Della Rocca
+stratification. We reduce typability of arbitrary lambda terms to
+typability of closed terms with a single redex. Every maximal strong
+beta reduction of an image ends at the identity after $n+3$ or $n+4$
+steps. Every proper subterm and every strict reduct is typable at
+order one. The information needed to decide the original question
+survives in an argument that ordinary reduction never calls. We give the
+exact dependence on the order and prove the reduction in Lean.
+\end{abstract}
+
+\section{The reduction}\label{sec:main}
+
+A redex is an application $(\lam x.M)\,N$. One might hope to characterize
+typability by first settling the easy case of a single redex whose
+function and argument are both in normal form. That case already
+contains the whole problem, even with a fixed answer and a bound on
+every computation.
+
+Write $I=\lam x.x$ and let $\T_n$ be the set of finite pure lambda terms
+typable at order $n$ under the rule in \cref{sec:rule}. Terms may be open.
+Identify terms up to renaming of bound variables. A step may contract
+any redex, even inside an abstraction or an argument about to be erased.
+A strict reduct is obtained by one or more such steps.
+
+\begin{theorem}\label{thm:main}
+There is a syntactic construction $\hiding{k}{M}$ for every integer $k\ge0$
+and every term $M$, with the following properties.
+\begin{enumerate}
+\item $\hiding{k}{M}$ is closed. Its only redex is at the root.
+Every proper subterm and every strict reduct belongs to $\T_1$.
+\item Every reduction has length at most $k+5$. Every maximal reduction
+ends at $I$. Its possible lengths are exactly $k+4$ and $k+5$.
+\item For every $n\ge2$,
+\begin{equation}\label{eq:order}
+ \hiding{k}{M}\in\T_n
+ \quad\Longleftrightarrow\quad
+ M\in\T_n\ \text{ or }\ k+2\le n .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Take $k=n-1$. An exact test on closed redexes with these short computations
+would decide membership of every open or closed term at $n$ by
+precomposition. The restriction to this class is immediate in the
+other direction. This is a reduction of the full question. It leaves open
+a direct test on that class using only operations on untyped terms.
+
+\subsection{Where the term goes}
+
+Close the free variables of $M$ by adding outer lambdas, obtaining
+$\widehat M$. Choose a fresh variable $a$ and split every application,
+including those inside abstractions, by the recursion
+\[
+ \spl{x}=x,\qquad \spl{\lam x.N}=\lam x.\spl{N},\qquad
+ \spl{F\,N}=a\,\spl F\,\spl N .
+\]
+The applications in the last expression associate to the left.
+The result is normal, since every new application has variable head $a$.
+Substituting $I$ for $a$ lets us recover the original term.
+
+With all new binders fresh, define
+\begin{align*}
+ U_M&=\lam a.\lam w.\lam s.s\,\spl{\widehat M},&
+ V&=\lam a.\lam w.I,\\
+ P_{k+1}&=\lam y z_1\ldots z_k.y,&
+ \hiding{k}{M}
+   &=\bigl(\lam p.(p\,V\,I^k\,I)\,(p\,U_M)\bigr)\,P_{k+1}.
+\end{align*}
+Here $F\,I^k$ means $F$ supplied with $k$ successive copies of $I$,
+including none at $k=0$. The $I$ after those $k$ copies is a separate
+input. The projection $P_{k+1}$ supplies $V$ to this last $I$ as
+operator. Thus $V\,I$ erases the other call, the one carrying $M$.
+
+The two calls nevertheless use the same variable $p$. For $n\le k+1$
+this forces agreement at their first inputs. In a typing, we can exchange
+the inputs before contracting the redex. In that altered program
+$U_M\,I$ exposes $\widehat M$. This is the direction of
+\eqref{eq:order} for which ordinary contraction would lose information.
+
+\begin{example}\label{ex:loop}
+Take $D=\lam x.x\,x$ and $\Omega=D\,D$. Then
+$\spl D=\lam x.a\,x\,x$ and $\spl\Omega=a\,\spl D\,\spl D$.
+For $k=1$ the images of $I$ and $\Omega$ both reduce to $I$ in five
+or six steps. At order two the first passes and the second fails.
+At three both pass. We prove the negative control in \cref{sec:loop}
+without assuming a normalization theorem for System F.
+\end{example}
+
+\section{The rule and two facts about derivations}\label{sec:rule}
+
+Giannini and Ronchi Della Rocca posed the term-characterization
+question~\cite{tlca} in the setting of their work on type
+inference~\cite{tacs,inco}. We use the displayed rule in~\cite{tlca}.
+The conventions of the full journal text have not been verified.
+We make no priority claim.
+
+Use Curry-style System F with atoms, arrows and universal types.
+Contexts are finite assignments to distinct variables. Write
+$\Gamma\vdash_n M:A$ for typing by lookup, abstraction, application,
+generalization over an atom absent from the free atoms of $\Gamma$,
+and the elimination
+\[
+ \frac{\Gamma\vdash_n M:\forall b.A\qquad \ell_b(A)\le n}
+      {\Gamma\vdash_n M:A[T/b]} .
+\]
+Take the maximum of one plus the number of enclosing arrows over the
+free occurrences of $b$ in $A$, with empty maximum zero. Both arrow
+branches count, quantifiers add no depth, and inner binders shadow names.
+The substitution avoids capture and $T$ is arbitrary.
+Membership in $\T_n$ means that some such $\Gamma,A$ exist. Increasing
+$n$ only relaxes the test. The prose about normal forms at one in
+\cite{tlca} cannot be literal under this rule. Even at zero $I\,I$ is
+typable by using the left $I$ at $(b\to b)\to(b\to b)$.
+
+\begin{lemma}\label{lem:basic}
+At every order, membership is inherited by subterms and preserved by
+strong beta reduction. For $n\ge1$ we have
+$M\in\T_n$ if and only if $\widehat M\in\T_n$. Every normal form
+belongs to $\T_1$.
+\end{lemma}
+\begin{proof}
+Each term rule contains proofs for its immediate subterms in their local
+contexts. We give the contraction argument from the joint reduction
+lemma in Section~2 of~\cite{partners}. A type is trimmed when every
+universal binder has level between $1$ and $n$ in its body. A proof is
+reduced when all its types, including assumptions and replacements,
+are trimmed and no elimination immediately follows a generalization.
+
+First observe that substituting trimmed types without dangling references
+for free atoms in a reduced proof preserves reducedness. At each binder or generalization choose a name fresh for the finite
+part of the substitution in use, its images and the old context,
+renaming consistently within scope. For a substitution $\theta$ the needed equalities at an
+opening are
+\[
+ \theta(A[T/b])=(\theta A)[\theta T/b],\qquad
+ \ell_b(\theta A)=\ell_b(A).
+\]
+Indeed no image introduces a free $b$ and paths to old occurrences
+are unchanged. Thus induction reuses the same sequence of rules, with
+freshness preserved for generalizations.
+
+To reduce a proof reserve a new atom $o$. Delete every quantifier of
+level zero or above $n$, replacing its bound occurrences by $o$.
+Use the same map on all types in the proof. Paths to retained occurrences
+keep their arrow depths. The map therefore commutes with opening a
+retained binder when also applied to the replacement. Work up from
+the leaves. Reapply lookup and the two arrow rules. At a deleted
+generalization substitute $o$ for the generalized name throughout the
+already reduced premise. Freshness leaves the mapped context unchanged.
+A deleted elimination was necessarily vacuous. Keep each retained
+generalization and each retained elimination, except when the latter
+would immediately follow a generalization. Then substitute the trimmed
+replacement throughout the proof just before generalization. This
+does not create another such pair.
+
+In the resulting proof each term rule is followed, towards the root,
+by openings and then generalizations, either group possibly empty.
+An abstraction starts at an arrow so only generalizations are
+possible. Used at an arrow it thus exposes its body proof at exactly
+that domain. For contraction substitute the argument proof for the
+discharged lookups in the body. Induct on the body proof. Keep unrelated
+lookups, weaken the argument proof under binders after freshening names,
+and rebuild applications. Generalizations remain fresh in the smaller
+context and openings retain their levels. Rebuild the rules above the
+chosen position. This proves preservation of membership, allowing the
+change of overall type made when reducing the proof.
+
+Closing the free slots just abstracts the assumptions of a typing.
+Missing assumptions can be added by weakening, after freshening
+generalizations. Conversely strip the added lambdas by subterm
+inheritance. For normal forms assign $\bot=\forall b.b$ to each
+variable, including each new bound variable. By induction type the
+arguments of any variable-headed spine and open the head at an arrow
+chain accepting those types and returning $\bot$. This costs one.
+Abstract leading binders as usual.
+\end{proof}
+
+\begin{lemma}[First inputs of a projection]\label{lem:exchange}
+Suppose $n\le k+1$ and $(\lam p.N)\,P_{k+1}\in\T_n$. Two disjoint
+subterms $p\,U$ and $p\,V$ reached from the root of $N$ by application
+edges alone may exchange their arguments without losing membership.
+\end{lemma}
+\begin{proof}
+Use the reduced proof just constructed. There is one context $\Gamma$
+at the term rule for the root redex. For some $S$, this rule types the
+projection at $S$ and uses the body proof in $\Gamma,p:S$. Let $F$ be
+the type given to $y$ at its abstraction in the projection. Thus $S$
+is an arrow $F\to G$ preceded by zero or more generalizations. These
+generalizations form its outer prefix.
+
+Every free atom of $F$ occurs in the result type of the lookup of $y$.
+It survives all openings there because opening substitutes only for
+bound occurrences. Generalization cannot bind it while $y:F$ remains
+in scope. Pass back through the $k$ ignored abstractions one by one.
+Each adds an enclosing arrow and any intervening generalizations still
+have $y:F$ in scope. Abstracting $y$ adds the last arrow. Binding this
+atom in the outer prefix would thus require level at least $k+2$,
+contrary to trimming since $n\le k+1$. Hence no quantifier in that
+prefix binds any part of $F$.
+
+At a use of $p$ as operator the proof must end at an arrow. It can
+only open the outer prefix after lookup. Those openings therefore
+leave the entire domain $F$ fixed, even its internal quantifiers.
+Both argument proofs have conclusion type $F$ under the very same
+$\Gamma,p:S$ since their paths cross no binder. Disjointness allows
+us to exchange just these two proofs. Application results, freshness
+tests and all higher rules stay valid. Repeating the exchange gives
+the reverse implication. This is the special case of the exchange
+argument from~\cite{calls,descent} needed here.
+\end{proof}
+
+
+\section{What sharing requires}\label{sec:sharing}
+
+\begin{lemma}\label{lem:necessary}
+If $2\le n\le k+1$ and $\hiding{k}{M}\in\T_n$, then $M\in\T_n$.
+\end{lemma}
+\begin{proof}
+Apply \cref{lem:exchange} at $p\,V$ and $p\,U_M$, then contract the
+root. By \cref{lem:basic} the function part
+$P_{k+1}\,U_M\,I^k\,I$ of the result belongs to $\T_n$.
+Discard the $k$ ignored inputs to get $U_M\,I$. One more step gives
+\[
+ \lam w.\lam s.s\,(\spl{\widehat M}[I/a]).
+\]
+Inside this term, $\spl{\widehat M}[I/a]$ reduces to $\widehat M$.
+Indeed, variables need no steps, and for a lambda we proceed under the
+binder. At an application first contract $I$ applied to the transformed
+operator. Recurse in both children, leaving the recovered application
+itself untouched. Thus we recover the syntax even for a divergent $M$.
+Apply \cref{lem:basic} to the recovered subterm and remove the added binders.
+\end{proof}
+
+For the converse define the following types, where $z$ is fresh for $A$.
+\begin{gather*}
+ \idty=\forall b.(b\to b),\qquad E=\bot\to\bot,\qquad
+ R_0(A)=A,\qquad R_{j+1}(A)=\forall z.(z\to R_j(A)),\\
+ C=\idty\to R_1(E).
+\end{gather*}
+The quantifier in each new layer of $R$ has level two. A term at
+$R_j(A)$ can therefore consume any $j$ typable arguments and give
+a term of type $A$ at orders at least two, in a common context.
+
+\begin{lemma}\label{lem:port}
+If $n\ge2$ and $M\in\T_n$, then both $U_M$ and $V$ have type $C$
+in the empty context at $n$.
+\end{lemma}
+\begin{proof}
+Take a typing of $\widehat M$ at $X$ by \cref{lem:basic}. Drop unused
+assumptions and weaken into the context
+$a:\idty,w:z,s:\bot$, with $z$ fresh. Freshen generalizations before
+weakening. Keep this typing through the split by induction on its proof.
+At an application with operator type $A\to B$, open the occurrence of
+$a$ at the type
+\[
+ (A\to B)\to(A\to B).
+\]
+This costs two independently of the depth of $A$ and $B$. Applying
+$a$ to the transformed operator gives the original operator type.
+Reapply the application rule with the transformed argument.
+All other rules carry over, including generalizations, since we keep
+the same contexts. Now open $s$ at $X\to\bot$ and supply
+$\spl{\widehat M}$. Abstract $s$, obtaining $E$. Abstract $w$ and
+generalize $z$, then abstract $a$. This gives $C$. For $V$ start
+instead with $I:E$ in the context of $a,w$ and repeat the last steps.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:order}]
+For necessity use \cref{lem:necessary} when $n<k+2$.
+For sufficiency, $P_{k+1}$ has type $A\to R_k(A)$ for any $A$.
+Start with $y:A$, abstract the ignored arguments one at a time and
+generalize each fresh domain atom immediately, then abstract $y$.
+If $M\in\T_n$, use $A=C$ and give $p$ this one arrow type.
+By \cref{lem:port}, the left call on $V$ and $k$ copies of $I$ returns
+type $C$. Supplying the final $I:\idty$ gives type $R_1(E)$.
+This accepts the passive call $p\,U_M:R_k(C)$ and returns type $E$.
+
+If $k+2\le n$, choose a type $X$ of $U_M$ using normality and
+\cref{lem:basic}. Generalize the first domain of the projection to
+obtain $\forall b.(b\to R_k(b))$. The level of $b$ is $k+2$,
+including when $k=0$. Open $p$ at $C$ on the left and at $X$ on
+the right. The left side again reaches $R_1(E)$, which now accepts
+the passive call at $R_k(X)$. In each case abstract $p$ and apply
+to the projection with the indicated type.
+\end{proof}
+
+\section{Every ordinary computation}\label{sec:steps}
+
+\begin{proof}[Proof of the remaining assertions of \cref{thm:main}]
+The function and argument at the root are closed normal forms. In
+particular no redex of $M$ survives the split. By \cref{lem:basic}
+every proper subterm belongs to $\T_1$. The unique first step gives
+\begin{equation}\label{eq:split}
+ (P_{k+1}\,V\,I^k\,I)\,(P_{k+1}\,U_M).
+\end{equation}
+The copies of $P_{k+1}$ are now independent. Choose an order-one
+typing $U_M:X$ and put $L_0(A)=A$,
+$L_{j+1}(A)=\idty\to L_j(A)$. At any order the projection can
+take type $A\to L_k(A)$ by ordinary abstraction. On the right set
+$A=X$, giving result type $Y=L_k(X)$. On the left set
+$A=\idty\to Y\to E$, a type of $V$ since the body $I$ has type $E$.
+The $k$ copies of $I:\idty$ restore $A$, then the last $I:\idty$
+leaves $Y\to E$. This types \eqref{eq:split} at one. All later steps
+preserve membership by \cref{lem:basic}.
+
+The left side has a forced sequence of $k+2$ steps to $\lam w.I$.
+In the first $k+1$ steps the projection takes $V$ and discards the
+copies of $I$. At each stage the next abstraction has normal body and
+all remaining arguments are normal. The last step contracts $V\,I$.
+Meanwhile the right side has just one possible step, to $U_M$
+under $k$ unused lambdas. This result is normal, including for $k=0$.
+The outer application in \eqref{eq:split} becomes a redex precisely
+when the left sequence finishes, and then erases the right side in
+one step.
+
+Consequently every prefix has length at most $1+(k+2)+1+1$.
+There is no infinite reduction. To finish, a path must take all the left
+steps and the final erasure. Either choice for the right step is possible.
+Both lengths occur and the result is always $I$.
+\end{proof}
+
+\subsection{A negative control}\label{sec:loop}
+
+For completeness, the rejection of $\Omega$ in \cref{ex:loop}
+uses just the following argument from~\cite{descent}. In a type $A$
+follow arrow domains, skipping quantifiers, until reaching a variable.
+Write $d(A)$ for the number of arrows traversed. In a use of $x:A$,
+generalization and opening cannot decrease $d(A)$. They can extend
+this path only by replacing its last variable. If that variable is free
+in $A$, it stays fixed because $x:A$ is present throughout.
+Thus in any proof of $x\,x$ the path in the assumption for $x$ must
+end at a bound variable. Indeed if it were fixed, the function use would
+have length $d(A)$ and its domain length $d(A)-1$, whereas the argument
+use has length at least $d(A)$.
+
+Now a reduced proof of $D\,D$ would assign $D$ some type $A$ on
+the right and bind its left copy's parameter at that same $A$.
+Hence the path in $A$ ends at a bound variable. The right copy
+starts with an abstraction having domain $B$ and then only
+generalizations. The path in $B$ must also end at a bound variable
+since the body is a self-application. In this case no outer
+generalization can change which binder supplies that variable.
+Nor can opening the outer prefix of $A$ replace it. In a reduced
+proof the function use of the left parameter has just such openings
+before it reaches an arrow. Its path would have length $d(A)$,
+giving the same contradiction. This shows $\Omega\notin\T_n$
+for every $n$.
+
+\section{Scope and verification}
+
+Take $k=n-1$ in \cref{ex:loop}. The two images agree on maximal lengths,
+answer and positive-order membership of all proper subterms and strict
+reducts. Yet they differ at $n$. The exchange in \cref{lem:necessary}
+exploits the binding links in the original term. Finding an exact test
+on arbitrary terms by direct operations of this kind remains open.
+
+Lean 4.33.1 checks these results without the auxiliary machine or colouring
+theorem. Closing covers all free indices, including gaps. No size bound
+in node count alone is claimed.
+\begin{description}
+\small\raggedright
+\item[Rules and exchange.]
+\code{Syntax}{Deriv}{66}, \code{Normalize}{normalize}{117},
+\code{Contract}{Reduced.contract}{47}, \code{Low}{normalOne}{189},
+\code{Composition}{abstractBody}{33}, \code{Exchange}{Typable.swap}{154}.
+\item[Splitting and recovery.]
+\code{HiddenSplit}{sealIff}{23}, \code{HiddenSplit}{splitAtVar}{32},
+\code{HiddenSplit}{splitForm}{37}, \code{HiddenSplit}{undoSplit}{52},
+\code{HiddenSplit}{splitType}{75}, \code{HiddenSplit}{payload}{90},
+\code{HiddenSplit}{unpack}{104}, \code{HiddenSplit}{payloadType}{110}.
+\item[Order.]
+\code{HiddenLock}{hide}{13}, \code{HiddenLock}{recover}{19},
+\code{HiddenLock}{shareBox}{56}, \code{HiddenLock}{separateBox}{61},
+\code{HiddenLock}{exactBox}{72}.
+\item[All paths.]
+\code{HiddenRoot}{oneRedex}{32}, \code{HiddenRoot}{cheap}{61},
+\code{HiddenRoot}{allLater}{77}, \code{HiddenRuns}{interleave}{52},
+\code{HiddenRuns}{limits}{88}, \code{HiddenRuns}{lengths}{98},
+\code{HiddenRuns}{terminates}{107}.
+\item[Reduction and controls.]
+\code{HiddenExact}{sides}{20}, \code{HiddenExact}{Short}{31},
+\code{HiddenExact}{spectrum}{42}, \code{HiddenExact}{transfer}{49},
+\code{FirstDescent}{start}{103}, \code{FirstBlock}{shorter}{15},
+\code{HiddenExact}{noLoop}{54}, \code{HiddenExact}{controls}{65}.
+\end{description}
+
+For proper subterms, combine the two normal sides on paper with
+\code{Contract}{Typable.inside}{87} for subterm inheritance. Run \texttt{python3 scripts/check\_formal.py}
+from the \repo{README.md}{project root} for fresh kernel replay and the
+\repo{formal/audit.json}{declaration audit}. The permitted axioms are
+propositional extensionality, classical choice and quotient soundness.
+Codex developed this paper and its Lean proofs.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\bibitem{calls}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/columns.pdf}{Comparing two calls before they meet}.
+Companion paper, 2026.
+\bibitem{partners}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/partners.pdf}{Normal partners of the identity at orders two and three}.
+Companion paper, 2026.
+\bibitem{descent}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/descent.pdf}{Following the first argument in stratified self-application}.
+Companion paper, 2026.
+\end{thebibliography}
+\end{document}

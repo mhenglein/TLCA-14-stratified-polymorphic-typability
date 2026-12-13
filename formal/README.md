@@ -2,6 +2,10 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## A single closed redex
+
+Run `(cd formal && lake build FrontierResearch.HiddenExact)` from the root. [Split applications](FrontierResearch/HiddenSplit.lean#L32) · [Recover the source](FrontierResearch/HiddenLock.lean#L19) · [All strict reducts](FrontierResearch/HiddenRoot.lean#L77) · [Every path](FrontierResearch/HiddenRuns.lean#L88) · [Order formula](FrontierResearch/HiddenExact.lean#L42) · [Transfer to all terms](FrontierResearch/HiddenExact.lean#L49) · [Controls](FrontierResearch/HiddenExact.lean#L65) · [Paper](../output/pdf/short.pdf)
+
 ## Descent into first arguments
 
 Run `(cd formal && lake build FrontierResearch.FirstExact)` from the root. [A bound in any reduct](FrontierResearch/FirstDescent.lean#L130) · [Sharing with I](FrontierResearch/FirstBlock.lean#L58) · [Swapped argument](FrontierResearch/FirstBlock.lean#L82) · [Grammar](FrontierResearch/FirstExact.lean#L13) · [Exact selector threshold](FrontierResearch/FirstExact.lean#L95) · [Boundary controls](FrontierResearch/FirstExact.lean#L112) · [Paper](../output/pdf/descent.pdf)

@@ -4,7 +4,13 @@
 
 ## Publication
 
-[All seventeen articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All eighteen articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## A single redex carries the full problem
+
+[Paper](output/pdf/short.pdf) · [LaTeX](paper/short.tex) · [Theorem](formal/FrontierResearch/HiddenExact.lean#L42) · [Review](reviews/short.md) · [Proof receipt](results/short-check.json) · [Fresh replay](results/short-formal.txt)
+
+[A018](research/approaches/A018.md) hides any term in a closed term with a single redex. At any chosen n ≥ 2 this preserves the answer at n. Every maximal reduction ends at I after n+3 or n+4 steps. After the first step everything works at one. [C047](research/claims/C047.md) gives the exact cutoff for the same construction at other orders. A decision on the [short computations](formal/FrontierResearch/HiddenExact.lean#L31) would suffice for [all terms](formal/FrontierResearch/HiddenExact.lean#L49). We still lack a direct test for the initial sharing. [Integration and release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/138)
 
 ## What can a first argument tell us?
 

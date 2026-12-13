@@ -4,13 +4,9 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
-**[A bound read directly from the term](output/pdf/descent.pdf).** When a parameter calls itself, follow the binder of the supplied lambda into any lambda it takes as its first argument. Each descent adds two orders. [The exact test](research/claims/C046.md) works for any two nested iterates. [Swapping two variables](research/claims/C045.md) shows why counting alone fails in general. [LaTeX](paper/descent.tex) · [Lean](formal/FrontierResearch/FirstExact.lean#L95) · [Review](reviews/descent.md)
+**[One redex carries the whole problem](output/pdf/short.pdf).** At each n ≥ 2, we can hide any term inside one closed redex and preserve its answer at n. Every reduction to normal form returns the identity after n+3 or n+4 steps. Every proper subterm and every strict reduct passes at order one. [LaTeX](paper/short.tex) · [Lean](formal/FrontierResearch/HiddenExact.lean#L42) · [Review](reviews/short.md)
 
-**A direct test for two shared calls.** Let one selector pick from two rows of identities and constants returning a fixed projection. For n ≥ 2 [compare the two answers](research/claims/C041.md). Accept if they agree or n is at least the number of trailing inputs plus two. If the projection is the identity, order three also suffices. [Paper](output/pdf/columns.pdf) · [LaTeX](paper/columns.tex) · [Lean](formal/FrontierResearch/TailColumns.lean#L47) · [What changes when each binder is used](research/claims/C042.md)
-
-**[All closed normal partners of the identity at two and three](output/pdf/partners.pdf).** In the selector program of the paper, fix one entry to the identity. With at least one trailing input, only the identity can be the other entry at two. With at least two trailing inputs, the exact list at three is the identity and all Church numerals. [LaTeX](paper/partners.tex) · [Order two](formal/FrontierResearch/HeadBalance.lean#L91) · [Order three](formal/FrontierResearch/ThirdExact.lean#L31)
-
-**[Remaining question](research/questions/Q002.md).** A direct test for arbitrary terms without the machine is open. [Losing binding links](research/claims/C037.md) can hide the answer. Even with full links, [a fixed finite list of separate tests](research/claims/C040.md) on the two sides cannot detect every failure. A joint comparison can do more.
+**[Remaining question](research/questions/Q002.md).** Can operations on untyped terms decide that initial sharing directly, without the machine? [This would suffice for all terms](research/claims/C047.md). We have exact direct tests for [nested iterates](output/pdf/descent.pdf), [two rows of calls](output/pdf/columns.pdf) and [normal partners of the identity at two and three](output/pdf/partners.pdf). [Losing binding links](research/claims/C037.md) or [testing the two sides separately](research/claims/C040.md) can miss a conflict.
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
@@ -32,7 +28,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/descent-check.json) · [Fresh replay](results/descent-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/short-check.json) · [Fresh replay](results/short-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -45,6 +41,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| One redex suffices for stratified typability | [short.tex](paper/short.tex) | [Read](output/pdf/short.pdf) |
 | Following the first argument in stratified self-application | [descent.tex](paper/descent.tex) | [Read](output/pdf/descent.pdf) |
 | Normal partners of the identity at orders two and three | [partners.tex](paper/partners.tex) | [Read](output/pdf/partners.pdf) |
 | Comparing two calls before they meet | [columns.tex](paper/columns.tex) | [Read](output/pdf/columns.pdf) |

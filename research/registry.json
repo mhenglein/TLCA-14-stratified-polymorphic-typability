@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Find an operation that preserves simultaneous requirements on arbitrary shared inputs, including terms whose first-argument costs agree.",
+      "next_step": "Decide the initial sharing in a single closed redex with both sides normal, even when every strict reduct works at one.",
       "depends_on": [
         "C016",
         "C017",
@@ -1400,7 +1400,8 @@
         "research/claims/C043.md",
         "research/claims/C044.md",
         "research/claims/C045.md",
-        "research/claims/C046.md"
+        "research/claims/C046.md",
+        "research/claims/C047.md"
       ],
       "reviews": []
     },
@@ -1698,6 +1699,56 @@
       ],
       "reviews": [
         "reviews/descent.md"
+      ]
+    },
+    {
+      "id": "A018",
+      "title": "One redex suffices for stratified typability",
+      "status": "completed",
+      "path": "research/approaches/A018.md",
+      "owner": "Codex TLCA-14-short-release",
+      "next_step": "Decide the initial sharing in a single closed redex with both sides normal, even when every strict reduct works at one.",
+      "depends_on": [
+        "C016",
+        "C045",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/hidden.md",
+        "paper/short.tex",
+        "output/pdf/short.pdf",
+        "results/short-check.json",
+        "results/short-formal.txt"
+      ],
+      "reviews": [
+        "reviews/short.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "The full order test in one short closed computation",
+      "status": "established",
+      "path": "research/claims/C047.md",
+      "owner": "Codex TLCA-14-short-release",
+      "next_step": "Find a direct joint test for the two sides of an arbitrary closed redex in this class.",
+      "depends_on": [
+        "C016",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/HiddenSplit.lean",
+        "formal/FrontierResearch/HiddenLock.lean",
+        "formal/FrontierResearch/HiddenRoot.lean",
+        "formal/FrontierResearch/HiddenRuns.lean",
+        "formal/FrontierResearch/HiddenExact.lean",
+        "notes/hidden.md",
+        "paper/short.tex",
+        "output/pdf/short.pdf",
+        "results/short-check.json",
+        "results/short-formal.txt"
+      ],
+      "reviews": [
+        "reviews/short.md"
       ]
     }
   ]

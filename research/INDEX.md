@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-descent-release
   - Next: Seek direct joint tests for arbitrary entries, without a common family of arrow types.
 
+- [A018: One redex suffices for stratified typability](../research/approaches/A018.md) (completed)
+  - Owner: Codex TLCA-14-short-release
+  - Next: Decide the initial sharing in a single closed redex with both sides normal, even when every strict reduct works at one.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -260,6 +264,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-descent-release
   - Next: Determine when the individual lower bounds suffice without the nested grammar.
 
+- [C047: The full order test in one short closed computation](../research/claims/C047.md) (established)
+  - Owner: Codex TLCA-14-short-release
+  - Next: Find a direct joint test for the two sides of an arbitrary closed redex in this class.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -278,4 +286,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Find an operation that preserves simultaneous requirements on arbitrary shared inputs, including terms whose first-argument costs agree.
+  - Next: Decide the initial sharing in a single closed redex with both sides normal, even when every strict reduct works at one.
