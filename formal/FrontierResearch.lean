@@ -1,3 +1,4 @@
 import FrontierResearch.Tables
 import FrontierResearch.Closure
 import FrontierResearch.Trees
+import FrontierResearch.Controls

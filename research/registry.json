@@ -213,6 +213,47 @@
       "reviews": [
         "reviews/projections.md"
       ]
+    },
+    {
+      "id": "A006",
+      "title": "Bounded colouring and forbidden walks on the term",
+      "status": "active",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-14-walks",
+      "next_step": "Check the structural content of C007 and test its finite alphabet at order two.",
+      "depends_on": [
+        "C004",
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Blocks.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C007",
+      "title": "A fixed finite colouring and four forbidden walks",
+      "status": "supported",
+      "path": "research/claims/C007.md",
+      "owner": "Codex TLCA-14-walks",
+      "next_step": "Obtain independent review of both implications and of the scope of the structural result.",
+      "depends_on": [
+        "A006",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Normalize.lean",
+        "formal/FrontierResearch/Capacity.lean",
+        "formal/FrontierResearch/Blocks.lean",
+        "formal/FrontierResearch/Local.lean",
+        "formal/FrontierResearch/Colour.lean",
+        "formal/FrontierResearch/Assemble.lean",
+        "formal/FrontierResearch/Colouring.lean",
+        "formal/FrontierResearch/Walks.lean",
+        "formal/FrontierResearch/Alphabet.lean",
+        "formal/FrontierResearch/Controls.lean"
+      ],
+      "reviews": []
     }
   ]
 }

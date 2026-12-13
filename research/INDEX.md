@@ -26,6 +26,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-interaction
   - Next: Seek a general obstruction beyond the shared projection family.
 
+- [A006: Bounded colouring and forbidden walks on the term](../research/approaches/A006.md) (active)
+  - Owner: Codex TLCA-14-walks
+  - Next: Check the structural content of C007 and test its finite alphabet at order two.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -51,6 +55,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C006: Exact order of trees sharing a projection](../research/claims/C006.md) (established)
   - Owner: Codex TLCA-14-interaction
   - Next: Check the projection threshold against any general characterization.
+
+- [C007: A fixed finite colouring and four forbidden walks](../research/claims/C007.md) (supported)
+  - Owner: Codex TLCA-14-walks
+  - Next: Obtain independent review of both implications and of the scope of the structural result.
 
 ## Experiments
 
