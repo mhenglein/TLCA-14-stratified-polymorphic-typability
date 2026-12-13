@@ -15,13 +15,21 @@ run_dir=$(mktemp -d "${TMPDIR:-/tmp}/TLCA-14-check.XXXXXXXX")
 TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/report"
 ```
 
-Inspect the top-level `formal`, `gate` and `infrastructure` fields and the formal log. The template status `INFRASTRUCTURE_ONLY` describes the empty experiment manifest. The separate formal field records kernel replay. No empirical experiment is used to infer completeness.
+Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
 
-[Clean source receipt](../results/tables-check.json) · [Formal log](../results/tables-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2ae21b13eda0da84ac4d7fbc2f2ef4d82c8400b9)
+[Clean source receipt](../results/walks-check.json) · [Formal log](../results/walks-formal.txt) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2cb22ff2dad2f77ec160deb66535042070da47f9)
+
+The proof revision has 43 infrastructure tests, one registered experiment and 194 audited declarations. The receipt records source hashes for that revision. Later paper and record changes are outside that manifest. The check uses an installed toolchain.
+
+## Order two
+
+Run `python3 experiments/order_two.py` with stock Python. Compare [the expected output](../results/order-two.txt) and [the proof of the nine lists](../notes/order-two.md). The registered experiment allows 180 seconds. An interruption gives no negative conclusion. The [general Lean theorem](../formal/FrontierResearch/Support.lean#L80) specifies logical walks. It neither calls this script nor relies on experiment results.
 
 ## Paper
 
-With Tectonic 0.17.0, run `tectonic -o output/pdf paper/tables.tex` and `tectonic -o output/pdf paper/paths.tex`. Use `pdfinfo -url output/pdf/tables.pdf` for annotation targets. The main paper links to the table proof. The path note links to its [earlier proof revision](../results/paths-check.json). The PDF is a reading copy. The check does not require TeX.
+Run `tectonic -o output/pdf paper/walks.tex` with Tectonic 0.17.0, then `pdfinfo -url output/pdf/walks.pdf` to inspect the annotation targets. The [paper](../output/pdf/walks.pdf) links to declarations at the proof revision. The formal check does not need TeX.
+
+Earlier results have separate [path](../results/paths-check.json) and [table](../results/tables-check.json) receipts. Their source files are [paths.tex](../paper/paths.tex) and [tables.tex](../paper/tables.tex). Their experiment manifests were empty.
 
 ## Projection theorem
 

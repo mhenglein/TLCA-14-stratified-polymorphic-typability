@@ -8,7 +8,7 @@ The [initial outline](https://github.com/mhenglein/TLCA-14-stratified-polymorphi
 2. A002 replaced types by path marks and ports. [C002](claims/C002.md) proves extraction and reconstruction. Untouched branches do not supply hidden labels. Repeated holes share a single port.
 3. [C003](claims/C003.md) checks the orders below two independently by erasure and expansion. The first separation above one uses D I.
 4. [C004](claims/C004.md) removes any need to guess the partition. Child identifications forced by equal parents suffice. Conflict, cycle, escape and successful merge controls distinguish the graph conditions.
-5. A003 failed to recover the least order from a normal form alone. [Q001](questions/Q001.md) is an optional further question. There is no general search-bound claim.
+5. A003 failed to recover the least order from a normal form alone. [Q001](questions/Q001.md) is an optional further question. A003 supplied no general search bound.
 6. [A004](approaches/A004.md) evaluates the untouched term in a fixed table family. [C005](claims/C005.md) is an exact representation.
 7. [A005](approaches/A005.md) reopens the substantive question. Look for order obstructions directly in how terms pass, duplicate and return their inputs.
 
@@ -16,4 +16,8 @@ See the [table paper](../output/pdf/tables.pdf), [path note](../output/pdf/paths
 
 ## After the table review
 
-[C006](claims/C006.md) resolves Q001 and computes the threshold on arbitrary binary application trees sharing one projection. This is a restricted result. The next test is whether the general question admits a finite alphabet on term nodes and a fixed set of forbidden walks. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10).
+[C006](claims/C006.md) resolves Q001 and computes the threshold on arbitrary binary application trees sharing one projection. This is a restricted result. The next investigation asked whether the general question admits a finite alphabet on term nodes and a fixed set of forbidden walks. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10).
+
+## Finite colouring result
+
+[A006](approaches/A006.md) records the pre-implementation route, tests, intermediate claims and the replacement of the quotient-based endpoint after review. [C007](claims/C007.md) proves necessity and sufficiency for all terms. [E001](../experiments/records/E001.md) checks the worked examples with a separate program. See the [new paper](../output/pdf/walks.pdf), [critical review](../reviews/walks.md) and [fresh proof receipt](../results/walks-check.json). A description by reduction alone would be a different result.

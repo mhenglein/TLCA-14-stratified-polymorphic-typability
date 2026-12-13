@@ -181,7 +181,7 @@
       "status": "completed",
       "path": "research/approaches/A005.md",
       "owner": "Codex TLCA-14-interaction",
-      "next_step": "Seek a general obstruction beyond the shared projection family.",
+      "next_step": "See C006 for the exact threshold and C007 for general terms.",
       "depends_on": [
         "C003"
       ],
@@ -196,7 +196,7 @@
       "status": "established",
       "path": "research/claims/C006.md",
       "owner": "Codex TLCA-14-interaction",
-      "next_step": "Check the projection threshold against any general characterization.",
+      "next_step": "The independent threshold is a control for C007 and E001.",
       "depends_on": [
         "A005",
         "C003"
@@ -217,26 +217,30 @@
     {
       "id": "A006",
       "title": "Bounded colouring and forbidden walks on the term",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A006.md",
       "owner": "Codex TLCA-14-walks",
-      "next_step": "Check the structural content of C007 and test its finite alphabet at order two.",
+      "next_step": "See C007 for the structural theorem and E001 for order two.",
       "depends_on": [
         "C004",
         "C006"
       ],
       "evidence": [
-        "formal/FrontierResearch/Blocks.lean"
+        "formal/FrontierResearch/Blocks.lean",
+        "formal/FrontierResearch/Support.lean",
+        "paper/walks.tex"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/walks.md"
+      ]
     },
     {
       "id": "C007",
       "title": "A fixed finite colouring and four forbidden walks",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C007.md",
       "owner": "Codex TLCA-14-walks",
-      "next_step": "Obtain independent review of both implications and of the scope of the structural result.",
+      "next_step": "Keep the bounded colouring theorem separate from the paper cost bound and any reduction-only conjecture.",
       "depends_on": [
         "A006",
         "C004"
@@ -253,9 +257,14 @@
         "formal/FrontierResearch/Alphabet.lean",
         "formal/FrontierResearch/Controls.lean",
         "formal/FrontierResearch/Direct.lean",
-        "formal/FrontierResearch/Support.lean"
+        "formal/FrontierResearch/Support.lean",
+        "paper/walks.tex",
+        "results/walks-check.json",
+        "results/walks-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/walks.md"
+      ]
     },
     {
       "id": "E001",
@@ -263,7 +272,7 @@
       "status": "completed",
       "path": "experiments/records/E001.md",
       "owner": "Codex TLCA-14-order-two",
-      "next_step": "Use the structural theorem for unrestricted terms.",
+      "next_step": "Use the order-two results as controls only. C007 supplies the general proof.",
       "depends_on": [
         "C003",
         "C006",
@@ -275,7 +284,9 @@
         "tests/test_order_two.py",
         "results/order-two.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/walks.md"
+      ]
     }
   ]
 }

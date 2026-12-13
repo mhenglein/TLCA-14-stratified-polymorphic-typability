@@ -24,11 +24,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A005: Trace duplicated arguments through their uses](../research/approaches/A005.md) (completed)
   - Owner: Codex TLCA-14-interaction
-  - Next: Seek a general obstruction beyond the shared projection family.
+  - Next: See C006 for the exact threshold and C007 for general terms.
 
-- [A006: Bounded colouring and forbidden walks on the term](../research/approaches/A006.md) (active)
+- [A006: Bounded colouring and forbidden walks on the term](../research/approaches/A006.md) (completed)
   - Owner: Codex TLCA-14-walks
-  - Next: Check the structural content of C007 and test its finite alphabet at order two.
+  - Next: See C007 for the structural theorem and E001 for order two.
 
 ## Claims
 
@@ -54,17 +54,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C006: Exact order of trees sharing a projection](../research/claims/C006.md) (established)
   - Owner: Codex TLCA-14-interaction
-  - Next: Check the projection threshold against any general characterization.
+  - Next: The independent threshold is a control for C007 and E001.
 
-- [C007: A fixed finite colouring and four forbidden walks](../research/claims/C007.md) (supported)
+- [C007: A fixed finite colouring and four forbidden walks](../research/claims/C007.md) (established)
   - Owner: Codex TLCA-14-walks
-  - Next: Obtain independent review of both implications and of the scope of the structural result.
+  - Next: Keep the bounded colouring theorem separate from the paper cost bound and any reduction-only conjecture.
 
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
   - Owner: Codex TLCA-14-order-two
-  - Next: Use the structural theorem for unrestricted terms.
+  - Next: Use the order-two results as controls only. C007 supplies the general proof.
 
 ## Questions
 

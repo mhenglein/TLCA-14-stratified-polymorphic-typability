@@ -1,13 +1,22 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Projection paper](output/pdf/projections.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/70e434cde31ab680e5a347e4d280fe9d89a83120)
+13 December 2026 · [Question](research/problem.md) · [Paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2cb22ff2dad2f77ec160deb66535042070da47f9)
 
-**The general characterization remains open here.** [A005](research/approaches/A005.md) seeks an explanation in terms of how arguments are used. See [issue 8](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/8) for the limits of this route.
+## General result
 
-[C005](research/claims/C005.md) represents typability by a family of finite tables fixed independently of the input. Admissibility still encodes type structure and legal quantifier operations. The earlier assessment that this resolved the substantive question was too strong. The [graph proof](research/claims/C002.md) and [forced identifications](research/claims/C004.md) explain the intermediate structure. [C003](research/claims/C003.md) separates orders zero, one and two. [C001](research/claims/C001.md) rules out the printed converse at one.
+[C007](research/claims/C007.md) gives a structural answer to the displayed TLCA problem. For any fixed order there is a fixed finite alphabet on term nodes. The test checks for clashes, cycles, forbidden marks and out-of-scope references after matching along the coloured term. [Membership and exclusion](formal/FrontierResearch/Support.lean#L75-L87) apply to every open or closed term. No bound on type or replacement size is assumed.
 
-The [initial paper review](reviews/paper.md) raised an objection about retaining a derivation skeleton. The [table review](reviews/tables.md) checks independence at evaluation time. The [source review](reviews/source.md) checks the original displayed rule. The [1994 journal comparison](sources/README.md) is limited to metadata and prior source evidence. The [clean replay](results/tables-check.json) passed with 44 named declarations. No empirical search was used.
+The [reviews](reviews/walks.md) explain the distinction between a bounded structural colouring and a description purely by beta reduction. The colours retain traces of where quantifier rules act. The paper proves the cost bound and the [order-two specialization](notes/order-two.md) separately. The formal claim does not include a verified executable decider. The [clean checkout](results/walks-check.json) passed infrastructure checks, [E001](results/order-two.txt), 194 exact axiom checks and [kernel replay](results/walks-formal.txt).
 
-[C006](research/claims/C006.md) resolves the [projection question](research/questions/Q001.md) for every arity, proves a sharp threshold for all application trees sharing that projection and separates all adjacent orders. The [new replay](results/projection-check.json) passed for 63 named declarations. [Review](reviews/projections.md). The remaining problem is an independent test for arbitrary terms. [Issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10) investigates fixed local colours and forbidden walks.
+## How the work changed
 
-The first branch transferred ownership at 0489c06. See the [integration log](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/7) for the table milestone and file releases. [Registry](research/INDEX.md)
+- [C001](research/claims/C001.md) refutes the printed order-one converse with an ordinary redex. [C003](research/claims/C003.md) settles the two low orders under the displayed rules. [Source limits](sources/README.md) apply to comparison with the 1994 journal article.
+- [C002](research/claims/C002.md) and [C004](research/claims/C004.md) reduce inference to diagrams and forced identifications. [C005](research/claims/C005.md) gives unbounded finite tables. The earlier assessment that these answered the substantive question was too strong. See the [original objection](reviews/paper.md) and [table review](reviews/tables.md).
+- [C006](research/claims/C006.md) resolves [Q001](research/questions/Q001.md). Sharing an m-argument first projection in any nontrivial application tree costs exactly m+1. [C007 checks this family](formal/FrontierResearch/Controls.lean#L48) independently of any finite search for examples.
+- [A006](research/approaches/A006.md) removes both the unbounded tables and the freedom to propose an auxiliary graph. The test still uses deterministic finite sites at term positions.
+
+## Scope and ownership
+
+The source comparison is limited to available evidence. We claim neither priority nor community endorsement. A separate research question is whether the same levels have a simple interpretation by untyped reduction alone. The normal form of a term cannot suffice.
+
+See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.

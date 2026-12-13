@@ -1,37 +1,41 @@
-# TLCA 14. Stratified polymorphic typability
+# TLCA 14. Which terms work at each order?
 
-**The full question remains open here.** We prove strict inclusion at every order and an exact threshold for one infinite family.
+[Read the paper](output/pdf/walks.pdf) · [Check the Lean theorem](formal/FrontierResearch/Support.lean#L75-L87) · [Original problem](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Review](reviews/walks.md) · [Reproduce](docs/reproduction.md)
 
-## Shared projections
+**For each order, the terms are exactly those whose syntax trees admit a finite colouring avoiding four kinds of forbidden walks.** This holds for all finite pure lambda terms, including open terms. The alphabet depends only on the order. It works for every term size.
 
-Let Pₘ take m arguments and return the first. Form any tree T using only occurrences of x and application, with at least two leaves. Then (λx.T) Pₘ first works at order **m+1**. The grouping and number of uses make no difference. For example, both (λx.(x x) x) and (λx.x (x x)) need order four when applied to the first projection on three arguments.
+## A small example
 
-[Three-page proof](output/pdf/projections.pdf) · [Lean theorem](formal/FrontierResearch/Trees.lean#L129) · [Review](reviews/projections.md) · [Fresh replay](results/projection-check.json)
+Let D = λx.x x, I = λy.y and P₂ = λy z.y. The first two terms in the table both reduce to I. The last two have the same pattern of uses of x.
 
-The [lower bound](formal/FrontierResearch/Return.lean#L145) applies to every body containing a direct self-call of the parameter. The matching upper bound applies to the tree grammar above. We have no matching test for an arbitrary body.
+| Term | Least order | What happens |
+| --- | ---: | --- |
+| I I | 0 | No marks needed |
+| D I | 2 | A single mark on I connects both sides of its fork. The function occurrence of x can split them off together. |
+| D P₂ | 3 | The return of the first input through another lambda prevents the same change at order two. Every order-two colouring fails. |
 
-## Finite tables
+The [projection theorem](output/pdf/projections.pdf) proves this difference for an infinite family. Let Pₘ take m arguments and return the first. Build any application tree T from at least two occurrences of x. Then (λx.T) Pₘ first works at **m+1**, regardless of the shape of T. In particular, [every adjacent pair of orders differs](formal/FrontierResearch/Trees.lean#L129).
 
-This earlier result is an exact representation. Its admissibility conditions still encode typing operations.
+## The structural test
 
-[Four-page paper](output/pdf/tables.pdf) · [Lean theorem](formal/FrontierResearch/Tables.lean#L262) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Verification](docs/reproduction.md)
+1. Put one letter from the [finite alphabet](formal/FrontierResearch/Alphabet.lean#L57) on each syntax node. A letter selects short paths on which sharing can change.
+2. Draw the [fixed links](formal/FrontierResearch/Assemble.lean#L58) for the letters, term tree and variable bindings. Match corresponding children of matched parents. Each site is a fixed local state. No link destinations are guessed.
+3. Reject [four failures](formal/FrontierResearch/Direct.lean#L21) on these links. Matched sites may clash, a descent may return to its start, a ban may reach its own mark, or a reference may escape its scope. Accept if any colouring survives. [Exclusion](formal/FrontierResearch/Support.lean#L84) means that every colouring has a failure.
 
-**Fix the order n before seeing the term.** Build a sequence of finite tables. At each stage, evaluate the unannotated term using only lookup, membership and finite unions. The term is typable at order n exactly when some stage returns a nonempty result.
+The hard step is proving that a fixed alphabet suffices even for arbitrary substitutions. The [proof](output/pdf/walks.pdf) removes unusable binders and cancels detours. It then bounds the number and length of the marked paths at each node. In the other direction, matching and acyclicity let us fill all shared sites consistently.
 
-For example, `(λx.x x) (λy.y)` first becomes typable at order 2. One link changes both ends of an arrow together. Order 1 can expand a leaf but cannot change the shape of an arrow. [Executable example](formal/FrontierResearch/Tables.lean#L288) · [Lower bound](formal/FrontierResearch/Low.lean)
+The colours retain bounded information about where quantifiers act. They carry no types, substitutions or names. For fixed order, a witness uses linearly many bits and can be checked in polynomial time. Trying all colourings can still be expensive. The [earlier tables](research/claims/C005.md) used unbounded auxiliary data and gave no finite stopping rule for rejection.
 
-## What the proof covers
+## What is verified
 
-- [The table equivalence](research/claims/C005.md) holds for all natural orders and finite terms, including open terms. The evaluator takes no type assignment or marking. The [path note](output/pdf/paths.pdf) gives the intermediate graph criterion and the proof about unused quantifiers.
-- Lean checks both implications and executes the evaluator. The finite construction of the table rows and the increasing sequence of stages are mathematical arguments. Lean specifies the compiler noncomputably. There is no bound on the required stage.
-- The [source audit](sources/README.md) distinguishes the displayed rule from the contradictory order-one converse. The journal full text was unavailable. The [review record](reviews/tables.md) describes the independent readings and limits. No priority claim or external endorsement is implied.
+- [C007](research/claims/C007.md) gives the two Lean implications for every natural order. It uses the [displayed restriction](research/problem.md) on variable occurrences in the quantified body. The [source notes](sources/README.md) explain the order-one discrepancy and the unavailable journal text. No claim of priority or external acceptance is made.
+- The cost bound and the reduction to nine lists in each direction at order two are paper proofs. The [Python checker](experiments/order_two.py) runs the order-two test separately. The [four examples](results/order-two.txt) are controls. Lean specifies the general walk test as logical relations.
+- The paper gives the main argument on pages 1-4, the worked example and costs on page 5 and detailed lemmas on pages 6-7.
 
-## Run the proof
-
-With Lean 4.33.1, Lake and Python 3.11 or later, run
+With Lean 4.33.1, Lake and Python 3.11 or later, run the standalone proof check from the repository root.
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-No mathlib is needed. [Clean checkout receipt](results/projection-check.json) · [Axiom inventory](formal/audit.json) · [Current state](STATE.md) · [Research index](research/INDEX.md)
+[Clean checkout receipt](results/walks-check.json) · [Axiom inventory](formal/audit.json) · [Current state](STATE.md) · [Research index](research/INDEX.md)
