@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this template, cite the repository and the exact commit used. Cite original scientific sources separately."
-title: "Frontier research template"
+message: "Please cite the exact repository revision and credit the original sources separately."
+title: "Marked paths for stratified polymorphic typability"
 type: software
 authors:
-  - family-names: Henglein
-    given-names: Marcus
-repository-code: "https://github.com/mhenglein/frontier-research-template"
+  - name: "TLCA-14-stratified-polymorphic-typability contributors"
+repository-code: "https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability"
 license: MIT

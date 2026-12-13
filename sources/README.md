@@ -9,3 +9,13 @@ Checked 13 December 2026. Copyrighted texts stay at the linked sources. SHA-256 
 - [OpenTCS](https://opentcs.cc/problems/stratified-polymorphic-typability/) cites the 2014 snapshot. Its wording suggests measuring the replacement. That would change the question. The [anthology](https://tlca.di.unito.it/opltlca/opltlcase2.html) separates problem 12 on higher kinds.
 
 Searches by both titles, DOI, question wording, [OpenAlex citations](https://api.openalex.org/works?filter=cites:W2062730120), recent arXiv terms and GitHub TLCA-14 and Lean keyword queries have not identified a full solution so far. Coverage is partial. No priority claim.
+
+## Related work and search limits
+
+The independent literature pass found no full answer in the records it examined. The [OpenAlex query](https://api.openalex.org/works?filter=cites:W2062730120) returned six citing records. That index is incomplete. No inference of priority follows. The checked proof is for the formula on the TLCA page, with the journal text comparison left unverified.
+
+- Giannini and Ronchi Della Rocca, [Characterization of typings in polymorphic type discipline](https://doi.org/10.1109/LICS.1988.5101), LICS 1988, pp. 61-70. Prior constraint reconstruction of polymorphic typings. The abstract does not identify the bounded path criterion studied here.
+- Leivant, [Finitely stratified polymorphism](https://doi.org/10.1016/0890-5401(91)90053-5), 1991. Predicative levels concern which types may replace variables. The question here restricts occurrences in the body.
+- Gaboardi and Ronchi Della Rocca, [Type Inference for a Polynomial Lambda Calculus](https://cs-people.bu.edu/gaboardi/publication/GaboardiRonchi08types.pdf), 2009. Related inference stratification for Soft Type Assignment. The calculus is different.
+- Fujita and Schubert, [RTA 2010](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.RTA.2010.103) and [Information and Computation 2012](https://doi.org/10.1016/j.ic.2012.07.003). Their abstracts concern terms retaining quantifier operation positions. They do not establish undecidability for the pure terms here.
+- Methodologically, the downward identification of children is the ordinary decomposition step of first-order unification. The claim here concerns its combination with marked paths, scope and a bound on each pop. No originality claim is made for unification or fixed-order inference.

@@ -1,16 +1,13 @@
-# Proof outline · 13 December 2026
+# Route and outcome
 
-Codex TLCA-14-ports · A002 · exploratory · base 30a5cbc6b0ee68ce672f782926f2d6313d47bb22
+13 December 2026 · Codex TLCA-14-ports · A002 · base 30a5cbc6b0ee68ce672f782926f2d6313d47bb22
 
-## A structural test
+The [initial outline](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/e594fcf89b15c7a3968db3608d294d8a2e5b8181/research/PLAN.md) preceded implementation. The [problem](problem.md) is fixed.
 
-Given a finite term and n, try a finite decoration. Put a port on each binder, free variable and subterm boundary. Identify ports by a partition. A lambda forces a fork to its domain and body. An application forces a fork from the function to argument and result. Variable occurrences start at their binder. Allow a finite string of edits on each outgoing wire.
+1. A001 tested the printed converse on I I. It failed. Use the displayed definition and the [source audit](../sources/README.md).
+2. A002 replaced types by path marks and ports. [C002](claims/C002.md) proves extraction and reconstruction. Untouched branches do not supply hidden labels. Repeated holes share a single port.
+3. [C003](claims/C003.md) checks the orders below two independently by erasure and expansion. The first separation above one uses D I.
+4. [C004](claims/C004.md) removes any need to guess the partition. Child identifications forced by equal parents suffice. Conflict, cycle, escape and successful merge controls distinguish the graph conditions.
+5. A003 failed to recover the least order from a normal form alone. [Q001](questions/Q001.md) is an optional further question. There is no general search-bound claim.
 
-Each edit has a finite prefix tree with marked holes and untouched side branches. Forks cost one, unary nodes zero. A push changes all leaves of one free colour to back references at their current unary depth and adds a unary root. Ban that colour on untouched branches and in the context. A pop removes a unary root and redirects its back references to **one shared port**. Every marked hole must have fewer than n forks above it. Unchanged branches may refer to crossed inner binders but cannot mention the removed binder. Test scope at roots. No replacement trees are supplied.
-
-## Proof obligations
-
-1. For fixed edits and wiring collect only demanded edges. Reject conflicting outgoing labels or children, cycles, or forbidden reachable leaves. Carry depth through unary edges. On success unfold from sinks, filling unspecified vertices with a fresh colour. Prove all demands at once.
-2. Read the edits as capture-free substitution and abstraction. Recover a derivation. Conversely mark precisely the changed paths of each operation and identify equal subtrees. Tree height rules out cycles and the side conditions exclude forbidden paths.
-3. Test a vacuous edit, a repeated hole sharing one replacement, and a deep forbidden pop. Check the unbounded search claim only as an equivalence. Check if the test still works when vacuity is disallowed.
-4. Independent reconstruction, definition review and kernel replay precede promotion. A003 tests a separate approach. Keep the source audit A001 open until the primary evidence suffices.
+See the [paper](../output/pdf/paths.pdf), [review](../reviews/source.md) and [verification instructions](../docs/reproduction.md).

@@ -4,10 +4,10 @@
     {
       "id": "A001",
       "title": "Source and low orders",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A001.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Verify journal definitions.",
+      "next_step": "Keep the journal comparison distinct from the displayed statement.",
       "depends_on": [],
       "evidence": [
         "sources/README.md"
@@ -17,10 +17,10 @@
     {
       "id": "A002",
       "title": "Paths of substitution and acyclic wiring",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A002.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Prove graph reconstruction and extraction.",
+      "next_step": "See C002 and C004 for the two graph statements.",
       "depends_on": [],
       "evidence": [
         "research/PLAN.md"
@@ -30,72 +30,106 @@
     {
       "id": "A003",
       "title": "Independent operational attack",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A003.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Test a term invariant.",
+      "next_step": "The family lower bound is separate from the membership theorem.",
       "depends_on": [],
-      "evidence": [],
+      "evidence": [
+        "notes/operational.md"
+      ],
       "reviews": []
     },
     {
       "id": "C001",
       "title": "A closed redex at order zero",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C001.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Check against Lean and the source.",
+      "next_step": "Use the inclusion only.",
       "depends_on": [],
       "evidence": [
         "research/approaches/A001.md",
-        "formal/FrontierResearch/Low.lean"
+        "formal/FrontierResearch/Low.lean",
+        "results/paths-check.json",
+        "paper/paths.tex"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/source.md"
+      ]
     },
     {
       "id": "C002",
       "title": "Marked paths and graph obstructions characterize typability",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Compare with the journal and reconstruct independently.",
+      "next_step": "Use C004 to avoid guessing identifications.",
       "depends_on": [
         "A002"
       ],
       "evidence": [
         "formal/FrontierResearch/Criterion.lean",
         "formal/FrontierResearch/Graph.lean",
-        "formal/FrontierResearch/Mask.lean"
+        "formal/FrontierResearch/Mask.lean",
+        "results/paths-check.json",
+        "paper/paths.tex"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/source.md"
+      ]
     },
     {
       "id": "C003",
       "title": "The two low orders and a least-order-two witness",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Review the shape argument and explicit derivations.",
+      "next_step": "Use Q001 for the separate higher-order strictness question.",
       "depends_on": [
         "C002"
       ],
       "evidence": [
-        "formal/FrontierResearch/Low.lean"
+        "formal/FrontierResearch/Low.lean",
+        "results/paths-check.json",
+        "paper/paths.tex"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/source.md"
+      ]
     },
     {
       "id": "C004",
       "title": "The least forced partition suffices",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
       "owner": "Codex TLCA-14-ports",
-      "next_step": "Check leastness, finite support and fresh ports.",
+      "next_step": "Keep any search bound distinct from the structural criterion.",
       "depends_on": [
         "C002"
       ],
       "evidence": [
-        "formal/FrontierResearch/Closure.lean"
+        "formal/FrontierResearch/Closure.lean",
+        "results/paths-check.json",
+        "paper/paths.tex"
+      ],
+      "reviews": [
+        "reviews/source.md"
+      ]
+    },
+    {
+      "id": "Q001",
+      "title": "Does the projection family separate every adjacent pair?",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Prove that every alternative use of the first domain still forces the deep path.",
+      "depends_on": [
+        "A003",
+        "C003"
+      ],
+      "evidence": [
+        "notes/operational.md"
       ],
       "reviews": []
     }

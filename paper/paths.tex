@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173F56}
+\definecolor{accent}{HTML}{00665E}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Marked paths for stratified polymorphic typability}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
+\fancyhead[R]{\small\color{ink}13 December 2026}
+\fancyfoot[L]{\small\color{ink}Research note \quad $\cdot$ \quad Lean 4.33.1}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{\color{ink}#1}\quad}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/29b7dbe5b8547578abc7a8c2843714d78ef0cbf5/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\bx}{\mathsf{box}}
+\newcommand{\fork}{\mathsf{fork}}
+\newcommand{\atx}{\mathsf{atom}}
+\newcommand{\rf}{\mathsf{ref}}
+\newcommand{\lev}{\mathop{\rm lev}}
+\newcommand{\st}{\mathord{\star}}
+\begin{document}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Marked paths for stratified\\polymorphic typability\par}
+
+Let $D=\lambda x.x\,x$ and $I=\lambda y.y$. Why does $D\,I$ first get a type at order two? Both uses of $x$ start together. We need to change the two ends of one arrow in the function use, leaving the other use alone. At order one we cannot reach either end.
+
+Call universal introduction a push and elimination a pop. The same idea gives a test for arbitrary finite pure lambda terms, including open terms. Mark the paths a substitution changes. Instead of supplying a tree for the replacement, join all changed positions to one point. Equalities forced elsewhere in the term determine how much structure that point must have.
+
+\sub{Theorem (path criterion).} For every natural $n$, a term $M$ has some type in some finite context at order $n$ if and only if it admits a finite marking as on page 2 such that
+\begin{itemize}\setlength\itemsep{2pt}
+\item each leaf marked for replacement in a pop lies below fewer than $n$ forks of that edit, and
+\item after forced identifications there is no conflicting label, directed cycle or path to a forbidden leaf.
+\end{itemize}
+Only the first condition involves $n$. Minimizing the greatest pop cost over all markings passing the graph test therefore gives the least order. Take the empty maximum to be zero and the minimum of the empty set to be infinity. Ignore the cost limit while minimizing. A fixed marking takes finite work to check. This theorem gives no bound on the search for a marking.
+
+\hd{Which order?}
+We use \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA problem 14}'s displayed rule. Types are variables, arrows and universal quantifications up to renaming. Use ordinary Curry-style lookup, abstraction and application. Generalize any type variable absent from the context. Eliminate by
+\[
+  \frac{\Gamma\vdash_n M:\forall a.S\qquad\lev_a(S)\le n}
+       {\Gamma\vdash_n M:S[U/a]}.
+\]
+Count one plus the arrows above each free $a$ in $S$ and take the maximum, zero if absent. A quantifier shadows its own name and costs nothing. $U$ is arbitrary and substitution avoids capture. Each free term variable has one assumption shared by all its uses. We allow unused quantifiers and discuss deletion on page 4.
+
+\sub{Formal landmarks.} \code{Syntax}{Deriv}{66} specifies the rules. \code{Closure}{pathCriterion}{115} proves the theorem with arbitrary port names. \code{Closure}{saturation}{103} justifies forced identification. Page 3 explains why one may always start with fresh names.
+
+\newpage
+\hd{How to mark a term}
+Use points called ports. Each port may have several demands or none. Possible labels are $\fork(l,r)$, $\bx(u)$, $\atx(x)$ and $\rf(i)$. The first two have ordered edges to their children. The last two are leaves carrying natural numbers. A reference counts enclosing boxes from zero, nearest first.
+
+\sub{Two tests.} A scope test at depth $d$ forbids $\rf(i)$ with $i\ge d$. A colour test for $x$ forbids $\atx(x)$. Pass either test to both fork children. At a box increase the scope depth by one and leave a colour test unchanged. Keep all tests reaching a shared port.
+
+\sub{Start with the term.} Give every term binder and free term variable a port with a scope test at zero. Each subterm has a start and a finish, connected by a finite list of edits. With no edits they coincide. Otherwise concatenate the edits by sharing endpoints. Use fresh ports except where a connection is specified. A fork lists its left child first.
+\begin{itemize}\setlength\itemsep{1pt}
+\item A variable starts at its binder or free variable port.
+\item An abstraction starts at a fork to the binder and the body's finish.
+\item For an application the function's finish must be a fork to the argument's finish and the application's start.
+\end{itemize}
+There is no condition on the final output. An edit uses a box $\bx(c)$ on one side and a port $b$ on the other. Draw a finite tree of paths between the pair $(c,b)$ starting at depth $d=0$. Paths branch only as follows.
+
+\sub{Four instructions.}
+A \emph{hit} demands $\rf(d)$ on the left and connects the right to the edit's common port $u$. A \emph{skip} identifies both sides and issues the test specified below. A \emph{fork} demands a fork on each side and pairs the corresponding children at the same depth. A \emph{box} demands a box on each side and pairs the children at depth $d+1$. Each fork or box in this path tree must lead to at least one hit. Thus no structure is supplied inside an unchanged branch.
+
+\sub{Push.} Go from $b$ to the boxed side. Pick a colour $x$, demand $\atx(x)$ at $u$ and test for absence of $x$ at each skip and every current assumption (all free variable ports and enclosing binders). No path length restriction applies.
+
+\sub{Pop.} Go from the boxed side to $b$. Give $u$ a scope test at zero. Test each skip for scope at its current depth $d$. Each hit costs one plus the forks on its path in this edit. The cost must be at most $n$. An edit with just a skip costs zero.
+
+\sub{Finish.} Whenever one port demands two forks or two boxes, merge corresponding children. Repeat until stable. Reject incompatible labels, including distinct leaf values, directed cycles, and failed tests. Each proper merger reduces the finite number of ports in use. In the remaining acyclic graph there are only finitely many paths.
+
+\newpage
+\hd{Why the test is exact}
+\sub{Lemma 1 (forced structure).} A finite graph passes exactly when its ports can be filled by finite trees respecting all labels, edges and tests. Trees may have dangling references unless a scope test rules them out.
+
+If a filling exists, identical parents have identical corresponding children. By induction, each forced identification preserves the filling. A clash contradicts equality of constructors. Each edge strictly decreases tree height. Propagate all stated tests along all paths. No test can reach a forbidden leaf. Conversely, after merging, process children before parents. Fill a port with no demanded label by one colour unused by any test. Otherwise apply its unique constructor to the trees already built. Induction in this order verifies all propagated tests, even at a shared child. In Lean, existence of a decreasing rank and a closed set of safe tests expresses these two path conditions. On a finite acyclic graph take longest path lengths and the least propagated set.
+
+The following paper argument removes the need to guess port equalities. For fixed edits, split apart every reuse of a name except connections required on page 2. Mapping each fresh port back to its old name preserves every demand and test. A filling therefore pulls back to the split graph. Conversely the split graph itself is allowed. See \code{Closure}{Forced.agree}{35}, \code{Closure}{transport}{16} and \code{Graph}{Pass.solve}{65}. Port names in Lean range over any type. Each drawing mentions only finitely many.
+
+\sub{Lemma 2 (one edit).} Read forks as arrows and boxes as universal binders. For a push, $c$ is exactly $b$ with free $x$ abstracted. For a pop, $b$ is $c$ opened with the single tree at $u$, and the greatest hit cost is the eliminated variable's level.
+
+Induct on the path tree. At a hit the index $d$ points through exactly the intervening boxes to the outer binder. In a pop the inserted tree is closed with respect to references, so crossing those boxes cannot capture it. At a skip the forbidden colour is absent for a push. For a pop all references there are internal or point to intervening boxes. Thus the subtree stays unchanged. A box adds one to the reference depth. A fork adds one to each nonempty path cost. This proves the assertions, including cost zero for no hits.
+
+Conversely, mark all occurrences being abstracted or opened. Collapse maximal untouched subtrees to skips. In an opening, local closure of the boxed type excludes indices beyond the outer binder. Absence of a hit on a branch therefore gives exactly the required scope test. See \code{Mask}{Mask.read}{19}, \code{Mask}{markOpen}{72} and \code{Mask}{markClose}{97}.
+
+\sub{Proof of the theorem.} A passing marking has a filling by Lemma 1. Induct up the term. The three start conditions give lookup, abstraction and application. Lemma 2 permits each successive edit, including the freshness check. Conversely, traverse a derivation. Each term rule supplies its start condition. Each quantifier rule appends one edit by Lemma 2. Use the actual subtrees as port names to obtain a filling. Lemma 1 gives acceptance. See \code{Criterion}{Draw.sound}{53} and \code{Criterion}{decorate}{99}. \hfill$\square$
+
+\newpage
+\hd{The first two changes in power}
+\sub{Orders zero and one.} Erase boxes and replace every leaf by $\st$. At zero the resulting arrow trees follow simple typing since every pop is vacuous. At one allow a term of shape $\st$ to take any tree shape. These descriptions are exact. An opening of level at most one either leaves the tree unchanged or starts at a leaf after erasing boxes. Conversely interpret $\st$ by a fixed atom at zero and by $\forall a.a$ at one. A single legal pop from the latter realizes any requested shape interpreted this way. See \code{Low}{lowOrders}{90}.
+
+At one, assign $\st$ to all assumptions and binders of a normal form. Induct on normal forms. An abstraction gives a fork. For a variable applied to normal arguments, expand its leaf to a chain with their shapes as domains and any chosen result. This proves inclusion. Already $I\,I$ has a simple type, by giving the first $I$ type $A\to A$ and the second type $A$ for $A=a\to a$. Thus the word \emph{only} on the problem page cannot hold. $D$ separates zero from one since simple typing would require a finite tree to equal a fork with itself as left child. See \code{Low}{normalOne}{192}, \code{Low}{redex}{103} and \code{Low}{strictOne}{211}.
+
+\sub{Order two.} Put $P=\forall a.a\to a$. In $D\,I$, push on the arrow of $I$ with one fork and two hits. This yields $P$ at the shared binder of $D$. On the function occurrence of $x$, pop with one fork and two hits. The untouched argument occurrence forces the shared replacement to be $P$. Thus the function has type $P\to P$ and the result is $P$. Both hits cost two. The replacement itself contains a box and a fork.
+
+At one, every shape of $I$ is a fork since abstraction produces a fork and leaf expansion cannot change it. Hence $x$ would have a fork shape $B$. Neither occurrence could expand, so $B$ would have to be a fork with left child $B$. This is impossible. See \code{Low}{strictTwo}{156}. More generally, each pop at two is empty, reaches one leaf through boxes alone, or traverses one fork with one or both branches marked through boxes. This exhausts the allowed paths.
+
+\sub{Conventions and provenance.} Unused universal quantifiers can be deleted without changing term membership. In named syntax rename apart before substitution. A binder other than the one opened retains its used or unused status, since its name is fresh for the replacement. Deletion thus commutes with substitution, preserves free variables and levels, and turns vacuous steps into identities. Induction translates a derivation. The reverse inclusion is immediate. This observation is a paper argument.
+
+Giannini and Ronchi Della Rocca's \href{https://doi.org/10.1007/3-540-54415-1_39}{1991 account}, pp.\ 18--19, already discusses inference and asks separately for a characterization. We address the displayed TLCA question. See the \href{https://doi.org/10.1006/inco.1994.1015}{1994 article} and \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} for the limits of the comparison. No priority claim is made.
+\end{document}

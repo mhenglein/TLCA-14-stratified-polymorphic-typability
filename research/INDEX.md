@@ -6,35 +6,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-- [A001: Source and low orders](../research/approaches/A001.md) (active)
+- [A001: Source and low orders](../research/approaches/A001.md) (completed)
   - Owner: Codex TLCA-14-ports
-  - Next: Verify journal definitions.
+  - Next: Keep the journal comparison distinct from the displayed statement.
 
-- [A002: Paths of substitution and acyclic wiring](../research/approaches/A002.md) (active)
+- [A002: Paths of substitution and acyclic wiring](../research/approaches/A002.md) (completed)
   - Owner: Codex TLCA-14-ports
-  - Next: Prove graph reconstruction and extraction.
+  - Next: See C002 and C004 for the two graph statements.
 
-- [A003: Independent operational attack](../research/approaches/A003.md) (active)
+- [A003: Independent operational attack](../research/approaches/A003.md) (completed)
   - Owner: Codex TLCA-14-ports
-  - Next: Test a term invariant.
+  - Next: The family lower bound is separate from the membership theorem.
 
 ## Claims
 
-- [C001: A closed redex at order zero](../research/claims/C001.md) (supported)
+- [C001: A closed redex at order zero](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-14-ports
-  - Next: Check against Lean and the source.
+  - Next: Use the inclusion only.
 
-- [C002: Marked paths and graph obstructions characterize typability](../research/claims/C002.md) (supported)
+- [C002: Marked paths and graph obstructions characterize typability](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-14-ports
-  - Next: Compare with the journal and reconstruct independently.
+  - Next: Use C004 to avoid guessing identifications.
 
-- [C003: The two low orders and a least-order-two witness](../research/claims/C003.md) (supported)
+- [C003: The two low orders and a least-order-two witness](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-14-ports
-  - Next: Review the shape argument and explicit derivations.
+  - Next: Use Q001 for the separate higher-order strictness question.
 
-- [C004: The least forced partition suffices](../research/claims/C004.md) (supported)
+- [C004: The least forced partition suffices](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-14-ports
-  - Next: Check leastness, finite support and fresh ports.
+  - Next: Keep any search bound distinct from the structural criterion.
 
 ## Experiments
 
@@ -42,4 +42,6 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: Does the projection family separate every adjacent pair?](../research/questions/Q001.md) (open)
+  - Owner: Codex TLCA-14-ports
+  - Next: Prove that every alternative use of the first domain still forces the deep path.
