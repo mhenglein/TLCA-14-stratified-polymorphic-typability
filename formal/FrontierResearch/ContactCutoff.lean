@@ -13,6 +13,6 @@ def contactBound (n N : Nat) := 8 * (2*N) * 48 ^ (2*N * allowance n)
 def cutoff (n : Nat) (t : Term) := nodes t + contactBound n (nodes t) + 1
 
 /-- For every positive order, false now means rejection. -/
-def accepts (n : Nat) (t : Term) := detect n (cutoff n t) t
+def verdict (n : Nat) (t : Term) := detect n (cutoff n t) t
 
 end FrontierResearch.Contact.Walk
