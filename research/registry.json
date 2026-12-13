@@ -1302,6 +1302,20 @@
       "reviews": [
         "reviews/local.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Binding information in ordinary reductions",
+      "status": "active",
+      "path": "research/approaches/A013.md",
+      "owner": "Codex TLCA-14-observe",
+      "next_step": "Test transpositions under all contextual reductions.",
+      "depends_on": [
+        "C016",
+        "C018"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

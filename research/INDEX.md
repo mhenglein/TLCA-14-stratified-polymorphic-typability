@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cert
   - Next: Study shorter order-two witnesses and worst-case bounds for fixed-order membership.
 
+- [A013: Binding information in ordinary reductions](../research/approaches/A013.md) (active)
+  - Owner: Codex TLCA-14-observe
+  - Next: Test transpositions under all contextual reductions.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
