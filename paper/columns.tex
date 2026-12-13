@@ -86,7 +86,7 @@ For example, in $\lam a b c.b$ the type of $b$ lies under two arrows in the resu
 \hd{Restoring the shared call}
 At each use of $p$, opening a crossed quantifier leaves $A$ alone. New generalizations cannot bind its atoms while $p:T$ remains in the context. Each earlier application drops one arrow. Both selected entries therefore have the very same type $A$.
 
-Replace both selected arguments by one fresh variable $x:A$ and put $S$ at both heads. Keep the other arguments, which are closed. This change preserves the typing above each call. Every atom free in $A$ was already free in $T$, so the new assumption blocks no old generalization. Abstract over $x$. Inside this abstraction both calls reduce to $x$, giving $D=\lam x.x\,x$. Consequently, for some $\Gamma,B$,
+Replace both selected arguments by one fresh variable $x:A$ and put $S$ at both heads. Keep the other arguments, which are closed. To see that the result type stays unchanged, substitute the proof of $S:T$ up to the selected application. Its domain is $A$, so lookup of $x$ now suffices there. Rebuild each later application and each intervening quantifier step. Every atom free in $A$ was free in $T$, so the new assumption blocks no old generalization. Abstract over $x$. Inside this abstraction both calls reduce to $x$, giving $D=\lam x.x\,x$. Consequently, for some $\Gamma,B$,
 \[
  \Gamma\vdash_n D:A\to B,\qquad
  \Gamma\vdash_n U_r:A,\qquad \Gamma\vdash_n W_r:A .
@@ -94,7 +94,7 @@ Replace both selected arguments by one fresh variable $x:A$ and put $S$ at both 
 Here $A$ denotes the common type after any pruning. Before each contraction, prune all three proofs identically and contract in the first. \code{ColumnShare}{restoreCall}{77}\quad\code{ColumnNecessary}{joint}{22}
 
 \sub{The obstruction}
-Write $J_n(I,V)$ for this joint requirement with entries $I,V$. The argument also applies in reverse order. If the selected entries differ, we need
+Write $J_n(I,V)$ for this joint requirement with entries $I,V$. The argument also applies in reverse order. For the unequal case the exact calculation is
 \[
  J_n(I,V)\quad\Longleftrightarrow\quad m=0\ \land\ n\ge3.
  \qquad \code{TailColumns}{criterion}{7}
@@ -114,9 +114,11 @@ Fix $n\ge2$ and $h\ge2$. Use $m=n-1$ and rows of length $L=h+n-1$. Allow the sel
 \sub{The detector}
 A pair of predicates raises an alarm when one holds on the whole function and the other holds on the whole argument. Each can inspect every binding link on its side. The pair must never reject a typable application. Before testing, the detector may inspect everything and replace the rows by two \emph{rows of the same length over the same alphabet $\{I,V\}$}. The selector stays fixed. Each previously agreeing eligible column must still agree. Repeated changes compose to one such change. This includes swapping a column's entries or copying either to both sides. Preserving all eligible agreements is necessary and sufficient for preserving positive answers for all $h$ selectors. \code{ColumnLimit}{mixSafe}{10}
 
-The detector can also inspect either side alone or take any strong beta step. Once it does so, allow any rejection test sound on the resulting term alone. This includes looking for a failing subterm after further reductions. It cannot keep the original redex for a later joint test. Reject if \emph{any} permitted choice exposes failure.
+Alternatively hand either side alone, or any immediate strong beta reduct, to any rejection test sound on that term alone, with no memory of the original redex.
 
-\boxline{\textbf{Theorem 2.} Exactly $h$ pairs are necessary and sufficient on this family. Thus no fixed finite list of such pairs works on all terms, even for a single $n\ge2$.
+An input is rejected if \emph{some} allowed change, including no change, exposes an alarm or a later rejection. Completeness requires a rejecting choice for \emph{every} negative input. Making all entries equal is allowed but never witnesses rejection. \code{ColumnLimit}{Tests.reject}{39}
+
+\boxline{\textbf{Theorem 2.} Exactly $h$ pairs are necessary and sufficient for a sound and complete detector on this family. Thus no fixed finite list of such pairs works on all terms, even for a single $n\ge2$.
 \quad\code{ColumnLimit}{needPairs}{73}\quad\code{ColumnLimitExact}{sharp}{30}}
 
 \sub{Proof}
@@ -126,21 +128,21 @@ For each $i$, take rows differing only at $i$ and select $i$. After any allowed 
 With no preliminary changes, put $I$ everywhere on the first row and encode $h$ bits by $I,V$ on the second. A summary sent from the left before seeing the selector must distinguish all $2^h$ strings. Query a position where two strings differ. The answers differ there. This places no bound on a joint computation such as Theorem 1. \code{ColumnLimitExact}{distinguish}{38}
 \newpage\hd{Appendix \quad Three details of the proof}
 \sub{1 \quad Normalization preserves common types}
-Write $\pi$ for pruning. Shift every free type name up one, reserving zero. Retain a binder just when its level in its body lies in $[1,n]$. Renumber bound occurrences of survivors and replace the others by zero. The lemma is
+Write $\pi$ for pruning. Shift every free type name up one, reserving zero. Use the same map at every judgment. Retain a binder just when its level in its body lies in $[1,n]$. Renumber bound occurrences of survivors and replace the others by zero. The lemma is
 \[
  \Gamma\vdash_n t:A\ \Longrightarrow\
  \pi\Gamma\vdash_n t:\pi A\ \text{by a reduced proof}.
 \]
 A surviving occurrence has the same arrow ancestors. Under a quantifier the map of references extends by a new slot or skips a deleted slot. Thus induction on types gives unchanged levels for survivors and commutation with opening a survivor, using the pruned replacement. Replacement is capture-free, so no intervening binder changes status. \code{Prune}{pruneLevel}{55}\quad\code{Prune}{pruneOpen}{141}
 
-Induct on the typing proof. Lookup and arrows commute with $\pi$. At retained generalization the shifted name stays fresh. At deleted generalization substitute zero for that name throughout the premise. This fixes the context. At deleted elimination the level must be zero, hence the substitution was vacuous. Otherwise keep the opening, except immediately after generalization. Then substitute the pruned replacement throughout the premise, renaming other generalized variables fresh. This substitution preserves every bound level, and creates no new generalization or elimination step. Hence the proof remains reduced.
+Induct on the typing proof. Lookup and arrows commute with $\pi$. At retained generalization the shifted name stays fresh. At deleted generalization replace the shifted name by the reserved atom throughout the premise. This fixes the context. At deleted elimination the level must be zero, hence the substitution was vacuous. Otherwise keep the opening, except immediately after generalization. Then substitute the pruned replacement throughout the premise, renaming other generalized variables fresh. This substitution preserves every bound level, and creates no new generalization or elimination step. Hence the proof remains reduced.
 \code{Normalize}{pruneIntro}{80}\quad\code{Normalize}{pruneElim}{101}\quad\code{Normalize}{Reduced.replace}{26}
 
 \sub{2 \quad The position inside a type}
-The selected domain $A$ is a whole type with no references to surrounding quantifiers. A quantifier internal to $A$ can refer to its own bound variables. Removing a quantifier above $A$ leaves all those references unchanged. After any $j\le r$ earlier arguments, \emph{every} type of that partial call from $p:T$ has $A$ at position $r-j$. Induct first over uses of $p$, then over applications. Lookup starts the invariant, an application drops one result arrow, and the two quantifier steps preserve $A$ as on page 3. \code{ColumnDomain}{Slot.unbind}{25}\quad\code{ColumnShare}{advance}{25}
+The selected domain $A$ is a whole type with no references to surrounding quantifiers. A quantifier internal to $A$ can refer to its own bound variables. Removing a quantifier above $A$ leaves all those references unchanged. After any $j\le r$ earlier arguments, \emph{every} type of that partial call from $p:T$ has $A$ at position $r-j$. Induct first over uses of $p$, then over applications. Lookup starts the invariant, an application drops one result arrow, and the two quantifier steps preserve $A$ as on page 3. At opening, the new reference can affect no position inside $A$. At generalization, each free atom of $A$ still occurs in the assumption $p:T$. \code{ColumnDomain}{Slot.unbind}{25}\quad\code{ColumnShare}{advance}{25}
 
 \sub{3 \quad Reduction with shared assumptions}
-Ordinary subject reduction alone could lose the common type. In a reduced typing of a root redex the function proof at an arrow ends with abstraction. Substitute the argument proof into the body, renaming generalized variables away from the context and the substituted type. Restore the quantifier steps at the result. For an inner step apply the same argument under the enclosing rules. This gives a typing of the contractum at the same type. It need no longer be reduced. Before the next step apply $\pi$ to the whole triple of judgments on page 3, including the two unchanged terms. Induction on the number of steps now preserves a common type throughout. \code{ColumnNecessary}{reduceTogether}{9}
+Ordinary subject reduction alone could lose the common type. In a reduced typing of a root redex the function proof at an arrow ends with abstraction. Substitute the argument proof into the body. Induct on the body proof. Replace each lookup of the parameter by the argument proof weakened under any new binders. Rebuild arrows. Choose fresh names for generalization away from the new context and the substituted type. At elimination the same opening is still allowed. \code{Contract}{Deriv.fill}{8} Restore the quantifier steps at the result. For an inner step apply the same argument under the enclosing rules. This gives a typing of the contractum at the same type. It need no longer be reduced. Before the next step apply $\pi$ to the whole triple of judgments on page 3, including the two unchanged terms. Induction on the number of steps now preserves a common type throughout. \code{Contract}{Reduced.contract}{47}\quad\code{ColumnNecessary}{reduceTogether}{9}
 \newpage
 \hd{Appendix \quad Two paths rule out sharing}
 For any $V'$ write $J_n(I,V')$ for the three typings on page 3, with the same $D$ and entries $I,V'$. The context and types are existential. They are used only in the proof. For $p,q\ge0$ consider
@@ -151,18 +153,18 @@ The $M_i$ may mention any of the enclosing variables. They need not be normal or
 \code{TailGap}{barrier}{79}
 
 \sub{One alternative for all uses}
-Take reduced proofs with common type $A$. For $I$, peel its leading generalizations. Below them we have $B\to C$ with a variable of type $B$ used at $C$. Each opening can only increase $R$ and $L$ in the weak sense, since it replaces leaves. Generalization changes neither count. Thus $R(B)\le R(C)$.
+Take reduced proofs with common type $A$. For $I$, peel its leading generalizations. Below them we have $B\to C$ with a variable of type $B$ used at $C$. Opening can never shorten either path, since it replaces leaves. Generalization changes neither count. Thus $R(B)\le R(C)$.
 \code{Spine}{Feed.bound}{144}\quad\code{TailGap}{domainGrowth}{13}
 
 Look at the final leaf of the result path in $B$. If bound \emph{inside} $B$, it is fixed by all substitutions from outside. Every use $Z$ of $A$ then satisfies $L(Z)=R(B)<R(A)$. Otherwise the path ends in a free atom. This atom must remain free at the same tip of $C$, since it is in the variable assumption and cannot be generalized there. Hence $R(B)=R(C)$. An external substitution adds the same number of arrows on both paths. Now \emph{every} use satisfies $R(Z)=L(Z)+1$.
 
-Indeed the openings above the lookup of $A$ just substitute for the names generalized over $B\to C$, with fresh names for unopened binders. Final generalizations do not affect lengths. The same alternative therefore holds for both occurrences.
+For precision, allow an arbitrary capture-free substitution on free atoms before any sequence of openings. Induct up the generalizations from $B\to C$. At a new binder, rename its atom fresh. If opened, extend the substitution by the chosen type for this atom and continue with the remaining openings. If left closed, give the atom a fresh variable instead. This changes neither length. These cases exhaust the uses at lookup because all openings precede final generalizations, which also preserve both lengths. The same alternative therefore holds for both occurrences.
 \code{TailPair}{peel}{45}\quad\code{TailPair}{dichotomy}{62}\quad\code{TailPair}{fromVariable}{93}
 
 \sub{The two uses}
 In $D$ the function use $X\to Y$ has $L=R(X)\ge R(A)$ by the argument use $X$. Only the second alternative survives. Applying it twice gives $R(Y)=R(X)=L(X)+1$.
 
-Apply the function's openings to both entry proofs. There is no final generalization at an arrow. From $I$ a variable of type $X$ is used at $Y$, so $L(X)\le L(Y)$. From $V'$ the abstraction starting at $x$ has type $Y$. It adds $p+1$ arrows, and the call of $x$ consumes at most $q$ from the first domain. Thus
+Apply the function's openings to both entry proofs. There is no final generalization at an arrow. From $I$ a variable of type $X$ is used at $Y$, so $L(X)\le L(Y)$. From $V'$ the abstraction starting at $x$ has type $Y$. An application removes one result arrow from the function type. A quantifier rule cannot reduce the count. Induction along the $q$ applications to $x$ leaves at least $L(Y)-q$ arrows. The $p+1$ abstractions add one each, and any further generalizations preserve that count. Thus
 \[
  L(X)+p+1\le L(Y)+p+1\le R(Y)+q=L(X)+1+q.
 \]
@@ -170,7 +172,7 @@ This proves $p\le q$. \code{Spine}{ReturnCall.bound}{177}\quad\code{TailGap}{exc
 \newpage
 \hd{Appendix \quad When every binder gets a call}
 \sub{A necessary bound}
-For any $t$ with $s$ leading lambdas, $J_n(I,\lam y.t)$ requires $n\ge s+2$. Otherwise raise the order to $s+1$ and normalize. Use $A,B,C$ from page 6. Reopen each leading generalization in both entry proofs at its original fresh name. We have $R(C)\ge s$, since $t$ has type $C$ and each abstraction contributes one arrow.
+For any $t$ with $s$ leading lambdas, $J_n(I,\lam y.t)$ requires $n\ge s+2$. Otherwise raise the order to $s+1$ and normalize. Use $A,B,C$ from page 6. Reopen each leading generalization in both entry proofs at its original fresh name. This is allowed because normalization retained only binders of level at most $s+1$. It leaves reduced proofs after cancellation (p.~5). \code{Uniform}{reopen}{82} We have $R(C)\ge s$, since $t$ has type $C$ and each abstraction contributes one arrow.
 
 If the tip in $B$ is internal, the first alternative on page 6 already rules out sharing. Otherwise $R(B)=R(C)\ge s$. The tip under the domain arrow of $B\to C$ lies at level at least $s+2$. No retained leading quantifier can bind it. It therefore stays fixed at every use of $A$, giving the same contradiction. This argument also covers $s=0$ and occurrences of $y$ in $t$.
 \code{TailEta}{deep}{14}\quad\code{Spine}{Ty.Frame.noSelf}{237}\quad\code{TailEta}{arityBound}{37}
@@ -189,6 +191,6 @@ Write $I^k$ after a term for $k$ successive arguments equal to $I$. Let $S=P_{k+
  \lam f.(\lam e.I)\big((\lam p.f\,(p\,I)\,(D\,(p\,V'_j\, I^k)))\,S\big)
  \ \in\Ty\quad\Longleftrightarrow\quad n\ge\min(k+2,j+3).
 \]
-Use the \repo{research/claims/C019.md}{selector lemma}. At $n\le k+1$ both calls share a domain. Replace the second input by the first at that type, then contract both versions while retaining the argument type of $D$. Conversely use the common type as in Theorem 1. At $n\ge k+2$ open the selector separately. Both $I$ and $D\,V'_j$ pass, the latter by the ignored first argument. The outer $f$ can accept both results and the erasing wrapper imposes no further test.
+Use the \repo{research/claims/C019.md}{selector lemma}. At $n\le k+1$ both calls share a domain. Replace the second input by the first at that type, then contract both versions while retaining the argument type of $D$. Conversely use the common type as in Theorem 1. At $n\ge k+2$ open the selector separately. Both $I$ and $D\,V'_j$ pass, the latter by the ignored first argument. Give $f$ type $\forall a.a$ and open it at an arrow accepting the two actual results. The erasing wrapper can ignore their combination at its actual type. Conversely, dropping the wrapper and the other subterms retains their typings.
 \code{Joint}{criterion}{101}\quad\code{Switch}{independent}{143}\quad\code{Composition}{dupDiscard}{96}\quad\code{TailEta}{etaSwitch}{127}
 \end{document}
