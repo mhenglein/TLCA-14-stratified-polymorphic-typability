@@ -27,3 +27,11 @@ import FrontierResearch
 #print axioms FrontierResearch.noSimpleDup
 #print axioms FrontierResearch.strictOne
 #print axioms FrontierResearch.levelChecks
+#print axioms FrontierResearch.Forced.agree
+#print axioms FrontierResearch.saturate
+#print axioms FrontierResearch.saturation
+#print axioms FrontierResearch.pathCriterion
+#print axioms FrontierResearch.clash
+#print axioms FrontierResearch.cycle
+#print axioms FrontierResearch.escape
+#print axioms FrontierResearch.mergeOK

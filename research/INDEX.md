@@ -32,6 +32,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-ports
   - Next: Review the shape argument and explicit derivations.
 
+- [C004: The least forced partition suffices](../research/claims/C004.md) (supported)
+  - Owner: Codex TLCA-14-ports
+  - Next: Check leastness, finite support and fresh ports.
+
 ## Experiments
 
 No records yet.

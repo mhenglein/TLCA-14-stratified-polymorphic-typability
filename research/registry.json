@@ -83,6 +83,21 @@
         "formal/FrontierResearch/Low.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "The least forced partition suffices",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Check leastness, finite support and fresh ports.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Closure.lean"
+      ],
+      "reviews": []
     }
   ]
 }
