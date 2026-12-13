@@ -28,16 +28,16 @@ theorem delayReturns (i m : Nat) : ReturnCall i 0 m (delay i m) := by
   | zero => exact .done .start
   | succ _ ih => exact .later (ih _)
 
-/-- Count the trailing lambdas in a projection even above the order
-at which its selected domain can change. -/
-theorem gap (h : Reduced n Γ (first m) t q) :
-    t.face.rightLen + (m+1) ≤ t.rightLen := by
-  generalize e : first m = u at h
+/-- The returned variable may be applied to arbitrary arguments.
+Only the excess of enclosing lambdas over arguments matters. -/
+theorem excess (s : ReturnCall 0 k m b) (h : Reduced n Γ (.lam b) t q) :
+    t.face.rightLen + (m+1) ≤ t.rightLen + k := by
+  generalize e : Term.lam b = u at h
   induction h with
   | var | app => cases e
   | @lam a _ _ _ _ _ _ d =>
     cases e
-    have y := ((delayReturns 0 m).bound d.forget (a := a) rfl).1
+    have y := (s.bound d.forget (a := a) rfl).1
     rw [face,rightLen]
     omega
   | gen _ _ _ ih =>
@@ -46,6 +46,10 @@ theorem gap (h : Reduced n Γ (first m) t q) :
   | inst h =>
     cases e
     exact (noOpenLambda h).elim
+
+theorem gap (h : Reduced n Γ (first m) t q) :
+    t.face.rightLen + (m+1) ≤ t.rightLen :=
+  excess (delayReturns 0 m) h
 
 theorem openAll (o : Opens n a b k) (c : Clean (.scope 0) Γ) (p : Reduced n Γ t a q) :
     ∃ r, Reduced n Γ t b r := by
@@ -57,9 +61,10 @@ theorem openAll (o : Opens n a b k) (c : Clean (.scope 0) Γ) (p : Reduced n Γ 
 
 /-- At the function occurrence the common input itself must be
 longer than its own first domain by at least m+1. -/
-theorem applied (i : Reduced n Γ ident t q) (v : Reduced n Γ (constant m) t p)
+theorem applied (ret : ReturnCall 0 k m x) (i : Reduced n Γ ident t q)
+    (v : Reduced n Γ (.lam (.lam x)) t p)
     (c : Clean (.scope 0) Γ) (f : Reduced n (t :: Γ) (.var 0) (.arr a b) j) :
-    a.face.rightLen + (m+1) ≤ b.rightLen := by
+    a.face.rightLen + (m+1) ≤ b.rightLen + k := by
   obtain ⟨_,_,_,_,s,o,r,_⟩ := f.decompose
   cases s with
   | var e =>
@@ -71,11 +76,12 @@ theorem applied (i : Reduced n Γ ident t q) (v : Reduced n Γ (constant m) t p)
     obtain ⟨_,use⟩ := bodyAt l
     obtain ⟨_,proj⟩ := bodyAt r
     exact Nat.le_trans (Nat.add_le_add_right (domainGrowth (a := a) rfl use.forget) _)
-      (gap proj)
+      (excess ret proj)
 
-/-- If m is positive, no order makes the two entries jointly usable
-in self-application. Their independent applications all work at zero. -/
-theorem impossible (pos : 1 ≤ m) (d : Joint n dup ident (constant m)) : False := by
+/-- No bound on n or normality is needed. The enclosing argument
+can occur freely in the trailing applications. -/
+theorem barrier (ret : ReturnCall 0 k m x) (pos : k < m)
+    (d : Joint n dup ident (.lam (.lam x))) : False := by
   obtain ⟨Γ,t,_,c,f,i,v⟩ := d
   obtain ⟨_,g⟩ := normalize f c
   obtain ⟨_,l⟩ := normalize i c
@@ -85,7 +91,7 @@ theorem impossible (pos : 1 ≤ m) (d : Joint n dup ident (constant m)) : False 
   obtain ⟨_,_,_,_,s,_,_,_⟩ := body.decompose
   cases s with
   | app fn arg =>
-    have le := applied l r clean fn
+    have le := applied ret l r clean fn
     have u := fromVariable fn (a := prune n some t) rfl
     have w := fromVariable arg (a := prune n some t) rfl
     rcases dichotomy l clean with small | balanced
@@ -98,5 +104,8 @@ theorem impossible (pos : 1 ≤ m) (d : Joint n dup ident (constant m)) : False 
       rw [Even,rightLen,face] at x
       rw [Even] at y
       omega
+
+theorem impossible (pos : 1 ≤ m) (d : Joint n dup ident (constant m)) : False :=
+  barrier (delayReturns 0 m) pos d
 
 end FrontierResearch.Tail
