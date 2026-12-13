@@ -10,7 +10,7 @@
 \fancyhead[L]{\small\color{ink}TLCA 14 \quad / \quad Stratified polymorphic typability}
 \fancyhead[R]{\small\color{ink}13 December 2026}
 \fancyfoot[L]{\small\color{ink}Sharing under interruption \quad $\cdot$ \quad Lean 4.33.1}
-\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 6}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 9}
 \renewcommand{\headrulewidth}{0.3pt}
 \linespread{1.035}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -38,7 +38,7 @@ Both $D\,I$ and $D\,P_2$ reduce to normal forms. At order two the first is typab
 
 Run the argument once. Give both uses its address. A caller may request a private copy. As calls arrive, the copy must answer on both the input and the return side. A single redirect must serve every occurrence of the same private key. An observer can interrupt the program at any step to demand an answer, even before the argument has run.
 
-\boxline{\textbf{Theorem.} For every natural $n$ and finite pure lambda term $M$, open or closed, there is a winning strategy for the game on pp.~2--3 exactly when $\ded{M:A}$ for some context $\Gamma$ and type $A$ under the displayed TLCA rule. \quad\code{BatchExact}{exactRun}{214}}
+\boxline{\textbf{Theorem.} For every $n\ge2$ and finite pure lambda term $M$, open or closed, there is a winning strategy for the game on pp.~2--3 exactly when $\ded{M:A}$ for some context $\Gamma$ and type $A$ under the displayed TLCA rule. \quad\code{BatchExact}{exactRun}{214}}
 
 \sub{The source rule}
 We use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{question attributed to Giannini and Ronchi Della Rocca}. Types are variables, arrows and universals up to renaming. Use Curry lookup, abstraction, application and generalization with a variable fresh for the whole context. The remaining rule is
@@ -49,7 +49,7 @@ We use the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{question att
 Either branch of an arrow counts. Quantifiers add zero and can shadow a name. $U$ is arbitrary and substitution avoids capture. In particular $I\,I$ is a redex typable even at zero. We do not use the page's normal-form assertion or assume that the inaccessible 1994 article has identical conventions. See the \repo{sources/README.md}{source audit} and \code{Syntax}{Deriv}{66}.
 
 \sub{Scope}
-The game takes only $M,n$. It has no type labels, colouring or oracle. The proof builds a winning response to \emph{every} schedule from a derivation. In reverse it suffices to serve jobs first and then resolve challenges. Two decisions remain close to inference. Publishing and requesting correspond to introducing and eliminating a quantifier. Thus the theorem leaves open whether ordinary reduction and sharing alone explain the hierarchy. It gives no computable bound for the interaction deadlines.
+The game takes only $M,n$. It has no type labels, colouring or oracle. The proof builds a winning response to \emph{every} schedule from a derivation. In reverse it suffices to serve jobs first and then resolve challenges. Two decisions remain close to inference. Publishing and requesting correspond to introducing and eliminating a quantifier. Thus the theorem leaves open whether ordinary reduction and sharing alone explain the hierarchy. It gives no computable bound for the interaction deadlines. The appendix gives derivations, a numerical trace and the induction invariants. Links point to the combined Lean proof at \repo{formal/FrontierResearch/BatchExact.lean}{5d110b5}, independently of the article revision.
 
 \newpage
 \hd{1 \quad A program with shared addresses}
@@ -149,7 +149,7 @@ We need a bound on consecutive private moves. Delete vacuous and over-budget bin
 \sub{A finite supply of private moves}
 Specialization above preserves reduced proofs by induction. Rename a generalized variable away from the substitution and context, extend the substitution by that renaming and reapply generalization. Elimination commutes with substitution because all replacement types have no dangling references. Bound levels do not change. Thus induction on the original derivation gives a proof with retained binders only and no introduction immediately followed by elimination. See \code{Normalize}{normalize}{117}.
 
-Above any syntax rule there are now openings followed by closings. In any type, each leading quantifier owns a distinct leaf at arrow depth $<n$. Ignoring unary binders gives a binary tree with at most $B$ such leaves, since these positions are prefix-free. Hence there are at most $B$ closings. Opening normally shortens the leading prefix by one. The only way to reveal more is to replace its final leaf. If a further leading binder stood between that leaf and its owner it would be vacuous. Thus the exception is $\forall i.i$, where a single opening can choose the final result of all remaining openings. See \code{Blocks}{boundedBlock}{84}.
+Above any syntax rule there are now openings followed by closings. In any resulting type, each leading quantifier owns a distinct leaf at arrow depth $<n$. Ignoring unary binders gives a binary tree with at most $B$ such leaves, since these positions are prefix-free. Hence there are at most $B$ closings. Opening normally shortens the leading prefix by one. The only way to reveal more is to replace its final leaf. If a further leading binder stood between that leaf and its owner it would be vacuous. Thus the exception is $\forall i.i$, where a single opening can choose the final result of all remaining openings. See \code{Blocks}{boundedBlock}{84}.
 
 \sub{Maintain the plan}
 Trim the initial context to $k(M)$ entries by induction on lookup, lifting the bound by one under a lambda. A run carries, in the proof, a reduced derivation whose result has at most its counter's worth of leading binders. A send carries a chain of openings fitting its counter. Assign the initial addresses their context and result types. All waiting jobs use the same valuation.
@@ -159,4 +159,52 @@ Whichever job is chosen, reserve its computed key as on p.~5. This renaming pres
 A board response preserves every waiting plan up to that same renaming and address change. Induct first on remaining job charge and then on the challenge allowance from p.~5. A job lowers the first and permits a new allowance. Every interruption lowers the second. This gives all schedules, completing the proof. \hfill\code{BatchExact}{interrupt}{141}\quad\code{BatchExact}{executePlan}{162}
 
 \boxline{\textbf{Boundary tests.} Replaying key $0$ under a seal binding that same key cannot expose token $1$ from the redirect (\code{BatchChecks}{shadowIff}{14}). Even $(\lambda x.I)(D\,D)$ loses at every order although its outer step gives $I$ (\code{BatchOmega}{erased}{109}).}
+
+\newpage
+\hd{Appendix A \quad The two sides at order two}
+\sub{Sanity checks}
+Let $Q=b\to b$. Ordinary abstraction gives $I:Q\to Q$ and $I:Q$ without quantifiers. Hence $I\,I:Q$ already at zero. The display admits vacuous binders, with level zero. In fact the equivalence proof works verbatim for zero and one with the stated $B$. This is a consequence of the display only. For order two put $S=\forall a.a\to a$. Generalizing the identity gives $I:S$. Under $x:S$ open the function occurrence at $S$ to give $x:S\to S$, legally since $\ell_a(a\to a)=2$. Use lookup alone for the other $x$. Hence $D:S\to S$ and $D\,I:S$.
+
+\sub{A numerical trace}
+Run the initial redex and immediately forward address 1 to 4. Publish at the shared address 0 with key 1, then run the identity and send its input to its return. Run the application in the body of $D$, send its argument and return directly, then request with key 2 and send the copy to the function. Each allocation shifts old addresses by four. The complete board at this point is
+\[
+ 4:\seal 1{12},\quad 12:\call 99,\quad 4:\seal 20,\quad
+ \probe 220,\quad \copyop 2016,\quad 6:\call4{20}.
+\]
+No jobs remain. Comparing adds one shift and puts the new token at 0. Each copy adds one more shift. At each source keep the old call, connecting inputs before returns. At the second target keep the old call as well. Each intercept links its target to the same redirect. Thus the last two links identify the old 4 and 20 with the old 1. Up to repeated identical posts, the final board is
+\[
+ 13:\seal 1{24},\; 24:\call{21}{21},\; 21:\tok1,\;
+ 12:\call88,\; 8:\tok2,\; 18:\call{13}{13},\;
+ \probe 22{12},\;\probe 20{13} .
+\]
+\sub{Why $D\,P_2$ loses}
+In the reduced derivation of an immediate redex the function's outer abstraction already has arrow type. Let $A$ be the shared input type assigned to $P_2$. Each free name of the first domain at its introduction occurs also in the returned first variable's type. Lookup retains it, elimination cannot delete it, and generalization there cannot bind it because it occurs in the context. Two arrows above that occurrence put it at level at least three. Consequently no leading binder of $A$ can change that domain at order two. Any new generalization on the domain still has that deep occurrence.
+
+Thus the function use of $x:A$ in $x\,x$ has the original first domain $U$. But the argument use must have type $U$ and cannot lose any arrow of $A$ by opening or closing. This is impossible since $U$ is a proper part of $A$. See \code{Rigidity}{lockedUse}{145} and \code{Return}{firstLocked}{126}.
+
+\newpage
+\hd{Appendix B \quad Two induction invariants}
+\sub{Reading backwards}
+At a quiet board every post at an address agrees. For each $x$, induct on its accessible successors to obtain a unique finite reading, using the same spare atom at every idle site. This is simultaneous in $x$, so shared descendants receive identical readings. For a key other than the spare, its level in the reading is at most $d$ iff no visible hit with budget $d$ fails. The induction at a call uses the two bounds $d-1$ with truncation, even when $d=0$. At a seal for the key, both conditions always hold. At a different seal apply the induction hypothesis unchanged. Tokens and idle sites give the base cases. At an idle source a dormant replay leaves the spare atom unchanged for \emph{every} redirect.
+
+Induct on the remaining allowance to prove that a winning board has a valuation. With no enabled challenges the preceding argument applies. Otherwise choose an enabled challenge. The residual valuation from induction pulls back on every retained message along the global map $f$ by $V_x=V'_{f(x)}$. The two equations of a call meeting hold even for overlapping addresses because the second link uses their images. In the copy cases the two newly posted constructors and child replay equations imply the consumed equation. For seals rename under a binder fresh for the redirect, as enforced by the zero probe. For comparison use the identity on p.~4, also valid when both keys coincide. The other cases were given there. This proves \code{BatchSound}{Play.sound}{184}.
+
+With jobs present the backward invariant is existence of \emph{one} valuation satisfying the board and all the job readings on p.~5. The observer first chooses jobs until none remain. Induct on remaining job steps, using the board result at an empty queue. Pull back all untouched jobs as above and invert the chosen job. This works in any chosen order. It needs no strategy that guesses a common valuation before the moves. At the initial state read the context as $(V_0,\ldots,V_{k(M)-1})$ and the result as $V_{k(M)}$.
+
+\sub{Playing forwards}
+Let $W(V,s)$ be the sum over message occurrences of the charges on p.~5. The invariant consists of a common valuation satisfying every message and every plan, remaining job bound at least the total job charge, and allowance at least $W(V,s)$. A challenge has a response with $V'_{f(x)}=\rho(V_x)$ for every old $x$, where $\rho$ is the freshening on p.~5. For links this is equality of the values connected. For shifts extend $\rho V$ at the fresh addresses by the children, the opened bodies or the comparison token. Thus no waiting plan changes except by $\rho$. The charge calculation gives a strict drop for the chosen response to each challenge. There is no claim about arbitrary losing responses. See \code{BatchComplete}{respond}{106}.
+
+\newpage
+\hd{Appendix C \quad The normalization lemma}
+\sub{Statement}
+Write $p$ for the pruning on p.~5. A type is trimmed if each universal binds at least one occurrence and its bound level is at most $n$. A reduced proof uses trimmed assumptions and replacements, generalizes only live variables of level at most $n$, and never opens immediately after generalizing. For $\ded{M:A}$ there is a reduced proof of $p\Gamma\vdash_n M:pA$. Every maximal block of quantifier rules between syntax steps or at the root can then be chosen with at most $B$ openings followed by at most $B$ closings.
+
+\sub{Proof}
+Use names apart for bound variables. On free names $p$ shifts the number by one, reserving zero. Under a retained binder preserve its occurrences. Under a deleted one send them to zero and remove the binder. For each retained variable, induction on its body preserves exactly the paths to it after omitting quantifier steps. At a variable this follows from the current map of binder names. At an arrow take the two prefixed families of paths. At a universal extend the map with the retained name or the spare. This proves trimming and the level assertion used when commuting pruning with opening on p.~5. See \code{Prune}{pruneLevel}{55} and \code{Prune}{pruneOpen}{141}.
+
+First, any simultaneous substitution by trimmed types without dangling references preserves reduced proofs. Induct on the last rule. Lookup maps its context entry, and arrow rules apply to the substituted premises. The two quantifier cases follow by the fresh renaming and substitution argument on p.~6. Neither case changes the last rule. Thus, given a reduced universal conclusion, a legal opening by a trimmed type either appends a rule, or, if the last rule generalized, specializes its premise. The generalized name is absent from the context, so specialization leaves that context fixed. See \code{Normalize}{Reduced.replace}{26} and \code{Normalize}{Reduced.elim}{54}.
+
+Now induct on the given derivation. Lookup and both arrow rules commute with $p$. At generalization of $i$, if retained, generalize the shifted $i$ in the pruned premise. Otherwise replace the shifted $i$ by zero throughout that premise. Freshness fixes the pruned context. At elimination of a retained binder apply the preceding opening lemma with the pruned replacement. A deleted binder eligible for elimination has level zero, so the pruned premise already has the desired conclusion. This completes the induction.
+
+Finally a closing followed by an opening is excluded. Apply the prefix count and compression on p.~6 to each block independently, preserving both endpoints. An empty initial board permits the arbitrary trimmed context and result values required to start the invariant of Appendix B, even for polymorphic free variables. \hfill\code{BatchExact}{start}{182}
 \end{document}
