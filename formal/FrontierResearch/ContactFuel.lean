@@ -85,30 +85,6 @@ theorem costCopy (h : view ks (v x) = .arr (v a) (v b))
   have := positive (v x)
   split <;> omega
 
-theorem fresh (n : Nat) (keys : List Nat) (as : List Ty)
-    (h : ∀ ks, Size n ks → apart keys ks → apart ks keys → (∀ a ∈ as, Away ks a) → P ks) :
-    New n P := by
-  let xs := keys ++ as.map Ty.bound
-  refine ⟨xs.sum+1,fun ks sz b => ?_⟩
-  have small (i : Nat) (m : i ∈ xs) : i ≤ xs.sum := by
-    generalize xs = ys at m ⊢
-    induction ys with
-    | nil => contradiction
-    | cons y ys ih =>
-      rw [List.sum_cons]
-      rcases List.mem_cons.mp m with rfl | p
-      · omega
-      · exact Nat.le_trans (ih p) (Nat.le_add_left _ _)
-  have sp : apart keys ks := by
-    intro i p g
-    have := small i (List.mem_append_left _ p)
-    have := b i g
-    omega
-  refine h ks sz sp (fun _ p q => sp _ q p) (fun a m i p => depthFresh (freshAbove a ?_))
-  have := small a.bound (List.mem_append_right _ (List.mem_map_of_mem m))
-  have := b _ p
-  omega
-
 /-- Value-dependent bounds appear only in this construction of a winning play. -/
 def Win (n : Nat) (v : Val) (u : Option Reply) (m : Msg) (s : Board) (ks : List Nat) :=
   ∃ t f, Answer n ks u m s t f ∧ ∃ w, w ∘ f = v ∧ Proper n w ∧ Strong n w t ∧ cost w t < cost v (m :: s)

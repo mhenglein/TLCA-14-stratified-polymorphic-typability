@@ -20,11 +20,12 @@ theorem sendCall (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
     (i : Size n srcs) (fi : Away srcs (v x)) (ei : view srcs (v x) = .arr (v a) (v b))
     (j : Size n js) (fj : Away js (v y))
     (o : Opens n (v x) (view js (v y)) (v x).leading) :
-    New n (Win n v (some (call srcs a b)) (transmit js x y) s) := by
-  apply fresh n [] [v x,view js (v y)]
-  intro ks size _ _ fr
-  have f1 := fr (v x) (by simp)
-  have f2 := fr (view js (v y)) (by simp)
+    Size n ks → apart js ks → (∀ x, Away ks (v x)) →
+    Win n v (some (call srcs a b)) (transmit js x y) s ks := by
+  intro size sep fr
+  have f1 := fr x
+  have f2 : Away ks (view js (v y)) :=
+    fun i m => (depthView _ (sep.rev _ m)).trans (fr y i m)
   let f := wire srcs ks
   have ef := zipKeys i.1 (i.2.trans size.2.symm)
   let A := (v a).sub (table srcs (atom ∘ f))
@@ -59,7 +60,9 @@ theorem sendCall (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
 
 theorem send (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
     (a : Good n v (post x u)) (e : Good n v (transmit js x y)) :
-    New n (Win n v (some u) (transmit js x y) s) := by
+    Size n ks → apart js ks → (∀ x, Away ks (v x)) →
+    Win n v (some u) (transmit js x y) s ks := by
+  intro sz sep fr
   simp only [Good] at e
   obtain ⟨j,fj,o⟩ := e
   have lt : cost v s < cost v (transmit js x y :: s) := by
@@ -67,14 +70,13 @@ theorem send (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
   cases u with
   | call =>
     rw [Good] at a
-    exact sendCall pos p h a.1 a.2.1 a.2.2 j fj o
-  | star => exact ⟨0,fun _ _ _ => ⟨_,_,.absorb,v,rfl,p,h,lt⟩⟩
+    exact sendCall pos p h a.1 a.2.1 a.2.2 j fj o sz sep fr
+  | star => exact ⟨_,_,.absorb,v,rfl,p,h,lt⟩
   | token i =>
     simp only [Good,Holds,read] at a
     rw [a] at o
     have q := (readView j.1 (p y).2 (p y).1 fj (j.enough (p y).2)).symm
     rw [openToken o,packToken] at q
-    refine ⟨0,fun _ _ _ => ?_⟩
     by_cases m : i ∈ js
     · rw [if_pos m] at q
       exact ⟨_,_,.release m,v,rfl,p,strongCons.mpr ⟨q,h⟩,by simpa [costCons,fee] using lt⟩

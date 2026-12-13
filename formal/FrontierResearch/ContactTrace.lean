@@ -70,8 +70,8 @@ theorem Play.finish (h : Play n d s) : Finishes n [] s := by
     rw [Play] at h
     by_cases busy : ∃ m t u, s.Perm (m :: t) ∧ Challenge u m t
     · obtain ⟨_,_,_,e,c⟩ := busy
-      obtain ⟨_,sz,_,_,a,w⟩ := (h.2 e c).take
-      exact .contact e c sz a (ih w)
+      obtain ⟨_,_,a,w⟩ := h.2 e c
+      exact .contact e c (lotSize _ _) a (ih w)
     · exact .done (resting h.1 busy)
 
 theorem Round.done (h : Round n P d [] s) : Play n d s := by
@@ -81,9 +81,7 @@ theorem Round.done (h : Round n P d [] s) : Play n d s := by
     rw [Round] at h
     rw [Play]
     refine ⟨h.2.1,fun e c => ?_⟩
-    obtain ⟨k,f⟩ := h.2.2 e c
-    refine ⟨k,fun ks sz b => ?_⟩
-    obtain ⟨r,g,a,t⟩ := f ks sz b
+    obtain ⟨r,g,a,t⟩ := h.2.2 e c
     exact ⟨r,g,a,ih t⟩
 
 theorem Against.finish (h : Against n k q s) : Finishes n q s := by
@@ -99,9 +97,8 @@ theorem Against.finish (h : Against n k q s) : Finishes n q s := by
     | nil => exact p.done.finish
     | cons j t =>
       have r : Service n (Against n k) (j :: t) s := by cases d <;> exact p.1
-      obtain ⟨_,sj,f⟩ := (r (List.Perm.refl _)).take
-      obtain ⟨_,sk,_,_,a,w⟩ := f.take
-      exact .enter (List.Perm.refl _) sj sk a (ih w)
+      obtain ⟨_,_,a,w⟩ := r (List.Perm.refl _)
+      exact .enter (List.Perm.refl _) (lotSize _ _) (lotSize _ _) a (ih w)
 
 theorem Wins.may (h : Wins n t) : May n t := Against.finish h
 

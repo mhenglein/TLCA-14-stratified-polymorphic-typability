@@ -58,13 +58,13 @@ theorem copyCall (p : Proper n v) (h : Strong n v s)
 
 theorem copy (p : Proper n v) (h : Strong n v s)
     (e : (v x).sub (table srcs (v ∘ r)) = v y) :
-    New n (Win n v none (replay srcs x r y) s) := by
-  apply fresh n srcs (v x :: v y :: srcs.map (v ∘ r))
-  intro ks sz _ sep f
-  have fx := f (v x) (by simp)
-  have fy := f (v y) (by simp)
-  have fr : ∀ i ∈ srcs, Away ks (v (r i)) :=
-    fun i m => f _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map_of_mem m)))
+    Size n ks → apart srcs ks → (∀ x, Away ks (v x)) →
+    Win n v none (replay srcs x r y) s ks := by
+  intro sz dis fresh
+  have sep := dis.rev
+  have fx := fresh x
+  have fy := fresh y
+  have fr : ∀ i ∈ srcs, Away ks (v (r i)) := fun _ _ => fresh _
   have lt : cost v s < cost v (replay srcs x r y :: s) := by
     rw [costCons,fee]; have := positive (v x); split <;> omega
   have q := (readView sz.1 (p x).2 (p x).1 fx (sz.enough (p x).2)).symm

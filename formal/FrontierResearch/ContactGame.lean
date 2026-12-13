@@ -1,7 +1,7 @@
 import FrontierResearch.Capacity
 
 /-! The contact rules inspect only calls, free tokens and traffic.
-New names are universal up to an arbitrary finite exclusion. -/
+The machine computes new names from the board. -/
 namespace FrontierResearch.Contact
 
 inductive Reply where
@@ -60,8 +60,20 @@ def twin (ks : List Nat) (r : Nat → Nat) (a b c d : Nat) : Board :=
   [replay ks a r c,replay ks b r d]
 
 def Size (n : Nat) (ks : List Nat) := ks.Nodup ∧ ks.length = blockLimit n
-def New (n : Nat) (P : List Nat → Prop) :=
-  ∃ lower : Nat, ∀ ks : List Nat, Size n ks → (∀ i ∈ ks, lower ≤ i) → P ks
+def labels : Msg → List Nat
+  | post _ (call ks _ _) | transmit ks _ _ | replay ks _ _ _ => ks
+  | post _ (token i) | probe i _ _ => [i]
+  | post _ star => []
+
+/-- Reclaiming a vanished key is harmless. The two vectors for a job
+are disjoint, and a contact consumes at most the first one. -/
+def base (s : Board) := (s.flatMap labels).sum + 1
+def lot (n k : Nat) := List.range' k (blockLimit n)
+def early (n : Nat) (s : Board) := lot n (base s)
+def late (n : Nat) (s : Board) := lot n (base s + blockLimit n)
+
+theorem lotSize (n k : Nat) : Size n (lot n k) :=
+  ⟨List.nodup_range' 1 (by decide),List.length_range'⟩
 
 /-- An opponent can select any pair and either survivor. A transmission
 only fires from an actual source reply. A replay can also be read back. -/
@@ -130,7 +142,7 @@ inductive Answer (n : Nat) (ks : List Nat) : Option Reply → Msg → Board → 
 def Play (n : Nat) : Nat → Board → Prop
   | 0, s => Quiet s
   | d+1, s => Safe s ∧ ∀ {m t u}, s.Perm (m :: t) → Challenge u m t →
-      New n (fun ks => ∃ r f, Answer n ks u m t r f ∧ Play n d r)
+      ∃ r f, Answer n (early n s) u m t r f ∧ Play n d r
 
 def Runs (n : Nat) (s : Board) := ∃ d, Play n d s
 

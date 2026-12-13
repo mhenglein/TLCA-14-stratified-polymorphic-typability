@@ -107,9 +107,9 @@ theorem Play.sound (pos : 1 ≤ n) (d : Nat) (s : Board) (h : Play n d s) : Fits
     rw [Play] at h
     by_cases busy : ∃ m t u, s.Perm (m :: t) ∧ Challenge u m t
     · obtain ⟨m,t,u,e,k⟩ := busy
-      obtain ⟨_,sz,_,f,a,p⟩ := (h.2 e k).take
+      obtain ⟨_,f,a,p⟩ := h.2 e k
       obtain ⟨v,c,w⟩ := ih _ p
-      exact ⟨v ∘ f,fun _ => c _,(Valid.perm e).mpr (a.back pos sz k c w)⟩
+      exact ⟨v ∘ f,fun _ => c _,(Valid.perm e).mpr (a.back pos (lotSize _ _) k c w)⟩
     · exact (resting h.1 busy).fits pos
 
 theorem Runs.sound (h : Runs n s) (pos : 1 ≤ n) : Fits n s := by

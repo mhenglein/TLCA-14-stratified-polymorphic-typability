@@ -14,11 +14,12 @@ theorem anyJob (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
     (g : Plans n v q) (ih : Shorter n q P) : Service n P q s := by
   intro j t e
   have r : Plans n v (j :: t) := fun _ m => g _ (e.mem_iff.mpr m)
-  obtain ⟨d,tail⟩ := plansCons.mp r
+  obtain ⟨d,tail⟩ := plansCons.mp (plansClear r (base s))
   cases j with
   | run =>
     obtain ⟨_,w⟩ := d
-    apply launch pos p h w tail
+    apply launch pos (clearProper p (base s)) (clearStrong h (lowerBase s))
+      (fun _ => riseAway _ _ _) w tail
     unfold Shorter
     rw [← loadPerm e]
     exact ih
@@ -32,12 +33,11 @@ theorem interrupt (pos : 1 ≤ n) (d : Nat) (p : Proper n v)
     rw [Round]
     refine ⟨anyJob pos p h g r,h.safe p,?_⟩
     intro m t u e c
-    obtain ⟨k,f⟩ := respond pos p h e c
-    refine ⟨k,fun ks sz fr => ?_⟩
-    obtain ⟨b,map,a,w,eq,cw,hw,lt⟩ := f ks sz fr
+    obtain ⟨b,map,a,w,eq,cw,hw,lt⟩ := respond pos p h e c
+    rw [clearCost] at lt
     rw [costPerm e] at le
     refine ⟨b,map,a,ih cw hw ?_ ?_ (by omega)⟩
-    · rwa [plansShift,eq]
+    · rw [plansShift,eq]; exact plansClear g _
     · unfold Shorter; rw [loadShift]; exact r
 
 theorem execute (pos : 1 ≤ n) (k : Nat) (p : Proper n v) (h : Strong n v s)

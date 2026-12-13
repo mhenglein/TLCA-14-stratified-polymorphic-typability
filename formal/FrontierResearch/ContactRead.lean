@@ -24,12 +24,6 @@ def Holds (n : Nat) (v : Val) : Msg → Prop
 def Valid (n : Nat) (v : Val) (s : Board) := ∀ m ∈ s, Holds n v m
 def Fits (n : Nat) (s : Board) := ∃ v, Scoped v ∧ Valid n v s
 
-theorem New.take (h : New n P) : ∃ xs, Size n xs ∧ P xs := by
-  obtain ⟨k,h⟩ := h
-  have s : Size n (List.range' k (blockLimit n)) :=
-    ⟨List.nodup_range' 1 (by decide),List.length_range'⟩
-  exact ⟨_,s,h _ s (fun i m => (List.mem_range'_1.mp m).1)⟩
-
 theorem anyTransfer (pos : 1 ≤ n) (c : Closed a) : Transfer n ks anyReply a := by
   intro Γ t _ d
   exact Deriv.inst (b := .ref 0) d pos c

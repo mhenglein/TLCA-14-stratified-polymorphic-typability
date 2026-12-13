@@ -50,15 +50,15 @@ inductive Finishes (n : Nat) : List Job → Board → Prop where
       Finishes n (q.map (shift f)) b → Finishes n q s
 
 def Service (n : Nat) (P : List Job → Board → Prop) (q : List Job) (s : Board) :=
-  ∀ {j t}, q.Perm (j :: t) → New n (fun js => New n (fun ks =>
-    ∃ r b, Step js ks j t s r b ∧ P r b))
+  ∀ {j t}, q.Perm (j :: t) →
+    ∃ r b, Step (early n s) (late n s) j t s r b ∧ P r b
 
 /-- The opponent may run any closure or interrupt at any contact. -/
 def Round (n : Nat) (P : List Job → Board → Prop) : Nat → List Job → Board → Prop
   | 0, q, s => Service n P q s ∧ Quiet s
   | d+1, q, s => Service n P q s ∧ Safe s ∧
       ∀ {m t u}, s.Perm (m :: t) → Challenge u m t →
-        New n (fun ks => ∃ b f, Answer n ks u m t b f ∧ Round n P d (q.map (shift f)) b)
+        ∃ b f, Answer n (early n s) u m t b f ∧ Round n P d (q.map (shift f)) b
 
 def Against (n : Nat) : Nat → List Job → Board → Prop
   | 0, q, s => q = [] ∧ Runs n s

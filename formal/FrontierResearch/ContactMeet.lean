@@ -1,4 +1,4 @@
-import FrontierResearch.ContactFuel
+import FrontierResearch.ContactLift
 
 namespace FrontierResearch.Contact
 open Ty Fixed Msg Reply
@@ -41,9 +41,9 @@ theorem properAtom (n : Nat) : Proper n atom := fun _ => ⟨True.intro,True.intr
 theorem meet (p : Proper n v) (h : Strong n v s)
     (i : Size n srcs) (fi : Away srcs (v x)) (ei : view srcs (v x) = .arr (v a) (v b))
     (j : Size n js) (fj : Away js (v x)) (ej : view js (v x) = .arr (v c) (v d)) :
-    New n (Win n v (some (call srcs a b)) (post x (call js c d)) s) := by
-  apply fresh n (srcs ++ js) [v a,v b,v c,v d]
-  intro ks size sep _ fr
+    Size n ks → apart srcs ks → apart js ks → (∀ x, Away ks (v x)) →
+    Win n v (some (call srcs a b)) (post x (call js c d)) s ks := by
+  intro size pi pj fr
   let f := wire srcs ks
   have ef := zipKeys i.1 (i.2.trans size.2.symm)
   let g := wire js ks
@@ -55,8 +55,7 @@ theorem meet (p : Proper n v) (h : Strong n v s)
   have z : view ks (v x) = .arr A B := l.symm
   have cp := cleanView p z
   let w := more v A B A B atom
-  refine ⟨_,_,.meet i.1 j.1 ef eg (fun _ m => sep _ (List.mem_append_left _ m))
-    (fun _ m => sep _ (List.mem_append_right _ m)),w,moreUp,
+  refine ⟨_,_,.meet i.1 j.1 ef eg pi pj,w,moreUp,
     extend p cp.1 cp.2 cp.1 cp.2 (properAtom _),?_,?_⟩
   · simp only [meeting,strongAppend,strongTwin,strongCarriers,strongGuard,strongMove,w,
       atUp,moreUp,atCell,moreAfter]
@@ -64,7 +63,7 @@ theorem meet (p : Proper n v) (h : Strong n v s)
     intro k m y q
     simp only [List.mem_cons,List.not_mem_nil,or_false] at q
     rcases q with rfl | rfl | rfl | rfl <;> rw [atUp] <;>
-      exact Nat.le_of_eq (fr _ (by simp) _ m)
+      exact Nat.le_of_eq (fr _ _ m)
   · simp only [meeting,costAppend,costCarriers,costGuard,costMove,w,moreUp,costCons,fee]
     have l1 := @costTwin w srcs (cell ∘ wire srcs ks) (up a) (up b) 0 1
     have l2 := @costTwin w js (cell ∘ wire js ks) (up c) (up d) 0 1
@@ -81,9 +80,12 @@ theorem heavy (e : view ks a = .arr b c) : 1 < mass a := by
   omega
 
 theorem clash (p : Proper n v) (h : Strong n v s) (l : Good n v (post x u))
-    (r : Good n v (post x w)) (ne : u ≠ w) : New n (Win n v (some u) (post x w) s) := by
+    (r : Good n v (post x w)) (ne : u ≠ w)
+    (sz : Size n ks) (pi : apart (labels (post x u)) ks)
+    (pj : apart (labels (post x w)) ks) (f : ∀ x, Away ks (v x)) :
+    Win n v (some u) (post x w) s ks := by
   cases u <;> cases w <;> simp only [Good,Holds,read] at l r
-  · exact meet p h l.1 l.2.1 l.2.2 r.1 r.2.1 r.2.2
+  · exact meet p h l.1 l.2.1 l.2.2 r.1 r.2.1 r.2.2 sz pi pj f
   all_goals first
     | exact (ne rfl).elim
     | exact (ne (congrArg token (Ty.atom.inj (l.symm.trans r)))).elim
