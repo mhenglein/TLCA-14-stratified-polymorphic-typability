@@ -1,12 +1,12 @@
 # Research state
 
-13 December 2026 · [Question](research/problem.md) · [Stopping proof](output/pdf/cutoff.pdf) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/28df5d084b8bc3a2c48a91c0caea91caf5a2f915)
+13 December 2026 · [Question](research/problem.md) · [Early rejection](output/pdf/early.pdf) · [Stopping proof](output/pdf/cutoff.pdf) · [Operational paper](output/pdf/contact.pdf) · [Earlier game](output/pdf/game.pdf) · [Projection law](output/pdf/sharing.pdf) · [Context tests](output/pdf/observation.pdf) · [Self-application](output/pdf/operations.pdf) · [Structural paper](output/pdf/walks.pdf) · [Checked snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4ff6a4c45e5e9846488d5876ca719ca0c8652d83)
 
 ## Smaller cutoff and early rejection
 
 [A011](research/approaches/A011.md) · [Integration 77](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/77) · [Four-page paper](output/pdf/early.pdf) · [Lean](formal/FrontierResearch/ContactEarlyExact.lean#L30) · [Run and isolation](notes/early.md)
 
-[C029](research/claims/C029.md) replaces the size-only budget by a strictly smaller bound for every input. On I I at order two the exponent falls from 90 to 7. [C030](research/claims/C030.md) detects contradictions including an erased loop. [C031](research/claims/C031.md) adds order checks and a bounded beta preview. It rejects D P₂ at two without invoking the search. The default preview can miss a negative hidden behind two reductions. The exact fallback can still take impractical time. Codex TLCA-14-early owns integration while clean replay and reviews are pending.
+[C029](research/claims/C029.md) replaces the size-only budget by a strictly smaller bound for every input. On I I at order two the exponent falls from 90 to 7. [C030](research/claims/C030.md) detects contradictions including an erased loop. [C031](research/claims/C031.md) adds order checks and a bounded beta preview. It rejects D P₂ at two without invoking the search. The default preview can miss a negative hidden behind two reductions. The exact fallback can still take impractical time. [Independent internal readings](reviews/early.md) checked the paper and source separately. The [clean checkout](results/early-check.json) passed [1,070 exact audits and fresh kernel replay](results/early-formal.txt) across 133 modules. The next question is whether a partial contact run itself can prove a forced failure.
 
 ## The earlier stopping rule
 
@@ -39,7 +39,7 @@
 
 [C007](research/claims/C007.md) characterizes all terms by finite colouring and four forbidden walks. The colours retain traces of quantifier actions. [C010](research/claims/C010.md) adds a total verified Lean checker, [C011](research/claims/C011.md) tightens both bounds and [C012](research/claims/C012.md) removes free-name distinctions for positive orders. The order-two nine-list argument remains an ordinary proof. No efficiency claim about the reference implementation follows.
 
-[Clean checkout](results/cutoff-check.json) · [1,021 exact audits and fresh replay of 122 modules](results/cutoff-formal.txt) · [Cutoff review](reviews/cutoff.md) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
+[Earlier checkout](results/cutoff-check.json) · [1,021 exact audits and fresh replay of 122 modules](results/cutoff-formal.txt) · [Cutoff review](reviews/cutoff.md) · [Operational review](reviews/operations.md) · [Checker review](reviews/checker.md)
 
 ## How the work changed
 
@@ -52,4 +52,4 @@
 
 The source comparison is limited to available evidence. We claim neither priority nor community endorsement. C018 concerns one specified observation model. It does not exclude an operational characterization using more information.
 
-[Issue 71](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/71) tracks the cutoff integration. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks the operational work. [Integration 64](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/64) records the scoped handbacks and verification. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.
+[Issue 77](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/77) tracks the smaller bound and early rejections. [Issue 71](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/71) tracks the cutoff integration. [Issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) tracks the operational work. [Integration 64](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/64) records the scoped handbacks and verification. See [issue 10](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/10), [review 11](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/11) and [experiment 12](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/12) for commit pins, integration and file releases. The [index](research/INDEX.md) is generated from the registry.

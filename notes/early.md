@@ -14,7 +14,7 @@ python3 scripts/check_formal.py
 
 - The [example program](../formal/EarlyExamples.lean) checks the formula on three inputs, then executes the negative branch and positive controls. [All 22 lines matched](../results/early-run.txt). Each early negative checks both the preview and the complete Boolean. Passing a preview by itself does not establish a positive answer.
 - The [isolation script](../scripts/early_isolation.py) starts in a fresh temporary project with only the 14 local modules needed for the driver. It verifies that types, typing and policy are out of scope and compares all output lines. It then adds only the imports needed for the full theorem, 95 local modules in total. Graph, structural and colouring decision declarations must be absent. In [the recorded output](../results/early-isolation.txt) the unknown identifiers come from successful `#check_failure` instructions. The small-order graph corollary moved to [Tables](../formal/FrontierResearch/Tables.lean), so even incidental graph imports are gone.
-- The standalone proof check covers all repository modules and exact axiom dependencies. The executable uses bare terms and natural numbers. The non-executable proof uses typing and the contact invariant. Independent of colouring does not mean independent of all earlier proofs.
+- The [clean checkout](../results/early-check.json) and [formal log](../results/early-formal.txt) cover all 133 repository proof modules, 1,070 exact axiom sets and fresh kernel replay. The executable uses bare terms and natural numbers. The non-executable proof uses typing and the contact invariant. Independent of colouring does not mean independent of all earlier proofs.
 
 ## Observations
 

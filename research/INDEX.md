@@ -46,9 +46,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cutoff
   - Next: See C029 for a smaller cutoff and C031 for early rejection.
 
-- [A011: Smaller budgets and earlier failures](../research/approaches/A011.md) (active)
+- [A011: Smaller budgets and earlier failures](../research/approaches/A011.md) (completed)
   - Owner: Codex TLCA-14-early
-  - Next: Check the combined revision in a clean checkout and finish two independent readings.
+  - Next: Investigate how to prove unavoidable failure during a partial contact run.
 
 ## Claims
 
@@ -164,17 +164,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cutoff
   - Next: See C029 for a smaller cutoff and C031 for early rejection.
 
-- [C029: A strictly smaller cutoff using only endpoints](../research/claims/C029.md) (supported)
+- [C029: A strictly smaller cutoff using only endpoints](../research/claims/C029.md) (established)
   - Owner: Codex TLCA-14-early
-  - Next: Check the combined revision in a clean checkout and finish two independent readings.
+  - Next: Seek a smaller bound on the number of different retained weights along one path.
 
-- [C030: A syntax test for contradictions at every order](../research/claims/C030.md) (supported)
+- [C030: A syntax test for contradictions at every order](../research/claims/C030.md) (established)
   - Owner: Codex TLCA-14-early
-  - Next: Check the combined revision in a clean checkout and finish two independent readings.
+  - Next: Measure and reduce repeated visits to the same subtree under different marks.
 
-- [C031: Early refutations and an exact fallback](../research/claims/C031.md) (supported)
+- [C031: Early refutations and an exact fallback](../research/claims/C031.md) (established)
   - Owner: Codex TLCA-14-early
-  - Next: Check the combined revision in a clean checkout and finish two independent readings.
+  - Next: Look for failure certificates on the contact board when the preliminary scan misses.
 
 ## Experiments
 

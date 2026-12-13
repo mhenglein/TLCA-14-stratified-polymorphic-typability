@@ -1,30 +1,35 @@
 # TLCA 14. A terminating test for stratified typability
 
-[Four-page stopping proof](output/pdf/cutoff.pdf) · [Machine rules](output/pdf/contact.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean theorem](formal/FrontierResearch/ContactCutExact.lean#L29) · [Run the test](docs/reproduction.md) · [Review](reviews/cutoff.md)
+[Early rejection and smaller bound](output/pdf/early.pdf) · [Stopping proof](output/pdf/cutoff.pdf) · [Machine rules](output/pdf/contact.pdf) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html) · [Lean theorem](formal/FrontierResearch/ContactEarlyExact.lean#L30) · [Run the test](docs/reproduction.md) · [Review](reviews/early.md)
 
 Let I = λz.z and D = λx.x x. Both D I and D (λa b.a) normalize. **D I needs order two. D (λa b.a) needs three.** The two uses of x must agree on how to copy the input and return of the same call.
 
-**For every n ≥ 2 and every finite lambda term M, [verdict n M](formal/FrontierResearch/ContactCutoff.lean#L22) terminates and returns true exactly when M is typable at n.** This covers open terms and also works at order one under the [displayed rule](research/problem.md). The machine needs only n and M.
+**For every n ≥ 2 and every finite lambda term M, [Early.verdict n M](formal/FrontierResearch/ContactEarly.lean#L17) terminates and returns true exactly when M is typable at n.** This covers open terms and also works at order one under the [displayed rule](research/problem.md). The machine needs only n and M.
 
 ## When to stop
 
-The earlier [experiment](research/claims/C027.md) could keep trying bigger budgets forever on a negative input. [The cutoff](research/claims/C028.md) tells it when to stop. Count N syntax nodes. Put B = 2^(n−1) and R = 2N(B+1)(2^n−1). A single test at K = N + 16N · 48^R + 1 is conclusive. The driver tries budgets from one through K so it can stop early.
+The [new test](research/claims/C031.md) rejects D (λa b.a) at order two before starting a search. It also rejects Ω = D D and (λw.I) Ω at every positive order. The latter returns I immediately, but the argument still needs a type.
 
-The [proof](formal/FrontierResearch/ContactCutBoard.lean#L89) bounds the work left just after reading the term. It uses type values to justify the bound. The program itself never constructs them. The [isolated build](notes/cutoff.md) checks the proof with all colouring modules absent.
+It checks the original term and at most one leftmost beta step for [a contradiction](research/claims/C030.md) or a sharing obstruction. A miss is inconclusive. For example, (I (I D)) D needs two steps to expose the loop. The fallback runs the contact machine on the **original term** with increasing budgets up to a [proved limit](research/claims/C029.md).
 
-**The bound is very loose.** At order two, I I succeeds at ten. The general limit is 6 + 80 · 48^90. A timeout in an actual run means unknown. See [proved no cases](formal/FrontierResearch/ContactCutControls.lean#L13) for D (λa b.a), Ω and an ignored Ω.
+| At order two | [Previous limit](research/claims/C028.md) | [New limit](formal/FrontierResearch/ContactTight.lean) | Actual outcome |
+| --- | --- | --- | --- |
+| I I | 6 + 80 · 48^90 | 6 + 25 · 48^7 | Accept at ten |
+| D (λa b.a) | 9 + 128 · 48^144 | 9 + 43 · 48^13 | Reject before computing the limit |
+
+Lean proves the bound is [strictly smaller for every input](formal/FrontierResearch/ContactTightCompare.lean#L28). It can still be enormous. The [isolated proof](notes/early.md) builds with the graph and colouring files absent.
 
 ## What runs
 
 Start with M and an empty board. Each redex runs its argument once at a shared address. Run the pending jobs, including bodies under lambdas and discarded inputs. For each call keep its input and return linked by a common table. At order two there are two private keys per call. The first message that can act goes next. The source fixes every forward reply. Only when an answer arrives before the source speaks can the test need to try several routes. It checks all of them. A branch succeeds if the messages settle, call paths end and no private key is visible too deep.
 
-Try [the seven checks](formal/CutoffExamples.lean) with Lean 4.33.1. The [driver alone](results/cutoff-isolation.txt) runs with no types, derivations, colours or game policy in scope.
+Try [22 executable checks](formal/EarlyExamples.lean) with Lean 4.33.1. The [driver alone](results/early-isolation.txt) runs with no types, derivations, colours or game policy in scope.
 
 ```sh
-(cd formal && lake build FrontierResearch.ContactCutoff && lake env lean --run CutoffExamples.lean)
+(cd formal && lake build FrontierResearch.ContactEarly && lake env lean --run EarlyExamples.lean)
 ```
 
-[The capped search](results/cutoff-run.txt) accepts D I at two. [The older budget tests](results/contact-walk.txt) show that 53 suffices. A separate [48-step execution](results/contact-run.txt) uses another schedule. At steps 16 and 29 the two sides of one call redirect to the same address. Change only the last choice at step 43 and a protected token becomes visible. Run `python3 scripts/contact_example.py` to see the difference.
+[The earlier capped search](results/cutoff-run.txt) accepts D I at two. [The older budget tests](results/contact-walk.txt) show that 53 suffices. A separate [48-step execution](results/contact-run.txt) uses another schedule. At steps 16 and 29 the two sides of one call redirect to the same address. Change only the last choice at step 43 and a protected token becomes visible. Run `python3 scripts/contact_example.py` to see the difference.
 
 [One successful run](research/claims/C024.md) also guarantees [one strategy against all schedules](research/claims/C026.md). That strategy permits lookahead. The executable test needs no such strategy. This is an extended machine. It can see uncalled binding links that [ordinary observations can miss](research/claims/C018.md). The [earlier game](output/pdf/game.pdf) and [colouring theorem](output/pdf/walks.pdf) remain distinct milestones.
 
@@ -94,7 +99,7 @@ With Python 3.11 or later, Lake and Lean 4.33.1, run this from the repository ro
 python3 scripts/check_formal.py
 ```
 
-For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/cutoff-check.json), [kernel log](results/cutoff-formal.txt), [cutoff review](reviews/cutoff.md), [contact review](reviews/contact.md), [game review](reviews/game.md), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
+For compiled examples run `cd formal && lake exe check-colours`. No example result is used by the proofs. See the [proof receipt](results/early-check.json), [kernel log](results/early-formal.txt), [early rejection review](reviews/early.md), [cutoff review](reviews/cutoff.md), [contact review](reviews/contact.md), [game review](reviews/game.md), [projection review](reviews/relay.md), [context review](reviews/observation.md), [exchange review](reviews/exchange.md), [joint-use review](reviews/uniform.md), [operational review](reviews/operations.md), [one-use review](reviews/contractions.md) and [checker review](reviews/checker.md).
 
 All results use the [displayed TLCA rule](research/problem.md). The [source notes](sources/README.md) discuss the order-one discrepancy and the limits of comparison with the 1994 article. No priority or external endorsement is claimed.
 

@@ -2,9 +2,18 @@
 
 From the repository root run `python3 scripts/check_formal.py` with Lean 4.33.1, Lake and Python 3.11 or later. Only this directory and [the script](../scripts/check_formal.py) in their original relative positions are required. Lean uses its bundled libraries.
 
-## Run the terminating machine
+## Run the smaller bound and early test
 
-From this directory, run `lake build FrontierResearch.ContactCutoff && lake env lean --run CutoffExamples.lean`. The [nine-module driver](FrontierResearch/ContactCutoff.lean#L22) uses only n and the term. The [examples](CutoffExamples.lean) include the exact scan endpoint and an open term. [Rebuild the proof](../notes/cutoff.md) without the colouring or graph files.
+From this directory run `lake build FrontierResearch.ContactEarly && lake env lean --run EarlyExamples.lean`. [Early.verdict](FrontierResearch/ContactEarly.lean) checks contradictions on the input and at most one reduct. On a miss it uses [the smaller limit](FrontierResearch/ContactTight.lean) on the original term. See [the examples](EarlyExamples.lean) and [the four-page proof](../output/pdf/early.pdf).
+
+- [Early.never](FrontierResearch/ContactEarlyExact.lean#L25) rules out every budget on a hit. [Early.exactVerdict](FrontierResearch/ContactEarlyExact.lean#L30) and [Early.agrees](FrontierResearch/ContactEarlyExact.lean#L37) justify the combined decision.
+- [Walk.tightExact](FrontierResearch/ContactCutExact.lean#L8) proves completeness from this cutoff onwards. [Walk.strictlySmaller](FrontierResearch/ContactTightCompare.lean#L28) compares both bounds.
+- [The interior of an opening chain](FrontierResearch/ContactCutInterior.lean#L136) is the delicate step. [The counterexample](FrontierResearch/ContactCutTests.lean#L30) shows what fails if one applies the endpoint operation at every step.
+- [The isolation check](../notes/early.md) builds both parts without colouring.
+
+## Run the original terminating machine
+
+From this directory, run `lake build FrontierResearch.ContactCutoff && lake env lean --run CutoffExamples.lean`. The [nine-module driver](FrontierResearch/ContactCutoff.lean#L22) uses only n and the term. The [examples](CutoffExamples.lean) include the exact scan endpoint and an open term. [Rebuild the historical proof](../notes/cutoff.md) without the colouring or graph files.
 
 - [verdictExact](FrontierResearch/ContactCutExact.lean#L29) and [rejection](FrontierResearch/ContactCutExact.lean#L39) give both answers. [cutoffExact](FrontierResearch/ContactCutExact.lean#L25) applies at every k at or above the bound. See [the four-page paper](../output/pdf/cutoff.pdf).
 - [Job processing](FrontierResearch/ContactCutJobs.lean#L8) reaches a board with no replay. [One simultaneous cut](FrontierResearch/ContactCutBoard.lean#L89) bounds the cost. [Responses](FrontierResearch/ContactTiming.lean#L156) and [earlier inspections](FrontierResearch/ContactTiming.lean#L140) fit the budget. [Test cases](FrontierResearch/ContactCutControls.lean) include nonterminating input terms. The machine itself terminates mathematically, with no practical runtime guarantee.

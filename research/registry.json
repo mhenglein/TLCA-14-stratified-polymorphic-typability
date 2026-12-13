@@ -969,10 +969,10 @@
     {
       "id": "A011",
       "title": "Smaller budgets and earlier failures",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A011.md",
       "owner": "Codex TLCA-14-early",
-      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "next_step": "Investigate how to prove unavoidable failure during a partial contact run.",
       "depends_on": [
         "A010"
       ],
@@ -986,17 +986,21 @@
         "formal/EarlyExamples.lean",
         "results/early-run.txt",
         "scripts/early_isolation.py",
-        "results/early-isolation.txt"
+        "results/early-isolation.txt",
+        "results/early-check.json",
+        "results/early-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/early.md"
+      ]
     },
     {
       "id": "C029",
       "title": "A strictly smaller cutoff using only endpoints",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C029.md",
       "owner": "Codex TLCA-14-early",
-      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "next_step": "Seek a smaller bound on the number of different retained weights along one path.",
       "depends_on": [
         "C024",
         "C027"
@@ -1019,17 +1023,21 @@
         "formal/EarlyExamples.lean",
         "results/early-run.txt",
         "scripts/early_isolation.py",
-        "results/early-isolation.txt"
+        "results/early-isolation.txt",
+        "results/early-check.json",
+        "results/early-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/early.md"
+      ]
     },
     {
       "id": "C030",
       "title": "A syntax test for contradictions at every order",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C030.md",
       "owner": "Codex TLCA-14-early",
-      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "next_step": "Measure and reduce repeated visits to the same subtree under different marks.",
       "depends_on": [
         "C023"
       ],
@@ -1043,17 +1051,21 @@
         "formal/EarlyExamples.lean",
         "results/early-run.txt",
         "scripts/early_isolation.py",
-        "results/early-isolation.txt"
+        "results/early-isolation.txt",
+        "results/early-check.json",
+        "results/early-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/early.md"
+      ]
     },
     {
       "id": "C031",
       "title": "Early refutations and an exact fallback",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C031.md",
       "owner": "Codex TLCA-14-early",
-      "next_step": "Check the combined revision in a clean checkout and finish two independent readings.",
+      "next_step": "Look for failure certificates on the contact board when the preliminary scan misses.",
       "depends_on": [
         "C009",
         "C013",
@@ -1075,9 +1087,13 @@
         "formal/EarlyExamples.lean",
         "results/early-run.txt",
         "scripts/early_isolation.py",
-        "results/early-isolation.txt"
+        "results/early-isolation.txt",
+        "results/early-check.json",
+        "results/early-formal.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/early.md"
+      ]
     }
   ]
 }
