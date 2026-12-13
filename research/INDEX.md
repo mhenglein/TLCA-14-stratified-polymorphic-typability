@@ -18,6 +18,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-ports
   - Next: The family lower bound is separate from the membership theorem.
 
+- [A004: Finite tables before terms](../research/approaches/A004.md) (active)
+  - Owner: Codex TLCA-14-tables
+  - Next: Obtain independent review and replay.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -35,6 +39,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C004: The least forced partition suffices](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-14-ports
   - Next: Keep any search bound distinct from the structural criterion.
+
+- [C005: Deterministic evaluation in a term-independent family of finite tables](../research/claims/C005.md) (supported)
+  - Owner: Codex TLCA-14-tables
+  - Next: Verify the offline construction and example.
 
 ## Experiments
 

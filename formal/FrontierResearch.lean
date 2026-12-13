@@ -1,2 +1,2 @@
-import FrontierResearch.Low
+import FrontierResearch.Tables
 import FrontierResearch.Closure

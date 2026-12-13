@@ -136,6 +136,37 @@
         "notes/operational.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A004",
+      "title": "Finite tables before terms",
+      "status": "active",
+      "path": "research/approaches/A004.md",
+      "owner": "Codex TLCA-14-tables",
+      "next_step": "Obtain independent review and replay.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tables.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "Deterministic evaluation in a term-independent family of finite tables",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-14-tables",
+      "next_step": "Verify the offline construction and example.",
+      "depends_on": [
+        "A004",
+        "C003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tables.lean"
+      ],
+      "reviews": []
     }
   ]
 }

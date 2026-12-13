@@ -35,3 +35,12 @@ import FrontierResearch
 #print axioms FrontierResearch.cycle
 #print axioms FrontierResearch.escape
 #print axioms FrontierResearch.mergeOK
+#print axioms FrontierResearch.Table.row_iff
+#print axioms FrontierResearch.Link.restrict
+#print axioms FrontierResearch.Link.ends
+#print axioms FrontierResearch.links_iff
+#print axioms FrontierResearch.row_exact
+#print axioms FrontierResearch.table_exact
+#print axioms FrontierResearch.finiteTables
+#print axioms FrontierResearch.tableControl
+#print axioms FrontierResearch.runExamples
