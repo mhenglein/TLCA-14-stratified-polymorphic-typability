@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.",
+      "next_step": "Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.",
       "depends_on": [
         "C016",
         "C017",
@@ -1405,7 +1405,11 @@
         "research/claims/C048.md",
         "research/claims/C049.md",
         "research/claims/C050.md",
-        "research/claims/C051.md"
+        "research/claims/C051.md",
+        "research/claims/C052.md",
+        "research/claims/C053.md",
+        "research/claims/C054.md",
+        "research/claims/C055.md"
       ],
       "reviews": []
     },
@@ -1908,6 +1912,144 @@
       ],
       "reviews": [
         "reviews/square.md"
+      ]
+    },
+    {
+      "id": "A021",
+      "title": "Moving an argument between calls in stratified polymorphism",
+      "status": "completed",
+      "path": "research/approaches/A021.md",
+      "owner": "Codex TLCA-14-transfer-release",
+      "next_step": "Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.",
+      "depends_on": [
+        "C014",
+        "C016",
+        "C039",
+        "C047",
+        "C049",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/redirect.md",
+        "notes/computed.md",
+        "notes/blot.md",
+        "notes/adaptive.md",
+        "paper/redirect.tex",
+        "output/pdf/redirect.pdf",
+        "results/redirect-check.json",
+        "results/redirect-formal.txt"
+      ],
+      "reviews": [
+        "reviews/redirect.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "Redirection with a sharp arity condition",
+      "status": "established",
+      "path": "research/claims/C052.md",
+      "owner": "Codex TLCA-14-transfer-release",
+      "next_step": "Can the copied argument be chosen at a later position using the actual binding link?",
+      "depends_on": [
+        "C014",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RedirectSpine.lean",
+        "formal/FrontierResearch/RedirectCall.lean",
+        "formal/FrontierResearch/RedirectStep.lean",
+        "formal/FrontierResearch/RedirectSharp.lean",
+        "notes/redirect.md",
+        "paper/redirect.tex",
+        "output/pdf/redirect.pdf",
+        "results/redirect-check.json",
+        "results/redirect-formal.txt"
+      ],
+      "reviews": [
+        "reviews/redirect.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "The exact spectrum with a supplier that calls its input",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "Codex TLCA-14-transfer-release",
+      "next_step": "Find a direct test for arbitrary calls to the same normal argument.",
+      "depends_on": [
+        "C014",
+        "C047",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ComputedSupplier.lean",
+        "formal/FrontierResearch/ComputedExact.lean",
+        "notes/computed.md",
+        "paper/redirect.tex",
+        "output/pdf/redirect.pdf",
+        "results/redirect-check.json",
+        "results/redirect-formal.txt"
+      ],
+      "reviews": [
+        "reviews/redirect.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "Collapse of sound detection and a sharp bound on separate tests",
+      "status": "established",
+      "path": "research/claims/C054.md",
+      "owner": "Codex TLCA-14-transfer-release",
+      "next_step": "Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.",
+      "depends_on": [
+        "C014",
+        "C016",
+        "C039",
+        "C040",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BlotFree.lean",
+        "formal/FrontierResearch/BlotRoute.lean",
+        "formal/FrontierResearch/BlotTest.lean",
+        "formal/FrontierResearch/BlotRows.lean",
+        "formal/FrontierResearch/BlotLogic.lean",
+        "notes/blot.md",
+        "paper/redirect.tex",
+        "output/pdf/redirect.pdf",
+        "results/redirect-check.json",
+        "results/redirect-formal.txt"
+      ],
+      "reviews": [
+        "reviews/redirect.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "A hidden selector link defeats entire graphs of interventions",
+      "status": "established",
+      "path": "research/claims/C055.md",
+      "owner": "Codex TLCA-14-transfer-release",
+      "next_step": "Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.",
+      "depends_on": [
+        "C039",
+        "C049",
+        "C054"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/AdaptiveEdit.lean",
+        "formal/FrontierResearch/AdaptiveGraph.lean",
+        "formal/FrontierResearch/AdaptiveView.lean",
+        "formal/FrontierResearch/AdaptiveExact.lean",
+        "formal/FrontierResearch/AdaptiveLogic.lean",
+        "notes/adaptive.md",
+        "paper/redirect.tex",
+        "output/pdf/redirect.pdf",
+        "results/redirect-check.json",
+        "results/redirect-formal.txt"
+      ],
+      "reviews": [
+        "reviews/redirect.md"
       ]
     }
   ]

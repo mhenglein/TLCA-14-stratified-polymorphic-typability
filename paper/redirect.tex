@@ -1,0 +1,731 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/702be101a1d6b849ae879ed8f298dc4bf1c37661/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/702be101a1d6b849ae879ed8f298dc4bf1c37661/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\thin}{\preccurlyeq}
+\newcommand{\steps}{\longrightarrow_\beta^{*}}
+\newcommand{\spl}[1]{\langle #1\rangle_i}
+\newcommand{\ar}{\operatorname{ar}}
+
+\title{Moving an argument between calls in stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Before contracting a redex, copy the first argument of one call to
+the bound variable into another call. Replace the remaining arguments
+of the second call by a fresh variable. We prove a sharp arity condition
+under which this preserves typability at each positive order.
+The rule exposes an arbitrary term inside a closed program whose only
+first beta step loses the relevant information. We then show exactly
+how little any number of such changes can achieve on another class of
+programs. A test using the whole graph of changes can still fail if
+it sees only finitely many possible answers about a single binding link.
+\end{abstract}
+
+\section{An operation before substitution}
+
+The question of Giannini and Ronchi Della Rocca~\cite{tlca} asks
+which untyped lambda terms belong to each order $n\ge2$ of their
+stratification. Let $\T_n$ denote this set, with arbitrary finite
+context and result type. A beta step can forget that two calls shared
+a parameter. Can we use that sharing while the parameter is still
+visible? Our operation has a simple guard. Count leading lambdas in
+the argument supplied to the redex, without reducing it.
+
+\begin{theorem}[Redirection]\label{th:red}
+Let $n\ge1$. In any term choose a redex $(\lam p.t)\,S$ and an integer
+$m$ with $n\le m\le\ar(S)$, where $\ar$ counts leading lambdas.
+In $t$ choose two subterms $p\,A$ and $p\,B_1\cdots B_m$ referring
+to that very binder. Replace the second subterm by
+\[
+                  p\,A'\,\underbrace{y\cdots y}_{m-1}.
+\]
+Here $y$ is one new free variable. In the copy $A'$ replace by $y$
+exactly the references to lambdas strictly between the binder of $p$
+and the root of $p\,A$ on the source path. Keep links to $p$, to
+outer binders and to binders internal to $A$. Read both sites in the
+original tree, even when they overlap. Insert the copy without capture.
+If the original term belongs to $\T_n$, so does the result.
+\end{theorem}
+
+A longer call may be changed at a prefix, leaving pending arguments
+in place. At $n=m=2$, with $I=\lam x.x$, consider
+\[
+   \bigl(\lam p.(\lam a.p\,a\,a)(\lam b.p\,I\,b)\bigr)
+   (\lam u\,v.u).
+\]
+Use the outermost redex. Copy from $p\,a$ to $p\,I\,b$.
+The inner right operand becomes $\lam b.p\,y\,y$. The first $y$
+replaces a reference to $a$. The second fills the remaining input.
+For overlap, in $(\lam p.p\,I\,I)(\lam u\,v.v)$ copy from $p\,I$
+to $p\,I\,I$ to obtain $(\lam p.p\,I\,y)(\lam u\,v.v)$.
+
+The reason is that opening an outer quantifier cannot change anything
+below $m$ arrows. The two calls can disagree along the way, but after
+$m$ inputs they can be made to agree exactly. We prove this in
+\cref{sec:proof} and show that one fewer lambda fails at every
+$n\ge2$. In \cref{sec:hide} the rule recovers an arbitrary instance
+of the original problem when ordinary contraction and exchange of
+projection inputs cannot do so. \Cref{sec:alarm,sec:graph} give
+two limits, first for sound rejection tests and then for arbitrary
+decisions from a graph of observations. Neither bound excludes direct
+comparisons using all binding links and the syntax of reducts.
+
+\section{Why the arity bound works}\label{sec:proof}
+
+\subsection{The displayed system}
+
+Terms are finite, possibly open, taken up to renaming of bound
+variables. Application associates to the left. Use Curry-style
+System F with types built from variables, arrows and universal
+quantifiers. Use lookup, arrow introduction and elimination, and
+generalization over a type variable absent from the free variables of
+the context. Following the display in~\cite{tlca}, the remaining rule is
+\[
+  \frac{\Gamma\vdash_n t:\forall a.B\qquad \ell_a(B)\le n}
+       {\Gamma\vdash_n t:B[C/a]} .
+\]
+The replacement $C$ is any well-formed type, with free atoms allowed.
+Substitution avoids capture.
+Take the maximum of one plus the number of enclosing arrows at each
+free occurrence of $a$ in $B$, or zero if absent. Count both branches
+and skip quantifiers. This is $\ell_a(B)$.
+
+The original authors already discuss fixed-order inference
+in~\cite[pp.~18--19]{tacs}. We use the displayed rule throughout.
+The rule above is the display preceding the level clauses
+in~\cite{tlca}. The \repo{sources/README.md}{recorded publisher metadata}
+for~\cite{inco} give volume 109, correcting 110 in~\cite{tlca}.
+We have not checked the journal text.
+The informal comment about order one on the problem page needs care.
+Even $I\,I$ passes at zero by simple typing. We use the sufficient
+condition that every beta-normal form passes at one.
+
+\begin{lemma}\label{lem:proof}
+Every membership has a witness in which all universal binders have
+level between $1$ and $n$ in their own bodies, and the rules after
+each term rule are openings followed by generalizations. Membership
+passes to subterms and to strong beta reducts.
+\end{lemma}
+\begin{proof}
+We recall the proof from~\cite[Lemma~3.2]{unary}. Delete binders
+outside the range, replacing the occurrences they bind by a reserved
+fresh atom. This deletes no arrow, so levels of retained binders are
+unchanged. It commutes with opening a retained binder when applied
+also to the replacement. Freshening prevents capture. Induct upwards
+from the premises. A deleted opening was vacuous. At a deleted
+generalization substitute the reserved atom throughout its premise.
+Cancel an opening immediately after a generalization by substituting
+the pruned replacement throughout the premise before generalization.
+These substitutions preserve its rules. Rename local binders and
+generalization atoms fresh first, so no path to a bound occurrence
+changes, substitution commutes with opening and all freshness tests
+hold. Substitution introduces no new rule steps. This gives the
+claimed form, possibly with changed assumptions and conclusion type.
+
+Subterms have subproofs. An abstraction used at an arrow in such a
+proof ends directly in abstraction. At a redex replace the discharged
+lookups by the argument proof, weakening under freshened binders.
+Keep the surrounding rules. This proves preservation of membership
+for any one contraction and hence for any finite sequence.
+\end{proof}
+
+Write $\bot=\forall a.a$. At positive order, a variable assigned
+$\bot$ can be used at any type. Thus a normal form passes at one.
+Assign $\bot$ to every parameter and free variable. At a variable
+head, type its arguments recursively and open the head at the arrow
+chain accepting them and returning $\bot$. Abstract leading parameters.
+
+\subsection{Two calls at one type}
+
+\begin{definition}
+Write $A\sim_j B$ if the types agree after ignoring the domains of
+the first $j$ arrows along the result path. These arrows must exist.
+At $j=0$ require equality. At positive $j$ match leading universals
+in pairs, using the same fresh names, then match arrows by comparing
+their results at $j-1$. In particular the quantifiers \emph{between}
+arrows are retained.
+\end{definition}
+
+\begin{lemma}\label{lem:match}
+Suppose $m\ge n\ge1$. Let $T$ have at least $m$ result arrows,
+skipping quantifiers. Suppose two sequences of allowed openings of the leading universal
+prefix alone take this same $T$ to
+$A_1\arr R_1$ and $A_2\arr R_2$. Then $R_1\sim_{m-1}R_2$.
+\end{lemma}
+\begin{proof}
+Each sequence opens exactly the prefix up to the first arrow, which
+already exists. The replacements may differ. Strip the remaining
+prefix before the first arrow at every stage for comparison.
+An opening of one prefix binder changes only leaves at depth at most
+$n-1$. Every leaf after the first $m$ result arrows is deeper.
+The arrows themselves and intervening quantifiers remain, since an
+opening replaces leaves. Thus before and after an opening the
+stripped types agree at $m$, and the number of result arrows cannot
+decrease. Repeat and use transitivity through the initial stripped type.
+Remove the first arrow.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:red}]
+Add $y:\bot$ and use \cref{lem:proof}. This assumption survives
+pruning. At the redex the proof assigns $S$ exactly the type $T$
+of the parameter. Each leading lambda forces a result arrow in $T$,
+since its rule can be followed only by generalizations. Thus $T$ has
+at least $m$ such arrows.
+
+In both first applications $p$ reaches an arrow by openings alone.
+At the source, $A$ has the first domain type. Move that proof back
+to the binder of $p$. At each lost parameter replace its lookups
+by openings of $y:\bot$ at the required types. Keep the other rules,
+since this assumption adds no free type variables. Weaken the copied
+proof under the destination binders, freshening its generalizations.
+Use the source openings for $p$ and apply it to $A'$. By
+\cref{lem:match} the old and new first results agree at $m-1$.
+
+With $j>0$ inputs still to supply, the old proof uses openings
+to reach the next arrow. Perform each opening on the other side
+with the same replacement. The costs can differ in the ignored
+domains. Both are allowed because all binders were pruned to the
+permitted range, including in replacements, and capture-free opening
+preserves this condition. Agreement at $j$ persists by simultaneous
+substitution. Open $y$ at the new domain. After application the two
+results agree at $j-1$. At zero they coincide. Reapply all rules
+above the target unchanged. This uses the original source proof
+even if the edit removes its site. More explicitly, ascend the
+source path first. Application edges leave the context alone and
+each lambda removes one parameter, replacing its references by $y$.
+Then descend the target path, weakening by one slot at each lambda.
+Both inductions start from the unchanged body proof. Neither uses a
+position in the edited tree.
+\end{proof}
+
+\subsection{A sharp counterexample}
+
+Write $D=\lam x.x\,x$, $P_j=\lam x_1\ldots x_j.x_1$ for $j\ge1$,
+and $F\,A^k$ for $F$ applied to $k$ copies of $A$. Recall why $D\,D$
+fails at every order~\cite[Lemma~3.3]{unary}. Count arrows along
+the path that always takes the domain, skipping quantifiers.
+In typing $x\,x$ from $x:T$ the function use has one more such
+arrow than the argument use. Neither use can shorten the path.
+Thus the function use must lengthen it, so its terminal variable in
+$T$ must be bound there. A free one cannot be generalized while
+$x:T$ is present. If $D$ itself supplies $T$, its proof gives a
+prefix of generalizations over an arrow whose first domain is the
+parameter type in another self-call. The same argument puts the
+terminal binder inside that domain. Opening the outer prefix cannot
+reach it, a contradiction.
+
+\begin{proposition}\label{prop:sharp}
+For $k\ge0$, $n\ge1$ and $f$ free, put
+\[
+  T_k=(\lam p.f\,(p\,(\lam a.D))\,(D\,(p\,I^{k+2})))\,P_{k+1}.
+\]
+Then $T_k\in\T_n$ exactly when $n\ge k+2$. At $n=m=k+2$
+the change in \cref{th:red} can fail with $\ar(S)=m-1$.
+\end{proposition}
+\begin{proof}
+For $n\le k+1$ redirect the first $k+1$ inputs of the long call
+using $\lam a.D$. Contract the root, discard $k$ inputs and supply
+the pending $I$. The last argument of $f$ now gives
+\[
+ D\,(P_{k+1}\,(\lam a.D)\,y^k\,I)\steps D\,((\lam a.D)\,I)
+ \steps D\,D,
+\]
+contradicting \cref{lem:proof}. If we illegally redirect all $k+2$
+inputs, the last $I$ becomes $y$ and the same contradiction follows.
+
+For $n\ge k+2$ give $p$ the projection type
+$\forall b.(b\arr R_k(b))$, where $R_0(X)=X$ and
+$R_{j+1}(X)=\forall c.(c\arr R_j(X))$ with $c$ fresh.
+Abstract each ignored input and generalize its domain immediately.
+The outer level is $k+2$ and each inner level is two.
+On the short call open at any type of $\lam a.D$. On the long call
+open at $P=\forall a.(a\arr a)$. Supply $I:P$ and discard the next
+$k$ identities using the inner openings. Open the result at $P$,
+so the final $I:P$ gives type $P$. Also $D:P\arr P$ by one opening
+at $P$. Use $f:\bot$. Thus the forbidden change loses membership.
+\end{proof}
+
+\section{A supplier that uses its argument}\label{sec:hide}
+
+We modify the projection construction of~\cite{short}. Close the free
+slots of $M$ by leading abstractions to give $\widehat M$. In an
+indexed presentation close through the highest free slot, including
+any unused intermediate slots. With $i$ fresh, leave variables and
+lambda constructors in place and split each application by
+$\spl{F\,A}=i\,\spl F\,\spl A$. Define
+\begin{align*}
+ U_M&=\lam i\,w\,s.s\,\spl{\widehat M}, & V&=\lam i\,w.I,\\
+ S_k&=\lam a\,z_1\ldots z_k.a\,I, &
+ H_k(M)&=(\lam p.(p\,(\lam b.V)\,I^k\,I)\,(p\,(\lam b.U_M)))\,S_k .
+\end{align*}
+All displayed auxiliary binders are fresh. Both operands of $H_k(M)$
+are closed normal forms, since every split application has a variable
+head. Its only redex is at the root and $S_k$ is no first projection.
+
+\begin{theorem}\label{th:hide}
+For every term $M$, $k\ge1$ and $n\ge2$,
+\[
+             H_k(M)\in\T_n
+             \quad\Longleftrightarrow\quad
+             M\in\T_n\ \text{or}\ n\ge k+2 .
+\]
+Every nonempty finite beta reduction from $H_k(M)$ ends in $\T_1$.
+\end{theorem}
+\begin{proof}
+If $n\le k+1$, copy the first input of the right call into the left
+prefix of length $k+1$ and fill its other inputs with $y$. After contracting the root, the function part reduces by
+\[
+ S_k\,(\lam b.U_M)\,y^k\,I
+ \steps (\lam b.U_M)\,I\,I \steps U_M\,I
+ \steps \lam w\,s.s\,(\spl{\widehat M}[I/i]).
+\]
+Contract just the inserted identities, recursively under every binder,
+to recover $\widehat M$. Even when $M$ diverges these finitely many
+steps recover its syntax. Take subterms to obtain $M\in\T_n$.
+
+For the converse use $P$ and $R_j$ above. Write
+\[
+ E=\bot\arr\bot,\qquad C=P\arr R_1(E),\qquad
+ B_0(X)=X,\qquad B_{j+1}(X)=P\arr B_j(X).
+\]
+Give $I$ type $E$, abstract the ignored $w$ with a fresh domain
+and generalize that domain. Abstract $i:P$ to get $V:C$. If $M\in\T_n$, also $U_M:C$. Indeed, first abstract
+the free slots of a proof of $M$. In the split version keep its type
+by assigning $i:P$. At each application with operator type $A\arr B$,
+open $i$ at $A\arr B$, at cost two. Give $s$ type $\bot$ and open
+it to take the split term and return $\bot$. Abstract $s$, then
+abstract $w$ and generalize its unused domain, then abstract $i$.
+
+With $U_M:X$, abstraction gives $\lam b.U_M:P\arr X$.
+Likewise $\lam b.V:P\arr C$.
+For any $X$, the term $S_k$ has type
+\[
+                    (P\arr X)\arr B_k(X).
+\]
+Take $X=C$ for both calls if $M$ passes. Otherwise suppose
+$n\ge k+2$. Generalize $X$ in this display. Its level is
+$\max(3,k+2)=k+2$ since $k\ge1$. Open independently at $C$ on
+the left and at any type $X$ of the normal form $U_M$ on the right.
+In both cases the left call after $k$ copies of $I:P$ has type $C$.
+One more $I:P$ gives $R_1(E)$, which accepts the right call at
+$B_k(X)$ and returns $E$.
+
+After the actual root contraction the two copies of $S_k$ choose
+their types independently without opening a common quantifier.
+At order one take any type $X$ of $U_M$ on the right. On the left
+give $V$ type $P\arr B_k(X)\arr E$ directly by abstraction.
+The final two inputs then have precisely the required types.
+Apply \cref{lem:proof} to any further steps.
+\end{proof}
+
+\begin{example}
+At $k=1$ the terms $H_1(I)$ and $H_1(D\,D)$ both have one possible
+first step, and both reducts pass at one. Only the former input
+passes at two. Both pass at three. A rule restricted to swapping
+first inputs of a projection has no initial move on either term.
+\end{example}
+
+\section{When every change amounts to an erasure}\label{sec:alarm}
+
+Fix $n\ge1$. Write $u\thin t$ if $u$ is obtained by replacing any
+collection of subtrees of $t$ by free variables, possibly reused,
+with no other change. At depth $d$ use indices starting at zero
+outwards. An inserted index $i$ must satisfy $i\ge d$. An unchanged
+bound variable keeps its exact link. We allow three \emph{moves}.
+\begin{enumerate}
+\item Erase as above.
+\item At $(\lam p.t)\,P_m$ with $m\ge n$, exchange the inputs of
+two disjoint calls $p\,A$ and $p\,B$ in $t$ reached through applications
+alone. This can be done in any surrounding context.
+\item Redirect as in \cref{th:red}. Use a new free slot zero,
+shifting the old free slots up by one.
+\end{enumerate}
+The second move preserves membership by the first-input lemma
+of~\cite[Lemma~2.2]{short}. Indeed, in the projection the type of
+the first parameter survives to the returned occurrence beneath
+$m$ arrows. Its free atoms cannot be generalized there in the
+presence of the parameter, and cannot be generalized in the outer
+prefix of a reduced proof since they lie below $m$ arrows. Thus
+both calls require the same first domain. Their argument proofs
+can be exchanged in the common context.
+
+\begin{lemma}\label{lem:thin}
+If $u\thin t$ and $t\in\T_n$, then $u\in\T_n$. Every beta step
+from $u$ lifts to a step from $t$ at the same position with the
+same erasure relation between the results.
+\end{lemma}
+\begin{proof}
+Assign every free slot $\bot$, extending the context if necessary.
+Each earlier lookup is reproduced by an opening at its original
+type. Generalizations remain fresh. At an erased subtree open its
+replacement at the old result type.
+
+The redex of a surviving step must retain the application and lambda.
+For its body and argument, substitution preserves erasure. Induct
+on the body, keeping free holes free, using the related arguments at
+the substituted variable and lifting both substitutions under each
+lambda. The surrounding path is unchanged. In particular erasure
+preserves normality.
+\end{proof}
+
+\begin{definition}
+A \emph{root alarm} is a predicate $A(f,x)$ allowed to fire only if
+$f\,x\notin\T_n$. An \emph{exit test} $B(u)$ may hold only if
+$u\notin\T_n$. Say that failure is detected if after some finite
+sequence of moves (possibly empty) either the alarm fires at the whole application,
+or $B$ holds after one strong beta step or descent to an immediate
+child. The test $B$ can itself be any sound further test.
+\end{definition}
+
+Choices can use the whole term and its history. Detection implies
+failure by the three preservation results and \cref{lem:proof}.
+
+\begin{theorem}[Collapse]\label{th:collapse}
+Let $t_0=(\lam p.t)\,X$ have normal operands in $\T_n$ and all
+one-step reducts in $\T_n$. Suppose every subterm $p\,U$ in $t$
+using the displayed binder has the same closed first input $U$.
+Then for every such pair of tests,
+\[
+  \text{failure is detected on }t_0
+  \quad\Longleftrightarrow\quad
+  \exists f\thin(\lam p.t),\ x\thin X,\quad A(f,x).
+\]
+\end{theorem}
+\begin{proof}
+Every reachable term is an erasure of $t_0$. Erasure is transitive.
+The other two moves require a redex, so can act only at the root
+by \cref{lem:thin}. No surviving occurrence of the bound $p$ can
+come from a free hole. Thus every first input at such a call is
+still an erasure of $U$. Exchanging two of them preserves the
+invariant. In a redirection, moving the input across lambdas
+preserves all its links internal to $U$ since $U$ is closed, and
+the holes stay free. The other inputs of the prefix become holes.
+Shifting old free slots also counts as erasure. This proves the
+invariant, including when the sites overlap.
+
+A remaining child is an erasure of an original operand. A remaining
+beta step lifts to an original step. Hence both kinds of exit pass,
+and the only possible detection is the stated alarm. Conversely,
+erase the two operands independently in one move and fire.
+\end{proof}
+
+\subsection{An exact lower bound}
+
+Fix $n\ge2$ and $h\ge1$. Use rows of width $w=h+n$ with entries
+$I$ or $V_n=\lam y.P_n$. For rows $U,W$ and $1\le j\le h+1$ write
+\[
+ L(U,W)=\lam p.(p\,U)(p\,W),\qquad
+ Q_j=\lam z_1\ldots z_w.z_j ,
+\]
+where a row stands for its list of arguments. The earlier comparison
+theorem~\cite[Theorem~1.1]{columns} gives
+\begin{equation}\label{eq:column}
+            L(U,W)\,Q_j\in\T_n \quad\Longleftrightarrow\quad U_j=W_j.
+\end{equation}
+Indeed the selector ignores $w-j\ge n-1$ trailing inputs and
+$V_n$ has $n-1>0$ unused parameters after its returned parameter.
+These inequalities exclude both exceptions in that theorem. Here
+is the underlying obstruction. The selected domain is common, as
+for the exchange above, even after the $j-1$ leading ignored inputs.
+Replacing both selected entries by a single parameter of this
+domain and reducing forces a common type for the two entries at
+which self-application is possible. The two result paths of $I$
+and $V_n$ exclude such a type when the entries differ
+\cite[Sections~2, 3 and 6]{columns}. When the entries agree, choose
+their common type at the selected domain and quantify each ignored
+domain separately. Both operands are closed normal forms. The sole
+first reduct passes at zero. Give the two independent selector copies
+simple domains for each argument. For a simple type $Y$ of the
+right answer, the left answer has type $Y\arr Y$ if it is $I$,
+or $Y\arr Z$ for a simple type $Z$ of $P_n$ otherwise.
+
+Reserve the first position. For $2\le i\le h+1$ let $L_i$ have
+all entries $I$ except for $V_n$ at position $i$ of the second row.
+Each first input is $I$. For later indices $i,j$,
+$L_i Q_j$ fails exactly when $i=j$.
+
+\begin{theorem}\label{th:count}
+For each label $b\in F$ let $F_b,G_b$ be arbitrary predicates
+on the current operands after the moves. If the alarm $\exists b\in F,\ F_b(f)\land G_b(x)$
+detects all $h$ diagonal failures with the permitted moves and exits,
+then $|F|\ge h$. Exactly $h$ labels suffice for all row pairs
+with these $h$ later selectors, even with no restriction on the
+first entries.
+\end{theorem}
+\begin{proof}
+By \cref{th:collapse}, each diagonal requires a label witnessing
+the alarm on separate erasures. A label shared by $i\ne j$ would
+also fire on the left erasure for $i$ paired with the right erasure
+for $j$. This pair passes by \eqref{eq:column} and \cref{lem:thin}.
+Conversely take one label per later column. Check that the right
+operand is exactly its selector and that the left has the row
+form with disagreement at that column. By \eqref{eq:column}
+these alarms are sound on arbitrary inputs. Take $B$ always false.
+\end{proof}
+
+\subsection{Joint questions}
+
+A monadic question uses a finite alphabet of node marks. It can
+test the root mark, or ask whether some node satisfies a predicate
+of its kind, mark and ordered child marks. At a variable also
+supply the raw numerical index and the mark of its binder, or an
+absence symbol if free. Allow negation, conjunction and existential
+choice of an extra bit at every node. Initially all marks are zero.
+This language includes ordinary monadic second-order sentences on the
+ordered syntax with binding edges~\cite[Section~5.1]{unary}. For the translation on paper, represent a
+point by a nonempty set which no other set splits into two nonempty
+parts. Local tests then express equality, membership and edges.
+
+\begin{corollary}\label{cor:logic}
+Even an alarm using the exact left operand and answers to any fixed
+finite list of such questions on the whole application misses a
+closed failure, for every sound exit test.
+\end{corollary}
+\begin{proof}
+At the root application the right child has a finite summary for
+each question, uniformly in the left child and root mark. Neither
+child lies under a binder of the other, and there is no enclosing
+lambda. Free variables have no binding edge. For a local test keep the right root
+mark and whether the test succeeds anywhere inside. This also
+suffices for a root test. Use products for conjunction, retaining
+the summary for negation. For a new bit keep the set of all possible
+summaries of the right child after adding it. A successful choice on
+one right child transfers to another with the same set, keeping
+the left and root bits fixed. Use the product for the list. For
+each summary value take one label testing that value on the right
+and the induced alarm on the left. Choose $h$ larger than the
+number of labels in \cref{th:count}.
+\end{proof}
+
+\section{What the entire graph reveals}\label{sec:graph}
+
+Remove the requirement that each observation justify rejection.
+Consider the rooted graph on terms reachable by finitely many moves.
+We record the following information.
+\begin{itemize}
+\item Erasure edges carry the complete instruction tree, with keep,
+cut at a specified free index, descend under a lambda, or recurse
+on both children. Other edges say exchange or redirection. Each
+root redirection also gives an edge labelled by $m-1$ and the exact
+copied input at the binder of $p$.
+\item At every vertex reveal ordered shape and exact syntax, with
+one exception. If the whole term is an application whose right
+operand $Q$ is a closed chain of lambdas ending in a variable,
+reveal its final link only through a fixed function $r(Q)$.
+The left operand remains exact.
+\item At every proper address report membership of its subterm at
+every positive order. At every redex address report membership of
+the corresponding immediate strong reduct at every positive order.
+These exits give answers only. Neither descent nor contraction adds
+a vertex or reveals the syntax of the result. There is no membership
+answer for the vertex itself.
+\end{itemize}
+A decision may use any property invariant under pointed graph
+isomorphism preserving these labels, including where two histories
+reach the same vertex. No computability assumption is needed.
+
+\begin{theorem}\label{th:graph}
+At fixed $n\ge2$, if $r(Q_i)=r(Q_j)$ for distinct later indices of
+one width, then $L_i Q_i$ and $L_i Q_j$ have isomorphic graphs and
+opposite membership. Hence no finite-valued $r$ suffices on closed
+terms.
+\end{theorem}
+\begin{proof}
+The answers differ by \eqref{eq:column}. Relate pairs of the following two kinds.
+\begin{enumerate}
+\item $f Q_i$ and $f Q_j$ for every $f\thin L_i$,
+\item $u$ with itself whenever $u$ is an erasure of both starting terms.
+\end{enumerate}
+The relation is functional both ways. The cases cannot conflict. Erasing to a closed term changes nothing, since a cut would insert
+a free variable. In particular neither intact selector can be an
+erasure of the other.
+
+In the second case every move can be copied exactly. The proof
+of \cref{th:collapse} keeps both erasure relations. In the first
+case the same erasure instruction works on both. Cutting anywhere
+in the selector removes its only variable and yields identical terms.
+Keeping the variable keeps the entire chain. A cut at the application
+itself also gives identical terms. No exchange is possible. Both
+operands remain normal and neither selector is the first projection.
+A redirection must be at the root, and its guard tests only the
+equal arities. The calls and their binding paths lie in the identical
+left operands. Use exactly the same choices, with the same label.
+The selectors are closed, so shifting leaves them intact. The new
+left operand is again an erasure of $L_i$.
+
+These arguments work in both directions. The vertex observations
+agree by shape and the assumed equality of readouts. Proper parts
+on the left coincide, and the selector parts all pass at one.
+The only possible step in the first case is at the root. It lifts to
+the corresponding original step, whose result passes at zero.
+By monotonicity and \cref{lem:thin} the new result passes at one.
+Thus all exit labels agree. Restricting the relation to reachable
+vertices gives the required bijection. Finally choose $h$ greater
+than the size of the range of $r$.
+\end{proof}
+
+\begin{corollary}\label{cor:graph}
+A finite readout still fails if one also asks a fixed finite list
+of monadic questions in every marked context with any number of
+unmarked copies of the right selector in its holes.
+\end{corollary}
+\begin{proof}
+For a closed region use the finite summary of~\cite[Lemma~5.1]{unary}.
+It preserves the answers under simultaneous substitution in disjoint
+holes. As in \cref{cor:logic}, keep root marks and internal local
+answers, take products, and at a set quantifier collect all possible
+summaries. Each region is closed, so there are no external binding
+edges to check. For every occurrence independently choose the extra
+bits realizing its required summary. Take the product of the finite
+summaries with $r$ and apply \cref{th:graph}. These questions inspect
+the contexts without running reductions in them.
+\end{proof}
+
+\subsection{The remaining question}
+
+The two bounds have different hypotheses. In \cref{th:count}
+the sides can each be read in full, but only a bounded number of
+separate predicates can certify rejection. In \cref{th:graph}
+the whole graph can inform the decision, but one index is seen
+through a restricted observation. Revealing that index exactly
+recovers the original syntax from the initial vertex alone. And on
+the row examples one can simply contract the root and compare the
+two returned entries before applying one to the other. This uses
+more than exit answers. A general operational criterion with all
+binding links available, independent of the auxiliary procedure
+of~\cite{local}, remains open.
+
+\section{Formal verification}
+
+The following links point to Lean 4.33.1 declarations. The formal
+questions use the marked-tree grammar above. The translation from
+customary logical syntax is a mathematical argument. The graph proof
+uses a relation functional in both directions with matching moves,
+not an assertion that every sequence terminates.
+\begingroup
+\small\raggedright
+\begin{description}
+\item[\Cref{th:red}.]
+\code{RedirectSpine}{Aligned}{8},
+\code{RedirectSpine}{results}{86},
+\code{RedirectSpine}{mirror}{93},
+\code{RedirectCall}{carry}{32},
+\code{RedirectCall}{replaceCall}{59},
+\code{RedirectStep}{Take}{12},
+\code{RedirectStep}{Put}{48},
+\code{RedirectStep}{Step}{115},
+\code{RedirectStep}{redirect}{117}.
+\item[\Cref{prop:sharp}.]
+\code{RedirectSharp}{exact}{112},
+\code{RedirectSharp}{shortByOne}{87},
+\code{RedirectSharp}{capture}{127}.
+\item[\Cref{th:hide}.]
+\code{ComputedSupplier}{program}{17},
+\code{ComputedSupplier}{actions}{40},
+\code{ComputedSupplier}{act}{72},
+\code{ComputedSupplier}{delivers}{92},
+\code{ComputedSupplier}{recover}{109},
+\code{ComputedExact}{specialize}{31},
+\code{ComputedExact}{spectrum}{65},
+\code{ComputedExact}{strict}{82} (first step),
+\code{Contract}{Typable.steps}{74} (further steps),
+\code{ComputedExact}{controls}{99}.
+\item[\Cref{sec:alarm}.]
+\code{Exchange}{SwapStep.iff}{159},
+\code{BlotFree}{Thin}{9},
+\code{BlotFree}{thin}{140},
+\code{BlotFree}{liftBeta}{95},
+\code{BlotRoute}{repeatBody}{74},
+\code{BlotTest}{Detect}{9},
+\code{BlotTest}{collapse}{103},
+\code{ColumnLimitRows}{Rows.lookup}{46},
+\code{ColumnLimitRows}{Rows.goodStep}{53},
+\code{BlotRows}{lower}{70},
+\code{BlotRows}{upper}{87},
+\code{BlotLogic}{monadic}{87}.
+\item[\Cref{sec:graph}.]
+\code{AdaptiveEdit}{chainEdit}{36},
+\code{AdaptiveGraph}{Move}{14},
+\code{AdaptiveGraph}{Track}{24},
+\code{AdaptiveGraph}{follow}{102},
+\code{AdaptiveView}{Exits}{11},
+\code{AdaptiveExact}{Iso}{9},
+\code{AdaptiveExact}{collision}{56},
+\code{AdaptiveExact}{impossible}{81},
+\code{AdaptiveLogic}{rich}{37},
+\code{AdaptiveLogic}{exactRead}{63}.
+\end{description}
+\endgroup
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} to check the
+\repo{formal/audit.json}{axiom inventory} and replay the proofs
+in a fresh kernel. Only propositional extensionality, classical
+choice and quotient soundness are allowed. Codex developed this
+article and the proofs. The \repo{notes/computed.md}{construction
+notes} credit the earlier supplier prototype.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{columns}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/columns.pdf}{Comparing two calls before they meet}.
+Companion paper, 2026.
+
+\bibitem{short}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/short.pdf}{One redex suffices for stratified typability}.
+Companion paper, 2026.
+
+\bibitem{unary}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/unary.pdf}{How many binding links must a reduction test retain?}
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

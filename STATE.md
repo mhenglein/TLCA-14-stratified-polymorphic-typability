@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All twenty articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 21 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Moving an argument between calls
+
+[Paper](output/pdf/redirect.pdf) · [LaTeX](paper/redirect.tex) · [Proof map](formal/README.md#moving-an-argument-between-calls) · [Review](reviews/redirect.md) · [Receipt](results/redirect-check.json) · [Replay](results/redirect-formal.txt)
+
+[A021](research/approaches/A021.md) gives a [sharp transfer rule](research/claims/C052.md) for any supplied function with at least n leading lambdas. For a [supplier that calls its input](research/claims/C053.md) this exposes any instance of the original problem even though the unique first reduct passes at one. The [prototype and its proof scope](notes/computed.md) remain credited. [#157](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/157) records integration and release.
+
+Two restrictions still lose information. [C054](research/claims/C054.md) allows all binding links when choosing moves, then counts separate tests needed to detect a failure. [C055](research/claims/C055.md) allows the whole intervention graph, but hides one index behind a finite answer and gives only membership answers on exit. Neither result rules out joint comparisons with exact links and access to residual syntax. [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) remains open.
 
 ## Reversing four steps
 

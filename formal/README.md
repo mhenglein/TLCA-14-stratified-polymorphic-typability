@@ -2,6 +2,15 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Moving an argument between calls
+
+Run `(cd formal && lake build FrontierResearch.ComputedExact FrontierResearch.AdaptiveLogic)`. The [paper](../output/pdf/redirect.pdf) includes the declaration map. [Independent readings](../reviews/redirect.md) · [Provenance](../notes/computed.md)
+
+- [Matching results](FrontierResearch/RedirectSpine.lean#L86) · [Intervening openings](FrontierResearch/RedirectSpine.lean#L93) · [Transfer](FrontierResearch/RedirectStep.lean#L117) · [Sharpness](FrontierResearch/RedirectSharp.lean#L87)
+- [Supplier](FrontierResearch/ComputedSupplier.lean#L40) · [Recovery](FrontierResearch/ComputedSupplier.lean#L109) · [Spectrum](FrontierResearch/ComputedExact.lean#L65) · [First step](FrontierResearch/ComputedExact.lean#L82)
+- [Collapse](FrontierResearch/BlotTest.lean#L103) · [Lower bound](FrontierResearch/BlotRows.lean#L70) · [Upper bound](FrontierResearch/BlotRows.lean#L87) · [Monadic questions](FrontierResearch/BlotLogic.lean#L87)
+- [Moves](FrontierResearch/AdaptiveGraph.lean#L14) · [Exits](FrontierResearch/AdaptiveView.lean#L11) · [Graph matching](FrontierResearch/AdaptiveExact.lean#L9) · [Collision](FrontierResearch/AdaptiveExact.lean#L56) · [Questions in contexts](FrontierResearch/AdaptiveLogic.lean#L37) · [Exact link](FrontierResearch/AdaptiveLogic.lean#L63)
+
 ## Two copies of one normal form
 
 Run `(cd formal && lake build FrontierResearch.SquareExact)` from the root. [Four steps](FrontierResearch/SquareRun.lean#L52) · [Open reversal](FrontierResearch/SquareExact.lean#L8) · [Independent copies](FrontierResearch/SquareType.lean#L48) · [Shared input](FrontierResearch/SquareType.lean#L58) · [Use paths](FrontierResearch/SquareExact.lean#L14) · [All input terms](FrontierResearch/SquareExact.lean#L47) · [Transfer](FrontierResearch/SquareExact.lean#L57) · [Controls](FrontierResearch/SquareExact.lean#L67) · [Paper](../output/pdf/square.pdf)

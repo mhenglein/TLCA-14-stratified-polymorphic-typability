@@ -86,6 +86,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-square-release
   - Next: Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.
 
+- [A021: Moving an argument between calls in stratified polymorphism](../research/approaches/A021.md) (completed)
+  - Owner: Codex TLCA-14-transfer-release
+  - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -292,6 +296,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-square-release
   - Next: Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.
 
+- [C052: Redirection with a sharp arity condition](../research/claims/C052.md) (established)
+  - Owner: Codex TLCA-14-transfer-release
+  - Next: Can the copied argument be chosen at a later position using the actual binding link?
+
+- [C053: The exact spectrum with a supplier that calls its input](../research/claims/C053.md) (established)
+  - Owner: Codex TLCA-14-transfer-release
+  - Next: Find a direct test for arbitrary calls to the same normal argument.
+
+- [C054: Collapse of sound detection and a sharp bound on separate tests](../research/claims/C054.md) (established)
+  - Owner: Codex TLCA-14-transfer-release
+  - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.
+
+- [C055: A hidden selector link defeats entire graphs of interventions](../research/claims/C055.md) (established)
+  - Owner: Codex TLCA-14-transfer-release
+  - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -310,4 +330,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.
+  - Next: Keep the exact selector link and compare the syntax of both returned arguments. Seek an inverse step for shared calls outside the row family.

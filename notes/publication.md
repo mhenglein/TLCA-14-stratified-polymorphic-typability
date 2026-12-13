@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Moving an argument between calls
+
+[Moving an argument between calls in stratified polymorphism](../output/pdf/redirect.pdf) is the 21st manuscript. [Source](../paper/redirect.tex) · [Independent review](../reviews/redirect.md) · [Research record](../research/approaches/A021.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/157)
+
+The clean offline build from the standalone ZIP reproduced all ten rendered pages, layout text and URL sequence. Each page was inspected. There were no unresolved references or citations, missing glyphs, overfull boxes or underfull boxes. All 20 prior sources and PDFs retain their verified hashes. The build script, package instructions and license are unchanged. Repacking the clean extraction reproduced the ZIP byte for byte.
+
+The edition has 147 pages and 923 URL annotations, including 787 project links. All 670 linked Lean declarations match their named lines across 333 file revisions. Counts include split links. External site availability is outside the link check.
+
 ## Two copies of one normal form
 
 [Two copies of one normal form in stratified polymorphism](../output/pdf/square.pdf) is the twentieth manuscript. [Source](../paper/square.tex) · [Independent review](../reviews/square.md) · [Research record](../research/approaches/A020.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/150)

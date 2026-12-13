@@ -94,6 +94,12 @@ The remaining question is whether an operation on full binding links, simpler th
 
 [A020](approaches/A020.md) asks how far [C009](claims/C009.md) at two extends. [C050](claims/C050.md) gives a reversible sequence of four steps even with free variables in common. [C051](claims/C051.md) takes arbitrary open and closed terms to V V for a single closed normal form V at all n ≥ 2. For D V this works from three up. Even the two outer use paths are fixed. Test whether the second input can use its argument and still allow reversal. [Paper](../output/pdf/square.pdf) · [Review](../reviews/square.md)
 
+## Moving an argument between calls
+
+[A021](approaches/A021.md) tests whether changing the call before contracting the root recovers sharing. [C052](claims/C052.md) proves the first argument can move with a sharp guard. [C053](claims/C053.md) uses a function that applies its input. [C054](claims/C054.md) shows when unlimited moves have exactly the power of one erasure for sound rejection. [C055](claims/C055.md) keeps all paths, including their joins, and identifies one link a decision still has to distinguish. [Paper](../output/pdf/redirect.pdf) · [Review](../reviews/redirect.md)
+
+Use the full index and compare what the two calls actually return. Seek a reversible operation that retains their shared binding when the returned terms themselves contain applications. Test the row obstruction and the fixed paths of [C051](claims/C051.md) before inferring any general criterion.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).
