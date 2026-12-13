@@ -20,7 +20,10 @@ theorem marksLe (pos : 1 ≤ n) :
   · unfold callMarks allowance
     rw [Nat.add_mul,Nat.one_mul]
     omega
-  · exact Nat.mul_le_mul_left _ d
+  · unfold sendMarks allowance
+    rcases n with _ | n
+    · contradiction
+    exact Nat.mul_le_mul (Nat.succ_le_succ (Nat.two_pow_pos _)) d
 
 theorem strictlySmaller (pos : 1 ≤ n) (t : Term) : tightCutoff n t < cutoff n t := by
   have h : bill 1 8 t < 8 * (2 * nodes t) := by

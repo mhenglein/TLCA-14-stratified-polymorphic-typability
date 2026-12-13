@@ -1,4 +1,4 @@
-import FrontierResearch.ContactCutRepair
+import FrontierResearch.ContactCutInterior
 
 namespace FrontierResearch.Contact.Cut
 open Ty Fixed Msg Reply
@@ -30,48 +30,30 @@ theorem shrinkView (ks : List Nat) (m : Trim n a) (h : layers (n-1) a ⊆ L) :
     have t : Trim n (look i a) := viewTrim [i] m
     rw [view,view,ih t (by rw [lookLayers]; exact h),shrinkLook i m h]
 
-/-- Keep both endpoints and all intermediate types in one opening chain.
-The last endpoint also pays for the receiver, by viewLayers. -/
-theorem chain (p : Opens n a b j) (c : Closed a) (m : Trim n a) :
-    ∃ R : List Nat, R.length ≤ (j+1) * (2^(n-1)-1) ∧ layers (n-1) a ⊆ R ∧ layers (n-1) b ⊆ R ∧
-      ∀ {L z}, R ⊆ L → Opens n (shrink n z L a) (shrink n z L b) j := by
-  induction p with
-  | @nil a =>
-    refine ⟨layers (n-1) a,?_,List.Subset.refl _,List.Subset.refl _,fun _ => .nil⟩
-    rw [Nat.one_mul]
-    have := layersSize a (n-1)
-    omega
-  | @step u t b j e cu mu _ ih =>
-    obtain ⟨R,l,f,g,w⟩ := ih (scopeOpen c cu) (m.2.openAt cu mu)
-    refine ⟨layers (n-1) t ++ R,?_,List.subset_append_left _ _,
-      g.trans (List.subset_append_right _ _),?_⟩
-    · rw [List.length_append,Nat.succ_mul]
-      have := layersSize t (n-1)
-      omega
-    intro L z cov
-    obtain ⟨h,r⟩ := List.append_subset.mp cov
-    have ps : Proper n (shrink n z L ∘ (fun _ => u)) := shrinkProper (fun _ => ⟨cu,mu⟩)
-    rw [shrinkAll m h]
-    apply Opens.step (u := shrink n z L u) _ (ps 0).1 (ps 0).2
-    · rw [← shrinkOpen cu h (f.trans r) e]
-      exact w r
-    · rw [shrinkLevel h e]
-      exact e
+/-- Only the two endpoints contribute to the common list. -/
+theorem chain (p : Opens n a b j) (c : Closed a) (m : Trim n a) (l : j ≤ a.leading)
+    (h : layers (n-1) a ⊆ L) (g : layers (n-1) b ⊆ L) :
+    Opens n (shrink n z L a) (shrink n z L b) j := by
+  have w := (interior (z := z) p c m (savedEnd g) l).2
+  rw [interim,interim,boundary h,boundary g] at w
+  exact w
 
 theorem send (p : Proper n v) (g : Good n v (transmit ks x y)) :
-    ∃ R : List Nat, R.length ≤ (blockLimit n+1) * (2^(n-1)-1) ∧
+    ∃ R : List Nat, R.length ≤ 2 * (2^(n-1)-1) ∧
       ∀ {L z}, Below ks z → R ⊆ L →
         Good n (shrink n z L ∘ v) (transmit ks x y) := by
   obtain ⟨s,f,e⟩ := g
-  obtain ⟨R,l,h,k,w⟩ := chain e (p x).1 (p x).2
-  refine ⟨R,Nat.le_trans l (Nat.mul_le_mul_right _ (Nat.succ_le_succ
-    (leadingBound (p x).2))),?_⟩
+  refine ⟨layers (n-1) (v x) ++ layers (n-1) (v y),?_,?_⟩
+  · rw [List.length_append]
+    have := layersSize (v x) (n-1)
+    have := layersSize (v y) (n-1)
+    omega
   intro L z lo cov
-  rw [viewLayers] at k
+  obtain ⟨h,k⟩ := List.append_subset.mp cov
   refine ⟨s,shrinkAway f lo,?_⟩
   simp only [Function.comp_apply]
-  rw [shrinkLeading (p x).2 (h.trans cov),← shrinkView ks (p y).2 (k.trans cov)]
-  exact w cov
+  rw [shrinkLeading (p x).2 h,← shrinkView ks (p y).2 k]
+  exact chain e (p x).1 (p x).2 (Nat.le_refl _) h (by rw [viewLayers]; exact k)
 
 theorem callGood (p : Proper n v) (g : Good n v (post x (call ks a b)))
     (lo : Below ks z) (h : layers (n-1) (v x) ⊆ L) (root : mass (v x) ∈ L) :

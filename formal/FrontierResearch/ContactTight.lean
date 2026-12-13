@@ -10,7 +10,7 @@ def bill (c d : Nat) : Term → Nat
   | .app f u => c + d + bill c d f + bill c d u
 
 def callMarks (n : Nat) := max 1 (2^(n-1)-1)
-def sendMarks (n : Nat) := (blockLimit n+1) * (2^(n-1)-1)
+def sendMarks (n : Nat) := 2 * (2^(n-1)-1)
 
 def tightBound (n : Nat) (t : Term) := bill 1 8 t * 48 ^ bill (callMarks n) (sendMarks n) t
 def tightCutoff (n : Nat) (t : Term) := nodes t + tightBound n t + 1
