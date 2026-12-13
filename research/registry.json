@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Decide the initial sharing in a single closed redex with both sides normal, even when every strict reduct works at one.",
+      "next_step": "Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.",
       "depends_on": [
         "C016",
         "C017",
@@ -1401,7 +1401,9 @@
         "research/claims/C044.md",
         "research/claims/C045.md",
         "research/claims/C046.md",
-        "research/claims/C047.md"
+        "research/claims/C047.md",
+        "research/claims/C048.md",
+        "research/claims/C049.md"
       ],
       "reviews": []
     },
@@ -1749,6 +1751,85 @@
       ],
       "reviews": [
         "reviews/short.md"
+      ]
+    },
+    {
+      "id": "A019",
+      "title": "How many binding links must a reduction test retain?",
+      "status": "completed",
+      "path": "research/approaches/A019.md",
+      "owner": "Codex TLCA-14-unary-release",
+      "next_step": "Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.",
+      "depends_on": [
+        "C016",
+        "C037",
+        "C047",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/words.md",
+        "notes/monadic.md",
+        "paper/unary.tex",
+        "output/pdf/unary.pdf",
+        "results/unary-check.json",
+        "results/unary-formal.txt"
+      ],
+      "reviews": [
+        "reviews/unary.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "Every returned sequence of binding links must remain distinct",
+      "status": "established",
+      "path": "research/claims/C048.md",
+      "owner": "Codex TLCA-14-unary-release",
+      "next_step": "Can the receiver argument force every link on a wider class of closed normal terms?",
+      "depends_on": [
+        "C016",
+        "C037",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WordBlock.lean",
+        "formal/FrontierResearch/WordRead.lean",
+        "formal/FrontierResearch/WordMiss.lean",
+        "formal/FrontierResearch/WordExact.lean",
+        "formal/FrontierResearch/WordCount.lean",
+        "notes/words.md",
+        "paper/unary.tex",
+        "output/pdf/unary.pdf",
+        "results/unary-check.json",
+        "results/unary-formal.txt"
+      ],
+      "reviews": [
+        "reviews/unary.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "Unary monadic answers fail in all contexts and one binary answer recovers the term",
+      "status": "established",
+      "path": "research/claims/C049.md",
+      "owner": "Codex TLCA-14-unary-release",
+      "next_step": "Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.",
+      "depends_on": [
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MonadicTree.lean",
+        "formal/FrontierResearch/MonadicProfile.lean",
+        "formal/FrontierResearch/MonadicPoint.lean",
+        "formal/FrontierResearch/MonadicLimit.lean",
+        "formal/FrontierResearch/MonadicPair.lean",
+        "notes/monadic.md",
+        "paper/unary.tex",
+        "output/pdf/unary.pdf",
+        "results/unary-check.json",
+        "results/unary-formal.txt"
+      ],
+      "reviews": [
+        "reviews/unary.md"
       ]
     }
   ]

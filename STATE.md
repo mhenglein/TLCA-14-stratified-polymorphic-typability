@@ -4,7 +4,13 @@
 
 ## Publication
 
-[All eighteen articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All nineteen articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## A limit for queries on the entire binding graph
+
+[Paper](output/pdf/unary.pdf) · [LaTeX](paper/unary.tex) · [Theorem](formal/FrontierResearch/MonadicLimit.lean#L67) · [Review](reviews/unary.md) · [Clean receipt](results/unary-check.json) · [Replay](results/unary-formal.txt)
+
+[A019](research/approaches/A019.md) proves that at every n ≥ 2 a fixed list of unary monadic queries cannot classify the terms. Each question may inspect all binding edges and quantify over sets in the entire state. Give the answers at every node through all strong reductions in every context. Even that misses a distinction forced by [C048](research/claims/C048.md). With two output positions [C049](research/claims/C049.md) shows how to recover the entire term. The decision from those links without the auxiliary machine is still open in [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111). [Integration](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/144)
 
 ## A single redex carries the full problem
 

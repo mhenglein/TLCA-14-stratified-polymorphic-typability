@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Questions at every node
+
+[How many binding links must a reduction test retain?](../output/pdf/unary.pdf) is the nineteenth manuscript. [Source](../paper/unary.tex) · [Independent review](../reviews/unary.md) · [Research record](../research/approaches/A019.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/144)
+
+All ten pages were rendered and inspected individually. A second build from a clean extraction reproduced the layout text, URL sequence and 72 dpi images. The final log had no unresolved references or citations, missing glyphs, overfull boxes or underfull boxes. All eighteen earlier manuscripts and PDFs, the build script, instructions and license are unchanged. The extracted sources reproduced the ZIP byte for byte.
+
+The edition has 130 pages and 807 URL annotations, including 680 project links. All 590 linked Lean declaration names match their target lines across 303 distinct file revisions. Counts include split links. The check does not certify external site availability.
+
 ## One closed redex
 
 [One redex suffices for stratified typability](../output/pdf/short.pdf) is the eighteenth manuscript. [Source](../paper/short.tex) · [Independent review](../reviews/short.md) · [Research record](../research/approaches/A018.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/138)

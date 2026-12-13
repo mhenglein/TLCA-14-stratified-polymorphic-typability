@@ -2,6 +2,10 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Questions on the full binding graph
+
+Run `(cd formal && lake build FrontierResearch.MonadicPair)` from the root. [Word reader](FrontierResearch/WordMiss.lean#L65) · [All returned links](FrontierResearch/WordExact.lean#L33) · [Capacity](FrontierResearch/WordCount.lean#L42) · [Query language](FrontierResearch/MonadicTree.lean#L42) · [Set quantifier](FrontierResearch/MonadicProfile.lean#L56) · [Unary impossibility](FrontierResearch/MonadicLimit.lean#L67) · [Binary information](FrontierResearch/MonadicPair.lean#L142) · [Paper](../output/pdf/unary.pdf)
+
 ## A single closed redex
 
 Run `(cd formal && lake build FrontierResearch.HiddenExact)` from the root. [Split applications](FrontierResearch/HiddenSplit.lean#L32) · [Recover the source](FrontierResearch/HiddenLock.lean#L19) · [All strict reducts](FrontierResearch/HiddenRoot.lean#L77) · [Every path](FrontierResearch/HiddenRuns.lean#L88) · [Order formula](FrontierResearch/HiddenExact.lean#L42) · [Transfer to all terms](FrontierResearch/HiddenExact.lean#L49) · [Controls](FrontierResearch/HiddenExact.lean#L65) · [Paper](../output/pdf/short.pdf)

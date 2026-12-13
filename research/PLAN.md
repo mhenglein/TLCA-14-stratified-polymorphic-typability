@@ -86,6 +86,10 @@ The remaining question is whether an operation on full binding links, simpler th
 
 [A018](approaches/A018.md) reduces the full question, even for open inputs, to a single closed redex whose computations have a fixed answer and two possible lengths. [C047](claims/C047.md) shows why a test of the contractum alone for membership cannot work. Seek a direct comparison of what the original body requires of the argument before the two calls separate. The [paper](../output/pdf/short.pdf) and [review](../reviews/short.md) keep this reduction separate from a decision on those redexes.
 
+## Questions about all binding edges
+
+[A019](approaches/A019.md) first forces [every sequence of links](claims/C048.md) to remain distinct. A bound on closed regions then rules out [fixed lists of unary answers](claims/C049.md) from the specified logic on every reachable state, even with arbitrary contexts. This leaves joint operations on full binding information open. A positive next step must do more than recover the syntax. Test it against [C047](claims/C047.md). [Paper](../output/pdf/unary.pdf) · [Review](../reviews/unary.md)
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

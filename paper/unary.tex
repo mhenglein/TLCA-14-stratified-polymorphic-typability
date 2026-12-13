@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/88da5b7665f571cb7d112dc69a639bc2869a8c24/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/88da5b7665f571cb7d112dc69a639bc2869a8c24/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\obs}{\mathsf{Obs}}
+\newcommand{\sh}{\mathsf{shape}}
+\newcommand{\call}[4]{G_{#1}(#2,#3,#4)}
+
+\title{How many binding links must a reduction test retain?}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider finite lambda terms and the displayed Giannini--Ronchi Della
+Rocca stratification. An observer may put the input in any context,
+follow every strong beta step and ask a fixed list of questions at
+every node of every state. The questions may use monadic second-order
+logic on the entire binding graph. At any fixed order $n\ge2$ even
+these observations together do not determine typability. The proof
+constructs $h^d$ closed normal forms on one tree of $h+2d+2$ nodes.
+An adequate comparison must distinguish every one. Yet a fixed list
+of unary queries admits only exponentially many summaries of a
+closed region, even allowing the answers to depend on the surrounding
+term. One question on all ordered pairs recovers a closed input. This distinction
+concerns information available to a test. A direct classification
+using that information remains open.
+\end{abstract}
+
+\section{The question and the result}
+
+A lambda binds its variable occurrences even when it is never applied.
+Can questions about these links, asked throughout a computation, tell
+us which terms are typable? Take $n\ge2$ and write $\T_n$ for the
+class in TLCA problem~14 under its displayed rule~\cite{tlca}.
+The observation below has access to \emph{all} links, including the
+ones never exercised by a reduction. The restriction concerns what it
+returns.
+
+A unary query returns a truth value at each node of a term.
+For example it can ask whether a variable is bound by the outermost
+lambda, or whether its binder has another occurrence in an argument.
+The same query may give a different answer in a different context.
+It may quantify over arbitrary sets of nodes. We specify the language
+in \cref{sec:queries}. The graph includes the ordered children and
+a directed edge from each bound variable to its binder.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $n\ge2$. For every finite list of unary monadic second-order
+queries on these graphs there are closed terms $A\notin\T_n$ and
+$B\in\T_n$ with the following property. In every untyped context,
+all strong beta steps of the two programs can be matched in both
+directions. At every matched state the entire syntax tree shape
+and all query answers at all positions agree. The steps have the
+same addresses and the same use addresses for the contracted binder.
+Whole normal forms agree exactly up to renaming bound variables.
+\end{theorem}
+
+This theorem rules out one class of direct tests. It leaves open
+how to classify terms by operations on the links themselves.
+No decision based only on these observations can be exact.
+The list may depend on $n$. The context may be open, contain
+several holes for the same input, and put those holes under lambdas.
+The negative result even allows the final decision to depend on the
+observations in \emph{all} such contexts at once.
+
+The proof has two parts. First a closed normal form can return a
+sequence of variables in any order, with repetitions. A receiver
+can test any one of those links. By arranging that the receiver
+only sees the \emph{other} call to a shared function, we turn this
+distinction into a difference of orders invisible to ordinary
+reduction. Second, we bound the information returned by the queries
+on such a closed piece, uniformly in the rest of the term. Taken
+together these arguments give a lower bound even when the queries
+use the entire graph jointly.
+
+\section{Terms, orders and observations}\label{sec:obs}
+
+We use finite pure lambda terms, with capture-avoiding substitution.
+Applications associate to the left. A strong step contracts any redex
+$(\lam x.M)\,N$, including one under a lambda or inside an argument
+about to be erased. The address of a subterm is the sequence of
+body, function and argument choices leading to it.
+
+\subsection{The displayed stratification}
+
+Giannini and Ronchi Della Rocca studied inference in a stratified
+polymorphic discipline~\cite{tacs,inco}. We follow the term question
+in~\cite{tlca}. Use Curry-style System F. Types are atoms, arrows and universal
+types. The context $\Gamma$ assigns types to finitely many distinct
+variables. For a fresh $x$ in the abstraction rule, use
+\[
+ \frac{x:A\in\Gamma}{\Gamma\vdash_n x:A}\qquad
+ \frac{\Gamma,x:A\vdash_n M:B}{\Gamma\vdash_n \lam x.M:A\to B}\qquad
+ \frac{\Gamma\vdash_n M:A\to B\quad\Gamma\vdash_n N:A}
+      {\Gamma\vdash_n M\,N:B}.
+\]
+Generalization and opening are given by
+\[
+ \frac{\Gamma\vdash_n M:A\quad b\notin\mathrm{FV}(\Gamma)}
+      {\Gamma\vdash_n M:\forall b.A}\qquad
+ \frac{\Gamma\vdash_n M:\forall b.A\qquad \ell_b(A)\le n}
+      {\Gamma\vdash_n M:A[T/b]} .
+\]
+Here $\mathrm{FV}(\Gamma)$ collects free type atoms. The substitution
+avoids capture and the replacement $T$ is arbitrary. In the body $A$ take the maximum
+of one plus the number of enclosing arrows at each free occurrence
+of $b$. Use zero for the empty maximum. Both branches count and
+passing through a quantifier adds nothing. A binder for $b$
+inside $A$ shields every occurrence in its scope.
+Membership in $\T_n$ means that such a typing exists for some finite
+context and some type. Membership persists at higher orders.
+
+The prose on normal forms at one in~\cite{tlca} cannot be literal
+with this rule. Put $I=\lam x.x$. Even at zero, $I\,I$ is typable by
+taking the left identity at $(a\to a)\to(a\to a)$ and the right
+one at $a\to a$. This works at every order without an opening. We use \emph{normal} for absence
+of redexes and leave the intended reading of that prose unsettled.
+The
+\repo{sources/README.md}{source notes} explain the journal metadata
+correction. The full journal conventions remain unverified.
+
+\subsection{Matching computations}
+
+Let $\sh(M)$ retain the entire ordered tree, with a single symbol
+for all variables. Let $R$ be any comparison on terms. A matching is
+a relation on states with the following properties for each related
+pair.
+\begin{enumerate}
+\item The shapes agree and $R$ holds. If either state is normal,
+both are normal and they are identical up to bound renaming.
+\item Each strong step on one side has a step at the same address
+on the other, with related successors. Within the body of the
+contracted lambda the two lists of addresses of occurrences bound
+by that lambda agree. This holds in both directions.
+\end{enumerate}
+We write $\obs_R(A,B)$ if for every context $C$ there is such a
+matching relating $C[A]$ and $C[B]$. It need not be the same matching
+for different contexts. Call $R$ \emph{adequate} at $n$ if
+$\obs_R(A,B)$ implies $A\in\T_n\iff B\in\T_n$ for all closed $A,B$.
+Equivalently some predicate exact on closed terms is invariant under
+these observations. We make no computability assumption on the predicate.
+
+A comparison is \emph{compatible} if it is reflexive and preserved by
+forming abstractions and applications of related terms. We will build a
+compatible comparison implying agreement of the unary answers. We do
+not assume that those answers by themselves have this property.
+
+\section{A receiver can test any link}\label{sec:words}
+
+We give the facts from~\cite[Lemma~2.1 and Section~4.1]{short}
+used below. We need no general normalization theorem for typable terms.
+
+\begin{definition}
+A type is \emph{trimmed} when the level of each universal binder
+in its own body lies in $[1,n]$. A proof is \emph{reduced} if all
+types, including assumptions and replacements, are trimmed and
+no opening immediately follows a generalization along a proof branch.
+\end{definition}
+
+\begin{lemma}\label{lem:basic}
+Membership passes to subterms and survives strong beta reduction.
+Every normal form belongs to $\T_1$. Every typable term admits a
+reduced proof at the same order.
+\end{lemma}
+\begin{proof}
+Subterms have their own subproofs in the corresponding contexts.
+For normal forms assign every variable $\bot=\forall b.b$, including
+under each lambda. At a variable-headed application type all arguments
+inductively, then open the head at an arrow chain accepting these types
+and returning $\bot$. This costs one. Abstract any leading binders.
+
+For reduction we first change the proof, possibly changing its context
+and conclusion type. Choose an atom $o$ fresh for the whole proof. Map every type
+by deleting each quantifier with body level zero or greater than $n$
+and replacing just the occurrences it binds by $o$. This preserves levels of surviving binders because it removes
+no arrows. The map commutes with opening a retained binder if we map
+the replacement too. Indeed capture avoidance keeps every bound
+occurrence in that binder's body at its previous depth.
+
+Induct on the proof, reducing the immediate premises first. Retain
+term rules. An opening at a deleted binder could only have been
+vacuous. At a deleted generalization substitute the reserved atom for
+the generalized atom throughout the reduced premise. Its context is
+unchanged by freshness. Keep the remaining quantifier steps, except
+that an opening immediately after generalization is replaced by
+substitution of the mapped replacement in the proof before
+generalization. In each case we apply a substitution $\theta$ for free
+atoms to an already reduced proof. Freshen binders and generalization
+atoms away from the domain and images of $\theta$. For each opening
+we then have
+\[
+   \theta(A[T/b])=(\theta A)[\theta T/b],\qquad
+   \ell_b(\theta A)=\ell_b(A)
+\]
+because no replacement adds a free $b$ or changes a path to one.
+Thus induction on the reduced proof preserves every rule including
+the freshness tests. The rule sequence in
+the proof being specialized is unchanged, so no further cancellation
+is needed there.
+
+In this reduced proof each term rule is followed towards the conclusion
+by openings and then generalizations. An abstraction starts with an
+arrow, so admits only generalizations. At a redex its use at an arrow
+thus exposes a body proof with the argument's exact type for the
+parameter. Replace each discharged lookup there by the argument proof,
+weakened under intervening binders with names freshened. Rebuild the
+remaining rules. Generalizations stay fresh in the smaller context
+and openings are unchanged. This also handles contractions inside a
+larger term.
+
+\end{proof}
+
+\begin{lemma}\label{lem:loop}
+Let $D=\lam x.x\,x$. Then $D\,D\notin\T_n$ for every $n$, and
+$D\,I\notin\T_1$.
+\end{lemma}
+\begin{proof}
+Follow arrow domains in a type $A$, skipping quantifiers, to reach
+a variable. Call it the terminal occurrence. It is bound if its
+binder lies on this path in $A$. Let $d(A)$ count the arrows crossed.
+Generalization leaves this count unchanged. An opening can only
+increase it or leave it fixed, since substitution replaces leaves.
+In a use of $x:A$ with a free terminal occurrence the count stays
+fixed. Generalization cannot bind that atom while $x:A$ is present.
+
+Consider the application rule for $x\,x$ with $x:A$. Write $E\to H$
+and $E$ for the two use types. They satisfy
+\[
+     d(E\to H)=1+d(E)\ge 1+d(A).
+\]
+Consequently the function use must extend the path. In particular
+the terminal occurrence of $A$ must be bound.
+
+In a reduced proof of $D\,V$ with $V$ an abstraction, the left
+parameter would have a type $A$ also assigned to $V$. The type
+$A$ consists of an arrow $B\to C$ preceded by generalizations.
+At the function use of the left parameter, only these outer
+quantifiers can open before reaching an arrow. For $V=D$, the
+body of $V$ forces the terminal occurrence of $B$ to be bound in
+$B$ by the preceding paragraph. No opening of the outer prefix
+can replace it. Thus $d(E\to H)=d(A)$, a contradiction.
+At order one no binder in the prefix can even occur under the
+first arrow, since its level would be at least two. This excludes
+$V=I$ as well.
+\end{proof}
+
+In particular the only reduction to normal form from $D\,I$ is
+$D\,I\to I\,I\to I$. Neither having a normal form nor strong
+normalization repairs the stated converse at one.
+
+For integers $h,d\ge0$ let $a$ be a function from $\{0,\ldots,d-1\}$ to
+$\{0,\ldots,h-1\}$. Define the following closed normal form.
+\[
+ W_a=\lam s x_{h-1}\ldots x_0.\,
+        s\,x_{a(d-1)}\cdots x_{a(0)} .
+\]
+The dimensions are implicit. An empty string contributes no arguments
+or binders. These terms have one shape with $h+2d+2$ nodes, counting
+each variable occurrence once.
+
+\begin{lemma}\label{lem:read}
+For $0\le i<d$ and $0\le j<h$ there is a closed receiver $F_{ij}$
+independent of $a$ such that, for every $n\ge1$,
+\[
+        F_{ij}\,W_a\in\T_n \quad\Longleftrightarrow\quad a(i)\ne j .
+\]
+\end{lemma}
+\begin{proof}
+Let $S_i=\lam y_{d-1}\ldots y_0.y_i$ and put $B_j=D$ and
+$B_l=I$ for $l\ne j$. Use
+\[
+    F_{ij}=\lam w.w\,S_i\,B_{h-1}\cdots B_0\,D .
+\]
+After supplying $W_a$, contract its $h+1$ lambdas from the outside
+in. The result is
+$S_i\,B_{a(d-1)}\cdots B_{a(0)}\,D$. The next $d$ steps give
+$B_{a(i)}\,D$. If $a(i)=j$ this exposes $D\,D$ and proves rejection.
+
+For a miss we type the original application directly at one. Set
+$E=\bot\to\bot$. Give $D$ type $E$ by assuming
+$x:\bot$ and opening the function use at $\bot\to\bot$. Give $I$
+type $E\to E$. Write $A_l$ for the indicated type of $B_l$.
+In $W_a$ assign $x_l:A_l$ and give $s$ the type
+\[
+     A_{a(d-1)}\to\cdots\to A_{a(0)}\to (E\to E).
+\]
+This is a type of $S_i$ since $A_{a(i)}=E\to E$.
+Consequently the body of $W_a$ returns type $E\to E$, even if the
+same variable is passed repeatedly. Abstract all its parameters.
+Assign the resulting type to $w$ in $F_{ij}$, supply the arguments
+as indicated and use the last $D:E$. This proves the desired typing.
+\end{proof}
+
+\begin{example}
+For $h=d=2$, compare $\lam s x_1 x_0.s\,x_0\,x_0$ and
+$\lam s x_1 x_0.s\,x_1\,x_0$. Take $i=1,j=0$.
+The first call reduces to $D\,D$ and the second to $I\,D$.
+The positive proof above applies before any step. At $d=0$ there is
+no position to test and there is just one empty sequence.
+\end{example}
+
+\section{Keeping a call out of reach}\label{sec:guard}
+
+We recall the guarded comparison of~\cite{binding}. Take an integer $k\ge0$, use fresh names
+and write $P_{k+1}=\lam y z_1\ldots z_k.y$,
+$K(M)=(\lam w.I)\,M$. The notation $N\,I^k$ means that $N$ takes
+$k$ successive copies of $I$, possibly none. Define
+\[
+ \call{k}{F}{U}{V} =
+ K\Bigl(\lam f.K\bigl((\lam p.f\,(p\,U)\,(F\,(p\,V\,I^k)))\,P_{k+1}\bigr)\Bigr).
+\]
+Only the call on $V$ delivers its input to $F$ in ordinary reduction.
+
+\begin{lemma}\label{lem:guard}
+Suppose $U,V$ are closed normal forms of the same shape and $F$ is
+closed. For $n\ge2$ the following assertions hold.
+\begin{enumerate}
+\item If $F\,V\in\T_n$, then $\call{k}{F}{V}{V}\in\T_n$.
+\item If $n\le k+1$ and $\call{k}{F}{U}{V}\in\T_n$, then
+$F\,U\in\T_n$.
+\item If $k+2\le n$ and $F\,V\in\T_n$, then
+$\call{k}{F}{U}{V}\in\T_n$.
+\item For any compatible $R$ with $R(U,V)$,
+\[
+ \obs_R\bigl(\call{k}{F}{U}{V},\call{k}{F}{V}{V}\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Given $F\,V\in\T_n$, take the premises $F:A\to B$ and $V:A$ of its
+application rule. Drop unused assumptions and weaken after freshening.
+Put $R_0(T)=T$ and $R_{j+1}(T)=\forall b.(b\to R_j(T))$ with $b$
+fresh. The projection takes type $A\to R_k(A)$ by generalizing each
+ignored domain immediately after abstracting it. Give $p$ this
+type in the program with $V$ in both places. Opening the outer binder of each $R_{j+1}(A)$
+at a type of $I$ costs two because $b$ occurs only in the first
+domain. Applying to $I$ then gives $R_j(A)$. The two arguments to $f$ thus have
+types $R_k(A)$ and $B$. Give $f$ the type $\bot$ and open it at
+$R_k(A)\to B\to\bot$. Abstract $p$ and apply to the projection.
+Both erasers accept any typable argument since their unused domain
+can be chosen to be its type. This proves the first assertion.
+
+For the second assertion use subterm inheritance for the redex
+on $p$, and reduce its proof as in \cref{lem:basic}. We detail the
+exchange from~\cite[Lemma~2.2]{short}. For some $\Gamma,S$ the
+projection has type $S$ in $\Gamma$ and the body has a proof in
+$\Gamma,p:S$. Let $C$ be the type of $y$ at its abstraction in the
+projection. Then $S=\forall b_1\ldots b_r.(C\to E')$ for some $r\ge0$.
+
+Every atom free in $C$ survives the use of $y$. Openings only replace
+bound occurrences, and no generalization can bind this atom while
+$y:C$ is present. This still holds through the $k$ ignored abstractions
+and all intervening generalizations. Abstracting $y$ adds one more
+arrow. Thus binding such an atom in the outer prefix of $S$ would
+require level at least $k+2$, excluded since $n\le k+1$. This argument
+uses no particular choice of $S$, including no assumption on the
+quantifiers within $C$ or $E'$.
+
+At each of $p\,U$ and $p\,V$, lookup of $p$ can only open its prefix
+to reach an arrow. Every opening leaves the whole domain $C$ fixed.
+The two applications are disjoint and their paths from the root of
+the body cross no lambda. Both argument proofs thus have type $C$
+in the same $\Gamma,p:S$. Exchange just those proofs. All higher
+rules still apply, giving a typing of
+\[
+   \bigl(\lam p.f\,(p\,V)\,(F\,(p\,U\,I^k))\bigr)\,P_{k+1}.
+\]
+Contract the redex on $p$ in this term
+and reduce $P_{k+1}\,U\,I^k$ to $U$ in the second argument to $f$.
+This yields $F\,U\in\T_n$ by \cref{lem:basic}.
+
+For the third assertion choose any type $X$ for $U$ by \cref{lem:basic}. The projection has type
+$\forall b.(b\to R_k(b))$ with outer level $k+2$. Use $X$ at the
+passive call and $A$ at the active one. The first proof now works
+with $R_k(X)$ as the first domain of the use of $f$.
+
+For the last assertion follow the two terms before either eraser
+has removed the differing part. The active argument is identical
+and can take matching strong steps. Until $p$ is supplied, its
+other call has the form $p\,X$. After that step it is
+$P_{k+1}\,X$ and then $X$ under $k$ unused lambdas, where $X$ is
+$U$ or $V$. These are the only stages on that side since $X$ is
+normal and $f$ remains a variable. Each pair has equal shape and
+satisfies $R$ by compatibility. The varying $X$ is closed, so it adds no uses of any surrounding
+binder. Each internal contraction has the same bound uses on both sides. Either
+eraser, when contracted, removes the difference.
+
+For clarity, extend the matching under the outer eraser to arbitrary
+common surroundings, allowing any number of independently matched
+copies. A step within a copy is matched as just described. In the
+surroundings the only additional case is contraction of a surrounding
+redex. The protected copies are closed, so none uses this parameter.
+Substitution copies or discards the related pieces at the same
+addresses. A protected copy cannot supply an exposed lambda to its
+surroundings until its outer eraser has returned $I$. After that
+both sides are identical there. A whole normal form contains no
+remaining protected copy. This proves the matching in both directions,
+including when the surrounding context is open.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+Let $R$ be compatible and adequate at $n\ge2$. For words with common
+dimensions, $R(W_a,W_b)$ holds if and only if $a=b$.
+In particular, a summary whose equality implies $R$ on such words
+requires at least $h^d$ values.
+\end{proposition}
+\begin{proof}
+If $a(i)\ne b(i)$, take $j=a(i)$ and $F=F_{ij}$ in \cref{lem:read}.
+Then $F\,W_a$ fails at every order while $F\,W_b$ passes at one.
+Take $k=n-1$ in \cref{lem:guard}. The two programs have opposite
+answers at $n$, but would match if $R(W_a,W_b)$ held. This contradicts
+adequacy. Equality suffices by reflexivity. There are $h^d$ functions
+on the given finite sets, including the unique empty function for $d=0$.
+\end{proof}
+
+More generally, if $R(U,V)$ holds for closed normal forms of equal
+shape, adequacy and compatibility force $F\,V\in\T_n$ to imply
+$F\,U\in\T_n$ for every closed $F$. The reverse implication follows
+if $R(V,U)$ also holds. For the words, a collision
+in any compatible comparison even gives a gap of arbitrary size.
+For each $k$ the mixed program passes at orders $n\ge2$ exactly
+when $k+2\le n$, while the identical pair passes throughout.
+
+\section{Questions about the full binding graph}\label{sec:queries}
+
+\subsection{The query language}
+
+The graph has a vertex at every syntax position. Its unary predicates
+give the root and node kinds. Its binary relations are directed
+from a lambda to its body, from an application to its left and right
+children separately, and from a bound variable to its lambda. A free
+variable has no binding edge. A unary query has one free point and no free set
+parameters. Here MSO means monadic second-order logic.
+
+We prove a bound for a language that also permits local tests of
+numerical indices. At nesting depth $q$, index $i<q$ refers to the
+$i$th enclosing lambda counting from zero outwards, and $i\ge q$
+denotes free slot $i-q$. The bare graph above has no numerical
+labels. Supply each node with an extra annotation from a finite alphabet. A question
+has a Boolean answer on the whole marked tree. Allow the following
+rules.
+\begin{enumerate}
+\item Test the root annotation, or ask whether some node satisfies a
+local predicate. Its inputs are the node annotation, the node kind and
+the annotations of its ordered children. At a variable it also receives
+the exact index and the annotation of its binder, or a special value
+for a free variable. The index is separate from the annotation.
+\item Use negation and conjunction.
+\item Add one Boolean coordinate to every annotation. Ask if there
+exists an assignment of this bit at all nodes making a question
+on the extended tree true.
+\end{enumerate}
+The last rule chooses an arbitrary set of nodes. Choices may cross any
+number of subtree boundaries. The local predicates need not be computable. Kinds belong to the
+syntax itself. They can equivalently be copied into an extra finite
+coordinate by choosing three sets and requiring at each node that
+their bits encode its kind. The local rule checks this everywhere
+by excluding a violating node.
+A unary output starts with one bit marking exactly one node. Report
+the answer in turn for every position, also reporting the answer
+with no position marked. All questions in the fixed list are asked
+separately on each entire state.
+
+This language includes ordinary MSO queries on
+the stated graph. Represent each point variable by a set constrained to
+be a singleton. Nonemptiness is a local existence question. Two distinct
+points exist in the set exactly when another set can separate two of
+its members, one inside and one outside. Equality and membership are
+tested by simultaneous marks. A local question at a parent tests its
+marked child in the required direction. At a variable, inspecting the
+binder annotation tests the binding edge. Translate the Boolean
+operations and quantifiers recursively. For example, to ask whether the root is a lambda,
+choose a singleton, test its bit at the root and require a lambda
+bearing that bit. Further singleton marks test any specified chain of
+edges, such as a variable's binder and that binder's body.
+A free point is supplied by the initial mark, and a sentence may ignore it. This translation
+does not give the queries a binary output or access to a separate graph
+of transitions between states.
+
+\subsection{A finite summary of a closed marked region}
+
+A region is a subtree. It is closed if none of its variables refers
+outside it. A summary assigns a value to each marked tree.
+Call a summary sufficient for a question if the following operation
+preserves its answer. Replace any number of disjoint closed regions
+by closed regions with the same respective summaries. The surrounding
+syntax and annotations stay fixed.
+
+\begin{lemma}\label{lem:profile}
+For each fixed question and finite initial alphabet, some sufficient
+summary takes only finitely many values.
+\end{lemma}
+\begin{proof}
+For a root test record the root annotation. When kinds are encoded
+by sets the corresponding bits are included, with consistency checked
+inside the formula. For local existence record
+also its truth value within the region. A variable inside a closed region
+finds its binder there, so extending the environment outside cannot
+change the test or its index. The index may be unbounded, but for
+a fixed local predicate we retain only the one existence bit and the
+finite root annotation. A variable outside cannot be bound inside. The only
+child edge crossing the boundary leads to the region root, whose
+annotation was retained. Thus every affected local test outside is
+unchanged and the existence answer inside is preserved.
+
+For a negation keep the same summary. For conjunction take the product.
+For the set quantifier let $s$ be a sufficient summary for its inner
+question, taking values in a finite set $L$. Use the summary
+\[
+ t\longmapsto
+ \{s(t')\mid t'\text{ becomes }t\text{ on forgetting the new bit}\}
+ \ \subseteq L .
+\]
+Given a witnessing subset in the original whole tree, copy its bits
+outside the replacements. At each replaced region choose independently
+an extension with the old inner summary. It exists by equality of
+the displayed sets. Apply the induction hypothesis simultaneously
+to these extended regions. This gives a witness on the new tree.
+Reversing the replacements proves the converse.
+\end{proof}
+
+\subsection{From marked regions to answers at every node}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Combine the summaries for the given list by a finite product, using
+a constant for the empty list. Let $s$ denote the result and $b\ge1$
+a bound on the number of its possible values. For an unmarked
+closed region of size $L$ record a list of $L+1$ values of $s$.
+Start with no point marked. Then mark each node in preorder, one at
+a time. A single region has at most $b^{L+1}$ possible records.
+
+Let $R$ be generated by variables of identical index, abstraction, application
+and the identification of equal-size closed regions having equal
+records. This is a compatible comparison. Related trees have equal sizes. Their shapes
+need not agree. Shape agreement is a separate condition on matched
+states and holds for the two words used below. Mark position $j$ in both, using zero for no point.
+The resulting trees differ only by replacements with equal marked
+summaries. Indeed at a replaced region we either have no mark or
+the same local position. At an application the right child's
+positions have the same offset because the left sizes agree.
+Under a lambda both numberings advance by one. This proves the
+assertion by induction, including marks outside all replaced regions.
+By \cref{lem:profile} each pair related by $R$ has equal answers
+to all the queries at all nodes.
+
+If these answers were adequate then $R$ would be adequate, since
+a matching for $R$ supplies every answer required in a matching
+for the queries. Set $m=(b+1)^2$ and take $h=d=m^4+2$. The words
+have size $L=3h+2\le4h$. But
+\[
+        b^{L+1}\le m^L\le (m^4)^h < h^h .
+\]
+This contradicts \cref{prop:count}. More explicitly, two different words
+have equal records. Choose a differing position, then form the mixed
+and identical programs from the proof of \cref{prop:count}. They
+give the required closed pair.
+\end{proof}
+
+\section{The boundary of the result}\label{sec:boundary}
+
+\begin{proposition}\label{prop:binary}
+One fixed question with output on all ordered pairs suffices to
+determine the entire closed input, given the ordinary tree shape.
+\end{proposition}
+\begin{proof}
+Ask whether the variable at the first point is bound by the lambda
+at the second. The local existence rule tests this directly with
+two mark bits. At each leaf the positive answer identifies one of the
+ancestor lambdas. The number of nearer lambdas on that path is exactly
+the leaf's index. All constructors and all indices are thus known.
+For contextual observations take the identity context and initial state.
+\end{proof}
+
+This last statement is about information. It supplies no independent
+criterion on the reconstructed term. A query with two free points is
+still an MSO formula. Its output has a different arity. Our lower
+bound fixes a finite list of \emph{unary} outputs.
+There is no uniform bound on the number of point or set variables
+bound inside a question. In particular
+it does not cover supplying an arbitrary second mark from outside the
+test, doing joint computation on the raw links, or exchanging uncalled
+arguments before reduction. An exact direct test with such operations
+remains open. The separate auxiliary decision procedure in~\cite{local}
+is unaffected.
+
+\subsection{Related work}
+
+The guarded comparison in~\cite{binding} excluded pointwise losses in
+index labels. Here a label may depend on a logical test of the whole
+binding graph. A particular transposition can be detected by such
+a test. The proof instead forces simultaneous distinctions between
+all sequences. Its finite-summary argument is an instance of
+Feferman--Vaught composition. Compare the disjoint union result
+in~\cite[Proposition~3.2(i)]{km}. We give the proof for a closed
+region with its exposed root since an arbitrary subtree can have
+many links to the outside.
+
+Clairambault and Murawski~\cite[Definition~5 and Theorem~6]{cm}
+consider binding structures on B\"ohm trees of $\lambda Y$-terms
+and establish undecidability of MSO there. Salvati and
+Walukiewicz~\cite[Theorem~2]{sw} transfer properties of B\"ohm trees
+to typed $\lambda Y$-terms with fixed finite signature, variables
+and types. Our states are finite untyped terms. The property studied
+here is sufficiency of a fixed list of answers for a different
+classification problem. We make no priority claim.
+
+\section{Verification}
+
+Lean 4.33.1 checks the explicit query language, the bound and the
+two-point information statement. The translation from standard MSO
+in \cref{sec:queries} is on paper. The proofs use neither the
+colouring criterion nor the auxiliary decision procedure.
+
+\begin{description}
+\small\raggedright
+\item[System and observations.]
+\code{Syntax}{Deriv}{66}, \code{Normalize}{normalize}{117}, \code{Contract}{Typable.step}{69},
+\code{Low}{normalOne}{189}, \code{Silent}{Bisim}{185},
+\code{BindingTest}{Observed}{16}, \code{BindingTest}{Tests}{19},
+\code{BindingLimit}{Determines}{71}.
+\item[Guarded comparison.]
+\code{BindingTest}{program}{62}, \code{BindingTest}{guardedPair}{81},
+\code{BindingTest}{Protected.tests}{36}, \code{Switch}{bothUses}{80},
+\code{Switch}{twin}{131}, \code{Switch}{independent}{143}.
+\item[Words and receivers.]
+\code{WordBlock}{runBlock}{21}, \code{WordBlock}{abstractAll}{82},
+\code{WordRead}{word}{9}, \code{WordRead}{readAt}{18},
+\code{WordRead}{wordSize}{58}, \code{WordRead}{query}{87},
+\code{HiddenExact}{noLoop}{54}, \code{Low}{belowTwo}{141}, \code{WordMiss}{miss}{59},
+\code{WordMiss}{readExact}{65}.
+\item[Lower bound.]
+\code{WordExact}{separateUse}{8}, \code{WordExact}{onWords}{33},
+\code{WordExact}{gap}{44}, \code{WordExact}{controls}{79},
+\code{WordCount}{digits}{8}, \code{WordCount}{capacity}{42},
+\code{WordCount}{impossible}{65}.
+\item[Queries and composition.]
+\code{MonadicTree}{occurs}{35}, \code{MonadicTree}{Query}{42},
+\code{MonadicTree}{Match}{52}, \code{MonadicTree}{localOnly}{73},
+\code{MonadicProfile}{possible}{51}, \code{MonadicProfile}{transport}{56},
+\code{MonadicProfile}{profile}{98}.
+\item[Arity.]
+\code{MonadicPoint}{Answers}{30}, \code{MonadicPoint}{together}{33},
+\code{MonadicPoint}{marked}{64}, \code{MonadicLimit}{limit}{48},
+\code{MonadicLimit}{noUnary}{67}, \code{MonadicPair}{linkQuery}{12},
+\code{MonadicPair}{rebuild}{82}, \code{MonadicPair}{twoPoints}{142},
+\code{MonadicPair}{shadow}{150}.
+\end{description}
+
+From the \repo{README.md}{repository root} run
+\texttt{python3 scripts/check\_formal.py} for the exact
+\repo{formal/audit.json}{axiom audit} and fresh kernel replay.
+The permitted axioms are propositional extensionality, classical
+choice and quotient soundness. Codex developed the manuscript
+and the Lean proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{short}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/short.pdf}{One redex suffices for stratified typability}.
+Companion paper, 2026.
+
+\bibitem{binding}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/binding.pdf}{What ordinary reduction misses}.
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+
+\bibitem{km}
+T.~Kotek and J.~A.~Makowsky.
+\href{https://doi.org/10.4230/LIPIcs.CSL.2012.411}{Connection matrices and the definability of graph parameters}.
+In \emph{CSL 2012}, LIPIcs 16, pp.~411--425, 2012.
+
+\bibitem{cm}
+P.~Clairambault and A.~S.~Murawski.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2013.91}{B\"ohm trees as higher-order recursive schemes}.
+In \emph{FSTTCS 2013}, LIPIcs 24, pp.~91--102, 2013.
+
+\bibitem{sw}
+S.~Salvati and I.~Walukiewicz.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2013.103}{Evaluation is MSOL-compatible}.
+In \emph{FSTTCS 2013}, LIPIcs 24, pp.~103--114, 2013.
+\end{thebibliography}
+\endgroup
+\end{document}
