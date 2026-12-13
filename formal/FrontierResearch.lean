@@ -1,1 +1,1 @@
-import FrontierResearch.Criterion
+import FrontierResearch.Low

@@ -28,6 +28,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-ports
   - Next: Compare with the journal and reconstruct independently.
 
+- [C003: The two low orders and a least-order-two witness](../research/claims/C003.md) (supported)
+  - Owner: Codex TLCA-14-ports
+  - Next: Review the shape argument and explicit derivations.
+
 ## Experiments
 
 No records yet.

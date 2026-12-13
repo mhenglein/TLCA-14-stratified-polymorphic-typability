@@ -15,3 +15,15 @@ import FrontierResearch
 #print axioms FrontierResearch.reconstruct
 #print axioms FrontierResearch.decorate
 #print axioms FrontierResearch.characterize
+#print axioms FrontierResearch.eraseOpen
+#print axioms FrontierResearch.toSimple
+#print axioms FrontierResearch.fromSimple
+#print axioms FrontierResearch.lowOrders
+#print axioms FrontierResearch.redex
+#print axioms FrontierResearch.orderTwo
+#print axioms FrontierResearch.belowTwo
+#print axioms FrontierResearch.strictTwo
+#print axioms FrontierResearch.normalOne
+#print axioms FrontierResearch.noSimpleDup
+#print axioms FrontierResearch.strictOne
+#print axioms FrontierResearch.levelChecks

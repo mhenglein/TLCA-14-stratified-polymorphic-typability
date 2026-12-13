@@ -47,7 +47,8 @@
       "next_step": "Check against Lean and the source.",
       "depends_on": [],
       "evidence": [
-        "research/approaches/A001.md"
+        "research/approaches/A001.md",
+        "formal/FrontierResearch/Low.lean"
       ],
       "reviews": []
     },
@@ -65,6 +66,21 @@
         "formal/FrontierResearch/Criterion.lean",
         "formal/FrontierResearch/Graph.lean",
         "formal/FrontierResearch/Mask.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "The two low orders and a least-order-two witness",
+      "status": "supported",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-14-ports",
+      "next_step": "Review the shape argument and explicit derivations.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Low.lean"
       ],
       "reviews": []
     }
