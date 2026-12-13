@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## How many arguments must move together?
+
+[Paper](../output/pdf/prefix.pdf) · [Source](../paper/prefix.tex) · [Independent readings](../reviews/prefix.md) · [A023](../research/approaches/A023.md) · [Release #173](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/173)
+
+The 23rd article adds eleven pages. The clean offline build from the extracted ZIP reproduced the PDF's layout text, URL order and rendered pixels at 72 dpi. We inspected all eleven pages. The final log had no box warnings, missing glyphs, unresolved references or citations. All 22 earlier pairs retained their checked hashes and the extracted sources repacked into a byte-identical ZIP.
+
+The edition has 167 pages and 1,058 URL annotations, including 914 project links. We checked project paths and the 778 linked declarations across 380 file revisions. These checks include split annotations and do not assert availability of external websites.
+
 ## Moving an unused parameter to its calls
 
 [Paper](../output/pdf/padding.pdf) · [Source](../paper/padding.tex) · [Independent readings](../reviews/padding.md) · [A022](../research/approaches/A022.md) · [Release #162](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/162)

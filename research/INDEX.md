@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-padding-release
   - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
 
+- [A023: How many arguments must move together?](../research/approaches/A023.md) (completed)
+  - Owner: Codex TLCA-14-prefix-release
+  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -328,6 +332,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-padding-release
   - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
 
+- [C059: A sharp guard for copying any nonempty prefix of a call](../research/claims/C059.md) (established)
+  - Owner: Codex TLCA-14-prefix-release
+  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
+
+- [C060: The entire problem behind any number of used identity inputs](../research/claims/C060.md) (established)
+  - Owner: Codex TLCA-14-prefix-release
+  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
+
+- [C061: A strict hierarchy of loop detection by the number of inputs copied](../research/claims/C061.md) (established)
+  - Owner: Codex TLCA-14-prefix-release
+  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
+
+- [C062: The exact limit of unrestricted prefix moves at a duplicated argument](../research/claims/C062.md) (established)
+  - Owner: Codex TLCA-14-prefix-release
+  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -346,4 +366,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.
+  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.

@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 22 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 23 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## How many arguments must move together?
+
+[Paper](output/pdf/prefix.pdf) · [LaTeX](paper/prefix.tex) · [Proof map](formal/README.md#copying-several-arguments) · [Review](reviews/prefix.md) · [Receipt](results/prefix-check.json) · [Replay](results/prefix-formal.txt) · [Release #173](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/173)
+
+[A023](research/approaches/A023.md) proves a [sharp rule](research/claims/C059.md) for copying a prefix of one call into another before substitution. Both calls may start with [arbitrarily many identical inputs](research/claims/C060.md), each used once by the shared function. At every n ≥ 2 [each extra input](research/claims/C061.md) strictly increases the set of terms from which these moves can expose the loop. Even with no bound [some failures remain invisible](research/claims/C062.md). For D S a failing top exit is possible exactly when S S fails.
+
+[Q002](research/questions/Q002.md) and [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) remain open. Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
 
 ## Moving an unused parameter to its calls
 

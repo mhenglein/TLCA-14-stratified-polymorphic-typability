@@ -106,6 +106,12 @@ Use the full index and compare what the two calls actually return. Seek a revers
 
 [C058](claims/C058.md) forces unboundedly many links for one certificate in this test, even with the same supplier throughout. Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument. A first check is to handle different argument types in several calls while keeping the remaining result shared.
 
+## Arbitrarily many inputs
+
+[A023](approaches/A023.md) proves [sharp preservation](claims/C059.md), [literal recovery](claims/C060.md), a [strict hierarchy](claims/C061.md) and an [obstruction without a width bound](claims/C062.md). A path from D S can leave a failure after a top exit exactly when S S fails. [Paper](../output/pdf/prefix.pdf) · [Review](../reviews/prefix.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/173)
+
+Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers. Require both directions. Test D Pₙ, D D and the open inputs of [C060](claims/C060.md). A path ending at a known obstruction is a sufficient rejection, with no general converse yet.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

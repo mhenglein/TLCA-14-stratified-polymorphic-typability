@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Find a joint test that reads arbitrarily many binding links and proves both directions for a shared function using its first argument.",
+      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
       "depends_on": [
         "C016",
         "C017",
@@ -1412,7 +1412,11 @@
         "research/claims/C055.md",
         "research/claims/C056.md",
         "research/claims/C057.md",
-        "research/claims/C058.md"
+        "research/claims/C058.md",
+        "research/claims/C059.md",
+        "research/claims/C060.md",
+        "research/claims/C061.md",
+        "research/claims/C062.md"
       ],
       "reviews": []
     },
@@ -2158,6 +2162,145 @@
       ],
       "reviews": [
         "reviews/padding.md"
+      ]
+    },
+    {
+      "id": "A023",
+      "title": "How many arguments must move together?",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "Codex TLCA-14-prefix-release",
+      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
+      "depends_on": [
+        "C052",
+        "C054",
+        "C056",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/prefix.md",
+        "notes/used.md",
+        "notes/width.md",
+        "notes/selfpath.md",
+        "notes/squarepath.md",
+        "paper/prefix.tex",
+        "output/pdf/prefix.pdf",
+        "results/prefix-check.json",
+        "results/prefix-formal.txt"
+      ],
+      "reviews": [
+        "reviews/prefix.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "A sharp guard for copying any nonempty prefix of a call",
+      "status": "established",
+      "path": "research/claims/C059.md",
+      "owner": "Codex TLCA-14-prefix-release",
+      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
+      "depends_on": [
+        "C052",
+        "C056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PrefixAgreement.lean",
+        "formal/FrontierResearch/PrefixCopy.lean",
+        "formal/FrontierResearch/PrefixStep.lean",
+        "formal/FrontierResearch/PrefixControls.lean",
+        "formal/FrontierResearch/PrefixSharp.lean",
+        "notes/prefix.md",
+        "paper/prefix.tex",
+        "output/pdf/prefix.pdf",
+        "results/prefix-check.json",
+        "results/prefix-formal.txt"
+      ],
+      "reviews": [
+        "reviews/prefix.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "The entire problem behind any number of used identity inputs",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "Codex TLCA-14-prefix-release",
+      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
+      "depends_on": [
+        "C014",
+        "C047",
+        "C059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UsedForm.lean",
+        "formal/FrontierResearch/UsedRun.lean",
+        "formal/FrontierResearch/UsedType.lean",
+        "formal/FrontierResearch/UsedExact.lean",
+        "notes/used.md",
+        "paper/prefix.tex",
+        "output/pdf/prefix.pdf",
+        "results/prefix-check.json",
+        "results/prefix-formal.txt"
+      ],
+      "reviews": [
+        "reviews/prefix.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "A strict hierarchy of loop detection by the number of inputs copied",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "Codex TLCA-14-prefix-release",
+      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
+      "depends_on": [
+        "C016",
+        "C054",
+        "C056",
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WidthSame.lean",
+        "formal/FrontierResearch/WidthCopy.lean",
+        "formal/FrontierResearch/WidthPath.lean",
+        "formal/FrontierResearch/WidthExact.lean",
+        "notes/width.md",
+        "paper/prefix.tex",
+        "output/pdf/prefix.pdf",
+        "results/prefix-check.json",
+        "results/prefix-formal.txt"
+      ],
+      "reviews": [
+        "reviews/prefix.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "The exact limit of unrestricted prefix moves at a duplicated argument",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "Codex TLCA-14-prefix-release",
+      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
+      "depends_on": [
+        "C006",
+        "C009",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SelfPathShort.lean",
+        "formal/FrontierResearch/SelfPathExact.lean",
+        "formal/FrontierResearch/SquarePathRoot.lean",
+        "formal/FrontierResearch/SquarePathExact.lean",
+        "notes/selfpath.md",
+        "notes/squarepath.md",
+        "paper/prefix.tex",
+        "output/pdf/prefix.pdf",
+        "results/prefix-check.json",
+        "results/prefix-formal.txt"
+      ],
+      "reviews": [
+        "reviews/prefix.md"
       ]
     }
   ]

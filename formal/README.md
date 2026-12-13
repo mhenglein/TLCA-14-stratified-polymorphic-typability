@@ -2,6 +2,15 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Copying several arguments
+
+Run `(cd formal && lake build FrontierResearch.SquarePathExact)` for all 17 new modules. [Paper](../output/pdf/prefix.pdf) · [Review](../reviews/prefix.md) · [Fresh replay](../results/prefix-formal.txt)
+
+- [Transfer](FrontierResearch/PrefixStep.lean#L83) uses [agreement](FrontierResearch/PrefixAgreement.lean#L49) and [mirrored openings](FrontierResearch/PrefixCopy.lean#L49). The index j counts the arguments after the first copied argument. [Sharp counterexamples](FrontierResearch/PrefixSharp.lean#L93) cover every copied length.
+- [The shared function](FrontierResearch/UsedForm.lean#L22) uses j+1 common inputs. [Both directions](FrontierResearch/UsedExact.lean#L54) · [First contraction](FrontierResearch/UsedExact.lean#L74) · [Broken link](FrontierResearch/UsedExact.lean#L61) · [Controls](FrontierResearch/UsedExact.lean#L94).
+- [Paths](FrontierResearch/WidthPath.lean#L47) at bound j+1 [stay within erasures or pass](FrontierResearch/WidthExact.lean#L35). [Strictness](FrontierResearch/WidthExact.lean#L75) compares each positive bound with its successor.
+- [Normal inputs](FrontierResearch/SelfPathExact.lean#L51) allow all exits. For [arbitrary S](FrontierResearch/SquarePathExact.lean#L64) the last step is a [top exit](FrontierResearch/SquarePathRoot.lean#L8). [Counterexample to dropping this condition](FrontierResearch/SquarePathExact.lean#L78) · [Failure for all widths](FrontierResearch/SelfPathExact.lean#L68).
+
 ## Moving an unused parameter to its calls
 
 Run `(cd formal && lake build FrontierResearch.DistributeControls FrontierResearch.ParityLimit)`. [Paper](../output/pdf/padding.pdf) · [Review](../reviews/padding.md) · [Replay](../results/padding-formal.txt)

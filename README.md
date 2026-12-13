@@ -4,9 +4,9 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
-**[A reversible move](output/pdf/padding.pdf).** If a shared function ignores its first input and every use is a call, move that parameter to the calls. The rest stays shared. This preserves the answer in every context from order two. It [exposes failures](formal/FrontierResearch/PaddingRun.lean#L46) hidden from [earlier moves](output/pdf/redirect.pdf). [LaTeX](paper/padding.tex) · [Lean](formal/FrontierResearch/DistributeExact.lean#L46) · [Review](reviews/padding.md)
+**[How many arguments must move together?](output/pdf/prefix.pdf)** At every order n ≥ 2, copying b+1 inputs between calls can expose a loop that any sequence limited to b inputs misses. Even unbounded copying with [these moves](research/claims/C061.md) misses [D Pₙ](research/claims/C062.md). [LaTeX](paper/prefix.tex) · [Lean](formal/FrontierResearch/WidthExact.lean#L75) · [Review](reviews/prefix.md)
 
-**[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? Even [one fixed right operand per order](research/claims/C057.md), with two calls both starting on the identity, still carries the entire decision. [Two identical operands](output/pdf/square.pdf) and [short reductions](output/pdf/short.pdf) also suffice. In the earlier test even a single rejection can require [arbitrarily many binding links](research/claims/C058.md). The [limits on queries](output/pdf/unary.pdf) apply only to the stated tests.
+**[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction.
 
 **Direct tests so far.** We have exact answers for [nested iterates](output/pdf/descent.pdf), [two rows of calls](output/pdf/columns.pdf) and [normal partners of the identity at two and three](output/pdf/partners.pdf). A [four-step rule](research/claims/C050.md) reduces a family of self-applications to smaller terms.
 
@@ -30,7 +30,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/padding-check.json) · [Fresh replay](results/padding-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/prefix-check.json) · [Fresh replay](results/prefix-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -43,6 +43,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| How many arguments must move together? | [prefix.tex](paper/prefix.tex) | [Read](output/pdf/prefix.pdf) |
 | Moving an unused parameter to its calls | [padding.tex](paper/padding.tex) | [Read](output/pdf/padding.pdf) |
 | Moving an argument between calls in stratified polymorphism | [redirect.tex](paper/redirect.tex) | [Read](output/pdf/redirect.pdf) |
 | Two copies of one normal form in stratified polymorphism | [square.tex](paper/square.tex) | [Read](output/pdf/square.pdf) |
