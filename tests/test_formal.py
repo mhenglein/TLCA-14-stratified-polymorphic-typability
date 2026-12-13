@@ -182,6 +182,19 @@ class FormalCheckTests(unittest.TestCase):
             self.assertIn("build +ExtraModule +FrontierResearch", commands)
             self.assertIn("env leanchecker --verbose ExtraModule FrontierResearch", commands)
 
+    def test_helper_with_no_named_audit_still_requires_replay(self) -> None:
+        with self.fixture() as (root, environment):
+            helper = root / "formal" / "FrontierResearch" / "Helper.lean"
+            helper.parent.mkdir()
+            helper.write_text("def helperNumber := 0\n", encoding="utf-8")
+            log = root / "lake.log"
+            environment["FAKE_LAKE_LOG"] = str(log)
+            # The fake replayer announces only its root, omitting Helper.
+            result = self.run_check(root, environment)
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn("+FrontierResearch.Helper", log.read_text(encoding="utf-8"))
+            self.assertIn("kernel replay skipped modules: ['FrontierResearch.Helper']", result.stdout)
+
     def test_rejects_incomplete_or_failed_kernel_replay(self) -> None:
         for mode, message in [
             ("omit-module", "kernel replay skipped modules"),
