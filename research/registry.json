@@ -287,6 +287,20 @@
       "reviews": [
         "reviews/walks.md"
       ]
+    },
+    {
+      "id": "A007",
+      "title": "Which facts about reduction determine the order?",
+      "status": "active",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-14-origins",
+      "next_step": "Test addressed reduction traces, then refine with the origin of each copy and the costs of erased arguments.",
+      "depends_on": [
+        "C006",
+        "C007"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

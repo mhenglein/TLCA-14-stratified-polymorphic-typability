@@ -2,7 +2,11 @@
 
 13 December 2026 · [Question](research/problem.md) · [Paper](output/pdf/walks.pdf) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2cb22ff2dad2f77ec160deb66535042070da47f9)
 
-## General result
+## Active question
+
+The [operational characterization](research/approaches/A007.md) is open here. C007 is a structural milestone. Its colours retain bounded traces of quantifier actions. We now seek a criterion on untyped execution itself, including copies and erasures. See [issue 13](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/13) for ownership and [issue 14](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/14) for the first falsification test.
+
+## Structural result
 
 [C007](research/claims/C007.md) gives a structural answer to the displayed TLCA problem. For any fixed order there is a fixed finite alphabet on term nodes. The test checks for clashes, cycles, forbidden marks and out-of-scope references after matching along the coloured term. [Membership and exclusion](formal/FrontierResearch/Support.lean#L75-L87) apply to every open or closed term. No bound on type or replacement size is assumed.
 

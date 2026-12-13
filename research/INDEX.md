@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-walks
   - Next: See C007 for the structural theorem and E001 for order two.
 
+- [A007: Which facts about reduction determine the order?](../research/approaches/A007.md) (active)
+  - Owner: Codex TLCA-14-origins
+  - Next: Test addressed reduction traces, then refine with the origin of each copy and the costs of erased arguments.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
