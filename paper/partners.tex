@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/f1abd8290f706ab9980e6a16e7f4bade4948092f/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/f1abd8290f706ab9980e6a16e7f4bade4948092f/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\lam}{\lambda}
+\newcommand{\Cl}{\mathsf{C}}
+\title{Normal partners of the identity at orders two and three}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two uses of one projection can force different inputs to work at a common type.
+We fix one input to the identity and require the other input to be a closed
+normal form. When the result is used in self-application, the only possible
+partner at order two is the identity itself. At order three the partners are
+exactly the identity and the Church numerals. The resulting tests on untyped
+terms inspect just the binding links and the spine of applications. The proof
+compares the two extreme paths of a type before any use of a quantified variable.
+\end{abstract}
+
+\section{The two tests}\label{sec:tests}
+
+Let $I=\lam x.x$, $D=\lam x.x\,x$, and $P_{k+1}=\lam y z_1\ldots z_k.y$.
+Application associates to the left. Write $M\,I^k$ for $M$ followed by $k$
+copies of $I$, with $M\,I^0=M$. Consider the program
+\begin{equation}\label{eq:program}
+ B_k(V)=\lam f.(\lam e.I)
+       \big((\lam p.f\,(p\,I)\,(D\,(p\,V\,I^k)))\,P_{k+1}\big),
+\end{equation}
+where the displayed binders are fresh for $V$. The first argument of $f$
+uses $p$ without supplying its last $k$ arguments. Its second argument uses
+the same $p$ and supplies every argument. Reducing the outer erasing redex
+would hide both uses.
+
+Write $\T_n$ for terms typable in some finite context at order $n$ in
+\cref{sec:rule}. All terms are finite, with bound names taken up to renaming.
+Normality means absence of a beta redex anywhere, including under a binder.
+Put $\Cl_j=\lam f.\lam x.f^j x$, where $f^0 x=x$ and $f^{j+1}x=f(f^j x)$.
+
+\begin{theorem}\label{thm:both}
+For every closed normal form $V$,
+\begin{align*}
+ k\ge1&\quad\Longrightarrow\quad
+ B_k(V)\in\T_2\ \Longleftrightarrow\ V=I,\\
+ k\ge2&\quad\Longrightarrow\quad
+ B_k(V)\in\T_3\ \Longleftrightarrow\
+ V=I\ \text{ or }\ V=\Cl_j\text{ for some }j\ge0 .
+\end{align*}
+\end{theorem}
+
+Thus, after recognizing $I$, the order-three test can strip two lambdas
+and repeatedly remove an application whose left operand is the outer
+variable. It must end at the inner variable.
+
+\begin{example}
+At $k=2$, both $\lam f.\lam x.x$ and $\lam f.\lam x.f(f\,x)$ pass at three
+and fail at two. The term $\lam f.\lam x.x\,f$ fails even at three. It has
+the same two binders and one application as $\Cl_1$, but the binding links
+are interchanged. At $k=0$, $B_0(\Cl_0)$ already passes at two.
+\end{example}
+
+\section{The rule and the shared input}\label{sec:rule}
+
+Giannini and Ronchi Della Rocca asked for a characterization at each order
+$n\ge2$~\cite{tlca}. They had distinguished this question from fixed-order
+inference~\cite{tacs}. We use the displayed TLCA rule. The precise conventions
+of the journal paper~\cite{inco} have not been compared with this proof.
+
+Use Curry-style System F with the usual variable, arrow and generalization
+rules. Generalization requires freshness for the context. Elimination is
+\[
+ \frac{\Gamma\vdash_n M:\forall a.A\qquad \ell_a(A)\le n}
+      {\Gamma\vdash_n M:A[U/a]} .
+\]
+Here $U$ is arbitrary and substitution avoids capture. The level is the
+maximum of one plus the number of enclosing arrows over free occurrences
+of $a$ in $A$, with empty maximum zero. Count both sides of an arrow and
+ignore quantifiers when counting depth. A quantifier shadows its own name.
+Vacuous binders are allowed.
+
+\begin{definition}
+Write $\J_n(V)$ if some $\Gamma,A,E$ satisfy
+\[
+ \Gamma\vdash_n I:A,\qquad \Gamma\vdash_n V:A,\qquad
+ \Gamma\vdash_n D:A\to E .
+\]
+This is an intermediate statement in the proof. Neither test in
+\cref{thm:both} guesses a type.
+\end{definition}
+
+We recall two facts from the companion paper~\cite{calls}. Prune unused
+or inaccessible type binders uniformly in a typing, replacing inaccessible
+bound occurrences by one reserved atom and renaming free atoms away from it.
+All surviving levels are unchanged. The operation commutes with permitted
+nonvacuous openings, since capture-free substitution places no new occurrence
+under an existing binder of that name. Cancel each generalization followed
+immediately by elimination by substituting in the premise. The resulting
+reduced proofs have only openings followed by generalizations above each
+term rule. A lambda can have no initial opening. Applied to the three
+judgments together, this process preserves one common type.
+
+\begin{lemma}[Shared selector]\label{lem:selector}
+If $2\le n\le k+1$, then $B_k(V)\in\T_n$ if and only if $\J_n(V)$.
+\end{lemma}
+\begin{proof}
+In a reduced typing of $P_{k+1}$, every free atom of its first input type
+persists in the returned variable. No generalization there can bind an atom
+of the assumption. It therefore occurs below $k+1$ arrows and cannot be
+bound by a retained outer quantifier. The two uses of $p$ take the same
+first input type. Replace $V$ by $I$ in the second use, keeping the
+argument type of $D$. Substitute the projection and contract its $k+1$
+applications in both versions. Before each contraction, normalize the
+receiver and both arguments together. Substituting into a reduced redex
+preserves its result type, giving $\J_n(V)$.
+
+Conversely let the projection have first domain $A$ and return type
+$W_k(A)$ after its first input, where $W_0(A)=A$ and
+$W_{j+1}(A)=\forall b.(b\to W_j(A))$ for fresh $b$.
+Each ignored input costs two to open. The second call now supplies $A$
+to $D$. Give $f$ type $\forall a.a$ and open it to accept both results.
+The erasing lambda can take the actual type of its argument.
+\end{proof}
+
+\section{Two paths in the common type}\label{sec:paths}
+
+Assume $\J_n(V)$ and take the three reduced proofs just described. Below
+the leading generalizations on the identity the type is $B\to C$, where
+a variable assumed at $B$ is used at $C$. Call the type after generalization
+$A$. Open that same prefix in the other entry proof at the original fresh
+names. This gives $V:B\to C$.
+
+For a type $T$, let $l(T)$ and $r(T)$ count the arrows on the leftmost
+and rightmost paths, respectively, ignoring all quantifiers. Closing
+a name does not affect these counts. Opening a binder can lengthen a path
+only by replacing its terminal leaf. In particular $r(B)\le r(C)$.
+The proof of $D$ at domain $A$ supplies two uses of its parameter,
+at $X\to Y$ and at $X$. Hence
+\begin{equation}\label{eq:growth}
+ l(X)\ge l(A)=1+l(B),\qquad
+ r(X)\ge r(A)=1+r(C)>r(B).
+\end{equation}
+
+\begin{lemma}\label{lem:tips}
+Both extreme leaves of $B$ are free in $B$, and
+$l(B),r(B)\le n-2$ for $n\ge2$.
+\end{lemma}
+\begin{proof}
+The function use ends in an arrow, so no generalization follows its openings.
+Its first domain $X$ comes from $B$ by the openings at the top of $A$.
+Neither terminal leaf can be bound inside $B$, since then its path would
+be fixed, contradicting \eqref{eq:growth}. A path of length $d$ in $B$
+has its terminal leaf under $d+1$ arrows in $B\to C$. If $d+2>n$, the
+leading generalizations cannot bind that name in a reduced proof. Again
+that path cannot grow. This proves both claims.
+\end{proof}
+
+\begin{lemma}\label{lem:balance}
+At any order, if $\J_n(\lam y.\lam z_1\ldots z_p.y\,M_1\ldots M_q)$, then $p=q$.
+The terms $M_i$ are arbitrary.
+\end{lemma}
+\begin{proof}
+Raise the order to at least two if necessary. By \cref{lem:tips}, the final
+right leaf of $B$ is free in $B$. With $y:B$ in the context, generalization
+cannot bind that name. The use of the variable in the identity therefore
+gives $r(C)=r(B)$. In the other typing, every application to $y$ consumes
+one arrow and preserves this free terminal name. No intervening opening can
+change its path, and each enclosing abstraction adds one arrow.
+Thus $r(C)+q=r(B)+p$.
+\end{proof}
+
+\section{Normal forms}\label{sec:normal}
+
+\begin{proof}[Proof of \cref{thm:both}]
+By \cref{lem:selector} we need only study $\J_n(V)$. At two, $B$ is a
+variable. Indeed, both paths have length zero and any quantifier above
+the free leaf would be vacuous. At three, $B$ is either a variable or
+$a\to b$ for type variables $a,b$. Each child of the first arrow must
+end immediately in its free leaf by \cref{lem:tips}. All possible internal
+quantifiers are again vacuous. In either case $C=B$. A reduced proof of a
+variable at this assumption cannot open a binder and cannot generalize
+a name present in its assumption.
+
+A closed normal term begins with a lambda. Write it $\lam y.t$. If $t$ does
+not start with a lambda, it is headed by $y$, since otherwise the head would
+be free or there would be a redex. By \cref{lem:balance} it takes no arguments,
+so $V=I$. If $t$ starts with a lambda it cannot have atomic type in a reduced
+proof. Thus we are at three and $B=a\to b$. The body after two abstractions
+has type $b$ in the term variables $f:a\to b$ and $x:a$. The original context
+may contain other assumptions, but closedness prevents their use.
+
+Every normal term of atomic type in these two variables is either $x$ or
+$f$ applied to one such term. To verify this, follow its left spine to
+a variable. Neither assumption admits an opening or a nonvacuous
+generalization. The variable $x$ takes no arguments and $f$ takes exactly one
+to reach an atom. Its argument again has atomic type. Induction therefore
+gives $f^j x$. This argument permits $a\ne b$ and gives a necessary form
+even when the atoms restrict the possible values of $j$.
+
+For sufficiency at two, $I$ has type $\forall a.a\to a$. In $D$ open the
+function use at this very type and leave the argument unchanged. At three,
+both $I$ and every $\Cl_j$ have type $\forall a.(a\to a)\to(a\to a)$.
+For the numeral, induct on $j$ with $f:a\to a$ and $x:a$. In $D$ open the
+function use at $b\to b$ and the argument use at $b$. These openings have
+level three. This proves both converses.
+\end{proof}
+
+\begin{corollary}
+For every $j\ge0$ and $k\ge2$, $B_k(\Cl_j)$ first belongs at order three.
+\end{corollary}
+\begin{proof}
+Every numeral is closed and normal and has two initial lambdas. Apply
+\cref{thm:both} and monotonicity in the order.
+\end{proof}
+
+\paragraph{Limits.}
+At $k=0$ the selector is the identity. Its two uses may open separately
+at order two. The term $\Cl_0$ ignores its first input and returns $I$,
+so $D\,\Cl_0$ works by instantiating the ignored input at $\Cl_0$'s own
+type $W_1(\forall a.a\to a)$. This accounts for the last example.
+For arbitrary inputs a necessary condition survives simultaneous reduction.
+Replace $D,I,V$ in \eqref{eq:program} by $H,U,T$ and take $k\ge1$.
+If this program passes at two and $H,U,T$ reduce respectively to $D,I$
+and a closed normal $V$, then $V=I$. The domain argument of
+\cref{lem:selector} still applies, followed by contraction in the three
+typings together. The converse would overlook discarded subterms.
+Orders above three allow longer paths in $B$. Neither arbitrary pairs of
+entries nor the general question of a direct test on terms is settled here.
+
+\section{Formal verification}\label{sec:formal}
+
+The proof uses Lean 4.33.1. The source uses indices for bound variables
+and permits open terms unless a scope hypothesis is explicit. The
+implementation of the second test uses the grammar in \cref{thm:both}
+as a mathematical predicate. There is no search bound on $j$.
+The declaration links below point to the checked source revision.
+
+\begin{description}
+\item[Rules and reduction.]
+\code{Syntax}{Deriv}{66}, \code{Normalize}{normalize}{117},
+\code{Contract}{Reduced.contract}{47}, \code{Joint}{criterion}{101}.
+\item[Paths.]
+\code{ThirdLeft}{leftFixed}{80}, \code{ThirdLeft}{freeLeft}{90},
+\code{Spine}{Ty.Frame.noSelf}{237}, \code{ThirdShape}{shape}{51},
+\code{ThirdShape}{shared}{79}, \code{HeadBalance}{balance}{53}.
+\item[Normal forms.]
+\code{HeadBalance}{atTwo}{91}, \code{ThirdNormal}{lookup}{14},
+\code{ThirdNormal}{function}{31}, \code{ThirdNormal}{numeral}{53},
+\code{ThirdNormal}{classify}{76}, \code{ThirdExact}{partners}{24},
+\code{ThirdExact}{atThree}{31}.
+\item[Consequences and examples.]
+\code{HeadBalance}{reduct}{107}, \code{HeadBalance}{controls}{113},
+\code{ThirdExact}{numeralOrders}{46}, \code{ThirdExact}{controls}{56}.
+\end{description}
+
+Run \texttt{python3 scripts/check\_formal.py} from the
+\repo{README.md}{project root} to compare the \repo{formal/audit.json}{declared
+axiom sets} and replay the kernel checks. Codex developed the paper and
+proof. The results concern the displayed rule of~\cite{tlca}.
+
+\begin{thebibliography}{9}
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+\bibitem{calls}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/columns.pdf}{Comparing two calls before they meet}.
+Companion paper, 2026.
+\end{thebibliography}
+\end{document}
