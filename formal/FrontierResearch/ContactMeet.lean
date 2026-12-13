@@ -52,8 +52,8 @@ theorem meet (p : Proper n v) (h : Strong n v s)
   have z : view ks (v x) = .arr A B := l.symm
   have cp := cleanView p z
   let w := more v A B A B atom
-  refine ⟨_,.meet i.1 j.1 ef eg (fun _ m => sep _ (List.mem_append_left _ m))
-    (fun _ m => sep _ (List.mem_append_right _ m)),w,
+  refine ⟨_,_,.meet i.1 j.1 ef eg (fun _ m => sep _ (List.mem_append_left _ m))
+    (fun _ m => sep _ (List.mem_append_right _ m)),w,moreUp,
     extend p cp.1 cp.2 cp.1 cp.2 (properAtom _),?_,?_⟩
   · simp only [meeting,strongAppend,strongTwin,strongCarriers,strongGuard,strongMove,w,
       atUp,moreUp,atCell,moreAfter]

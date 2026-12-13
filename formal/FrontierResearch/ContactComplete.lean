@@ -18,7 +18,7 @@ theorem deadline (pos : 1 ≤ n) (d : Nat) (p : Proper n v) (h : Strong n v s)
   | zero =>
     apply resting (h.safe p)
     rintro ⟨m,t,u,e,c⟩
-    obtain ⟨_,_,_,_,_,_,_,lt⟩ := (respond pos p h e c).take
+    obtain ⟨_,_,_,_,_,_,_,_,_,lt⟩ := (respond pos p h e c).take
     rw [costPerm e] at le
     omega
   | succ d ih =>
@@ -27,9 +27,9 @@ theorem deadline (pos : 1 ≤ n) (d : Nat) (p : Proper n v) (h : Strong n v s)
     intro m t u e c
     obtain ⟨b,f⟩ := respond pos p h e c
     refine ⟨b,fun ks sz freshKeys => ?_⟩
-    obtain ⟨r,a,w,q,g,lt⟩ := f _ sz freshKeys
+    obtain ⟨r,f,a,w,_,q,g,lt⟩ := f _ sz freshKeys
     rw [costPerm e] at le
-    exact ⟨r,a,ih q g (by omega)⟩
+    exact ⟨r,f,a,ih q g (by omega)⟩
 
 theorem complete (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s) : Runs n s :=
   ⟨cost v s,deadline pos _ p h (Nat.le_refl _)⟩

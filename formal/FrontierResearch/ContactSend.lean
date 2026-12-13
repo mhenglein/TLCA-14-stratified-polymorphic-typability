@@ -36,7 +36,7 @@ theorem sendCall (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
   have cy := cleanView p d
   have tx : view ks (w (up x)) = .arr (w 0) (w 1) := by simp only [w,atUp]; exact z
   have ty : view js (w (up y)) = .arr (w 2) (w 3) := by simp only [w,atUp]; exact d
-  refine ⟨_,.serve,w,extend p cx.1 cx.2 cy.1 cy.2 pr,?_,?_⟩
+  refine ⟨_,_,.serve,w,moreUp,extend p cx.1 cx.2 cy.1 cy.2 pr,?_,?_⟩
   · simp only [sending,strongCons,strongAppend,strongTwin,strongGuard,strongMove]
     refine ⟨⟨size,by simp only [w,atUp]; exact f1,tx⟩,⟨j,by simp only [w,atUp]; exact fj,ty⟩,⟨⟨?_,?_⟩,?_⟩,?_⟩
     · rw [moreCell]; rfl
@@ -67,7 +67,7 @@ theorem send (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
   | call =>
     rw [Good] at a
     exact sendCall pos p h a.1 a.2.1 a.2.2 j fj o
-  | star => exact ⟨0,fun _ _ _ => ⟨_,.absorb,v,p,h,lt⟩⟩
+  | star => exact ⟨0,fun _ _ _ => ⟨_,_,.absorb,v,rfl,p,h,lt⟩⟩
   | token i =>
     simp only [Good,Holds,read] at a
     rw [a] at o
@@ -76,8 +76,8 @@ theorem send (pos : 1 ≤ n) (p : Proper n v) (h : Strong n v s)
     refine ⟨0,fun _ _ _ => ?_⟩
     by_cases m : i ∈ js
     · rw [if_pos m] at q
-      exact ⟨_,.release m,v,p,strongCons.mpr ⟨q,h⟩,by simpa [costCons,fee] using lt⟩
+      exact ⟨_,_,.release m,v,rfl,p,strongCons.mpr ⟨q,h⟩,by simpa [costCons,fee] using lt⟩
     · rw [if_neg m] at q
-      exact ⟨_,.pass m,v,p,strongCons.mpr ⟨q,h⟩,by simpa [costCons,fee] using lt⟩
+      exact ⟨_,_,.pass m,v,rfl,p,strongCons.mpr ⟨q,h⟩,by simpa [costCons,fee] using lt⟩
 
 end FrontierResearch.Contact

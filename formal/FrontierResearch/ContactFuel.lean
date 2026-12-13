@@ -111,6 +111,6 @@ theorem fresh (n : Nat) (keys : List Nat) (as : List Ty)
 
 /-- Value-dependent bounds appear only in this construction of a winning play. -/
 def Win (n : Nat) (v : Val) (u : Option Reply) (m : Msg) (s : Board) (ks : List Nat) :=
-  ∃ t, Answer n ks u m s t ∧ ∃ w, Proper n w ∧ Strong n w t ∧ cost w t < cost v (m :: s)
+  ∃ t f, Answer n ks u m s t f ∧ ∃ w, w ∘ f = v ∧ Proper n w ∧ Strong n w t ∧ cost w t < cost v (m :: s)
 
 end FrontierResearch.Contact

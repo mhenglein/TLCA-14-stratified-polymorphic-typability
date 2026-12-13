@@ -50,7 +50,7 @@ theorem copyCall (p : Proper n v) (h : Strong n v s) (a : Active s x ∨ Active 
   have cy := cleanView p d
   have tx : view ks (w (up x)) = .arr (w 0) (w 1) := by simp only [w,atUp]; exact z
   have ty : view ks (w (up y)) = .arr (w 2) (w 3) := by simp only [w,atUp]; exact d
-  refine ⟨_,.calls vis sep,w,extend p cx.1 cx.2 cy.1 cy.2 (properAtom _),?_,?_⟩
+  refine ⟨_,_,.calls vis sep,w,moreUp,extend p cx.1 cx.2 cy.1 cy.2 (properAtom _),?_,?_⟩
   · simp only [copying,strongCons,strongAppend,strongTwin,strongGuard,strongMove]
     refine ⟨⟨size,by simp only [w,atUp]; exact fx,tx⟩,
       ⟨size,by simp only [w,atUp]; exact fy,ty⟩,⟨?_,?_⟩,?_⟩
@@ -92,13 +92,13 @@ theorem copy (p : Proper n v) (h : Strong n v s) (a : Active s x ∨ Active s y)
       rw [q] at e
       have b : v y = anyReply := e.symm
       have vis := a.imp (fun l => visibleStar h l q) (fun r => visibleStar h r b)
-      exact ⟨_,.stars vis,v,p,strongCons.mpr ⟨q,strongCons.mpr ⟨b,h⟩⟩,
+      exact ⟨_,_,.stars vis,v,rfl,p,strongCons.mpr ⟨q,strongCons.mpr ⟨b,h⟩⟩,
         by simpa [costCons,fee] using lt⟩
     rw [if_neg t] at q
     rw [q,sub,table] at e
     by_cases m : i ∈ srcs
     · rw [if_pos m,Function.comp_apply] at e
-      refine ⟨_,.intercept m,v,p,strongCons.mpr ⟨q,strongCons.mpr ⟨?_,h⟩⟩,?_⟩
+      refine ⟨_,_,.intercept m,v,rfl,p,strongCons.mpr ⟨q,strongCons.mpr ⟨?_,h⟩⟩,?_⟩
       · simp only [Good,Holds,tableNil,subId,e]
       · have ne : srcs ≠ [] := by rintro rfl; contradiction
         simp only [costCons,fee,if_neg ne,↓reduceIte,e]
@@ -106,7 +106,7 @@ theorem copy (p : Proper n v) (h : Strong n v s) (a : Active s x ∨ Active s y)
         omega
     rw [if_neg m] at e
     have vis := a.imp (fun l => visibleToken h l q) (fun r => visibleToken h r e.symm)
-    exact ⟨_,.echo vis m,v,p,strongCons.mpr ⟨q,strongCons.mpr ⟨e.symm,h⟩⟩,
+    exact ⟨_,_,.echo vis m,v,rfl,p,strongCons.mpr ⟨q,strongCons.mpr ⟨e.symm,h⟩⟩,
       by simpa [costCons,fee] using lt⟩
 
 end FrontierResearch.Contact

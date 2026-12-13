@@ -87,29 +87,29 @@ def copying (ks srcs : List Nat) (r : Nat → Nat) (x y : Nat) (s : Board) :=
 
 /-- The observer removes only the challenged message. The remaining list s
 is retained by every rule. Equality itself is a replay with no redirects. -/
-inductive Answer (n : Nat) (ks : List Nat) : Option Reply → Msg → Board → Board → Prop where
+inductive Answer (n : Nat) (ks : List Nat) : Option Reply → Msg → Board → Board → (Nat → Nat) → Prop where
   | meet : srcs.Nodup → js.Nodup → srcs.map f = ks → js.map g = ks →
       (∀ i ∈ srcs, i ∉ ks) → (∀ j ∈ js, j ∉ ks) →
       Answer n ks (some (call srcs a b)) (post x (call js c d)) s
-        (meeting ks srcs js f g a b c d s)
-  | absorb : Answer n ks (some star) (transmit js x y) s s
-  | pass : i ∉ js → Answer n ks (some (token i)) (transmit js x y) s (post y (token i) :: s)
-  | release : i ∈ js → Answer n ks (some (token i)) (transmit js x y) s (post y star :: s)
-  | serve : Answer n ks (some (call srcs a b)) (transmit js x y) s (sending n ks js x y s)
+        (meeting ks srcs js f g a b c d s) up
+  | absorb : Answer n ks (some star) (transmit js x y) s s id
+  | pass : i ∉ js → Answer n ks (some (token i)) (transmit js x y) s (post y (token i) :: s) id
+  | release : i ∈ js → Answer n ks (some (token i)) (transmit js x y) s (post y star :: s) id
+  | serve : Answer n ks (some (call srcs a b)) (transmit js x y) s (sending n ks js x y s) up
   | intercept : i ∈ srcs → Answer n ks none (replay srcs x r y) s
-      (post x (token i) :: replay [] y id (r i) :: s)
+      (post x (token i) :: replay [] y id (r i) :: s) id
   | echo : (post x (token i) ∈ s ∨ post y (token i) ∈ s) → i ∉ srcs →
-      Answer n ks none (replay srcs x r y) s (post x (token i) :: post y (token i) :: s)
+      Answer n ks none (replay srcs x r y) s (post x (token i) :: post y (token i) :: s) id
   | stars : (post x star ∈ s ∨ post y star ∈ s) →
-      Answer n ks none (replay srcs x r y) s (post x star :: post y star :: s)
+      Answer n ks none (replay srcs x r y) s (post x star :: post y star :: s) id
   | calls : (∃ js a b, post x (call js a b) ∈ s ∨ post y (call js a b) ∈ s) →
       (∀ k ∈ ks, k ∉ srcs) →
-      Answer n ks none (replay srcs x r y) s (copying ks srcs r x y s)
+      Answer n ks none (replay srcs x r y) s (copying ks srcs r x y s) up
 
 def Play (n : Nat) : Nat → Board → Prop
   | 0, s => Quiet s
   | d+1, s => Safe s ∧ ∀ {m t u}, s.Perm (m :: t) → Challenge u m t →
-      New n (fun ks => ∃ r, Answer n ks u m t r ∧ Play n d r)
+      New n (fun ks => ∃ r f, Answer n ks u m t r f ∧ Play n d r)
 
 def Runs (n : Nat) (s : Board) := ∃ d, Play n d s
 

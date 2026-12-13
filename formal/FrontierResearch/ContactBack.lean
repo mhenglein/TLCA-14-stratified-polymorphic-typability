@@ -43,26 +43,27 @@ theorem copyingBack (sep : apart ks srcs) (w : Valid n v (copying ks srcs r x y 
   exact (passUnder _ sep fr).trans (congrArg (pack ks) z)
 
 theorem Answer.back (pos : 1 ≤ n) (size : Size n ks) (ch : Challenge u m s)
-    (r : Answer n ks u m s t) (w : Fits n t) : Fits n (m :: s) := by
-  obtain ⟨v,c,h⟩ := w
-  have cp : Scoped (v ∘ up) := fun _ => c _
+    (r : Answer n ks u m s t f) (c : Scoped v) (h : Valid n v t) :
+    Valid n (v ∘ f) (m :: s) := by
   cases r with
   | meet di dj fi gj pi pj =>
     cases ch with
     | clash p _ =>
       obtain ⟨tail,eq⟩ := meetingBack c size di dj fi gj pi pj h
-      exact ⟨_,cp,validCons.mpr ⟨(tail _ p).trans eq,tail⟩⟩
+      exact validCons.mpr ⟨(tail _ p).trans eq,tail⟩
   | absorb =>
     cases ch with
     | send p =>
-      refine ⟨v,c,validCons.mpr ⟨?_,h⟩⟩
+      rw [Function.comp_id]
+      refine validCons.mpr ⟨?_,h⟩
       rw [Holds,show _ = anyReply from h _ p]
       exact anyTransfer pos (c _)
   | pass ne =>
     obtain ⟨a,t⟩ := validCons.mp h
     cases ch with
     | send p =>
-      refine ⟨v,c,validCons.mpr ⟨?_,t⟩⟩
+      rw [Function.comp_id]
+      refine validCons.mpr ⟨?_,t⟩
       simp only [Holds,read] at a
       rw [Holds,a,show _ = Ty.atom _ from t _ p]
       exact fun _ _ _ d => d
@@ -70,26 +71,30 @@ theorem Answer.back (pos : 1 ≤ n) (size : Size n ks) (ch : Challenge u m s)
     obtain ⟨a,t⟩ := validCons.mp h
     cases ch with
     | send p =>
-      refine ⟨v,c,validCons.mpr ⟨?_,t⟩⟩
+      rw [Function.comp_id]
+      refine validCons.mpr ⟨?_,t⟩
       simp only [Holds,read] at a
       rw [Holds,a,show _ = Ty.atom _ from t _ p]
       exact releaseToken m
-  | serve => exact ⟨_,cp,sendingBack c size h⟩
+  | serve => exact sendingBack c size h
   | intercept i =>
     simp only [validCons,Holds,read,tableNil,subId] at h
     obtain ⟨a,e,l⟩ := h
-    refine ⟨_,c,validCons.mpr ⟨?_,l⟩⟩
+    rw [Function.comp_id]
+    refine validCons.mpr ⟨?_,l⟩
     rw [Holds,a,sub,table,if_pos i,e]; rfl
   | echo _ ne =>
     simp only [validCons,Holds,read] at h
     obtain ⟨a,e,l⟩ := h
-    refine ⟨_,c,validCons.mpr ⟨?_,l⟩⟩
+    rw [Function.comp_id]
+    refine validCons.mpr ⟨?_,l⟩
     rw [Holds,a,e,sub,table,if_neg ne]
   | stars =>
     simp only [validCons,Holds,read] at h
     obtain ⟨a,e,l⟩ := h
-    refine ⟨_,c,validCons.mpr ⟨?_,l⟩⟩
+    rw [Function.comp_id]
+    refine validCons.mpr ⟨?_,l⟩
     rw [Holds,a,e]; rfl
-  | calls _ sep => exact ⟨_,cp,copyingBack sep h⟩
+  | calls _ sep => exact copyingBack sep h
 
 end FrontierResearch.Contact
