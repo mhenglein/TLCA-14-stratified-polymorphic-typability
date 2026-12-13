@@ -55,7 +55,8 @@
         "paper/paths.tex"
       ],
       "reviews": [
-        "reviews/source.md"
+        "reviews/source.md",
+        "reviews/paper.md"
       ]
     },
     {
@@ -76,7 +77,8 @@
         "paper/paths.tex"
       ],
       "reviews": [
-        "reviews/source.md"
+        "reviews/source.md",
+        "reviews/paper.md"
       ]
     },
     {
@@ -95,7 +97,8 @@
         "paper/paths.tex"
       ],
       "reviews": [
-        "reviews/source.md"
+        "reviews/source.md",
+        "reviews/paper.md"
       ]
     },
     {
@@ -114,7 +117,8 @@
         "paper/paths.tex"
       ],
       "reviews": [
-        "reviews/source.md"
+        "reviews/source.md",
+        "reviews/paper.md"
       ]
     },
     {
