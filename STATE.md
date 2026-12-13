@@ -4,7 +4,13 @@
 
 ## Publication
 
-[All nineteen articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All twenty articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Reversing four steps
+
+[Paper](output/pdf/square.pdf) · [LaTeX](paper/square.tex) · [Theorem](formal/FrontierResearch/SquareExact.lean#L47) · [Review](reviews/square.md) · [Clean receipt](results/square-check.json) · [Replay](results/square-formal.txt)
+
+[A020](research/approaches/A020.md) constructs a single closed normal form V from any M. For every n ≥ 2, V V has the same answer as M. Sharing V through D requires n ≥ 3 as well. These two tests only need to consider normal forms in which each of the first two parameters is called once at a fixed position. The proof uses [four reversible steps](research/claims/C050.md). The unresolved task is to decide the entire [class with those use paths](research/claims/C051.md) by direct operations. [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) · [Integration](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/150)
 
 ## A limit for queries on the entire binding graph
 

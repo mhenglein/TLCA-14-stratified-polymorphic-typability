@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-unary-release
   - Next: Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.
 
+- [A020: Two copies of one normal form in stratified polymorphism](../research/approaches/A020.md) (completed)
+  - Owner: Codex TLCA-14-square-release
+  - Next: Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -280,6 +284,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-unary-release
   - Next: Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.
 
+- [C050: Four reversible steps and the exact cost of sharing](../research/claims/C050.md) (established)
+  - Owner: Codex TLCA-14-square-release
+  - Next: Test the reversal with an arbitrary second argument in the inner call.
+
+- [C051: One closed normal operand preserves all orders from two up](../research/claims/C051.md) (established)
+  - Owner: Codex TLCA-14-square-release
+  - Next: Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -298,4 +310,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.
+  - Next: Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.

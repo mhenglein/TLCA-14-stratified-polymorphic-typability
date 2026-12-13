@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/d85dac8aea6cbcea584f376dc1b2d3d51c00b2ce/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/d85dac8aea6cbcea584f376dc1b2d3d51c00b2ce/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+
+\newcommand{\W}[2]{W(#1,#2)}
+\newcommand{\Mhat}{\widehat M}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\sq}[1]{\langle #1\rangle}
+
+\title{Two copies of one normal form in stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a closed normal form $V_M$ from any finite lambda term
+$M$, allowing free variables. For every order $n\ge2$ of the displayed
+Giannini--Ronchi Della Rocca stratification, $V_M\,V_M$ is typable
+exactly when $M$ is. The same construction works at every order.
+Using one parameter twice, as in $(\lam x.x\,x)\,V_M$, imposes
+exactly one extra condition, $n\ge3$. Each of the first two parameters
+of $V_M$ occurs just once and receives two arguments. The key is a
+reversible sequence of four ordinary beta steps with arbitrary open
+operands. This reduces the general decision to a restricted class of
+self-applications and gives a direct rule on a family within the class.
+It leaves open how to decide the whole class directly.
+\end{abstract}
+
+\section{The two uses}\label{sec:intro}
+
+Write $I=\lam x.x$ and $D=\lam x.x\,x$. Ordinary reduction takes
+$D\,V$ to $V\,V$ in one step. Yet in the first term a single binding
+must supply both uses. In the second the two copies can make different
+choices. How much difference can this make when $V$ contains no redex?
+
+Let $\T_n$ contain the terms admitting some type in some context at
+order $n$ in the displayed system of TLCA problem~14~\cite{tlca}.
+All terms are finite and pure. Application associates to the left.
+Normal means having no beta redex, including under a lambda.
+The following class is defined using only the syntax and binding links.
+
+\begin{definition}\label{def:class}
+Let $\mathcal V$ consist of closed normal forms
+\[
+          \lam p u.\,u\,(\lam z.p\,L\,H)\,B
+\]
+in which the two displayed head occurrences are the only uses of
+$p$ and $u$. Thus $B$ is closed, and the only possible free variable of $L$ or $H$ is $z$. Bound names
+may always be changed to avoid capture.
+\end{definition}
+
+\begin{theorem}\label{thm:transfer}
+There is an explicit map $M\mapsto V_M\in\mathcal V$, independent
+of $n$, such that for all open or closed $M$ and every $n\ge2$,
+\begin{align*}
+ V_M\,V_M\in\T_n &\iff M\in\T_n,\\
+ D\,V_M\in\T_n &\iff n\ge3\ \text{and}\ M\in\T_n.
+\end{align*}
+The second equivalence holds also at zero and one.
+\end{theorem}
+
+Consequently a direct test for $V\,V$ on $\mathcal V$ would suffice
+for all terms at each $n\ge2$. For $D\,V$ the same conclusion holds
+from three up. At order two there is already a short test for $D\,V$
+on \emph{all} normal abstractions~\cite{operations}. Here it rejects
+every $V\in\mathcal V$, since substituting $V$ for $p$ creates a redex
+at the call on $L$.
+
+\subsection{The reversible computation}
+
+Take arbitrary terms $F,B$, even with free variables in common, and use
+fresh binders throughout. Set
+\[
+   A=\lam a.F,\qquad W=\W F B=\lam p u.\,u\,(\lam z.p\,z\,A)\,B.
+\]
+The point of $A$ is that it will discard the unneeded call on $z$. For a strong beta step
+$\longrightarrow$, permitted at any position, we obtain
+\begin{align}
+ W\,W &\longrightarrow \lam u.u\,(\lam z.W\,z\,A)\,B
+ \nonumber\\
+ &\longrightarrow
+ \lam u.u\,\bigl(\lam z.(\lam v.v\,(\lam w.z\,w\,A)\,B)\,A\bigr)\,B
+ \nonumber\\
+ &\longrightarrow \lam u.u\,\bigl(\lam z.A\,(\lam w.z\,w\,A)\,B\bigr)\,B
+ \nonumber\\
+ &\longrightarrow \lam u.u\,(\lam z.F\,B)\,B = E(F,B).
+ \label{eq:four}
+\end{align}
+The last copy of $B$ survives separately. None of these steps
+contracts a redex inside $F$ or $B$.
+
+\begin{theorem}\label{thm:four}
+For every $n\ge1$ and arbitrary $F,B$,
+\[
+      W\,W\in\T_n \iff E(F,B)\in\T_n \iff F\,B\in\T_n .
+\]
+For every $n\ge0$,
+\[
+      D\,W\in\T_n \iff n\ge3\ \text{and}\ F\,B\in\T_n .
+\]
+\end{theorem}
+
+This is a rule for membership of the displayed terms as a whole.
+It makes no assertion of equality of result types or replacement
+inside every enclosing context.
+
+\begin{example}
+Take $F=B=I$. Then $W$ is a closed normal form. Since $I\,I$ works
+even at zero, the square $W\,W$ works at every positive order.
+The shared term $D\,W$ fails at two and passes at three. For the
+open pair $F=B=y$, the application $y\,y$ already works at one.
+The same test applies despite the common free variable.
+\end{example}
+
+\section{The system and the cost of a shared call}\label{sec:bound}
+
+\subsection{The displayed rule}
+
+We use the question of Giannini and Ronchi Della Rocca as printed
+in~\cite{tlca}. In Curry-style System F, types are atoms, arrows and
+universal types. A context $\Gamma$ is a finite assignment of types
+to distinct term variables. Unused assumptions are allowed. Apart
+from the level condition, we take the usual Curry rules
+\[
+ \frac{x:A\in\Gamma}{\Gamma\vdash_n x:A}\qquad
+ \frac{\Gamma,x:A\vdash_n t:B}{\Gamma\vdash_n\lam x.t:A\arr B}
+ \qquad
+ \frac{\Gamma\vdash_n f:A\arr B\quad\Gamma\vdash_n t:A}
+      {\Gamma\vdash_n f\,t:B}
+\]
+and the following quantifier rules, where $\alpha$ is a type variable.
+\[
+ \frac{\Gamma\vdash_n t:C\qquad \alpha\notin\mathrm{FV}(\Gamma)}
+      {\Gamma\vdash_n t:\forall\alpha.C}
+ \qquad
+ \frac{\Gamma\vdash_n t:\forall\alpha.C\qquad \ell_\alpha(C)\le n}
+      {\Gamma\vdash_n t:C[T/\alpha]} .
+\]
+Here $T$ is arbitrary, including a quantified type. Substitution avoids
+capture. Take the maximum of one plus the number of enclosing arrows
+at each free occurrence of $\alpha$ in $C$. The empty maximum is zero. Count both arrow branches and ignore
+quantifiers in measuring depth. Inner binders shadow occurrences.
+The measurement is made before substitution.
+
+Membership is monotone in $n$. The normal-form converse at one
+in~\cite{tlca} cannot be taken literally. Typing the left identity
+at $(b\arr b)\arr(b\arr b)$ and the right at $b\arr b$ gives $I\,I$
+without an opening.
+
+\subsection{Removing adjacent quantifier rules}
+
+For this proof alone, call a derivation \emph{shortened} if no
+generalization is immediately followed by an opening. We need no
+bound on the unused quantifiers in types.
+
+\begin{lemma}\label{lem:shorten}
+A shortened derivation stays shortened under capture-avoiding
+substitution of types for free atoms. Every derivable judgement has
+a shortened derivation.
+\end{lemma}
+\begin{proof}
+For substitution, first rename bound atoms and the fresh atoms of
+generalizations away from the domain and images of the substitution
+$\sigma$. Proceed by induction. Lookup, abstraction and application
+commute with substitution of the types throughout the context and
+result. At a generalization the renamed atom remains absent from the
+context. At an opening, with bound atom $\alpha$, we have
+\[
+ \sigma(C[T/\alpha])=(\sigma C)[\sigma T/\alpha],
+             \qquad \ell_\alpha(\sigma C)=\ell_\alpha(C).
+\]
+Indeed each path to an occurrence of $\alpha$ in $C$ is unchanged.
+Substitution only replaces other leaves, and inserts no new free
+$\alpha$. Thus all the same rules still apply, in the same order.
+
+Now induct on any derivation, shortening the premises first. Only a
+final opening can make a new adjacent pair. If it does, the shortened
+premise ends by generalizing $\alpha$ in $\Gamma\vdash_n t:C$.
+Substitute $T$ for $\alpha$ in the proof of this last judgement.
+Its context is unchanged by freshness. The first part gives a shortened
+proof of exactly the desired conclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:reduction}
+Membership passes to every subterm and is preserved by strong beta
+reduction. If $F\,B\in\T_n$, then for some $\Gamma,T,Z$ there are
+proofs of $\Gamma\vdash_n F:T\arr Z$ and $\Gamma\vdash_n B:T$.
+\end{lemma}
+\begin{proof}
+The term rules give the subproofs, each in its own context.
+At an application look below any final quantifier rules to obtain
+the two stated premises.
+
+We use two facts about arbitrary derivations. Weakening by a new
+assumption holds by induction, renaming generalization atoms away
+from the added type. Second, from $\Gamma,x:A\vdash_n t:B$ and
+$\Gamma\vdash_n u:A$ obtain $\Gamma\vdash_n t[u/x]:B$.
+Induct on the first proof. At a lookup of $x$ use the second proof.
+Under a fresh lambda weaken the second proof by its parameter.
+Application uses both induction hypotheses. Generalization retains
+freshness on removing the assumption, and opening keeps its original
+type and level test.
+
+Apply \cref{lem:shorten} before a contraction. Between term rules
+there can now be only openings followed by generalizations. An
+abstraction starts at an arrow, so it admits no initial opening.
+If it is the operator premise of an application it must end at an
+arrow, hence has no final generalization either. At the redex we
+therefore have the exact two premises of term substitution. Replace
+the application proof by the resulting proof and rebuild every
+enclosing rule unchanged. The result need not stay shortened.
+\end{proof}
+
+\subsection{A path that must grow}
+
+\begin{lemma}\label{lem:price}
+Suppose $\lam p.N$ contains a call $p\,L$ in $N$ with that binding.
+If $D\,(\lam p.N)\in\T_n$ then $n\ge3$.
+Also $D\,D\notin\T_n$ for every $n$.
+\end{lemma}
+\begin{proof}
+Use the first-domain argument of~\cite{descent}. Starting at a type
+$S$, always take the \emph{left} child at every arrow, descend into
+the body of every quantifier and stop at the first variable.
+Thus $d(a)=0$, $d(A\arr B)=1+d(A)$ and $d(\forall a.A)=d(A)$.
+Keep track of the binder of the terminal variable, if any.
+Generalization leaves $d$ unchanged. Opening a prefix quantifier
+can increase $d$ only by substituting at this terminal occurrence.
+It never decreases $d$.
+
+Shorten a proof of $D\,(\lam p.N)$ by \cref{lem:shorten}. The body
+$x\,x$ of $D$ has some assumption $x:S$ where the right abstraction
+has type $S$. At its application rule the two uses have types
+$C\arr H$ and $C$. The second use gives $d(C)\ge d(S)$, so the
+first must satisfy
+\[
+                 d(C\arr H)=1+d(C)>d(S).
+\]
+The proof for $\lam p.N$ starts at $P\arr R$ with assumption $p:P$
+and can only generalize. Hence $S=\forall\vec a.(P\arr R)$.
+The first use of $x$ must open precisely this prefix to reach its
+arrow. If they left the path unchanged, then $d(C)=d(P)<d(S)$,
+contradicting the bound for the second use. Only the operator use
+has to grow strictly. None of these openings can enter $P$ and open a quantifier
+\emph{within} it. If the terminal variable of $P$ is internally bound,
+or free and absent from $\vec a$, its path cannot grow. It must
+therefore be a free occurrence in $P$ bound by some $a_i$ in
+$\vec a$. When that binder is opened earlier substitutions have
+left this path intact, since they replace other leaves. The occurrence
+lies below $1+d(P)$ arrows. Its opening forces $n\ge 2+d(P)$.
+
+Now consider any occurrence of $p$ in $N$. Its context still contains
+$p:P$, even beneath other lambdas. An opening cannot affect the
+terminal free occurrence of $a_i$, and generalization cannot bind
+$a_i$ because it is free in this assumption. Induction on those
+rules fixes both the terminal atom and $d(P)$ at every use. This
+argument would fail for $P=\forall a.a$, already excluded by the
+preceding paragraph. A use as operator has an arrow type, giving
+$d(P)\ge1$. When $N=p\,p$, the application would require depths
+$1+d(C')$ and $d(C')$ for its two uses, both equal to $d(P)$.
+This is impossible.
+\end{proof}
+
+\section{Reversing the four steps}\label{sec:reverse}
+
+\begin{proof}[Proof of \cref{thm:four}]
+By \cref{lem:reduction} the four steps in \eqref{eq:four} send
+membership of $W\,W$ to membership of $E(F,B)$. The latter has
+$F\,B$ as a subterm under fresh binders, so it gives membership
+of $F\,B$. We now prove the reverse implication without assuming
+a general subject expansion rule.
+
+Take $\Gamma,T,Z$ from \cref{lem:reduction} for $F\,B$ and set
+\[
+   \bot=\forall b.b,\qquad
+   Q=(\bot\arr Z)\arr T\arr Z,\qquad
+   R=Q\arr Z,\qquad
+   S(X)=(X\arr R)\arr R .
+\]
+Arrows associate to the right. We claim that for every type $X$,
+\[
+                     \Gamma\vdash_n W:S(X).
+\]
+Indeed extend $\Gamma$ by $p:X\arr R$, $u:Q$ and $z:\bot$.
+Use $z$ at $X$ by one opening of level one. Weaken the proof of
+$F:T\arr Z$ and abstract the ignored variable of $A$ at $\bot\arr Z$.
+Then $A:Q$, so $p\,z\,A:Z$. Abstracting $z$ gives $\bot\arr Z$.
+Now $u$ can receive this argument and $B:T$, giving $Z$. Abstract
+$u$ and $p$ to prove the claim. All weakening is after freshening.
+The free variables of $F$ and $B$ retain the same assumptions.
+
+For $W\,W$ choose any atom $c$. Use $X=c$ on the right and $X=c\arr R$
+on the left. The domain on the left is precisely $S(c)$, as required.
+This proves the first line.
+
+If $D\,W$ belongs, \cref{lem:price} gives $n\ge3$ and one step gives
+$W\,W$. Conversely suppose $n\ge3$ and $F\,B$ belongs. Choose $c$
+fresh for both $\Gamma$ and $R$. Generalize the proof for $X=c$
+to obtain $W:\forall c.S(c)$. In the proof of $D$, give this one type
+to the shared parameter. Its two uses may open at $c\arr R$ and $c$,
+respectively, since the sole bound occurrence is below two arrows.
+Abstract and apply to $W$. This proves both directions.
+\end{proof}
+
+\begin{remark}
+The first call on $p$ takes the variable $z$ as input. Its assumption
+$\bot$ can meet any requirement at cost one. This is why the reverse
+construction can choose $X$ freely while keeping the output $R$
+unchanged. For an arbitrary first argument this reasoning need not apply.
+\end{remark}
+
+\section{A single transformation for all orders}\label{sec:image}
+
+We recall the construction from~\cite{short} that replaces an arbitrary
+term by a closed normal function applied to $I$. Close the free variables
+of $M$ by outer lambdas to obtain $\Mhat$. Choose a new variable $i$.
+Recursively put
+\[
+ \sq{x}_i=x,\qquad
+ \sq{\lam x.N}_i=\lam x.\sq{N}_i,\qquad
+ \sq{F\,B}_i=i\,\sq F_i\,\sq B_i .
+\]
+Each application now has a variable head. With $w,s$ fresh, set
+\[
+     J_M=\lam i w s.s\,\sq{\Mhat}_i,
+        \qquad V_M=\W{J_M}{I}.
+\]
+
+\begin{lemma}\label{lem:ready}
+$J_M$ is closed and normal. For every $n\ge2$,
+$J_M\,I\in\T_n$ if and only if $M\in\T_n$.
+\end{lemma}
+\begin{proof}
+Closure and normality follow by induction on the displayed construction.
+Supplying $I$ for $i$ restores $\Mhat$ inside the term by contracting
+the inserted identities. Formally, for an application contract the
+new identity on its first argument, then use induction on both children.
+Under a lambda reduce the body. Thus membership of $J_M\,I$ implies
+membership of $M$ by \cref{lem:reduction}.
+
+Conversely, abstract the free assumptions in a typing of $M$, weakening
+first for unused slots if needed. This gives a typing of $\Mhat$ in the
+empty context. Set $P=\forall a.(a\arr a)$. In the presence of $i:P$
+one can type the transformed term at the old type. Induct on the
+derivation. At each application open $i$ at the entire function type
+from the old premise, at cost two, apply this instance to the transformed operator,
+then apply the result to the transformed operand. At lookup keep the
+old assumption. At abstraction pass the extra assumption for $i$
+under the fresh binder. Generalization stays legal since $P$ has
+no free atom, and an opening uses the original replacement in the
+unchanged body type. This includes quantifier rules at the root.
+
+If the resulting type is $Y$, assign $s:\bot$ and open this assumption
+at $Y\arr\bot$. The ignored $w$ may have any type. Abstract $s,w,i$
+and supply $I:P$. This types the original redex $J_M\,I$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:transfer}]
+The operands $J_M$ and $I$ are closed normal forms. Consequently
+$V_M$ is closed and normal. The only calls on $p$ and $u$ are the
+two binary calls of \cref{def:class}. Apply \cref{thm:four} to
+$F=J_M$ and $B=I$, then \cref{lem:ready}. For $D\,V_M$ at $n<3$
+use \cref{lem:price} directly.
+\end{proof}
+
+\begin{example}
+For $M=D\,D$, the expression $\sq M_i$ is
+$i\,(\lam x.i\,x\,x)\,(\lam x.i\,x\,x)$. The resulting $V_M$ is
+normal, with the same two outer use addresses as $V_I$. Yet
+$V_M\,V_M$ fails at every order by \cref{lem:price,thm:transfer}
+and monotonicity. By contrast $V_I\,V_I$ passes at two and
+$D\,V_I$ first passes at three.
+\end{example}
+
+\section{Scope and related work}\label{sec:scope}
+
+The authors of the original question reported fixed-order inference
+in~\cite[pp.~18--19]{tacs}. We use the rule in~\cite{tlca}. The
+\repo{sources/README.md}{source notes} explain the volume correction
+for~\cite{inco} and the limits of the comparison with the full journal
+text. We make no priority claim.
+
+Expansion arguments depend on the type discipline and the reductions
+allowed. For instance, Dudenhefner~\cite[Lemmas 10 and 12]{dud} uses
+two expansion rules for Coppo--Dezani intersection types. Here even
+a single use under a lambda can lose arbitrarily many orders
+\cite{single}. Our reversal applies to the particular computation
+\eqref{eq:four}. The earlier single-redex construction~\cite{short}
+bounds all maximal lengths but depends on the target order. Here
+the operands are identical and work simultaneously at all orders.
+There is no bound asserted on reduction beyond the four specified steps.
+
+The remaining problem is to decide $V\,V$ directly for the whole of
+$\mathcal V$. In \cref{def:class} the argument $L$ need not be $z$,
+and $H$ need not discard its first input. Even in the reversible case,
+the smaller application $F\,B$ can still carry the whole question.
+The existing terminating test~\cite{local} uses an auxiliary machine.
+Neither the reduction nor the four-step rule supplies a general
+replacement for it.
+
+\section{Verification}
+
+The proofs use Lean 4.33.1 and its standard library.
+For \cref{lem:reduction,lem:price}, Lean uses the stronger restriction
+on derivation shape of~\cite{unary}. It also deletes vacuous and
+over-limit binders and may change context and result. Both arguments
+need only preservation of membership here. The shorter route of
+\cref{lem:shorten} to an unchanged judgement and its use in the
+two proofs here are paper arguments. Lean checks the conclusions
+of \cref{lem:reduction,lem:price} by the reduced proofs. In the formal
+statement of \cref{def:class} each list of uses is measured from the
+body of its binder. Function and argument addresses distinguish the two
+children of an application. These two lists together with closedness
+and normality give the displayed syntax by inspection. The formal
+closures abstract all slots up to the largest free index, including
+unused slots between variables.
+
+\begin{description}
+\small\raggedright
+\item[Foundations.]
+\code{Syntax}{Deriv}{66}, \code{Normalize}{normalize}{117},
+\code{Contract}{Typable.step}{69}, \code{Contract}{Typable.inside}{87},
+\code{Rigidity}{appParts}{177}, \code{FirstDescent}{barrier}{120},
+\code{HiddenExact}{noLoop}{54}, \code{Active}{normalTwo}{138}.
+\item[Four reductions.]
+\code{SquareRun}{value}{15}, \code{SquareRun}{lifted}{27},
+\code{SquareRun}{inside}{43}, \code{SquareRun}{exposed}{49},
+\code{SquareRun}{expose}{52}, \code{SquareRun}{extract}{66},
+\code{SquareExact}{reverseFour}{8}.
+\item[Reconstruction.]
+\code{SquareType}{flexible}{19}, \code{SquareType}{use}{39},
+\code{SquareType}{separate}{48}, \code{SquareType}{shared}{58}.
+\item[General terms.]
+\code{HiddenSplit}{sealIff}{23}, \code{HiddenSplit}{splitAtVar}{32},
+\code{HiddenSplit}{undoSplit}{52}, \code{HiddenSplit}{splitType}{75},
+\code{HiddenSplit}{payload}{90}, \code{HiddenSplit}{unpack}{104},
+\code{HiddenSplit}{payloadType}{110}, \code{SquareExact}{ready}{41}.
+\item[Transfer.]
+\code{SquareExact}{Form}{14}, \code{SquareExact}{form}{19},
+\code{SquareExact}{translate}{36}, \code{SquareExact}{image}{38},
+\code{SquareExact}{square}{47}, \code{SquareExact}{diagonal}{51},
+\code{SquareExact}{transfer}{57}, \code{SquareExact}{transferShared}{62},
+\code{SquareExact}{controls}{67}.
+\end{description}
+
+From the \repo{README.md}{repository root} run
+\texttt{python3 scripts/check\_formal.py} for the complete
+\repo{formal/audit.json}{axiom audit} and a fresh kernel replay.
+The allowed axioms are propositional extensionality, classical choice
+and quotient soundness. The proof uses neither the colouring criterion
+nor the auxiliary procedure. Codex developed the paper and the Lean proofs.
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{dud}
+A.~Dudenhefner.
+\href{https://itrs2024.di.unito.it/ITRS24_paper_2.pdf}{From normalization to typability via subject expansion}.
+ITRS 2024, pp.~1--4.
+
+\bibitem{operations}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/operations.pdf}{What a self-call reveals about polymorphic order}.
+Companion paper, 2026.
+
+\bibitem{single}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/single.pdf}{What can one use cost?}
+Companion paper, 2026.
+
+\bibitem{descent}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/descent.pdf}{Following the first argument in stratified self-application}.
+Companion paper, 2026.
+
+\bibitem{short}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/short.pdf}{One redex suffices for stratified typability}.
+Companion paper, 2026.
+
+\bibitem{unary}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/unary.pdf}{How many binding links must a reduction test retain?}.
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

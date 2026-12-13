@@ -2,6 +2,10 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Two copies of one normal form
+
+Run `(cd formal && lake build FrontierResearch.SquareExact)` from the root. [Four steps](FrontierResearch/SquareRun.lean#L52) · [Open reversal](FrontierResearch/SquareExact.lean#L8) · [Independent copies](FrontierResearch/SquareType.lean#L48) · [Shared input](FrontierResearch/SquareType.lean#L58) · [Use paths](FrontierResearch/SquareExact.lean#L14) · [All input terms](FrontierResearch/SquareExact.lean#L47) · [Transfer](FrontierResearch/SquareExact.lean#L57) · [Controls](FrontierResearch/SquareExact.lean#L67) · [Paper](../output/pdf/square.pdf)
+
 ## Questions on the full binding graph
 
 Run `(cd formal && lake build FrontierResearch.MonadicPair)` from the root. [Word reader](FrontierResearch/WordMiss.lean#L65) · [All returned links](FrontierResearch/WordExact.lean#L33) · [Capacity](FrontierResearch/WordCount.lean#L42) · [Query language](FrontierResearch/MonadicTree.lean#L42) · [Set quantifier](FrontierResearch/MonadicProfile.lean#L56) · [Unary impossibility](FrontierResearch/MonadicLimit.lean#L67) · [Binary information](FrontierResearch/MonadicPair.lean#L142) · [Paper](../output/pdf/unary.pdf)

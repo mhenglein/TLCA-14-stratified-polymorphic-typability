@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Find direct operations comparing two or more positions that decide sharing without reconstructing a typing or running the machine.",
+      "next_step": "Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.",
       "depends_on": [
         "C016",
         "C017",
@@ -1403,7 +1403,9 @@
         "research/claims/C046.md",
         "research/claims/C047.md",
         "research/claims/C048.md",
-        "research/claims/C049.md"
+        "research/claims/C049.md",
+        "research/claims/C050.md",
+        "research/claims/C051.md"
       ],
       "reviews": []
     },
@@ -1830,6 +1832,82 @@
       ],
       "reviews": [
         "reviews/unary.md"
+      ]
+    },
+    {
+      "id": "A020",
+      "title": "Two copies of one normal form in stratified polymorphism",
+      "status": "completed",
+      "path": "research/approaches/A020.md",
+      "owner": "Codex TLCA-14-square-release",
+      "next_step": "Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.",
+      "depends_on": [
+        "C009",
+        "C014",
+        "C045",
+        "C047",
+        "Q002"
+      ],
+      "evidence": [
+        "notes/square.md",
+        "paper/square.tex",
+        "output/pdf/square.pdf",
+        "results/square-check.json",
+        "results/square-formal.txt"
+      ],
+      "reviews": [
+        "reviews/square.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "Four reversible steps and the exact cost of sharing",
+      "status": "established",
+      "path": "research/claims/C050.md",
+      "owner": "Codex TLCA-14-square-release",
+      "next_step": "Test the reversal with an arbitrary second argument in the inner call.",
+      "depends_on": [
+        "C014",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SquareRun.lean",
+        "formal/FrontierResearch/SquareType.lean",
+        "formal/FrontierResearch/SquareExact.lean",
+        "notes/square.md",
+        "paper/square.tex",
+        "output/pdf/square.pdf",
+        "results/square-check.json",
+        "results/square-formal.txt"
+      ],
+      "reviews": [
+        "reviews/square.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "One closed normal operand preserves all orders from two up",
+      "status": "established",
+      "path": "research/claims/C051.md",
+      "owner": "Codex TLCA-14-square-release",
+      "next_step": "Decide V V on the closed normal forms with the two fixed use paths of C051. Test how far C050 extends when the second argument can use its input.",
+      "depends_on": [
+        "C009",
+        "C047",
+        "C050"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SquareRun.lean",
+        "formal/FrontierResearch/SquareType.lean",
+        "formal/FrontierResearch/SquareExact.lean",
+        "notes/square.md",
+        "paper/square.tex",
+        "output/pdf/square.pdf",
+        "results/square-check.json",
+        "results/square-formal.txt"
+      ],
+      "reviews": [
+        "reviews/square.md"
       ]
     }
   ]

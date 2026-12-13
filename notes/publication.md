@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Two copies of one normal form
+
+[Two copies of one normal form in stratified polymorphism](../output/pdf/square.pdf) is the twentieth manuscript. [Source](../paper/square.tex) · [Independent review](../reviews/square.md) · [Research record](../research/approaches/A020.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/150)
+
+All seven pages were rendered and inspected individually. The offline build from a clean extraction matched the layout text, URL sequence and 72 dpi images. The final log had no unresolved references or citations, missing glyphs, overfull boxes or underfull boxes. All nineteen earlier sources and PDFs, the build script, instructions and license retain their earlier hashes. Repacking the extraction reproduced the ZIP byte for byte.
+
+The edition has 137 pages and 862 URL annotations, including 730 project links. All 626 linked Lean declarations match the named lines across 314 file revisions. Counts include split links. External site availability is outside the link check.
+
 ## Questions at every node
 
 [How many binding links must a reduction test retain?](../output/pdf/unary.pdf) is the nineteenth manuscript. [Source](../paper/unary.tex) · [Independent review](../reviews/unary.md) · [Research record](../research/approaches/A019.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/144)
