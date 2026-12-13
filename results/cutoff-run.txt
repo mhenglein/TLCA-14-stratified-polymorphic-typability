@@ -1,0 +1,7 @@
+PASS order two, I I has cutoff 6 + 80 * 48^90
+PASS budgets 1 through 9 are inconclusive
+PASS budget 10 is included
+PASS final attempt alone
+PASS order one, ordinary redex
+PASS order two, open variable in slot 7
+PASS order two, D I
