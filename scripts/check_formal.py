@@ -101,8 +101,13 @@ def main() -> int:
         names.append(name)
         modules.add(module)
 
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
+    # Include helper modules with no named theorem, too. Lake accepts all
+    # explicit modules in one command, including separately audited roots.
+    modules.update(
+        ".".join(path.relative_to(FORMAL).with_suffix("").parts)
+        for path in (FORMAL / "FrontierResearch").rglob("*.lean")
+    )
+    run(["lake", "build", *("+" + m for m in sorted(modules))], cwd=FORMAL)
 
     audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:
@@ -124,11 +129,21 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
+    # The pinned leanchecker takes module prefixes. It emits a replay
+    # line for each compiled module, including helpers without audit entries.
+    roots = sorted({m.split(".")[0] for m in modules})
+    log = run(["lake", "env", "leanchecker", "--verbose", *roots], cwd=FORMAL)
+    seen = set(re.findall(r"^replaying (\S+)$", log, re.MULTILINE))
+    if missing := modules - seen:
+        raise SystemExit(f"kernel replay skipped modules: {sorted(missing)}")
+
+    # Also start with an empty environment, replaying the aggregate together
+    # with all its dependencies. This is the Lean kernel, not another prover.
+    fresh = run(["lake", "env", "leanchecker", "--fresh", "--verbose", "FrontierResearch"], cwd=FORMAL)
+    if "replaying FrontierResearch with --fresh" not in fresh.splitlines():
+        raise SystemExit("missing fresh kernel replay for FrontierResearch")
+    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); "
+          f"{len(modules)} modules; fresh kernel replay)")
     return 0
 
 

@@ -3,11 +3,6 @@ import FrontierResearch.Trees
 
 namespace FrontierResearch
 
-def bare : Term → Coloured
-  | .var i => .var i ⟨[],[]⟩
-  | .lam t => .lam (bare t) ⟨[],[]⟩
-  | .app l r => .app (bare l) (bare r) ⟨[],[]⟩
-
 theorem bareErase (t : Term) : (bare t).erase = t := by
   induction t <;> simp_all [bare,Coloured.erase]
 
