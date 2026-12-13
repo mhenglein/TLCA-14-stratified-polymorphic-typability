@@ -14167,6 +14167,165 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Parity.Family.near",
+      "module": "FrontierResearch.ParityFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Parity.Family.read",
+      "module": "FrontierResearch.ParityFamily",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.Family.mirror",
+      "module": "FrontierResearch.ParityFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Parity.Family.split",
+      "module": "FrontierResearch.ParityFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Parity.group",
+      "module": "FrontierResearch.ParityFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.family",
+      "module": "FrontierResearch.ParityFamily",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.outside",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.invert",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.exactImage",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.invisible",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.necessary",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.noDetection",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.empty",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.miss",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.controls",
+      "module": "FrontierResearch.ParityLimit",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.closed",
+      "module": "FrontierResearch.ParityWord",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.choose",
+      "module": "FrontierResearch.ParityWord",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Parity.compute",
+      "module": "FrontierResearch.ParityWord",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Parity.evenFails",
+      "module": "FrontierResearch.ParityWord",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.thread",
+      "module": "FrontierResearch.ParityWord",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Parity.exactOrder",
+      "module": "FrontierResearch.ParityWord",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
