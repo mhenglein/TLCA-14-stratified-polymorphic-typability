@@ -123,6 +123,28 @@ equalities. After the change, a single beta contraction in any one term
 preserves its new judgment, possibly with a proof that needs reducing again.
 \end{lemma}
 \begin{proof}
+We use two elementary facts about the rules. First, renaming variables
+consistently or adding unused term assumptions preserves a typing. To see
+this, rebuild the same proof, first renaming the fresh name of each
+generalization away from all new assumptions. The variable rule is still
+available, the arrow rules use the same assumptions in their premises
+and the elimination test is unchanged. An unused assumption can likewise
+be deleted, since no lookup needs it and the freshness test only weakens.
+
+Second, a finite capture-free substitution $\theta$ on free type atoms preserves
+a proof at the same order, mapping all its judgments. Induct on the proof.
+Lookup and the arrows commute with $\theta$. At generalization choose
+a name $a$ fresh for the substitution domain, its images and the new
+context, renaming the premise accordingly. At elimination use
+\[
+ \theta(T[U/a])=(\theta T)[\theta U/a],
+ \qquad \ell_a(\theta T)=\ell_a(T)
+\]
+with the bound name fresh in the same sense. Both identities follow by
+induction on $T$. In particular substitution at a different atom cannot
+introduce an occurrence of $a$. This argument also preserves reducedness
+when every substituted type is reduced.
+
 Reserve a fresh atom $o$ and rename free atoms away from it. Drop each
 quantifier of level zero or greater than $n$, replacing its bound occurrences
 by $o$. Keep the others. Bound names are chosen distinct. Dropping a binder
@@ -146,9 +168,12 @@ first assertion, with a map independent of the individual proofs.
 At a redex, the function is a lambda used at an arrow. Its reduced proof
 must end at the abstraction rule, as any final generalization would give
 a quantifier. Substitute the argument derivation for the discharged variable
-in the body. Induction on that body proof justifies the substitution. At
-a generalization choose a name fresh for the enlarged context and argument
-proof. At an opening the type and level are unchanged. Reattach all rules
+in the body. Induct on that body proof. At the discharged variable insert the argument
+proof and at other variables keep the lookup. Rebuild applications from
+both premises. Under a lambda freshen the term binder and weaken the argument
+proof by that assumption. At generalization the remaining context is smaller,
+so the original freshness condition suffices. At an opening, term substitution
+changes neither the type nor the level. Reattach all rules
 above the redex, including any enclosing term rules. This proves the last
 assertion. To contract again, apply the map to the entire family, including
 the terms that did not move.
@@ -176,8 +201,23 @@ the prefix differently.
 
 In particular the first call supplies a proof of $I:F$. In the second
 call put this proof in place of the proof of $V:F$, retaining every rule
-above it. If the receiver $D$ has type $A\to E$, we now have derivations
-of $p\,I\,I^k:A$ and $p\,V\,I^k:A$ under the same assumptions. Substitute
+above it. More explicitly, if $\Delta$ is the common context including
+$p:S$ and $f$, the relevant subtree and the proof above it have the form
+\[
+ \frac{\Delta\vdash_n p:F\to R\qquad\Delta\vdash_n V:F}
+      {\Delta\vdash_n p\,V:R}
+ \quad\rightsquigarrow\quad
+ \Delta\vdash_n p\,V\,I^k:A .
+\]
+Here $A$ is the actual domain of the receiver $D:A\to E$. Keep the left
+premise unchanged. Replacing the right one by $\Delta\vdash_n I:F$ gives
+exactly $R$ at the application. Induct up the indicated path. At an
+opening the input type is unchanged, hence the same replacement has the same
+level test. At generalization the context is unchanged. At each application
+the other premise still supplies the same domain. This proves
+$\Delta\vdash_n p\,I\,I^k:A$. In particular we never require $R$ or $A$
+to equal $F$, nor do we infer a result type from the partial call.
+Substitute
 the projection for $p$ in these derivations and the receiver proof. Contract
 its $k+1$ applications in each call by \cref{lem:joint}. The common $A$ may
 change, but both results and the receiver domain change together. Drop
