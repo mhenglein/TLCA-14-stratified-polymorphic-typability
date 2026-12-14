@@ -55,13 +55,16 @@ theorem discardAll (t : Term) (rs : List Term) : Run (run (hold rs.length t) rs)
     rw [eraseArgument] at s
     exact (runFn (.one s) rs).trans ih
 
-theorem deliver (t) (rs : List Term) : Run (.app (supply rs) (hold rs.length t)) t := by
+theorem applyAll (t) (rs : List Term) : Run (.app (supply rs) t) (run t rs) := by
   apply (Run.one Beta.root).trans
   rw [runSub,List.map_map]
-  have e : (fun u : Term => u.subst (single (hold rs.length t))) ∘ Term.shift = id :=
+  have e : (fun u : Term => u.subst (single t)) ∘ Term.shift = id :=
     funext fun u => eraseArgument u _
   rw [e,List.map_id]
-  exact discardAll _ _
+  exact .refl _
+
+theorem deliver (t) (rs : List Term) : Run (.app (supply rs) (hold rs.length t)) t :=
+  (applyAll _ _).trans (discardAll _ _)
 
 theorem Uses.reduce (h : Uses j i t u) {σ : Nat → Term} {rs : List Term}
     (l : rs.length = j) (e : σ i = supply rs) : Run (t.subst σ) (u.subst σ) := by

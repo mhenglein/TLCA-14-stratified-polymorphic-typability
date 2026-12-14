@@ -54,8 +54,9 @@ theorem backward {rs : List Term} (h : Uses rs.length 0 t u.shift)
     rfl (v.shift c)
   exact ⟨_,.app (.lam cl m) y,.refl _⟩
 
-/-- The intervening terms, the payloads and the surrounding context
-are unrestricted. All j arguments are retained even for zero calls. -/
+/-- The receiver and payloads obey Uses, including any nested first
+calls. The one-hole context is arbitrary. All j side arguments are
+retained even when there are no calls. -/
 theorem contextual {rs : List Term} (h : Uses rs.length 0 t u.shift)
     (l : rs.length+2 ≤ n) :
     SameAt n (.app (.lam t) (supply rs)) (retain rs u) :=
