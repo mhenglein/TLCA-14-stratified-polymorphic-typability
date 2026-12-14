@@ -4,6 +4,12 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## One receiver for simultaneous polymorphic use
+
+[Article](../output/pdf/fixed.pdf) · [LaTeX](../paper/fixed.tex) · [Reader reports](../reviews/fixed.md) · [A027](../research/approaches/A027.md) · [Release #201](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/201)
+
+We inspected all six pages of the 27th article, including the common-domain quantifiers on page one, the three lists of openings on page four and the worked triangle on page five. The log showed no box warnings, missing glyphs, undefined citations or unresolved cross-references. The standalone package reproduced itself. An offline build from the extracted source matched the published layout text, ordered URLs and 72 dpi rendered pixels. The previous 26 sources and PDFs retained their verified hashes. The 204 pages contain 1,284 URL annotations. We checked 1,123 project targets including 947 declaration names and lines. The 161 external annotations are an inventory, without a guarantee that the sites will remain available.
+
 ## Simultaneous calls in stratified polymorphism
 
 [Article](../output/pdf/together.pdf) · [LaTeX](../paper/together.tex) · [Reader reports](../reviews/together.md) · [A026](../research/approaches/A026.md) · [Release #196](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/196)

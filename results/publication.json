@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "b704f8666f1e63ee3419de453f290ea67196daac918f66b474c735757087da5c",
+  "archive_sha256": "5d19d6b61110532971d26ac3698079dc4ba4d6cd220291599484b83b34a52529",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -73,6 +73,15 @@
       "tex_sha256": "bf211736d31263b5a7afa475f744e9fd36ccfb2b9a5e255b81ce370ffad8043b",
       "pdf_sha256": "f05cc27228a3ec65c08ff2cb11eae33ac253bf0e56b3cb2730a18b83998042e0",
       "ppm_72dpi_sha256": "00eeacc11ee342391b0f767bf638de7b31e35c30b05bab6dfb5fc28c0cfc9f5c"
+    },
+    {
+      "source": "paper/fixed.tex",
+      "pdf": "output/pdf/fixed.pdf",
+      "pages": 6,
+      "urls": 38,
+      "tex_sha256": "24e2481a03b647dbb16f1db29925be3fb0819daec77d0a13e36f09d7e8d8008f",
+      "pdf_sha256": "2aec8a8198a5ade4ae563e295559464967786e6f1df91238d55587f86a234797",
+      "ppm_72dpi_sha256": "a39484aa98849dff26817a6a042b3edf23fcc1f33618eda7f0c8f95b127d43e4"
     },
     {
       "source": "paper/game.tex",

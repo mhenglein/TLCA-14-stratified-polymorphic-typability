@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-together-release
   - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
 
+- [A027: One receiver for simultaneous polymorphic use](../research/approaches/A027.md) (completed)
+  - Owner: Codex TLCA-14-fixed-release
+  - Next: For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -412,6 +416,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-together-release
   - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
 
+- [C076: One fixed receiver suffices for all nonempty lists](../research/claims/C076.md) (established)
+  - Owner: Codex TLCA-14-fixed-release
+  - Next: For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
+
+- [C077: The fixed receiver has arbitrarily large minimal failing families](../research/claims/C077.md) (established)
+  - Owner: Codex TLCA-14-fixed-release
+  - Next: For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
+
+- [C078: One closed normal argument to that same receiver carries arbitrary terms](../research/claims/C078.md) (established)
+  - Owner: Codex TLCA-14-fixed-release
+  - Next: For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -430,4 +446,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+  - Next: For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.

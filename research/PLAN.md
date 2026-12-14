@@ -128,6 +128,12 @@ Find a direct criterion for D S when S S passes but the return test is silent, t
 
 What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions. Separate any restriction to small subfamilies from a method that can follow an unbounded number of links. Compare the receiver that grows with a cycle against a receiver fixed before the graph is chosen.
 
+## One receiver for every order
+
+[A027](approaches/A027.md) answers the fixed-receiver question. Use one projection to recover the same domain below four, and select either part of a pair at four and above. A [nonempty list](claims/C076.md) transfers entry by entry. This gives both the [unbounded family](claims/C077.md) and the [single-input reduction](claims/C078.md). The empty-list converse fails when the original receiver lacks an arrow type.
+
+For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

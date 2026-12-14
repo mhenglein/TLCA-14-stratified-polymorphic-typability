@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "next_step": "For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.",
       "depends_on": [
         "C016",
         "C017",
@@ -1429,7 +1429,10 @@
         "research/claims/C072.md",
         "research/claims/C073.md",
         "research/claims/C074.md",
-        "research/claims/C075.md"
+        "research/claims/C075.md",
+        "research/claims/C076.md",
+        "research/claims/C077.md",
+        "research/claims/C078.md"
       ],
       "reviews": []
     },
@@ -2735,6 +2738,111 @@
       ],
       "reviews": [
         "reviews/together.md"
+      ]
+    },
+    {
+      "id": "A027",
+      "title": "One receiver for simultaneous polymorphic use",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "Codex TLCA-14-fixed-release",
+      "next_step": "For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.",
+      "depends_on": [
+        "Q002",
+        "C016",
+        "C051",
+        "C074",
+        "C075"
+      ],
+      "evidence": [
+        "notes/universal.md",
+        "paper/fixed.tex",
+        "output/pdf/fixed.pdf",
+        "results/fixed-check.json",
+        "results/fixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "One fixed receiver suffices for all nonempty lists",
+      "status": "established",
+      "path": "research/claims/C076.md",
+      "owner": "Codex TLCA-14-fixed-release",
+      "next_step": "For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.",
+      "depends_on": [
+        "C016",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManyCallsJoint.lean",
+        "formal/FrontierResearch/UniversalPair.lean",
+        "formal/FrontierResearch/UniversalBuild.lean",
+        "formal/FrontierResearch/UniversalSmall.lean",
+        "formal/FrontierResearch/UniversalBind.lean",
+        "formal/FrontierResearch/UniversalRead.lean",
+        "formal/FrontierResearch/UniversalExact.lean",
+        "notes/universal.md",
+        "paper/fixed.tex",
+        "output/pdf/fixed.pdf",
+        "results/fixed-check.json",
+        "results/fixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "The fixed receiver has arbitrarily large minimal failing families",
+      "status": "established",
+      "path": "research/claims/C077.md",
+      "owner": "Codex TLCA-14-fixed-release",
+      "next_step": "For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.",
+      "depends_on": [
+        "C075",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UniversalLimit.lean",
+        "formal/FrontierResearch/DifferenceCycle.lean",
+        "formal/FrontierResearch/ManyCallsJoint.lean",
+        "notes/universal.md",
+        "paper/fixed.tex",
+        "output/pdf/fixed.pdf",
+        "results/fixed-check.json",
+        "results/fixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "One closed normal argument to that same receiver carries arbitrary terms",
+      "status": "established",
+      "path": "research/claims/C078.md",
+      "owner": "Codex TLCA-14-fixed-release",
+      "next_step": "For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.",
+      "depends_on": [
+        "C051",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UniversalExact.lean",
+        "formal/FrontierResearch/UniversalLimit.lean",
+        "formal/FrontierResearch/SquareExact.lean",
+        "formal/FrontierResearch/HiddenExact.lean",
+        "notes/universal.md",
+        "paper/fixed.tex",
+        "output/pdf/fixed.pdf",
+        "results/fixed-check.json",
+        "results/fixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
       ]
     }
   ]

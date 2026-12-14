@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 26 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 27 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## One receiver for simultaneous use
+
+[Paper](output/pdf/fixed.pdf) · [LaTeX](paper/fixed.tex) · [Proof map](formal/README.md#one-fixed-receiver) · [Review](reviews/fixed.md) · [Receipt](results/fixed-check.json) · [Replay](results/fixed-formal.txt) · [Release #201](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/201)
+
+[A027](research/approaches/A027.md) fixes H* = λr.r P L (r P K) before seeing the order or the inputs. Here P returns the first of three arguments, L the first of two and K the second of two. [Every nonempty list](research/claims/C076.md) can be transferred to this receiver. The [smallest failing lists](research/claims/C077.md) have unbounded size even at this one term. [One closed normal argument](research/claims/C078.md) already carries every instance.
+
+[Q002](research/questions/Q002.md) remains open. For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
 
 ## Simultaneous calls
 

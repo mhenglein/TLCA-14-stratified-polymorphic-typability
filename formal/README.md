@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## One fixed receiver
+
+Run `(cd formal && lake build FrontierResearch.UniversalLimit)`. [Paper](../output/pdf/fixed.pdf) · [Review](../reviews/fixed.md) · [Receipt](../results/fixed-check.json) · [Replay](../results/fixed-formal.txt)
+
+- [Definition](FrontierResearch/UniversalPair.lean#L10) · [Translation](FrontierResearch/UniversalExact.lean#L8) · [Nonempty lists](FrontierResearch/UniversalExact.lean#L24) · [Normal entries](FrontierResearch/UniversalExact.lean#L47)
+- At two and three [build the shared projection](FrontierResearch/UniversalSmall.lean#L34), [expose all three parameters](FrontierResearch/UniversalBind.lean#L8) and [exchange the inputs](FrontierResearch/UniversalRead.lean#L32). From four [package a pair](FrontierResearch/UniversalBuild.lean#L35) and [choose opposite components](FrontierResearch/UniversalPair.lean#L60).
+- [Empty case](FrontierResearch/UniversalLimit.lean#L17) · [Cycles](FrontierResearch/UniversalLimit.lean#L36) · [One input](FrontierResearch/UniversalLimit.lean#L60) · [Controls](FrontierResearch/UniversalLimit.lean#L64)
+
 ## Simultaneous calls
 
 Run `(cd formal && lake build FrontierResearch.InheritControls FrontierResearch.ManyCallsLimit)`. [Paper](../output/pdf/together.pdf) · [Review](../reviews/together.md) · [Receipt](../results/together-check.json) · [Replay](../results/together-formal.txt)

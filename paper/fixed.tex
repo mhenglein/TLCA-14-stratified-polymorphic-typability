@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/6e2bc2cbe003c29d587b26fd941370b961f38578/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/6e2bc2cbe003c29d587b26fd941370b961f38578/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\R}{H_\ast}
+\newcommand{\iterm}{W_n}
+\newcommand{\proj}{P_3}
+\title{One receiver for simultaneous polymorphic use}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A receiver accepts a list of inputs together if a single arrow
+type of the receiver admits every input at its domain. In the
+stratification of TLCA Problem~14, one closed normal receiver
+suffices for all nonempty finite lists and every order from two
+onward. The translation acts separately on each input. It uses
+a pair of selectors at higher orders and a shared projection
+at orders two and three. Even with the receiver fixed, the size
+of a smallest incompatible list is unbounded. With a single
+closed normal argument the same receiver already carries the
+general typability question.
+\end{abstract}
+
+\section{The reduction}
+
+Write $I=\lam x.x$, $L=\lam x y.x$, $K=\lam x y.y$ and
+$\proj=\lam x y z.x$. Fix the closed beta normal form
+\[
+             \R=\lam r.r\,\proj\,L\,(r\,\proj\,K).
+\]
+Applications associate to the left. Use Curry-style System~F
+with the order restriction of Giannini and Ronchi Della
+Rocca as displayed in TLCA Problem~14~\cite{tlca}.
+Write $M\in\T_n$ if there are a finite context and a type
+for $M$ at order $n$. Define
+\[
+  \J_n(H;U_1,\ldots,U_l)
+  \ \Longleftrightarrow\
+  \exists\,\Gamma,A,B\quad
+  \Gamma\vdash_n H:A\arr B\quad\text{and}\quad
+  \Gamma\vdash_n U_i:A\ \ (1\le i\le l).
+\]
+The order of quantification matters. Testing $H\,U_i$ one at a
+time would permit a different choice of $A$ on each occasion.
+
+\begin{theorem}\label{th:fixed}
+For every $n\ge2$, every $l\ge1$ and arbitrary finite terms
+$H,U_1,\ldots,U_l$, possibly open with common free variables,
+\[
+   \J_n(H;U_1,\ldots,U_l)
+   \quad\Longleftrightarrow\quad
+   \J_n(\R;\iterm(H,U_1),\ldots,\iterm(H,U_l)),
+\]
+where the binders below are fresh and
+\[
+ \iterm(H,U)=
+ \begin{cases}
+ \lam p q c.q\,H\,H\,(p\,U\,I\,I),& 2\le n\le3,\\
+ \lam p q.q\,H\,U, & n\ge4 .
+ \end{cases}
+\]
+If $H,U$ are beta normal in a given scope then so is
+$\iterm(H,U)$. In particular closed normal inputs give a
+closed normal entry.
+\end{theorem}
+
+The receiver never changes. At high orders the two uses select
+opposite components of a pair. At lower orders, we exploit the
+fact that $\proj$ cannot vary its first domain. This lets us
+replace one input by another before making the selection.
+
+\begin{example}
+For a singleton, $\J_n(H;U)$ means exactly $H\,U\in\T_n$, by
+inverting the application rule or applying it. At order four
+the two copies of $\lam p q.q\,H\,U$ in the root reduct select
+$H$ and $U$. At order two the left copy, after its three
+inputs, produces $L\,H\,H\,(\proj\,U\,I\,I)$, again reducing
+to $H\,U$. For several inputs the reductions alone do not
+justify a common domain. That is the point of the reverse
+implication.
+\end{example}
+
+The 1991 account~\cite[pp.~18--19]{tacs} already discusses
+inference at fixed orders. The journal bibliographic entry
+uses the DOI metadata~\cite{inco}. The problem list prints a
+different title and volume~110. We have not compared the display
+with the full journal text. We use the result on simultaneous
+calls~\cite{together} and the normal-form translation
+of~\cite{square}. Our reduction isolates one receiver. It leaves
+open a direct characterization of the arguments it accepts
+without an auxiliary procedure.
+
+\section{Two facts about the order rule}
+
+Use the ordinary lookup, arrow and generalization rules. The
+generalized type variable must be absent from the assumptions.
+An opening, with capture-free substitution, has the form
+\[
+ \frac{\Gamma\vdash_n t:\forall a.S \qquad \dep_a(S)\le n}
+      {\Gamma\vdash_n t:S[V/a]} .
+\]
+Here $V$ is arbitrary. The level is the maximum of one plus the
+number of enclosing arrows over free occurrences of $a$ in $S$,
+zero for none. Count both branches. Quantifiers add no depth
+and shadow their variables. In particular $I\,I\in\T_0$ by arrow
+rules alone. We use the displayed rule even at low orders.
+
+\begin{lemma}\label{lem:proof}
+One may shorten a proof so that openings precede generalizations
+at each node. An abstraction used at an arrow now ends in
+abstraction. An opening can be replayed in any context with a
+proof at its premise type. Simultaneous acceptance is preserved
+by finite strong beta reductions in a receiver or its entries.
+\end{lemma}
+\begin{proof}
+First rename bound atoms and generalized atoms fresh for any
+substitution on free atoms. Substitution preserves the level of
+each other binder. The old paths to its occurrences are intact
+and no occurrence is introduced. Induction over the rules now
+allows substitution throughout a proof. In particular, to cancel
+a generalization immediately followed by opening, substitute
+the replacement throughout the proof before generalization.
+Freshness fixes its context. Shorten premises first. This
+cancellation removes two rules and the substitution introduces
+none. At an abstraction the first arrow cannot be opened, nor
+could final generalizations leave an arrow. To replay an opening
+append it and cancel if needed.
+
+At a redex invert the function proof at the application arrow.
+Substitute the argument proof in the resulting body proof. At
+each parameter lookup weaken it below intervening binders, choosing
+fresh generalization names. All arrow rules reassemble and each
+opening has the same premise type as before. Rebuild the rules
+above the redex. The same argument under any surrounding rules
+gives strong reduction. Apply it to each judgment, shortening
+again as necessary. The formal proof uses the version
+of~\cite[Lemma~2.2]{together} that also prunes unused or
+ineligible binders. In that version all judgments, moving or
+stationary, undergo the same change of types before each step.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+At $n\le3$, suppose $\proj$ has type $T$. All uses of a
+variable $p:T$ as a function take the same first domain.
+\end{lemma}
+\begin{proof}
+We give the argument of~\cite[Lemma~2.4]{together} for this
+projection. With distinct fresh names write
+$T=\forall\vec b.(D\arr R)$. An arrow is present since the
+outer abstraction creates one, and neither generalization nor
+opening can delete it. We prove two invariants by induction on
+the rules above this abstraction.
+\begin{enumerate}
+\item If $b_j$ occurs in $D$, its level in the body of its
+binder is at least four.
+\item If an atom free in $D$ is outside $\vec b$, its level
+in $T$ is at least four.
+\end{enumerate}
+At the abstraction the prefix is empty. Consider an atom
+free in $D$. A lookup of the returned first parameter has
+type $D$. Its assumption prevents generalizing this atom.
+Opening substitutes only for bound occurrences. Thus a free
+occurrence persists at lookup and through the remaining
+rules on that variable. Each of the three abstractions adds
+one arrow on the way to that occurrence. Any quantifier
+rules between the abstractions preserve it because the
+first parameter remains in scope. This proves the second
+invariant at the starting arrow.
+
+Generalizing an atom of $D$ now turns the second bound into
+the first. Other generalizations change neither bound.
+In an opening, the removed binder has level at most three.
+By the first invariant it misses $D$. Substitution therefore
+leaves $D$ unchanged. Paths to all other bound occurrences
+and old free occurrences survive by capture avoidance, so
+both invariants persist.
+
+Finally start a new induction at lookup of $p:T$. Maintain
+the first invariant, the same $D$, and the fact that every
+atom in $D$ outside the current prefix is free in the original
+assumption $T$. This is true at lookup. An opening still misses
+$D$ and changes no other prefix binder's occurrences in it.
+A generalization cannot bind any of those free atoms by
+freshness for $p:T$. On reaching an arrow the prefix is empty,
+and the domain is exactly the original $D$, including its
+internal quantifiers.
+\end{proof}
+
+
+\section{Why the same receiver works}\label{sec:proof}
+
+Let $T$ be the common type of the translated entries in the
+reverse direction. A shortened proof for $\R$ at an arrow puts
+$r:T$ at both uses. Ignore quantifier rules on the result of
+the body. The last application has premises
+\begin{equation}\label{eq:uses}
+ \Gamma,r:T\vdash_n r\,\proj\,L:C\arr E,\qquad
+ \Gamma,r:T\vdash_n r\,\proj\,K:C .
+\end{equation}
+The two uses of $r$ are allowed different openings.
+
+\subsection{Orders four and above}
+
+\begin{proof}[Proof of \cref{th:fixed} for $n\ge4$]
+First assume $\J_n(H;U_1,\ldots,U_l)$ with witnesses
+$\Gamma,A,B$. Set $X=A\arr B$. Choose any fixed closed type $P$
+of $\proj$ obtainable by abstraction and generalization. Give all the translated entries type
+\[
+           P\arr\forall a.\bigl((X\arr A\arr a)\arr a\bigr).
+\]
+Indeed under $p:P$ let $q:X\arr A\arr a$ and apply it to $H$
+and $U_i$. Abstract $q$, generalize a fresh $a$, then abstract
+$p$. In the quantified body the
+occurrences of $a$ are under three arrows and one arrow,
+respectively. The level is $1+\max(3,1)=4$, so opening
+is legal.
+For the two calls to $r$ after $\proj$, open at $X$ on the left
+and $A$ on the right. Choose respectively
+\[
+            L:X\arr A\arr X,\qquad K:X\arr A\arr A .
+\]
+The left result has type $X$ and accepts the right at $A$.
+
+Conversely, fix one entry $W_1=\iterm(H,U_1)$. In the left
+premise of \eqref{eq:uses} substitute $W_1$ for $r$. In the
+right premise substitute each $W_i=\iterm(H,U_i)$ in turn.
+This gives $\J_n(W_1\,\proj\,L;(W_i\,\proj\,K)_i)$, since the
+left input type $C$ is the right result type for every $i$.
+Each side makes four head contractions. The first two return
+$L\,H\,U_1$ and $K\,H\,U_i$, respectively. The next two
+return $H$ and $U_i$. By \cref{lem:proof} these terms satisfy
+the original simultaneous condition. No step evaluated $H$ or
+any $U_i$.
+\end{proof}
+
+\subsection{Orders two and three}
+
+\begin{proof}[Proof of \cref{th:fixed} for $2\le n\le3$]
+Suppose again that $H:X$ and $U_i:A$ in $\Gamma$, with $X=A\arr B$.
+Write $J=\forall a.(a\arr a)$ and use
+\[
+   P=A\arr J\arr J\arr A,\qquad Q=X\arr X\arr X,\qquad
+   Y=\forall a.(a\arr B)
+\]
+with $a$ fresh. The selector $\proj$ takes type $P$ and either
+$L$ or $K$ takes type $Q$. Each translated entry takes type
+$P\arr Q\arr Y$. Indeed, with $p:P$ and $q:Q$, we have
+$q\,H\,H:X$ and $p\,U_i\,I\,I:A$. Abstract the unused $c$
+at type $a$ and generalize. In \eqref{eq:uses} both calls
+before their final quantifier rules have type $Y$. Open only
+the left result at $Y$ itself to obtain $Y\arr B$. This
+opening costs two.
+
+Conversely, start at the left use in \eqref{eq:uses}. Every
+intermediate result must be an arrow. Its final quantifier
+rules are therefore openings alone. Record the three lists
+of openings, allowing an empty list at any stage, and the
+two types $P,Q$ actually used for the arguments.
+\[
+    T\leadsto P\arr S,\qquad
+    S\leadsto Q\arr V,\qquad
+    V\leadsto C\arr E .
+\]
+Here $P,Q$ need not be those in the forward proof.
+In particular $P$ is the actual type of $\proj$ in the
+left call and becomes the very assumption on $p$ below.
+For each $i$, replay the first list on $W_i:T$.
+Invert its first abstraction and replay the second list on
+the body under $p:P$. Repeat under $q:Q$ with the third
+list. Invert the final abstraction. This is permitted by
+\cref{lem:proof}, since replaying an opening puts no new
+freshness condition on the extended context. We obtain
+\[
+        \Delta\vdash_n q\,H\,H\,(p\,U_i\,I\,I):E,
+        \qquad \Delta=\Gamma,p:P,q:Q,c:C .
+\]
+The same $\Delta$ works for all $i$, including the same
+assumption on the unused $c$.
+
+At $p\,U_i$ the first domain is fixed by \cref{lem:three},
+since the initial call supplies $\proj:P$. Every legal
+sequence of openings keeps that domain, say $D$.
+Every $U_i$ has type $D$ in $\Delta$. At the final application
+in the first entry choose its actual premise types
+\[
+        q\,H\,H:F\arr G,\qquad p\,U_1\,I\,I:F .
+\]
+Use the very same proof of the second premise with the
+$U_1:D$ subproof replaced by $U_i:D$. Since neither types
+nor assumptions change, all rules above the replacement
+remain valid.
+
+Substitute $L$ for $q$ and $\proj$ for $p$. Their proofs at
+$Q,P$ came from \eqref{eq:uses}. The extra $r:T$ in those
+proofs is harmless since $L,\proj$ are closed. Unused
+assumptions can be removed by induction on a derivation, and
+weakening uses fresh generalization names. We now have
+$\J_n(L\,H\,H;(\proj\,U_i\,I\,I)_i)$. Two contractions on the
+left and three in each entry yield $\J_n(H;(U_i)_i)$ by
+\cref{lem:proof}. The proof uses one reference entry to fix
+$F$, hence the nonemptiness premise.
+
+In both formulas for $W_n$ every new application has a variable
+head. The new binders are fresh. Thus neither a new redex nor a
+new free variable appears, completing the proof.
+\end{proof}
+
+For an empty list, the original receiver still needs an arrow
+type. Take $H=D\,D$ with $D=\lam x.x\,x$. This term is
+untypable at every order~\cite{short}. In contrast $\R$
+has an arrow type at $n\ge2$ by the forward construction on
+$H=U_1=I$. We can forget that input proof. Thus the empty-list
+converse would be false.
+
+\section{Consequences and limits}
+
+\begin{corollary}\label{cor:bound}
+For this one $\R$, for every $n\ge2$ and $b\ge0$ there is
+a family of $b+1$ closed normal entries that fails the
+simultaneous condition. Every list of at most $b$ of its
+entries, in any order and allowing repetitions, succeeds.
+\end{corollary}
+\begin{proof}
+Let $m=b+1$, let $P_n$ return the first of $n$ inputs and set
+$H=\lam r.r\,P_n^m$, where the exponent denotes repeated arguments.
+Take a directed cycle on $\{0,\ldots,b\}$ and put
+\[
+   U_{ij}=\lam x_b\ldots x_0 z.z\,(x_i\,x_j)
+\]
+at each edge $i\to j$. By the signed-walk theorem
+of~\cite[Theorem~1.2]{together}, for $m$ parameters, valid
+edge indices and projection arity $s\ge1$, simultaneous
+acceptance at $H$ at a positive order is equivalent to $n>s$
+or zero weight on every closed walk. Here $s=n$.
+Each forward step costs one, each reverse step minus one.
+The cycle weighs $b+1$. Any shorter list misses an edge, so
+cutting there gives decreasing consecutive heights. The weight
+along a walk is its starting height minus its ending height.
+Translate each $U_{ij}$ by \cref{th:fixed}. For the empty
+list use the arrow type of $\R$ just proved.
+\end{proof}
+
+\begin{example}
+Take three inputs $U_{01},U_{12},U_{02}$ and the same
+translation, now using a projection of fixed arity three in
+$H$. Going from $0$ to $2$ along the first two edges and back
+along the last gives weight $1+1-1=1$. The signed-walk theorem
+therefore rejects this family at orders two and three.
+At order four the arity restriction lapses and all three
+entries work together. The receiver is $\R$ at every order.
+\end{example}
+
+The typing witnesses for the shorter lists can differ. The
+receiver term stays fixed even before choosing $n$ and $b$.
+Thus a method testing only bounded subfamilies cannot decide
+simultaneous compatibility, even if its bound depends on the
+receiver and the order.
+
+\begin{corollary}\label{cor:full}
+Given $n\ge2$ and any finite term $M$, one can form a closed
+beta normal $V$ such that $\R\,V\in\T_n$ iff $M\in\T_n$.
+\end{corollary}
+\begin{proof}
+Use the construction of~\cite{square}. Abstract the free slots
+of $M$, giving $M'$. Insert a fresh $f$ in front of the
+operator at every application, recursively replacing $S\,T$
+by $f\,S^f\,T^f$ and commuting with abstractions. Put
+$H_M=\lam f u z.z\,((M')^f)$. This is a closed normal form.
+For $n\ge2$, $H_M\,I$ passes precisely when $M$ does.
+Indeed, give $f$ type $J=\forall a.(a\arr a)$ and open it at the former operator
+type at each use. Give $z$ type $\forall a.a$ and open it as
+needed. For the converse substitute $I$ and reduce the inserted
+applications under the lambdas. The subterm $M'$ must then
+pass and its body gives the original open judgment.
+Now take $V=\iterm(H_M,I)$ and apply the singleton case.
+\end{proof}
+
+In particular the question for a single closed normal argument
+at $\R$ is still the full problem. Neither corollary rules out
+an operation that examines all binding links together.
+
+\section{Formal verification}
+
+The Lean development uses de Bruijn indices. It indexes the
+list by a list of pairs of natural numbers and a function
+giving the entry for each pair. Any finite list can be indexed
+by distinct pairs $(i,0)$. Repeating an index repeats its term.
+The following links point to the proofs at the checked revision.
+
+\begin{description}
+\item[Statement.]
+\code{ManyCallsJoint}{Joint}{10},
+\code{UniversalPair}{receiver}{10},
+\code{UniversalExact}{item}{8},
+\code{UniversalExact}{exact}{24},
+\code{UniversalExact}{application}{37},
+\code{UniversalExact}{form}{41},
+\code{UniversalExact}{preserved}{47}.
+\item[High orders.]
+\code{UniversalBuild}{openPackage}{20},
+\code{UniversalBuild}{buildHigh}{35},
+\code{UniversalPair}{readHigh}{60}.
+\item[First domain.]
+\code{Return}{firstLocked}{126},
+\code{Exchange}{sameInput}{34}.
+\item[Low orders.]
+\code{UniversalSmall}{buildLow}{34},
+\code{UniversalBind}{expose}{8},
+\code{UniversalRead}{align}{15},
+\code{UniversalBind}{plug}{43},
+\code{UniversalRead}{readLow}{32}.
+\item[Limits.]
+\code{HiddenExact}{noLoop}{54},
+\code{UniversalLimit}{emptyControl}{17},
+\code{UniversalLimit}{signed}{27},
+\code{UniversalLimit}{unbounded}{36}.
+\item[One argument.]
+\code{SquareExact}{Square.ready}{41},
+\code{UniversalLimit}{code}{55},
+\code{UniversalLimit}{image}{57},
+\code{UniversalLimit}{universal}{60},
+\code{UniversalLimit}{controls}{64}.
+\end{description}
+
+Run \texttt{python3 scripts/check\_formal.py} from the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+The proof uses only the bundled libraries. The
+\repo{formal/audit.json}{audit} checks the exact axiom sets and
+the script runs fresh kernel replay. Only propositional
+extensionality, classical choice and quotient soundness are allowed.
+Bibliographic observations and discussion of open questions are
+outside the formal results. Codex developed this paper and proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{together}
+TLCA-14-stratified-polymorphic-typability contributors.
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/45abd45be416df1b774beb81d7f4e49f1f9889c0/output/pdf/together.pdf}{Simultaneous calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{square}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/square.pdf}{Two copies of one normal form in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{short}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/short.pdf}{One redex suffices for stratified typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
