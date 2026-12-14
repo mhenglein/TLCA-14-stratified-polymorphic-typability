@@ -1,0 +1,25 @@
+# Can one receiver suffice?
+
+14 December 2026 · [#198](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/198) · [Preceding construction](manycalls.md)
+
+## Route before proof
+
+Fix H* = λr.r P₃ P₂ (r P₃ K), K=λx y.y. The same r occurs twice. For any H and indexed Uᵢ let J(H,U) require one shared input type at H in a single context. Use a finite nonempty index list. Reuse the graph list representation only as indices, with no restriction on their labels. Test J(H,U) iff J(H*,W) for every n≥2. The translation is per entry with no access to the other entries. Preserve normality and closure. Include open terms sharing free variables.
+
+At n≥4 put Wᵢ=λp q.q H Uᵢ. The type of p is any type of P₃. If H accepts all Uᵢ at A with result B, give the body after λp the type ∀a.((A→B)→A→a)→a. Its leading binder costs four. Instantiate for P₂ and K. Conversely extract the two calls on r from one proof of H*. Replay both uses at every Wᵢ. At the function occurrence fix any entry, at the argument occurrence vary it. Normalize all proofs together and contract in parallel rounds until the first function is H and all arguments are Uᵢ. Try the empty case to test nonemptiness.
+
+At n=2,3 put Wᵢ=λp q c.q H H (p Uᵢ I I). Both q choices accept H twice at one fixed type, while c is ignored at any type. Generalize its domain at level two. In reverse use the very same first use r P₃ P₂ for every Wᵢ. Carry any intermediate openings under both binders, exposing p and q with unchanged assumptions. At p the projection type must have a fixed first domain. Thus the first input can be moved between arbitrary entries, after stripping the unused surrounding slot c or making it common. On one selected application of q H H substitute each available p input at the same active site. Plug P₃ and P₂ for p and q, then normalize together and reduce to J(H,U).
+
+Verify order boundaries and binder shifts, including different free indices in H and Uᵢ. Test the signed cycles with arbitrary b and n, including b=1 and the empty sublist. Distinguish universality of the observation problem for this one receiver from a decision procedure.
+
+## Result
+
+The [same receiver](../formal/FrontierResearch/UniversalPair.lean#L10) works at every n≥2 for every finite nonempty list. The [equivalence](../formal/FrontierResearch/UniversalExact.lean#L24) uses [one of two terms](../formal/FrontierResearch/UniversalExact.lean#L8) per entry. Both preserve closure and beta normality. The universal claim permits open inputs, redexes, repeated indices and shared free variables. In the formal statement use distinct pair indices such as (i,0) to list an arbitrary family. The pair has no graph role here.
+
+At n≥4 the new type variable in the Church pair occurs below three arrows. The two opening choices are A→B and A. In [reverse](../formal/FrontierResearch/UniversalPair.lean#L60), substitute a fixed entry for r at the left use and each entry separately at the right use. Reduce the receiver and arguments at their shared type by taking the same pruning steps, including on terms standing still.
+
+For n=2,3, give p the type A→J→J→A with J the polymorphic identity and give q the type X→X→X for X=A→B. Then every entry has result ∀c.c→B after these two inputs. On the left this result can take the right one as argument. In [reverse](../formal/FrontierResearch/UniversalRead.lean#L32) the final application already forces an arrow at the left. Thus every entry exposes the same assumption even for c. [Carry the openings](../formal/FrontierResearch/UniversalBind.lean#L8) below all three binders and [change the active input](../formal/FrontierResearch/UniversalRead.lean#L15) within that one context. Filling the first three slots with a fresh leaf, P₂ and P₃ respectively, and the remaining free slots with their own indices, [works simultaneously](../formal/FrontierResearch/UniversalBind.lean#L43). Reduce the common receiver P₂ H H and each P₃ Uᵢ I I in parallel with unchanged entries also pruned. No equality of computational answers is needed.
+
+The [empty-list converse fails](../formal/FrontierResearch/UniversalLimit.lean#L17) for the original receiver D D. There are no translated entries to constrain H*. For the graph family, even the empty case has the [signed-walk criterion](../formal/FrontierResearch/UniversalLimit.lean#L27). The [cycle counterexamples](../formal/FrontierResearch/UniversalLimit.lean#L36) now use this single H* at every order and size bound. Each tested list may have a different typing.
+
+For a singleton the [application law](../formal/FrontierResearch/UniversalExact.lean#L37) and [earlier translation](../research/claims/C051.md) encode any open or closed input as a [closed normal argument to H*](../formal/FrontierResearch/UniversalLimit.lean#L60). These are reductions of the problem. The missing step in #111 is a direct test for such arguments with no common type in its statement. Neither a solution for all terms nor an impossibility for unrestricted observations follows.
