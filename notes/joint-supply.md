@@ -181,3 +181,19 @@ uses its actual argument and the feedable spine extracted from that
 argument. The algorithm infers the root and depth from all such calls.
 Both rules now work without lifting a particular call. The head rule
 still requires the common origin to be in scope at the binding.
+
+## Sixth route for the second closure
+
+At 1ce427a the example with the extra entry X Y has a checked verdict
+but the balance calculation is still an ordinary proof. Try separating
+the two entries. Suppose their slot rows agree on heights and every
+mark, allowing different long flags. Fill one table per entry. Each
+comparison in the combined forest can then use either table locally for
+transmission and height. Induct on the first closure to get all marks
+in one common array and prove balance on every active walk. No such
+argument should prove uniqueness. For the shared trial choose two
+slots with separate arities at zero and identical tails carrying Y at
+the arity of X. Use their union as a short common result after j
+applications. Switch X to long only in the second entry. This would
+also check that removing X Y suffices for acceptance at every order in
+the stated range. Keep the general agreement theorem unchanged.

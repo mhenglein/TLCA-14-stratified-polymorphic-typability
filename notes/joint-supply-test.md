@@ -83,7 +83,7 @@ including δ, □ and a check at the root, have no origin. A name is
   a subtree with origin (x,k) for k ≥ n−1. Count one path. Separate
   branches with short paths do not add up. The path may pass through
   intermediate bindings as in `let u = x Y in u Y`. Every first argument
-  in the source has at least max(0,n−3) explicit outer δs. There is no
+  of f in the source has at least max(0,n−3) explicit outer δs. There is no
   delay condition at two or three. Translate f A to `check(D,Q,A)`.
   Require M′ to mention D. The entire tree is
   `let D = □ in let Q = B[D/x] in M′`. D takes the place of the parameter
@@ -128,7 +128,7 @@ use the following child roots.
    For N vertices and S the largest outer arity (use 1 for no slots),
    expand marks only from absolute positions ≤ max(0,N−1)S. Keep
    consequences through NS. Reject inconsistent equations.
-2. Require position zero of each marked operator of an application.
+2. Require F[0] at each application F A for which F[0] is marked.
    Spread requirements in either direction along a comparison when
    both aligned positions are marked, with no offset threshold. Reject
    if a required position has two different arities. Otherwise accept,
@@ -208,8 +208,9 @@ each of the d applications, so H can be read with its boxes.
 [Suffix lemma](../formal/FrontierResearch/JointSupplyOrigin.lean) ·
 [Inputs](../formal/FrontierResearch/JointSupplyHead.lean)
 
-For each real opening of f at a call, the row D of r after d links
-to the actual marked input. Open the supplier at that arrow, recover
+Let D be the row of r after d. Consider **every** opening of f to an
+arrow whose input is marked and receives a link from D. Actual calls
+meet these conditions. Open the supplier at that arrow, recover
 its body and pull the parameter back to D. The body's own origin now
 gives one result row Q independent of the opening. It links to every
 such result. One supported opening suffices to read H and B. Every
@@ -302,7 +303,9 @@ at U. Type the body at the shared result row Q and use one arrow
 model(U) → model(Q) at all calls. For the demand rule use the models
 of the input box and body root in one arrow. Each check supplies
 the two links needed at that application. Remove the spare index by
-restriction. This is [one simultaneous typing](../formal/FrontierResearch/JointSupplyUpper.lean)
+restriction. The receiver was shifted past a dummy assumption. Every
+old variable still has its old type at the successor index, and the
+remaining context is a subcontext. This is [one simultaneous typing](../formal/FrontierResearch/JointSupplyUpper.lean)
 including all retained argument subterms.
 
 Finally, unpacking a program exposes the common slot types and every
