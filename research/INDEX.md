@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cut-release
   - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
 
+- [A031: Counting skipped arguments in stratified polymorphism](../research/approaches/A031.md) (completed)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -492,6 +496,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-cut-release
   - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
 
+- [C092: A first input forces a difference equal to arity plus pending count](../research/claims/C092.md) (established)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
+- [C093: Signed walks decide nested first calls with arbitrary delays](../research/claims/C093.md) (established)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
+- [C094: Copies between different body reducts preserve one set of differences](../research/claims/C094.md) (established)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
+- [C095: One copy exposes a loop missed by the original walks](../research/claims/C095.md) (established)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
+- [C096: Selective supply can be interleaved with first-input copying](../research/claims/C096.md) (established)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
+- [C097: A computed operator defeats every literal copy](../research/claims/C097.md) (established)
+  - Owner: Codex TLCA-14-span-release
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -510,4 +538,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.

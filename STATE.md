@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 30 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 31 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Counting skipped arguments
+
+[Paper](output/pdf/span.pdf) · [LaTeX](paper/span.tex) · [Proof map](formal/README.md#counting-skipped-arguments) · [Review](reviews/span.md) · [Receipt](results/span-check.json) · [Replay](results/span-formal.txt) · [Release #229](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/229)
+
+[A031](research/approaches/A031.md) counts pending arguments before substitution. With all slots supplied by a first projection of arity s, a first call on a tree with e pending arguments [has weight s+e](research/claims/C092.md). This gives an [exact test](research/claims/C093.md) for nested first calls and arbitrary delays, with a larger class subject to a condition on skips. At n≥2 it accepts exactly above s or when every closed walk weighs zero.
+
+A [copy across reducts](research/claims/C094.md) exposes [a missed loop](research/claims/C095.md). Selectively [supplying one occurrence](research/claims/C096.md) can in turn expose [a conflict missed by every literal copy](research/claims/C097.md). [Q002](research/questions/Q002.md) remains open. Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
 
 ## Communication across a closed argument
 

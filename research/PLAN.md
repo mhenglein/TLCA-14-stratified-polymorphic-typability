@@ -150,6 +150,12 @@ Can a direct operation use a matched body that refers to its own parameter? It m
 
 [Q002](questions/Q002.md) remains open. Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
 
+## Counting skipped arguments
+
+[A031](approaches/A031.md) supplies the first projection of arity s at every slot. A first call carries [weight s plus the pending count of its input](claims/C092.md). For nested first calls and unused lambdas, [signed walks decide membership](claims/C093.md) at every n≥2. Across different body reducts, [copying first inputs](claims/C094.md) can expose [a loop missed by the original graph](claims/C095.md). [Supplying selected occurrences](claims/C096.md) can reveal [a loop missed by all literal copies](claims/C097.md).
+
+[Q002](questions/Q002.md) remains open. Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

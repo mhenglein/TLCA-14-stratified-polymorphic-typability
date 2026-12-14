@@ -29,4 +29,8 @@ Use five slots r,y,x,p,z. Pair the trees r y and r u x … x v with k copies of 
 
 The proposed obstruction (x y) (λ_.x) is [positive](../formal/FrontierResearch/SkipContrast.lean) even for arbitrary arities. For s≥2 set the lengths of x,y to 2s,s. The skipped call at 2s−1 has a fresh universal at that very position. An argument using only outer quantifiers misses it. Further [controls](../formal/FrontierResearch/SkipControls.lean) include the empty program and failures of both implications when every edge costs one.
 
-Targeted Lean 4.33.1 and all 79 named axiom lists for the combined change passed. The original converse without a guard is false. Whether the expanded test is sufficient is a separate question. No converse on arbitrary terms follows.
+Targeted Lean 4.33.1 and all 79 named axiom lists for the combined change passed. The original converse without a guard is false. The later [computed operator](reveal.md) refutes sufficiency of the expanded test as well. No converse on arbitrary terms follows.
+
+## Integration
+
+The [combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/9cd0f901d16357f31b9a0baaa52f21554913e4c2) uses one induction for both copying and selective supply. See the [article](../paper/span.tex), [review](../reviews/span.md) and [replay](../results/span-formal.txt).

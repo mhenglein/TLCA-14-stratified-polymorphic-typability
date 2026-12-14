@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/9cd0f901d16357f31b9a0baaa52f21554913e4c2/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/9cd0f901d16357f31b9a0baaa52f21554913e4c2/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\len}{\ell}
+\newcommand{\blk}{\mathsf{B}}
+\newcommand{\listprog}{\mathsf{L}}
+\newcommand{\delay}{\delta}
+\newcommand{\wait}{W}
+\title{Counting skipped arguments in stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A first projection keeps its first input and skips the others.
+When several variables are bound to this projection, which
+uses can share the same assumptions? We count the arguments
+left to skip at each subterm. A call taking its first input
+contributes one weighted edge between binders. For nested
+first calls with arbitrary unused parameters this gives an
+exact test at every order $n\ge2$. It accepts above the
+arity of the projection and otherwise asks whether every
+closed walk has weight zero. We give a sufficient condition
+for the same test to work on arbitrary applications. Without
+it, copying an input between uses can expose a conflict even
+when all the original walks pass. The copying argument also
+applies across different reducts of one body. Even arbitrarily
+many such copies miss some conflicts. Supplying a projection
+at just one occurrence can expose them.
+\end{abstract}
+
+\section{The test on nested calls}
+
+Write $\T_n$ for the terms typable under the displayed rule
+of TLCA Problem~14~\cite{tlca}. We recall it in \cref{sec:types}.
+The general question here is whether operations on untyped
+terms can replace the auxiliary decision procedure
+of~\cite{local}. We give such a test on a family with
+unbounded nesting, reuse and delay.
+
+Fix $s=k+1\ge1$ and put
+$P=\lam a.\lam b_1\ldots b_k.a$. Write $\delay t=\lam b.t$
+with $b$ fresh. Call the variables $x_0,\ldots,x_{m-1}$
+\emph{slots}. Bind them all to $P$ by forming
+\[
+ \blk_s(u)=(\lam x_{m-1}\ldots x_0.u)
+            \underbrace{P\cdots P}_{m}.
+\]
+Applications associate to the left. For a finite list of
+trees $t_1,\ldots,t_q$, let
+\[
+ \listprog_s(t_1,\ldots,t_q)
+    =\blk_s(\lam z.z\,t_q\cdots t_1)
+\]
+with $z$ fresh for the list and the slots. The cases $q=0$
+and $m=0$ are allowed.
+Start with the grammar
+\[
+ t ::= x_i \mid \delay t \mid x_i\,t .
+\]
+Each tree returns a pair consisting of a slot and a number
+of pending arguments. A slot returns $(i,0)$. A delay adds
+one to the count. If $t$ returns $(j,e)$, then $x_i\,t$
+returns $(j,k+e)$ and records the edge
+\begin{equation}\label{eq:edge}
+                 i \xrightarrow{s+e} j .
+\end{equation}
+Keep the edges from all subtrees. Walks may traverse an
+edge in either direction, negating its weight backwards.
+Call this graph \emph{balanced} if every closed walk weighs
+zero.
+
+\begin{theorem}\label{th:first}
+For every list in this grammar and every $n\ge2$,
+\[
+ \listprog_s(t_1,\ldots,t_q)\in\T_n
+ \quad\Longleftrightarrow\quad
+ n>s \quad\text{or the graph is balanced}.
+\]
+\end{theorem}
+
+A finite graph can be checked by traversing its components.
+Set one numerical value in each component and propagate
+$h_i=h_j+w$ along every edge $i\xrightarrow{w}j$. Reject
+on any disagreement. Path independence is exactly balance.
+No initial values have to be guessed. The proof of
+\cref{th:first} below explains why the differences are
+fixed by the syntax.
+
+\begin{example}\label{ex:weight}
+Take $s=n=2$ and write $x,y,z'$ for three slots. The calls
+$x\,y$, $y\,z'$ and $x\,(\delay^2 z')$ yield
+\[
+ x\xrightarrow{2}y\xrightarrow{2}z',
+ \qquad x\xrightarrow{4}z'.
+\]
+The direct edge agrees with the two-step path. The program
+passes. Giving all edges unit weight would reject it. In
+the other direction, $x\,y$ and $x\,(\delay y)$ yield
+parallel edges of weights two and three. Unit weights
+would accept this failing pair.
+\end{example}
+
+\section{Arbitrary applications}\label{sec:general}
+
+Now allow all trees
+$t::=x_i\mid\delay t\mid t\,t$. Keep the rules for leaves
+and delays. If $\res(f)=(i,d)$ and $\res(a)=(j,e)$, set
+\begin{equation}\label{eq:res}
+ \res(f\,a)=
+ \begin{cases}
+    (j,k+e) & d=0,\\
+    (i,d-1) & d>0 .
+ \end{cases}
+\end{equation}
+Record \eqref{eq:edge} exactly in the first case. Call the
+second case a \emph{skip}. Include the edges of $a$ even
+at a skip. After replacing every slot by $P$, a tree with
+result $(i,d)$ reduces to $\delay^d P$. Indeed, reduce the
+operator as indicated by induction. If its count is positive,
+one contraction discards $a$. Otherwise reduce $a$ by induction
+and give the result to $P$. The $k$ unused binders of $P$
+supply the extra delays. This explains the counts using
+only beta reduction. The index $i$ retains the provenance
+which substitution of identical projections would erase.
+
+\begin{definition}\label{def:cover}
+A skip with the two results above is \emph{covered} if for
+every slot $p$, whenever there is a walk of weight $d$
+from $p$ to $i$, there is a walk of weight $s+e$ from $p$
+to $j$. Both walks use the graph of the whole list.
+\end{definition}
+
+\begin{theorem}\label{th:all}
+For any list of trees and $n\ge2$, membership in $\T_n$
+implies $n>s$ or balance. The converse holds if every skip
+is covered. When $n>s$ every list passes without conditions.
+\end{theorem}
+
+Nested first calls have no skips, so \cref{th:all} implies
+\cref{th:first}. The extra condition concerns the possibility
+that one binding could force an input at a position where a
+different call would ignore it. It can be checked after the
+balance test by comparing differences within each component.
+In \cref{sec:copy} we show what can go wrong without it.
+
+\section{Reading lengths from a derivation}\label{sec:types}
+
+Use Curry-style System F on finite terms up to renaming of
+bound variables. Judgments $\Gamma\vdash_n M:A$ use lookup,
+the two arrow rules and generalization at a type variable
+absent from the free variables of the context. Use elimination
+\[
+ \frac{\Gamma\vdash_n M:\forall a.B\qquad \dep_a(B)\le n}
+      {\Gamma\vdash_n M:B[U/a]} .
+\]
+The replacement $U$ is arbitrary. The level is the maximum
+of one plus the number of enclosing arrows at a free occurrence
+of $a$ in $B$, counting either branch. Quantifiers contribute
+no depth and respect shadowing. The empty maximum is zero.
+All substitution avoids capture. Membership in $\T_n$ asks
+for some finite context and some result type.
+
+The \href{https://tlca.di.unito.it/opltlca/opltlca175x.png}{display
+in the problem} has $n$ on both turnstiles. Its text
+alternative places the upper subscript on the inference bar.
+We follow the image. We retain ordinary arrow rules at
+every order. For $I=\lam x.x$ and $A=a\to a$, use the two ordinary identity
+derivations at $A\to A$ and $A$ to obtain $I\,I:A$ without
+any quantifier rule. Thus the separate claim on the problem
+page that only normal forms pass at one is false under these
+rules. All uses of order one here refer to this system.
+
+\subsection{Pruning and reduction}
+
+We recall the proof transformations from
+\cite[Section~4]{shell} and \cite[Section~2]{together}.
+A proof is reduced when its types retain only quantifiers
+at levels from one to $n$ and no generalization is immediately
+followed by elimination.
+
+\begin{lemma}\label{lem:reduce}
+A common map of contexts and types preserving arrows and
+equalities reduces any finite family of judgments. In a
+reduced proof a lambda at an arrow ends in abstraction.
+Beta contraction preserves its judgment for a term with a
+reduced proof, though the resulting proof may need reducing
+again.
+\end{lemma}
+\begin{proof}
+Reserve a fresh type atom $o$. Keep arrows and atoms.
+At a quantifier keep the binder if its level is positive
+and at most $n$. Otherwise drop it and replace its bound
+references by $o$. Use this same map throughout the family.
+The level of every surviving binder is unchanged. Mapping
+commutes with opening a retained binder at the mapped
+replacement. Indeed, under any further binder freshen
+its name away from the replacement. Opening cannot change
+paths to that binder's occurrences. When deleting it,
+substitution of $o$ commutes with the opening. This proves
+the assertion by induction on types.
+
+Rebuild proofs by induction. The term rules commute with
+the map. For a deleted generalization substitute $o$ in
+its mapped premise, fixing the context by freshness. A
+deleted elimination could only have opened a vacuous binder.
+When a retained elimination meets a final generalization,
+substitute the mapped replacement into the premise of that
+generalization. Type substitution preserves derivations by
+induction, freshening each type binder away from the images.
+It changes no path to an occurrence bound by such a binder
+and creates no new adjacent rule pair. Restore all remaining
+quantifier rules.
+
+In the final quantifier block of a reduced proof, openings
+precede generalizations. The arrow from abstraction admits
+no opening, and a final generalization cannot give an arrow.
+At a redex $(\lam x.M)U$, read the application premises
+below any outer quantifier rules. Invert abstraction at the
+required arrow. Substitute the argument proof at the
+discharged lookups of $x$. This last substitution works for
+arbitrary derivations. Under further term binders weaken the
+argument proof, first freshening generalized names away from
+the extra types. Other lookups survive and generalization
+remains legal when dropping the assumption on $x$. Rebuild
+the rules above the step. This also works inside a context.
+\end{proof}
+
+\subsection{The common assumptions}
+
+Define $\len(A)$ to be the number of arrows on the rightmost
+path through $A$, passing through all quantifiers. Pruning
+as in \cref{lem:reduce} preserves this number. Generalization
+also preserves it. Once $\len(A)\ge n$, no permitted opening
+of a leading binder can change it. An opening would have to
+replace the last variable, whose level is at least $n+1$.
+
+\begin{lemma}\label{lem:row}
+If $\blk_s(u)\in\T_n$, there is a derivation for $u$ in a
+context assigning each slot a type $A_i$ at which $P$ is
+also derivable in that context. Moreover $\len(A_i)\ge s$.
+\end{lemma}
+\begin{proof}
+Reduce the proof first. Read off the successive application
+domains from the premises typing the copies of $P$. Between
+two applications a reduced proof can only open leading
+binders. Indeed, a final generalization would prevent the
+arrow required next. Ignore any final quantifier rules after
+the last application. Invert the first abstraction of the
+block at its required arrow. Perform the intervening openings
+on its body under the discharged assumption, then invert the
+next abstraction. Appending these openings keeps the proof
+reduced, since the same result type came directly from the
+abstraction body and any final generalizations there can
+be cancelled by the substitution of \cref{lem:reduce}.
+Continue to the last slot. For an empty block take the
+original proof of $u$. Weaken the proofs of $P$ under the
+slot assumptions. Its $s$ leading lambdas give at least
+$s$ right arrows by induction, since opening never removes
+a previously present arrow.
+\end{proof}
+
+\begin{lemma}\label{lem:expose}
+If $f$ reduces to $P$ and has type $A\to B$ with
+$\len(A)\ge n$, then $\len(B)=\len(A)+k$.
+\end{lemma}
+\begin{proof}
+Apply \cref{lem:reduce} before each contraction and once at
+the end. This preserves both lengths and the outer arrow.
+Inverting the first lambda of $P$ leaves $k$ delays around
+the returned parameter. Lookup of this parameter has the
+mapped domain length. Each delay adds one. At every stage
+the length is already at least $n$, so no quantifier rule
+alters the count.
+\end{proof}
+
+\subsection{Necessity}
+
+Fix $n\le s$ and put $h_i=\len(A_i)$ for the common assumptions.
+For any tree $t$ with $\res(t)=(i,d)$ set $L(t)=h_i+d$.
+
+\begin{lemma}\label{lem:measure}
+Any derivation of $t$ under these assumptions, also under
+additional binders with fresh names, gives a type of length
+$L(t)$. Every edge $i\xrightarrow{w}j$ of $t$ satisfies
+$h_i=h_j+w$.
+\end{lemma}
+\begin{proof}
+Induct on the derivation. Lookup and delay have the stated
+lengths. Generalization and opening preserve each computed
+length since it is at least $s\ge n$. For an application take
+premises $f:A\to B$ and $a:A$. Both subtrees already satisfy
+their equations. Also $L(f)=1+\len(B)$ and $L(a)=\len(A)$.
+
+At a skip, \eqref{eq:res} immediately gives
+$L(f\,a)=L(f)-1=\len(B)$. Otherwise $f$ returns $(i,0)$.
+Simultaneously replace all its slots by $P$ in its derivation,
+using the proofs at the slot types under the same context.
+In particular, weakening under delays preserves those
+judgments. The type remains $A\to B$, and the resulting
+operator reduces to $P$ by \eqref{eq:res}. Apply
+\cref{lem:expose}, using $\len(A)\ge s$. If $a$ returns
+$(j,e)$, we obtain
+\[
+ \len(B)=h_j+e+k=L(f\,a),
+ \qquad h_i=1+\len(B)=h_j+e+s .
+\]
+This gives the new edge and proves the induction.
+\end{proof}
+
+Apply \cref{lem:row} to the list program. Descend through
+the abstraction of the observer and the application
+premises to each tree. Ignore quantifier rules along this
+descent. All the trees use the same $h$. By
+\cref{lem:measure}, the signed weight of any walk is the
+difference of the endpoint values. This proves necessity.
+
+\section{Constructing the types}\label{sec:build}
+
+We prove the converse in \cref{th:all}. Put
+$O=\forall a.a$ and
+\[
+ \wait_0(A)=A,\qquad
+ \wait_{j+1}(A)=\forall b.(b\to \wait_j(A))
+\]
+with a fresh $b$ at each step. An unused parameter can always
+be introduced this way by weakening, abstracting and
+generalizing. The opening when we consume it costs only two,
+regardless of the number of delays.
+
+\subsection{Above the arity}
+For $n>s$, give every slot the type
+$S=\forall a.(a\to\wait_k(a))$, inhabited by $P$.
+A tree returning $(i,d)$ has type $\wait_d(S)$.
+This follows by induction. A skip consumes one leading
+delay by opening at the argument type. With no delay,
+open $S$ at the argument type $\wait_e(S)$ and obtain
+$\wait_{k+e}(S)$. The outer binder of $S$ costs $s+1$,
+which is allowed.
+
+\subsection{A common sequence below the threshold}
+
+Suppose the graph is balanced and all skips are covered.
+Choose integer values as in \cref{th:first}, then translate
+each connected component to get natural values $h_i\ge s$.
+Space the translated intervals farther apart than every
+pending count on a skipped operator in this finite list.
+Thus $h_p=h_i+d$ at any such count implies that the
+two slots are connected by a walk of weight $d$.
+
+Call a number \emph{marked} if it occurs as some $h_i$.
+Define a sequence of closed types by $U_0=O$ and, for $r>0$,
+\begin{equation}\label{eq:line}
+ U_r =
+ \begin{cases}
+ U_{r-s}\to U_{r-1} & r\text{ marked},\\
+ \forall b.(b\to U_{r-1}) & r\text{ unmarked}.
+ \end{cases}
+\end{equation}
+At a marked $r$ the subscript $r-s$ is nonnegative.
+Every delay around a term of type $U_{r-1}$ admits type
+$U_r$. For a marked position ignore the specified domain.
+At an unmarked position use a fresh atom and generalize.
+Consequently $P$ admits $U_r$ at every marked $r$.
+Under the first parameter of type $U_{r-s}$ introduce
+the next $k$ delays in turn, arriving at $U_{r-1}$. Then
+abstract the first parameter.
+
+Assign $x_i:U_{h_i}$. We claim $t:U_{L(t)}$. In the induction
+only application needs attention. Write $r=L(f)$. At a first
+call $r=h_i$ is marked and the edge gives $r=L(a)+s$.
+At a skip $r=h_i+d$. If it is marked, say $r=h_p$,
+there is a walk of weight $d$ from $p$ to $i$. Coverage
+gives a walk from $p$ to $j$ of weight $s+e$, so again
+$r=L(a)+s$. In both marked cases \eqref{eq:line} therefore
+accepts $a$. If $r$ is unmarked the call is a skip and the
+fresh binder opens at $U_{L(a)}$. In all cases the result
+is $U_{r-1}$, as required by \eqref{eq:res}.
+
+\subsection{Completing the program}
+
+In either construction give the final observer type $O$.
+A term at $O$ also has type $A\to O$ for any argument type
+$A$, at opening cost one. Thus the observer can consume
+every tree in order and end at $O$, including when there
+are none. Abstract the observer, abstract the slots and
+supply their copies of $P$. This proves \cref{th:all}.
+
+\section{Copying between uses}\label{sec:copy}
+
+The graph records what each call actually takes. To test
+what a call may be forced to accept, one can first change
+an input. We need the following rigidity property, also
+used in~\cite{cut}.
+
+\begin{lemma}\label{lem:lock}
+Assume $n\le s$, $\Gamma(x)=T$ and $\Gamma\vdash_n P:T$.
+Whenever $x$ is used at an arrow, its domain is the same
+type, up to renaming. This still holds under fresh
+assumptions.
+\end{lemma}
+\begin{proof}
+Start at the outermost abstraction of $P$, with domain $E$.
+If $E$ has no free atoms, no leading quantifier can bind
+a reference in it. Adding or opening leading quantifiers
+then leaves $E$ unchanged, both here and after lookup.
+
+Otherwise consider each atom free in $E$. It occurs in the
+type at lookup of the returned variable. While that variable
+is in the context its assumption prevents generalization
+of the atom. Opening only replaces bound references.
+Hence a free occurrence survives in the result, under all
+$s$ arrows after abstraction. Its level is at least $s+1$.
+Track this occurrence through the final quantifier rules.
+A generalization touching $E$ binds its atom also at the
+tracked position. Such a binder is too deep to open.
+Other openings change neither $E$ nor the path to the
+tracked position. This proves the assertion for $T$.
+
+From lookup of $x:T$ to $x:U$ only quantifier rules occur.
+A prefix binder touching $E$ is still too deep to open.
+An atom of $E$ free outside the prefix is free in $T$,
+so cannot be generalized. The same argument applies at
+each step, leaving the first domain intact. A prefix binder
+touching it could never be removed to expose an arrow.
+Thus every actual arrow use has this same domain.
+\end{proof}
+
+For an arbitrary body $u$, consider the following collection
+of trees. Begin with every occurrence of a tree in every
+finite strong beta reduct of $u$, including $u$ itself. The
+leaves must refer to the specified slots. A tree can occur
+below extra lambdas but cannot use their parameters. Close
+this collection under the following operation.
+
+\begin{definition}\label{def:copy}
+In two available trees, possibly equal, choose occurrences
+$x_i\,a$ and $x_i\,b$ with the same slot as operator.
+Adjoin the second tree with that occurrence of $b$ replaced
+by $a$, retaining all slot references and avoiding capture.
+Keep every earlier tree.
+\end{definition}
+
+Only finite sequences of these operations are allowed. Take
+the union of the graphs of all trees so obtained. Walks in
+this expanded graph are still finite.
+
+\begin{theorem}\label{th:copy}
+Suppose $n\le s$ and a term in $\T_n$ reduces in zero or
+more steps to a term containing $\blk_s(u)$. The expanded
+graph for $u$ is balanced.
+\end{theorem}
+\begin{proof}
+Use \cref{lem:reduce} and descend to the indicated subterm.
+By \cref{lem:row} start with a common context for $u$ and
+the supplied projections. Write $\Gamma_r$ for this
+context after $r$ prunings, using a fixed operation on
+atoms. For example, number them, increase old numbers by
+one at each pruning and use zero for the spare atom.
+
+Each available tree has a derivation in $\Gamma_r$ for
+every sufficiently large $r$. For a tree seen after $j$
+steps, prune before each contraction. Descend to the site
+and drop intervening assumptions. They are unused in the
+tree, so induction on its derivation preserves each lookup
+and every freshness condition. Extra prunings give the
+claim for all $r\ge j$. The derivations of the supplied
+projections can always undergo the same prunings.
+
+For a copy take the larger of the two bounds. At that
+stage or later, find the two application premises in the
+tree derivations. The arguments have exactly the same
+type by \cref{lem:lock}. Its free atoms are among those in
+the slot assumption. Drop the unused binders around the
+donor site. Weaken under the binders at the receiving site,
+freshening generalized names as necessary. Replace the
+argument proof and reapply the surrounding rules. This
+proves the claim by induction on the number of operations.
+
+The right lengths of the slot types are independent of $r$.
+Thus \cref{lem:measure} gives one assignment satisfying
+every edge, even across different reducts and copies.
+\end{proof}
+
+\subsection{A missed conflict at every arity at least two}
+
+Take $k\ge1$ and five slots $r,y,x,p,w$. Use the two trees
+\begin{equation}\label{eq:two}
+       r\,y,\qquad A_v=r\,u\,\underbrace{x\cdots x}_{k}\,v .
+\end{equation}
+Here $u$ is either $\delay x$ or $p\,x$, and $v$ is $y$
+or $w$.
+The result of $u$ is $(x,e)$ where $e=1$ or $e=k$ respectively.
+
+\begin{proposition}\label{prop:two}
+The original graph is balanced for both choices of $v$.
+For $n\ge2$ the program with $v=y$ passes exactly when
+$n>s$, whereas the one with $v=w$ always passes.
+\end{proposition}
+\begin{proof}
+After $r$ takes $u$, there are $k+e$ pending arguments.
+Thus all $k$ copies of $x$ and the last input are skipped.
+The original equations hold with
+\[
+\begin{array}{c@{\qquad}ccccc}
+\toprule
+\text{slot} & r & y & x & p & w\\
+\midrule
+\text{length} & 3s & 2s & 2s-e & 3s-e & s\\
+\bottomrule
+\end{array}
+\]
+since $L(u)=2s$ and, in the second case, $h_p=h_x+s$.
+
+Copy $y$ for $u$ from the first tree. After the $k$ skips
+the result is now $(y,0)$. If $v=y$, the last input creates
+a loop of weight $s$ at $y$, contradicting \cref{th:copy}
+when $n\le s$. Above $s$ use \cref{th:all}.
+
+For $v=w$ use \eqref{eq:line} with the displayed lengths.
+At the $k$ copies of $x$, the successive operator
+lengths run from $3s-1$ down to $2s+1$. The only possible
+mark there is $3s-e$, which accepts $x$. The last operator
+has length $2s$ and accepts $w$. The construction therefore
+works at every $n\ge2$.
+\end{proof}
+
+The two observations in this obstruction need not be
+available at once. Take the block body
+$((\lam b.r)\,A_y)\,y$ with $b$ fresh. The step exposing
+$r\,y$ erases $A_y$. Combining the original tree $A_y$
+with the new occurrence $r\,y$ still forces the same loop.
+
+A skip by itself need cause no difficulty. For
+$(x\,y)\,(\delay x)$ and $s\ge2$, give $x,y$ lengths
+$2s,s$. The skipped operator length $2s-1$ is unmarked.
+Its local universal accepts the argument at order two.
+The quantifier on the ignored argument need only be
+introduced immediately above its arrow.
+
+\section{An operator hidden behind a projection}\label{sec:partial}
+
+The preceding obstruction uses two calls written with $r$
+as operator. We can hide one occurrence of $r$ behind a
+different slot. To see it again we allow one more operation.
+
+\begin{definition}\label{def:supply}
+In an available tree replace any selection of slot occurrences
+by $P$, including the empty selection. Follow any finite beta reduction of the resulting
+term and adjoin any tree occurrence in the reduct, subject
+to the same binding conditions as before. This operation
+may be interleaved with copies. Write $G^+$ for the union
+of the resulting graphs.
+\end{definition}
+
+\begin{theorem}\label{th:supply}
+Under the hypotheses of \cref{th:copy}, $G^+$ is balanced.
+\end{theorem}
+\begin{proof}
+Extend the induction on operations in \cref{th:copy}.
+Suppose the chosen tree has a derivation in every $\Gamma_r$
+for $r\ge b$. In $\Gamma_b$ we still have each supplied
+projection at the type assigned to the corresponding slot.
+At just the selected lookup leaves use this derivation,
+weakened as necessary. Reapply the surrounding rules. If
+the reduction uses $j$ steps, the proof of the new tree is
+available after $b+j$ prunings and hence at every later
+stage. The same right lengths still apply.
+\end{proof}
+
+\begin{theorem}\label{th:hidden}
+Let $k\ge1$. In \eqref{eq:two} use $u=\delay x$, $v=y$
+and replace $r\,y$ by
+\[
+                H=p\,r\,\underbrace{x\cdots x}_{k}\,y .
+\]
+The expanded graph of \cref{th:copy} is balanced, even
+allowing all finite sequences of copies. But $G^+$ has a
+loop of weight $s$. At every $n\ge2$ the program passes
+if and only if $n>s$.
+\end{theorem}
+\begin{proof}
+The body $\lam z.z\,A_y\,H$ is beta normal. The only
+applications with a literal slot as operator are $p\,r$
+and $r\,(\delay x)$. The observer $z$ refers to a different
+binder. Hence every copy replaces its argument by the very
+same tree. This remains true at every site by induction,
+so it suffices to check the original edges. The heights
+\[
+ (h_r,h_y,h_x,h_p,h_w)=(3s,2s,2s-1,4s,s)
+\]
+work. In $H$, the first input gives $h_p=h_r+s$.
+After $k$ skips the returned slot is $r$, so the last
+input gives $h_r=h_y+s$. The only other edge is from
+$r$ to $x$ of weight $s+1$ in $A_y$.
+
+Now replace just $p$ by $P$ in $H$ and reduce to $r\,y$.
+This exposes the donor for the copy in \cref{prop:two}
+while leaving both references to $r$ intact. We obtain
+the loop at $y$. Apply \cref{th:supply} for $n\le s$ and
+\cref{th:all} for $n>s$.
+\end{proof}
+
+\section{Scope and verification}
+
+Giannini and Ronchi Della Rocca reported fixed-order
+inference in 1991~\cite[pp.~18--19]{tacs}. We use the
+displayed TLCA rule. Its journal reference differs from
+the DOI record~\cite{inco} in title and volume, and we
+have not compared the full journal text. The \repo{sources/README.md}{source log} records the earlier one-way inclusion
+of all normal forms and the order-one discrepancy.
+We make no priority claim.
+
+The unit differences in~\cite{together} suffice for direct
+calls between slots. Here the weights retain arbitrary
+delays, and the copies combine uses from different reducts.
+We do not know whether balance of $G^+$ suffices for
+every list with skips. Even a converse for
+that grammar would leave arbitrary supplied terms open.
+
+The table gives direct links to the Lean proofs. Terms use
+indices for binders. The fresh observer receives the trees
+in reverse list order. The formal statements cover either
+choice of $u$ in \eqref{eq:two} separately. For $v=y$ the
+statement includes balance explicitly. For $v=w$ this is
+a corollary on paper. Specialise membership to $n=2\le s$
+and apply \code{SpanTable}{lower}{27} followed by
+\code{SpanWalk}{Pass.quiet}{57}. The walk and copy relations
+are inductive. The graph $G^+$ is \code{RevealWalk}{graphOf}{44}.
+We claim no termination result for enumerating copies.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations\\
+\midrule
+Counts and reduction & \code{SpanTree}{result}{25}, \code{SpanTree}{evaluate}{61} \\
+\Cref{lem:reduce,lem:row} & \code{Normalize}{normalize}{117}, \code{Contract}{contract}{47}, \code{SpanBlock}{rowContext}{60} \\
+\Cref{lem:expose,lem:measure} & \code{SpanDepth}{exposedFirst}{23}, \code{SpanMeasure}{measure}{39} \\
+Graphs & \code{SpanWalk}{necessary}{68}, \code{SpanRank}{lengths}{41}, \code{SpanExact}{Tree.Covered}{8} \\
+Construction & \code{SpanLine}{line}{11}, \code{SpanLine}{supply}{43}, \code{SpanBuild}{build}{39}, \code{SpanBuild}{flexible}{57} \\
+\Cref{th:first,th:all} & \code{SpanTable}{upper}{67}, \code{SpanExact}{exact}{60}, \code{SpanExact}{nested}{83} \\
+\Cref{lem:lock,def:copy} & \code{Return}{firstLocked}{126}, \code{Exchange}{sameInput}{34}, \code{SkipSites}{Obtained}{8} \\
+\Cref{th:copy} & \code{SkipChange}{Change.route}{52}, \code{SkipWalk}{Obtained.common}{6}, \code{SkipWalk}{necessary}{28} \\
+\Cref{prop:two} & \code{SkipContrast}{withDelay}{20}, \code{SkipContrast}{withoutDelay}{23}, \code{SkipProbe}{across}{59} \\
+\Cref{th:supply} & \code{RevealOpen}{Plug.preserve}{14}, \code{RevealWalk}{Closure.common}{6}, \code{RevealWalk}{necessary}{54} \\
+\Cref{th:hidden} & \code{RevealInert}{inert}{16}, \code{RevealPass}{survives}{51}, \code{RevealFail}{separation}{51} \\
+Controls & \code{SkipContrast}{independent}{31}, \code{SkipControls}{empty}{6}, \code{SkipControls}{tooWeak}{18}, \code{SkipControls}{tooStrong}{43} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+Only bundled libraries are used. The
+\repo{formal/audit.json}{inventory} records exact axiom sets,
+limited to propositional extensionality, classical choice
+and quotient soundness. The script also replays the compiled
+modules in a fresh kernel. Codex developed the proofs and
+this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+
+\bibitem{together}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/together.pdf}{Simultaneous calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{shell}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/shell.pdf}{A pattern obstruction to recognizing stratified polymorphism by normalization}.
+Companion paper, 2026.
+
+\bibitem{cut}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/cut.pdf}{Communication across a closed argument in stratified polymorphism}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

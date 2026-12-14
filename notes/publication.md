@@ -4,6 +4,12 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Counting skipped arguments in stratified polymorphism
+
+[Article](../output/pdf/span.pdf) · [LaTeX](../paper/span.tex) · [Reader reports](../reviews/span.md) · [A031](../research/approaches/A031.md) · [Release #229](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/229)
+
+We inspected all nine pages, including the walk equations, the two skip examples and the hidden call. The final verification paragraph distinguishes the paper corollary for the positive case from the formal statement. We inspected the two revised pages again and compared the other seven renders byte for byte. The log has no box warnings, missing glyphs, unresolved references or undefined citations. The standalone package reproduced itself. An offline build of the new article from that archive matched the text layout, ordered URL annotations and rendered pixels at 72 dpi. All 30 earlier pairs retained their verified hashes. Across 241 pages, 1,459 URL annotations include 1,273 project targets. We checked the names and line numbers of all 1,054 declaration links. This inventory does not attest to the availability of external sites.
+
 ## Communication across a closed argument in stratified polymorphism
 
 [Article](../output/pdf/cut.pdf) · [LaTeX](../paper/cut.tex) · [Reader reports](../reviews/cut.md) · [A030](../research/approaches/A030.md) · [Release #223](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/223)

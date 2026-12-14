@@ -21,4 +21,8 @@ There is a [converse](../formal/FrontierResearch/SpanExact.lean) on a block whos
 
 For general applications the same converse holds with the following additional hypothesis. When a call skips an argument, let (j,d) be the binding and the positive number of pending arguments on the function. Let (p,e) describe the argument. If a walk from i to j has weight d, require a walk from i to p of weight e+s. This is [Covered](../formal/FrontierResearch/SpanExact.lean). In the [sequence of types](../formal/FrontierResearch/SpanLine.lean) the displayed arrow prescription above is needed only at lengths actually occupied by a slot. At every other length give the next ignored parameter a fresh universal domain, available at cost two. A skipped call can therefore take an arbitrary input unless its length coincides with a slot. The additional hypothesis then supplies the exact equation.
 
-Targeted Lean 4.33.1 passed on ten modules with 48 named theorem reports. The aggregate inventory, adversarial controls, independent readings and clean replay are still due. No conclusion on the unguarded converse or on all terms follows from this checkpoint.
+Targeted Lean 4.33.1 passed on ten modules with 48 named theorem reports. The [later counterexample](skip.md) refutes the unguarded converse. The aggregate inventory, adversarial controls, independent readings and clean replay belong to the combined release.
+
+## Integration
+
+The [combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/9cd0f901d16357f31b9a0baaa52f21554913e4c2) uses one induction for both copying and selective supply. See the [article](../paper/span.tex), [review](../reviews/span.md) and [replay](../results/span-formal.txt).

@@ -18,4 +18,8 @@ The observer applied to the two trees above is [normal](../formal/FrontierResear
 
 [Partial supply](../formal/FrontierResearch/RevealOpen.lean) replaces any chosen slot occurrences in an available tree by P, independently. Follow any finite beta path and take any tree site as before. One may interleave these operations with copying. The same [pruning argument](../formal/FrontierResearch/RevealWalk.lean) works. Replace only the chosen lookups in the proof. A path of j steps raises the lower bound on simultaneous prunings by j. All lengths remain fixed. In particular, this operation on the occurrence of p in the first tree exposes r y, which forces the self-loop of #227. One cannot simply substitute every slot. That would also remove the link between the two occurrences of r.
 
-The stronger test is necessary for all such blocks, even in reducts of arbitrary terms. It is not known here to be sufficient. Targeted one-thread Lean 4.33.1 and combined 106 axiom lists passed before integration. Full replay and independent review pending.
+The stronger test is necessary for all such blocks, even in reducts of arbitrary terms. It is not known here to be sufficient. Targeted one-thread Lean 4.33.1 and combined 106 axiom lists passed before integration. Full replay and independent review are recorded at integration.
+
+## Integration
+
+The [combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/9cd0f901d16357f31b9a0baaa52f21554913e4c2) uses one induction for both copying and selective supply. See the [article](../paper/span.tex), [review](../reviews/span.md) and [replay](../results/span-formal.txt).

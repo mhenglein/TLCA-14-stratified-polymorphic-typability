@@ -2,6 +2,17 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Counting skipped arguments
+
+Run `(cd formal && lake build FrontierResearch.RevealFail)`. [Paper](../output/pdf/span.pdf) · [Review](../reviews/span.md) · [Receipt](../results/span-check.json) · [Replay](../results/span-formal.txt)
+
+- [Count and evaluate](FrontierResearch/SpanTree.lean#L61) · [Read lengths](FrontierResearch/SpanMeasure.lean#L39) · [Arbitrary reducts](FrontierResearch/SpanWalk.lean#L68)
+- [Choose lengths](FrontierResearch/SpanRank.lean#L41) · [Build types](FrontierResearch/SpanLine.lean#L11) · [Assemble](FrontierResearch/SpanTable.lean#L67) · [Covered skips](FrontierResearch/SpanExact.lean#L60) · [Nested calls](FrontierResearch/SpanExact.lean#L83)
+- [Copy under unused lambdas](FrontierResearch/SkipChange.lean#L52) · [Align contexts](FrontierResearch/SkipSites.lean#L55) · [Second test](FrontierResearch/SkipWalk.lean#L28) · [Contrasting cases](FrontierResearch/SkipContrast.lean#L20) · [Unit weights fail](FrontierResearch/SkipControls.lean#L18)
+- [Partial supply](FrontierResearch/RevealOpen.lean#L47) · [Shared induction](FrontierResearch/RevealWalk.lean#L6) · [Third test](FrontierResearch/RevealWalk.lean#L54) · [Inert copies](FrontierResearch/RevealInert.lean#L16) · [Separation](FrontierResearch/RevealFail.lean#L51)
+
+The last two tests are necessary. The third is strictly stronger on list bodies. Its sufficiency for all lists is open.
+
 ## Communication across a closed argument
 
 Run `(cd formal && lake build FrontierResearch.CutGridRead)`. [Paper](../output/pdf/cut.pdf) · [Review](../reviews/cut.md) · [Receipt](../results/cut-check.json) · [Replay](../results/cut-formal.txt)

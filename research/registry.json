@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
       "depends_on": [
         "C016",
         "C017",
@@ -1445,7 +1445,14 @@
         "research/claims/C088.md",
         "research/claims/C089.md",
         "research/claims/C090.md",
-        "research/claims/C091.md"
+        "research/claims/C091.md",
+        "research/approaches/A031.md",
+        "research/claims/C092.md",
+        "research/claims/C093.md",
+        "research/claims/C094.md",
+        "research/claims/C095.md",
+        "research/claims/C096.md",
+        "research/claims/C097.md"
       ],
       "reviews": []
     },
@@ -3261,6 +3268,201 @@
       ],
       "reviews": [
         "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "A031",
+      "title": "Counting skipped arguments in stratified polymorphism",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "Q002",
+        "C016",
+        "C072",
+        "C073",
+        "C086"
+      ],
+      "evidence": [
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "A first input forces a difference equal to arity plus pending count",
+      "status": "established",
+      "path": "research/claims/C092.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "C072",
+        "C073"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpanTree.lean",
+        "formal/FrontierResearch/SpanDepth.lean",
+        "formal/FrontierResearch/SpanMeasure.lean",
+        "formal/FrontierResearch/SpanBlock.lean",
+        "formal/FrontierResearch/SpanWalk.lean",
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "Signed walks decide nested first calls with arbitrary delays",
+      "status": "established",
+      "path": "research/claims/C093.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpanLine.lean",
+        "formal/FrontierResearch/SpanBuild.lean",
+        "formal/FrontierResearch/SpanTable.lean",
+        "formal/FrontierResearch/SpanRank.lean",
+        "formal/FrontierResearch/SpanExact.lean",
+        "formal/FrontierResearch/SkipControls.lean",
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "Copies between different body reducts preserve one set of differences",
+      "status": "established",
+      "path": "research/claims/C094.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "C016",
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SkipChange.lean",
+        "formal/FrontierResearch/SkipSites.lean",
+        "formal/FrontierResearch/SkipWalk.lean",
+        "formal/FrontierResearch/RevealOpen.lean",
+        "formal/FrontierResearch/RevealWalk.lean",
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "One copy exposes a loop missed by the original walks",
+      "status": "established",
+      "path": "research/claims/C095.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "C093",
+        "C094"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SkipProbe.lean",
+        "formal/FrontierResearch/SkipMatch.lean",
+        "formal/FrontierResearch/SkipContrast.lean",
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "Selective supply can be interleaved with first-input copying",
+      "status": "established",
+      "path": "research/claims/C096.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "C094"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RevealOpen.lean",
+        "formal/FrontierResearch/RevealWalk.lean",
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "A computed operator defeats every literal copy",
+      "status": "established",
+      "path": "research/claims/C097.md",
+      "owner": "Codex TLCA-14-span-release",
+      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "depends_on": [
+        "C093",
+        "C095",
+        "C096"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RevealFixed.lean",
+        "formal/FrontierResearch/RevealInert.lean",
+        "formal/FrontierResearch/RevealPass.lean",
+        "formal/FrontierResearch/RevealFail.lean",
+        "notes/span.md",
+        "notes/skip.md",
+        "notes/reveal.md",
+        "paper/span.tex",
+        "output/pdf/span.pdf",
+        "results/span-check.json",
+        "results/span-formal.txt"
+      ],
+      "reviews": [
+        "reviews/span.md"
       ]
     }
   ]
