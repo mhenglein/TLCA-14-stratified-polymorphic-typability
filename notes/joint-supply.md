@@ -197,3 +197,10 @@ the arity of X. Use their union as a short common result after j
 applications. Switch X to long only in the second entry. This would
 also check that removing X Y suffices for acceptance at every order in
 the stated range. Keep the general agreement theorem unchanged.
+
+This works at 1e93ffd. Balance.together only needs the heights and all
+slot marks to agree, with no assumption on agreement of long flags.
+Balance.conflictOnly proves the unprobed trial always passes and the
+combined forest balances. Its requirement closure passes exactly at
+equal arities. The case with a discarded first result therefore needs
+the second closure even when the function has a used parameter.

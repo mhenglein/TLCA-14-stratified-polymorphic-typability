@@ -1,8 +1,8 @@
 {
-  "revision": "126479b60e6da17a1e9e4fdf7b09c7ac1a953e83",
+  "revision": "5ff0748f924d426a91b86543133ee6eaaa298e62",
   "python": "3.13.13",
   "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-  "source_manifest_sha256": "5a0dc820eb8303d218379364f49faf30932b6e9ffa1aa764f80fdc072eac4c80",
+  "source_manifest_sha256": "ffa1e6c0abd70bbaf072f4b3157e5f4b9ff5e32e8e0f3e5b12bf4dd75e84bb8f",
   "inputs_sha256": "5bcd7143f550926e3c5f44e11549fba353831632cb1d51a143389d8df64a2f56",
   "certificates_sha256": "7d5dab7a0d9d59e4794be8bc12fb391e242ba3e6d1ae65a9f8d266aec223524a",
   "generated_machine_proofs": 70,

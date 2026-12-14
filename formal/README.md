@@ -2,6 +2,15 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Local bindings
+
+Run `(cd formal && lake build FrontierResearch.JointSupplySharpExact FrontierResearch.JointSupplyDerive FrontierResearch.JointSupplySecond)`. [Proof](../notes/joint-supply-test.md) · [Examples and commands](../notes/joint-supply-examples.md) · [Review](../reviews/joint-supply.md) · [Certificates](../results/joint-supply-check.json) · [Replay](../results/joint-supply-formal.txt)
+
+- [Compilation](FrontierResearch/JointSupplyCompile.lean#L40) · [Test](FrontierResearch/JointSupplyRules.lean#L36) · [Typability](FrontierResearch/JointSupplyDirect.lean#L38) · [Machine agreement](FrontierResearch/JointSupplyDirect.lean#L62) · [Old lists and single entry](FrontierResearch/JointSupplyInclude.lean#L36)
+- [Reading](FrontierResearch/JointSupplySyntax.lean) · [Padding](FrontierResearch/JointSupplyPad.lean) · [Finite closure](FrontierResearch/JointSupplyExact.lean#L57) · [Suffix](FrontierResearch/JointSupplyOrigin.lean) · [Demand](FrontierResearch/JointSupplyDemand.lean) · [Fresh substitutions](FrontierResearch/JointSupplyNarrow.lean#L91)
+- [Support](FrontierResearch/JointSupplyScope.lean) · [Shared rows](FrontierResearch/JointSupplyShare.lean) · [Necessity](FrontierResearch/JointSupplyLower.lean) · [Sufficiency](FrontierResearch/JointSupplyUpper.lean) · [Concrete verdicts](FrontierResearch/JointSupplyCertificate.lean#L92)
+- [Conflict and separate calls](FrontierResearch/JointSupplyConflict.lean#L41) · [Balance](FrontierResearch/JointSupplyBalance.lean#L60) · [Second closure](FrontierResearch/JointSupplySecond.lean#L20) · [Threshold and path length](FrontierResearch/JointSupplyThreshold.lean#L71) · [Delay bound](FrontierResearch/JointSupplySharpExact.lean#L75)
+
 ## Different projection arities
 
 Run `(cd formal && lake build FrontierResearch.MixedCheckExact)`. [Paper](../output/pdf/mixed.pdf) · [Review](../reviews/mixed.md) · [Receipt](../results/mixed-check.json) · [Replay](../results/mixed-formal.txt)

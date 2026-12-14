@@ -6,6 +6,14 @@
 
 [All 35 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
 
+## Local bindings
+
+[A036](research/approaches/A036.md) · [Proof](notes/joint-supply-test.md) · [Examples](notes/joint-supply-examples.md) · [Lean](formal/README.md#local-bindings) · [Review](reviews/joint-supply.md) · [Evidence](results/joint-supply-check.json) · [Issue #270](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/270)
+
+For every n ≥ 2 keep the outer first projections of arities at least n. The [two closures](research/claims/C120.md) decide lists with local values and two classes of shared functions. All first arguments can remain in their own scopes. The common head rule reads one suffix for them. For unrelated heads a single path on the parameter consuming n−1 inputs [restricts change](research/claims/C121.md) to the first max(0,n−3) domains. That many unused abstractions on each first argument suffice. [C122](research/claims/C122.md) proves equivalence with typability and the full machine.
+
+[C123](research/claims/C123.md) isolates a joint arity conflict even when all length equations hold. [C124](research/claims/C124.md) refutes weakening either guard on the common input rule by one. [Q002](research/questions/Q002.md) remains open for arbitrary suppliers. Can the next varying domain be represented separately at each call while preserving its dependencies on the result?
+
 ## Different projection arities
 
 [Paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Proof map](formal/README.md#different-projection-arities) · [Review](reviews/mixed.md) · [Receipt](results/mixed-check.json) · [Replay](results/mixed-formal.txt) · [Release #264](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/264)
@@ -14,7 +22,7 @@
 
 At every n≥2, [two finite closures](research/claims/C118.md) on the original positions decide these lists. The first propagates arities and generates equations. The second enforces agreement only at required positions. [C119](research/claims/C119.md) gives a family in which every equation holds and agreement fails. [Article](output/pdf/mixed.pdf) · [Lean](formal/FrontierResearch/MixedCloseExact.lean#L55)
 
-[Q002](research/questions/Q002.md) remains open. Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+[Q002](research/questions/Q002.md) remains open. Can the test decide lists with smaller arities too? The triple already constrains a short supplier. The new local binding rules above retain the lower bound on outer arities.
 
 ## All lists of first projections
 

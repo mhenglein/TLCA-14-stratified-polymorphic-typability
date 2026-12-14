@@ -146,6 +146,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-mixed-release
   - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
+- [A036: Sharing a computation at a local binding](../research/approaches/A036.md) (completed)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -624,6 +628,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-mixed-release
   - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
+- [C120: Two closures still suffice with local bindings and unseeded vertices](../research/claims/C120.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Use the box construction only with positive old heights.
+
+- [C121: A long parameter path fixes all but the first max(0,n−3) domains](../research/claims/C121.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Analyze an arrow one position before the fixed suffix. See C124.
+
+- [C122: A direct test for simultaneous calls at local bindings](../research/claims/C122.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Extend first calls beyond the two compilation rules without losing the counterexamples.
+
+- [C123: Two calls can force equal arities at a skipped position](../research/claims/C123.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Keep the probed and unprobed programs as separate tests of the requirement closure.
+
+- [C124: Neither guard on the shared input can be decreased uniformly](../research/claims/C124.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Describe how a varying shallow domain stays correlated with the result at each call.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -642,4 +666,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+  - Next: Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.

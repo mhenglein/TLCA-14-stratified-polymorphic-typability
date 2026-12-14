@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.",
       "depends_on": [
         "C016",
         "C017",
@@ -1471,7 +1471,20 @@
         "research/claims/C110.md",
         "research/claims/C111.md",
         "research/claims/C112.md",
-        "research/claims/C113.md"
+        "research/claims/C113.md",
+        "research/approaches/A035.md",
+        "research/claims/C114.md",
+        "research/claims/C115.md",
+        "research/claims/C116.md",
+        "research/claims/C117.md",
+        "research/claims/C118.md",
+        "research/claims/C119.md",
+        "research/approaches/A036.md",
+        "research/claims/C120.md",
+        "research/claims/C121.md",
+        "research/claims/C122.md",
+        "research/claims/C123.md",
+        "research/claims/C124.md"
       ],
       "reviews": []
     },
@@ -4227,6 +4240,178 @@
       ],
       "reviews": [
         "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "A036",
+      "title": "Sharing a computation at a local binding",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.",
+      "depends_on": [
+        "Q002",
+        "A035",
+        "C034",
+        "C118"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyDirect.lean",
+        "formal/FrontierResearch/JointSupplySecond.lean",
+        "formal/FrontierResearch/JointSupplySharpExact.lean",
+        "notes/joint-supply.md",
+        "notes/joint-supply-test.md",
+        "notes/joint-supply-examples.md",
+        "results/joint-supply-check.json",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C120",
+      "title": "Two closures still suffice with local bindings and unseeded vertices",
+      "status": "established",
+      "path": "research/claims/C120.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Use the box construction only with positive old heights.",
+      "depends_on": [
+        "C116",
+        "C118"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplySyntax.lean",
+        "formal/FrontierResearch/JointSupplyRules.lean",
+        "formal/FrontierResearch/JointSupplyFill.lean",
+        "formal/FrontierResearch/JointSupplyPad.lean",
+        "formal/FrontierResearch/JointSupplyExact.lean",
+        "notes/joint-supply-test.md",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "A long parameter path fixes all but the first max(0,n−3) domains",
+      "status": "established",
+      "path": "research/claims/C121.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Analyze an arrow one position before the fixed suffix. See C124.",
+      "depends_on": [
+        "C115",
+        "C116"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyOrigin.lean",
+        "formal/FrontierResearch/JointSupplyDemand.lean",
+        "formal/FrontierResearch/JointSupplyRigid.lean",
+        "formal/FrontierResearch/JointSupplyLeaf.lean",
+        "formal/FrontierResearch/JointSupplyNarrow.lean",
+        "formal/FrontierResearch/JointSupplyShare.lean",
+        "notes/joint-supply-test.md",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "A direct test for simultaneous calls at local bindings",
+      "status": "established",
+      "path": "research/claims/C122.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Extend first calls beyond the two compilation rules without losing the counterexamples.",
+      "depends_on": [
+        "C034",
+        "C116",
+        "C117",
+        "C118",
+        "C120",
+        "C121"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyBuild.lean",
+        "formal/FrontierResearch/JointSupplyList.lean",
+        "formal/FrontierResearch/JointSupplyRead.lean",
+        "formal/FrontierResearch/JointSupplyHead.lean",
+        "formal/FrontierResearch/JointSupplyCompile.lean",
+        "formal/FrontierResearch/JointSupplyEnv.lean",
+        "formal/FrontierResearch/JointSupplyScope.lean",
+        "formal/FrontierResearch/JointSupplyLower.lean",
+        "formal/FrontierResearch/JointSupplyUpper.lean",
+        "formal/FrontierResearch/JointSupplyDirect.lean",
+        "formal/FrontierResearch/JointSupplyInclude.lean",
+        "formal/FrontierResearch/JointSupplyCertificate.lean",
+        "formal/FrontierResearch/JointSupplyDerive.lean",
+        "notes/joint-supply-test.md",
+        "scripts/joint_supply.py",
+        "scripts/joint_supply_certificate.py",
+        "scripts/joint_supply_replay.py",
+        "tests/test_joint_supply.py",
+        "results/joint-supply-check.json",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C123",
+      "title": "Two calls can force equal arities at a skipped position",
+      "status": "established",
+      "path": "research/claims/C123.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Keep the probed and unprobed programs as separate tests of the requirement closure.",
+      "depends_on": [
+        "C034",
+        "C122"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyTrial.lean",
+        "formal/FrontierResearch/JointSupplyPositive.lean",
+        "formal/FrontierResearch/JointSupplyConflict.lean",
+        "formal/FrontierResearch/JointSupplyBalance.lean",
+        "formal/FrontierResearch/JointSupplyBands.lean",
+        "formal/FrontierResearch/JointSupplyRows.lean",
+        "formal/FrontierResearch/JointSupplySecond.lean",
+        "formal/FrontierResearch/JointSupplyThreshold.lean",
+        "notes/joint-supply-examples.md",
+        "results/joint-supply-check.json",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "Neither guard on the shared input can be decreased uniformly",
+      "status": "established",
+      "path": "research/claims/C124.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Describe how a varying shallow domain stays correlated with the result at each call.",
+      "depends_on": [
+        "C034",
+        "C120",
+        "C122",
+        "C123"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyThreshold.lean",
+        "formal/FrontierResearch/JointSupplySharp.lean",
+        "formal/FrontierResearch/JointSupplySharpReject.lean",
+        "formal/FrontierResearch/JointSupplySharpTypes.lean",
+        "formal/FrontierResearch/JointSupplySharpExact.lean",
+        "notes/joint-supply-examples.md",
+        "results/joint-supply-check.json",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
       ]
     }
   ]

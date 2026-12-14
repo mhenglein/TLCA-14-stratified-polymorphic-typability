@@ -19,6 +19,7 @@ The function, entry and optional extra entry are
 | Entries | When the full machine returns true |
 | --- | --- |
 | Tⱼ,ⱼ₋₁ | a = b |
+| Tⱼ,ⱼ alone | Always |
 | Tⱼ,ⱼ and E | a = b |
 | Sⱼ (δ^j X), Sⱼ (δ^j Z) and E as three entries | Always |
 
@@ -34,8 +35,8 @@ stops immediately before using the marked position. The extra entry
 requires X at zero, so the requirement passes along the marked route
 to the common input at j. Agreement there forces a = b.
 
-In the second case the equations alone are consistent, even when a ≠ b.
-Here is an ordinary check. The j body operators see the first marks
+With E the equations alone are consistent, even when a ≠ b.
+Here is a direct calculation. The j body operators see the first marks
 only after j, j−1, …, 1 positions respectively. The delayed arguments
 send no earlier marks, and the extra application puts a Y mark only
 farther along X. Any backward transfer to the delayed arguments can
@@ -46,9 +47,26 @@ give the common input height j+h(X) and subtract one per body
 application. The shared result and both calls have height h(X).
 The extra result has height h(X)−1. Extend across occurrences and
 bindings by equality and across each δ by adding one.
-The exact verdicts are kernel checked. This calculation of balance
-in the second family is an ordinary argument, also tested on finite
-grids in [Python](../tests/test_joint_supply.py).
+The following [kernel-checked proof of balance and the trial alone](../formal/FrontierResearch/JointSupplySecond.lean#L20)
+also works without having to list all activations.
+
+Take [two readings](../formal/FrontierResearch/JointSupplyRows.lean)
+with the same slot heights and **all** the same marks. Give Y height
+b+c with one mark c at zero. Give X and Z equal height a+b+c, with
+their own arity at zero and c at a. For the trial keep every flag
+short. Use the union of the X and Z rows as the common result, with
+j empty positions in front of it for the shared input. The extra mark
+at zero need not pass backward since n ≥ 2. The [j applications](../formal/FrontierResearch/JointSupplyBands.lean)
+remove the empty positions. This proves that the trial alone passes.
+For E make just position zero of X long. Its suffix at a agrees with Y.
+
+[Combining the readings](../formal/FrontierResearch/JointSupplyBalance.lean#L60)
+proves balance. Give each entry its own internal vertices while identifying
+the slot heights and marks. Induct on the first closure. A comparison
+can use its own entry's reading to carry marks either way, including
+the mark that activates it. Thus every activated equation holds in the
+common heights. This argument does not identify the two sets of long
+flags. The second closure passes exactly when a = b.
 
 For sufficiency, choose a type W of Y and give X and Z types with
 respectively a and b domains W ending at W. If a = b the delayed
@@ -140,7 +158,7 @@ To obtain a checked answer for the second example, run the following.
 
 ```sh
 mkdir -p work
-(cd formal && lake build FrontierResearch.JointSupplySharpExact FrontierResearch.JointSupplyDerive)
+(cd formal && lake build FrontierResearch.JointSupplySharpExact FrontierResearch.JointSupplyDerive FrontierResearch.JointSupplySecond)
 python3 scripts/joint_supply_certificate.py 2 "$slots" "$second" > work/Example.lean
 (cd formal && lake env lean ../work/Example.lean)
 ```
