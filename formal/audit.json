@@ -23128,6 +23128,88 @@
       ]
     },
     {
+      "name": "FrontierResearch.JointSupply.Balance.same",
+      "module": "FrontierResearch.JointSupplyBalance",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.quietOf",
+      "module": "FrontierResearch.JointSupplyBalance",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.updateAt",
+      "module": "FrontierResearch.JointSupplyBalance",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.goodUpdate",
+      "module": "FrontierResearch.JointSupplyBalance",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.together",
+      "module": "FrontierResearch.JointSupplyBalance",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.advance",
+      "module": "FrontierResearch.JointSupplyBands",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.allowed",
+      "module": "FrontierResearch.JointSupplyBands",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.held",
+      "module": "FrontierResearch.JointSupplyBands",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.consumed",
+      "module": "FrontierResearch.JointSupplyBands",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.marked",
+      "module": "FrontierResearch.JointSupplyBands",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.trialRead",
+      "module": "FrontierResearch.JointSupplyBands",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "FrontierResearch.JointSupply.closedModel",
       "module": "FrontierResearch.JointSupplyBuild",
       "allowed_axioms": [
@@ -23876,6 +23958,56 @@
       ]
     },
     {
+      "name": "FrontierResearch.JointSupply.Balance.validLast",
+      "module": "FrontierResearch.JointSupplyRows",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.validBand",
+      "module": "FrontierResearch.JointSupplyRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.seedRows",
+      "module": "FrontierResearch.JointSupplyRows",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.linkBand",
+      "module": "FrontierResearch.JointSupplyRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.first",
+      "module": "FrontierResearch.JointSupplyRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.second",
+      "module": "FrontierResearch.JointSupplyRows",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "FrontierResearch.JointSupply.positive",
       "module": "FrontierResearch.JointSupplyRules",
       "allowed_axioms": [
@@ -23992,6 +24124,24 @@
     {
       "name": "FrontierResearch.JointSupply.used",
       "module": "FrontierResearch.JointSupplyScope",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.quiet",
+      "module": "FrontierResearch.JointSupplySecond",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.Balance.conflictOnly",
+      "module": "FrontierResearch.JointSupplySecond",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
