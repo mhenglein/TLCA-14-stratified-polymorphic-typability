@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-guard-release
   - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
 
+- [A025: Following first arguments under self-application](../research/approaches/A025.md) (completed)
+  - Owner: Codex TLCA-14-chain-release
+  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -368,6 +372,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-guard-release
   - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
 
+- [C067: When an old path can reach a failing exit at any width](../research/claims/C067.md) (established)
+  - Owner: Codex TLCA-14-chain-release
+  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+
+- [C068: Self-use forces agreement on successive first domains](../research/claims/C068.md) (established)
+  - Owner: Codex TLCA-14-chain-release
+  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+
+- [C069: The last projection strengthens descent through arbitrary reducts](../research/claims/C069.md) (established)
+  - Owner: Codex TLCA-14-chain-release
+  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+
+- [C070: Exact order for projections nested in first arguments](../research/claims/C070.md) (established)
+  - Owner: Codex TLCA-14-chain-release
+  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -386,4 +406,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
+  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.

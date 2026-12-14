@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
+      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
       "depends_on": [
         "C016",
         "C017",
@@ -1420,7 +1420,11 @@
         "research/claims/C063.md",
         "research/claims/C064.md",
         "research/claims/C065.md",
-        "research/claims/C066.md"
+        "research/claims/C066.md",
+        "research/claims/C067.md",
+        "research/claims/C068.md",
+        "research/claims/C069.md",
+        "research/claims/C070.md"
       ],
       "reviews": []
     },
@@ -2436,6 +2440,137 @@
       ],
       "reviews": [
         "reviews/guard.md"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "Following first arguments under self-application",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "Codex TLCA-14-chain-release",
+      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
+      "depends_on": [
+        "Q002",
+        "C045",
+        "C061",
+        "C063",
+        "C066"
+      ],
+      "evidence": [
+        "notes/lastpath.md",
+        "notes/domainchain.md",
+        "paper/chain.tex",
+        "output/pdf/chain.pdf",
+        "results/chain-check.json",
+        "results/chain-formal.txt"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "When an old path can reach a failing exit at any width",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "Codex TLCA-14-chain-release",
+      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
+      "depends_on": [
+        "C060",
+        "C061",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LastPathRow.lean",
+        "formal/FrontierResearch/LastPathSites.lean",
+        "formal/FrontierResearch/LastPathTyping.lean",
+        "formal/FrontierResearch/LastPathBound.lean",
+        "formal/FrontierResearch/LastPathExact.lean",
+        "notes/lastpath.md",
+        "paper/chain.tex",
+        "output/pdf/chain.pdf",
+        "results/chain-check.json",
+        "results/chain-formal.txt"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "Self-use forces agreement on successive first domains",
+      "status": "established",
+      "path": "research/claims/C068.md",
+      "owner": "Codex TLCA-14-chain-release",
+      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
+      "depends_on": [
+        "C045",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DomainChainUse.lean",
+        "formal/FrontierResearch/DomainChainLink.lean",
+        "formal/FrontierResearch/DomainChainSupply.lean",
+        "formal/FrontierResearch/DomainChainSwap.lean",
+        "formal/FrontierResearch/DomainChainNext.lean",
+        "formal/FrontierResearch/DomainChainControls.lean",
+        "notes/domainchain.md",
+        "paper/chain.tex",
+        "output/pdf/chain.pdf",
+        "results/chain-check.json",
+        "results/chain-formal.txt"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "The last projection strengthens descent through arbitrary reducts",
+      "status": "established",
+      "path": "research/claims/C069.md",
+      "owner": "Codex TLCA-14-chain-release",
+      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
+      "depends_on": [
+        "C045",
+        "C068"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DomainChainTrace.lean",
+        "notes/domainchain.md",
+        "paper/chain.tex",
+        "output/pdf/chain.pdf",
+        "results/chain-check.json",
+        "results/chain-formal.txt"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "Exact order for projections nested in first arguments",
+      "status": "established",
+      "path": "research/claims/C070.md",
+      "owner": "Codex TLCA-14-chain-release",
+      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
+      "depends_on": [
+        "C006",
+        "C045",
+        "C066",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DomainChainIterate.lean",
+        "formal/FrontierResearch/DomainChainExact.lean",
+        "notes/domainchain.md",
+        "paper/chain.tex",
+        "output/pdf/chain.pdf",
+        "results/chain-check.json",
+        "results/chain-formal.txt"
+      ],
+      "reviews": [
+        "reviews/chain.md"
       ]
     }
   ]

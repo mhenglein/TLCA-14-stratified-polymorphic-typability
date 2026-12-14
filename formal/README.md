@@ -2,6 +2,15 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Following successive first arguments
+
+Run `(cd formal && lake build FrontierResearch.DomainChainControls FrontierResearch.LastPathExact)`. [Paper](../output/pdf/chain.pdf) · [Readings](../reviews/chain.md) · [Clean check](../results/chain-check.json) · [Replay](../results/chain-formal.txt)
+
+- [Fixed positions](FrontierResearch/DomainChainUse.lean#L8) propagate through the [self-use](FrontierResearch/DomainChainLink.lean#L11). At the [operand](FrontierResearch/DomainChainSupply.lean#L28) the terminal atom occurs within budget. A [call](FrontierResearch/DomainChainNext.lean#L20) and a [binder](FrontierResearch/DomainChainNext.lean#L37) each inherit the exact next domain.
+- [Exchange in both directions](FrontierResearch/DomainChainSwap.lean#L44) uses disjoint paths of application edges. The [controls](FrontierResearch/DomainChainControls.lean#L12) include the missing self-call case.
+- [Descent](FrontierResearch/DomainChainTrace.lean#L8) gives a [bound in any reduct](FrontierResearch/DomainChainTrace.lean#L90). The [exact family](FrontierResearch/DomainChainExact.lean#L14) starts from the (k+1)-ary projection. The [square](FrontierResearch/DomainChainIterate.lean#L49) can choose two types freely. [One generalization](FrontierResearch/DomainChainIterate.lean#L76) shares them at k+2+2h. [Separation](FrontierResearch/DomainChainExact.lean#L75).
+- [Older paths](FrontierResearch/WidthPath.lean#L47) have a [precise limit](FrontierResearch/LastPathExact.lean#L28) for b=j+1 common inputs. [Wide transfers](FrontierResearch/LastPathBound.lean#L13) at n≥k+2 leave a member because the [same free slot](FrontierResearch/LastPathTyping.lean#L48) can take two roles. The [comparison](FrontierResearch/LastPathExact.lean#L56) uses the stronger step separately.
+
 ## Following a binding through reduction
 
 Run `(cd formal && lake build FrontierResearch.TransferBoundExact FrontierResearch.RecallControls)`. [Paper](../output/pdf/guard.pdf) · [Review](../reviews/guard.md) · [Fresh replay](../results/guard-formal.txt)

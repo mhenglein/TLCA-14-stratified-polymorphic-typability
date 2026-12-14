@@ -1,0 +1,831 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/2f13b8d83ec92333599133d1a8de6d158e81d7db/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/2f13b8d83ec92333599133d1a8de6d158e81d7db/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\pad}{\operatorname{pad}}
+\newcommand{\bad}{\operatorname{Fail}}
+\newcommand{\spl}[1]{\langle #1\rangle_i}
+\newcommand{\Pty}{\mathsf P}
+
+\title{Following first arguments under self-application}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When a function is passed to itself, one use has to accept
+another use of the same binding. In the displayed system of
+TLCA Problem~14 this forces agreement on successive input types
+in a reduced derivation. On the untyped term one can exchange
+arguments, or follow a sequence of calls and charge the unused
+parameters of its last projection. The count gives the exact order
+of an infinite family whose first reducts are simply typable.
+We also determine when a previously studied collection of
+copying operations can expose failure in a different family.
+A direct criterion for arbitrary terms remains open.
+\end{abstract}
+
+\section{A count on the untyped term}
+
+Let $\T_n$ be the terms typable at order $n$ under the rule in
+\cref{sec:proof}. Write $I=\lam z.z$ and $D=\lam p.p\,p$.
+For use in proofs put $\Pty=\forall c.(c\arr c)$ and $O=\forall c.c$.
+Fix $m\ge1$ and write
+\[
+  Q_0=P_m=\lam x_1\ldots x_m.x_1,\qquad
+  Q_{h+1}=\lam f.f\,Q_h .
+\]
+All these terms are closed normal forms. There are two quite
+different ways to use two copies of $Q_h$.
+
+\begin{theorem}\label{th:fold}
+For every $h,n\ge0$,
+\[
+    D\,Q_h\in\T_n \quad\Longleftrightarrow\quad n\ge m+1+2h,
+    \qquad
+    Q_h\,Q_h\in\T_0 .
+\]
+\end{theorem}
+
+For example $D\,(\lam f.f\,P_2)$ first passes at five. A single
+beta step gives a term which already passes at zero. The two
+copies in this reduct can be assigned their types independently.
+In the redex the two uses of $p$ must agree at lookup. We show
+that this forces a constraint even on the \emph{argument of} $f$.
+
+The problem comes from the stratification of Giannini and Ronchi
+Della Rocca~\cite{tlca,tacs,inco}. The 1991 account discusses
+inference at fixed orders on pp.~18--19. We work with the list's
+display. Our entry for~\cite{inco} follows the DOI metadata.
+The list prints a different title and volume~110. We use the
+journal record for identification. The comparison with the
+article's full text remains unresolved.
+The projection case and the earlier count on first arguments are
+from the companion papers~\cite{projection,descent}. A general
+decision procedure~\cite{local} uses an auxiliary machine.
+Here we work on the term itself.
+
+\subsection{The search and the exchange}
+
+Consider a redex
+\begin{equation}\label{eq:redex}
+             (\lam p.M)(\lam f.N)
+\end{equation}
+where $M$ contains $p\,p$. Both occurrences must refer to the
+indicated binder. The occurrence may be under other lambdas or
+in an argument that a contraction will discard.
+
+\begin{definition}\label{def:trace}
+Start in $N$ following $f$. At a stage in a body $V$ following
+$x$, one may stop at cost zero or select any subterm $x\,U$
+of $V$ with this binding. The choice of site costs nothing,
+including under other binders. Choose one of the following actions.
+\begin{enumerate}
+\item Stop at this call for one unit.
+\item If $U=\lam y.W$, spend two units and continue in $W$
+following $y$.
+\item If $U=P_s$ for $s\ge1$, spend $s+1$ units and stop.
+\end{enumerate}
+The total is the sum of the charges. More formally write $J(i,V)$
+for the possible totals at de Bruijn index $i$, counting from zero.
+Take the least sets satisfying the following inclusions, for all
+terms and all $i$.
+\begin{align*}
+ &0\in J(i,V),\qquad J(i+1,W)\subseteq J(i,\lam W),\\
+ &J(i,V)\cup J(i,U)\subseteq J(i,V\,U),\qquad
+   1\in J(i,\underline i\,U),\\
+ &j\in J(0,W)\ \Longrightarrow\ j+2\in J(i,\underline i\,(\lam W)),
+ \qquad s+1\in J(i,\underline i\,P_s).
+\end{align*}
+Here $\underline i$ is a variable occurrence and $\lam W$ binds
+index zero in $W$. We use $J(0,N)$.
+\end{definition}
+
+\begin{theorem}\label{th:trace}
+If a finite strong beta reduction from $T\in\T_n$ reaches
+a term containing \eqref{eq:redex} with $p\,p$ in $M$ as above,
+every total $j$ in
+\cref{def:trace} satisfies $j+2\le n$. The reduction may be empty.
+\end{theorem}
+\begin{theorem}\label{th:swap}
+Assume that $M$ in \eqref{eq:redex} contains $p\,p$ at the
+indicated binding. Choose two disjoint calls $f\,U$ and $f\,V$
+reached from the root of $N$ by application edges only.
+Exchange $U$ and $V$. This preserves membership in both directions
+inside every surrounding term, at every order.
+\end{theorem}
+
+Both results include open terms. Exchange here has no arity
+condition on the supplier. It leaves the head of each call and
+any further arguments in place. The third action in
+\cref{def:trace} is the new one. Its extra $s-1$ units come from
+positions below \emph{result} arrows, although the path deciding
+which variable to follow uses \emph{domain} arrows.
+
+\section{Why first arguments agree}\label{sec:proof}
+
+Use finite pure lambda terms up to renaming bound variables, with
+left-associative application. Use Curry-style System~F with its
+usual rules for lookup, abstraction, application and generalization.
+A generalized atom is absent from the types of the context. For
+a variable $x$ write $\dep_x(A)$ for the maximum of one plus the
+number of enclosing arrows over free occurrences of $x$ in $A$,
+with empty maximum zero. Count both children of an arrow. Quantifiers
+add no depth and shadow their names. The elimination rule is
+\[
+  \frac{\Gamma\vdash_n t:\forall x.A\qquad\dep_x(A)\le n}
+       {\Gamma\vdash_n t:A[B/x]} .
+\]
+Here $B$ is any type, possibly with free atoms. We use capture-free
+substitution. Membership means that some finite context and type
+work. The free slots of a term index its assumptions, with unused
+slots allowed.
+
+\begin{lemma}[Reduced proofs~{\cite{prefix,guard}}]\label{lem:reduced}
+For membership one may use a proof in which all universal binders
+have levels between $1$ and $n$, inclusive. Between successive
+term rules, and after the last one, openings come before
+generalizations. Membership passes to subterms and strong reducts.
+\end{lemma}
+\begin{proof}
+We recall the reduction of proofs. Delete vacuous binders and
+ones of level above $n$, replacing their bound occurrences by
+one reserved atom after renaming all old atoms away from it.
+For precision, decide which binders to retain in the original type.
+Induction down the type associates to each occurrence of a retained
+binder the same variable under the same sequence of arrow turns.
+At an arrow keep both branches. At a quantifier rename its variable
+fresh, recurse in the body and either keep the binder or replace
+only its own occurrences. Neither branch changes an arrow or any
+other variable. The same induction shows that pruning commutes
+with substituting a pruned type for a free variable. At a binder
+the decision is unchanged because the replacement is fresh for its
+bound name and so cannot change its level.
+
+Now induct on the derivation. At a discarded
+generalization substitute the reserved atom throughout the premise.
+A discarded opening was vacuous, since an over-level binder could
+not have been opened. Retained openings commute with this operation
+when replacements are treated in the same way. Indeed a replacement
+introduces no reference to the surrounding binders. The term rules
+and other generalizations reassemble directly. Cancel an adjacent
+generalization and opening by substituting the replacement for the
+fresh atom throughout the premise, renaming local atoms first.
+This removes two rules and preserves the levels of all other
+quantifiers. The context and conclusion may have changed in pruning.
+
+Now a lambda used at an arrow ends in abstraction. An opening could
+not immediately follow abstraction, and generalization cannot end
+at an arrow. At a redex substitute the argument proof for the
+parameter lookups, weakening below intervening binders and freshening
+generalizations. Rebuild the surrounding proof and reduce it again
+before the next step. Subterms have their subproofs with outer
+parameters available as free slots.
+\end{proof}
+
+Follow the \emph{domain path} of a type $T$ by skipping
+quantifiers and turning left at every arrow. Write $L(T)$ for
+the number of arrows passed. A variable contributes zero.
+The terminal occurrence remembers its binding. At a position
+$i<L(T)$, after $i$ turns, inspect the prefix of quantifiers
+up to the next arrow. Say that position $i$ is \emph{fixed}
+if no quantifier in that prefix of level at most $n$ binds an
+occurrence anywhere in that arrow's domain. In a reduced proof
+every quantifier in the prefix meets the level bound. In
+particular, at a fixed position zero, opening the prefix cannot
+alter the first domain.
+
+\begin{lemma}\label{lem:positions}
+At a variable lookup of $T$, let the type after the following
+quantifier rules be $T'$. Then $L(T')\ge L(T)$. For each
+$0<i<L(T)$, position $i$ is fixed in $T'$ exactly when it is
+fixed in $T$.
+\end{lemma}
+\begin{proof}
+Induct on the number of rules after lookup. The assertion is
+immediate at lookup. Generalization changes no arrows or prefixes
+below the first arrow. For opening, first discard the leading
+binder, which cannot be in a prefix at positive index. It remains
+to check substitution of $B$ for the now free atom $a$ in the
+body $S$. For this check allow also index zero, still with
+$i<L(S)$. Induct on $S$.
+\begin{itemize}
+\item At a leaf there is no such $i$. Its length zero can only grow.
+\item At an arrow the length is one plus the length of the
+domain. For $i>0$ use the domain assertion at $i-1$. At zero
+the prefix is empty both before and after substitution.
+\item At $\forall c.F$ rename $c$ away from $B,a$ and apply
+induction to $F$ at the same index. For $i=0$ also test $c$.
+Its occurrences retain their depths and their side of the first
+arrow, which already exists since $L(F)>0$. Substitution adds
+no occurrence of $c$. Thus both its level and whether it affects
+the domain are unchanged.
+\end{itemize}
+Growth of length lets us keep the original strict bound on $i$
+at every step. Positions at the old leaf are excluded.
+\end{proof}
+
+\begin{lemma}\label{lem:link}
+In a reduced proof of $p\,p$ with assumption $p:T$, the terminal
+occurrence of $T$ is bound by its leading prefix. Further, for
+$1\le i$ and $i+1<L(T)$, fixedness at $i+1$ implies fixedness at $i$.
+\end{lemma}
+\begin{proof}
+At the application rule let the function type be $C\arr E$.
+The sequences of quantifier rules may differ on the two sides.
+Writing $\leadsto$ for any sequence of quantifier rules, we have
+\[
+  \frac{p:T\leadsto p:C\arr E\qquad p:T\leadsto p:C}{p\,p:E}.
+\]
+The right premise and \cref{lem:positions} give $L(C)\ge L(T)$.
+Thus the left premise ends at length $L(C)+1>L(T)$.
+It has only openings after lookup. One of them must replace the
+terminal occurrence, since otherwise the count cannot grow.
+Indeed, until that happens, induction on the openings shows that
+only initial quantifiers can have been removed and the old path
+is intact. For a terminal occurrence below an arrow the first
+replacement must therefore open an original leading quantifier.
+If there is no arrow in $T$, a free terminal atom again cannot
+change, so in this case too the leaf must be bound at the root.
+
+By \cref{lem:positions}, fixedness at $i+1$ passes from $T$ to
+$C\arr E$. Its first turn goes to $C$, so the position in $C$ is
+$i$. We have $0<i<L(T)$, precisely the condition needed to
+carry fixedness back from $C$ to $T$ along the right premise.
+\end{proof}
+
+\begin{proposition}\label{prop:supply}
+Take a reduced proof at \eqref{eq:redex}. At the abstraction
+of $f$, let its assumption be $A$. Every position on the domain
+path of $A$ before the terminal leaf is fixed. Its terminal
+occurrence is a free atom $x$ and $\dep_x(A)+1\le n$.
+\end{proposition}
+\begin{proof}
+The receiver ends in abstraction at the application. Its assumption
+for $p$ is the very type $T$ given to the operand. Lookup in the
+selected subterm $p\,p$ uses that same $T$, even below intervening
+lambdas. The operand has an abstraction with type $A\arr R$
+followed only by generalizations. By \cref{lem:link} its terminal
+occurrence is bound above the arrow. It is therefore a free atom
+$x$ in $A$ before generalization. The quantifier binding $x$ has
+level at most $n$. Other generalizations do not alter its
+occurrence depths, proving the inequality.
+
+If $L(A)=0$ there is no position to check. Otherwise the last
+domain in $A$ consists of the free terminal atom under at most a
+string of quantifiers. No binder immediately before the last
+arrow can affect that domain. Thus position $L(A)$ in $T$ is
+fixed. Descend in index by \cref{lem:link} to position one.
+Generalization above the first arrow preserves all the positions
+just considered, which are precisely those of $A$.
+\end{proof}
+
+\section{Translating agreement into operations}
+
+\begin{proof}[Proof of \cref{th:swap}]
+At a function occurrence of $f$, the prefix of $A$ is opened
+until an arrow is reached. Its first domain is unchanged by
+\cref{prop:supply}. If $A$ had no such arrow, a free terminal
+atom could not supply one. Thus both calls take their inputs at
+the same type, down to the quantifiers on that type. Paths of
+application edges do not change the context. Exchange the two
+input proofs and rebuild each application and each quantifier
+rule above them. Both sites are disjoint and no binder is crossed.
+The type of the changed subterm is unchanged, so the same proof
+works in its enclosing term. Interchanging once more gives the
+reverse implication.
+\end{proof}
+
+\begin{example}\label{ex:exchange}
+In $D\,(\lam f.v\,(f\,I)\,(f\,(I\,I)))$
+the exchange is between distinct inputs, one a redex. This term
+passes at four. Put $B=\Pty\arr\Pty$. Give $v$ type $B\arr B\arr B$ and $f$ type
+$(x\arr x)\arr B$ for a fresh $x$. Both inputs have type $x\arr x$.
+After generalizing $x$ on the operand, the two instances needed
+by $D$ are obtained at $B$ and $\Pty$, respectively.
+
+For a failure without the self-call premise, consider
+\[
+    (\lam p.p\,I)(\lam f.v\,((f\,I)\,D)\,(f\,D)).
+\]
+At order two give $v$ the same type, $f$ type $\Pty$, and $p$
+type $\Pty\arr B$. The term $D$ has type $B$, by using its
+parameter at $\Pty\arr\Pty$ and $\Pty$. Open $f$ at $\Pty$ for
+$f\,I$, then open that result at $B$. Open the second $f$ at
+$B$ as well. Exchanging $I$ and $D$ now exposes $D\,D$ after
+contractions. This cannot pass at any order. Indeed in a proof
+of $D\,D$ the parameter type $A$ in \cref{prop:supply} would
+have a free terminal atom, contradicting \cref{lem:link} for
+the inner self-call.
+\end{example}
+
+\begin{proof}[Proof of \cref{th:trace}]
+By \cref{lem:reduced} work at the redex in a reduced proof.
+Keep the free terminal atom $x$ of \cref{prop:supply}. Suppose the
+current parameter has type $A$ with this terminal atom and all
+positions fixed. We prove by induction on the search that its
+remaining charge is strictly less than $\dep_x(A)$. The latter
+is positive. Traversing subterms to locate the chosen occurrence
+does not change the assumption on that binding.
+
+At a call the first input has the exact first domain $C$ of
+$A$, by the exchange argument. It inherits the free tip and
+fixed positions, and $\dep_x(C)+1\le\dep_x(A)$. This proves the
+one-unit case. If the input is $\lam y.W$, its proof first gives
+it $E\arr F$ by abstraction and then generalizes to $C$.
+A generalized atom cannot occur in $E$, since the first position
+of $C$ is fixed and these quantifiers are all usable. In
+particular $E$ is precisely the first domain of $C$.
+The assumption for $y$ thus has the same properties, with
+$\dep_x(E)+1\le\dep_x(C)$. Continuing inside $W$ costs two
+units plus a charge $q$ strictly below $\dep_x(E)$. Hence
+$q+2<\dep_x(E)+2\le\dep_x(A)$.
+
+Finally suppose $W=\lam z_2\ldots z_s.y$. The result at the use
+of $y$ contains $x$. Opening cannot remove a free atom, and a
+generalization there cannot bind $x$ because it occurs in the
+assumption for $y$. At each of the $s-1$ abstractions the result
+gains one enclosing arrow. Quantifier rules in between cannot
+lose $x$ for the same reason. Thus $\dep_x(F)\ge s$. The final
+abstraction adds one, and the generalizations above it do not
+bind $x$, since it remains the terminal atom of $C$. Consequently
+$s+1\le\dep_x(C)<\dep_x(A)$. At the start we have
+$j+1\le\dep_x(A)$ and $\dep_x(A)+1\le n$ by \cref{prop:supply}.
+This proves the claim.
+\end{proof}
+
+\section{Matching the bound}\label{sec:fold}
+
+\begin{proof}[Proof of \cref{th:fold}]
+For $h=0$ the bound $m+1$ follows already from
+\cref{prop:supply}. In the projection, the first parameter
+returns below $m-1$ additional lambdas. Its terminal atom
+therefore occurs at depth at least $m+1$ in the abstraction
+type before generalization, by the last argument in the proof
+of \cref{th:trace}. The quantifier that binds it must be usable.
+For $h\ge1$ enter $h-1$ inputs and use the projection charge
+$m+1$ at the last call. Adding the two units of
+\cref{th:trace} gives $2(h-1)+m+1+2=m+1+2h$.
+
+For sufficiency let $k=m-1$ and put $\pad_k(A)=\Pty\arr\cdots\arr\Pty\arr A$
+with $k$ inputs. Define
+\[
+ \begin{aligned}
+   A_0(X)&=X\arr\pad_k(X), & B&=\pad_k(A_0(\Pty)),\\
+   A_{h+1}(X)&=(A_h(X)\arr B)\arr B .
+ \end{aligned}
+\]
+The term $Q_h$ has type $A_h(X)$ in the empty context at any
+order. The base case is projection. In the step give $f$ type
+$A_h(X)\arr B$ and apply it to the preceding term. For every $h$,
+\begin{equation}\label{eq:instances}
+       A_h(A_0(\Pty))=A_h(\Pty)\arr B .
+\end{equation}
+The base case is the definition of $B$. In the step the left
+side is $(A_h(A_0(\Pty))\arr B)\arr B$, so substitution of
+the induction hypothesis gives the result. Give the first
+copy in the square type $A_h(A_0(\Pty))$ and the second type
+$A_h(\Pty)$. One application gives $B$ at zero without any
+universal elimination.
+
+For the original redex give $p$ the one type
+$\forall x.A_h(x)$, obtained by generalization on the operand.
+The level is $k+2$ at height zero. Each step adds two because
+$B$ has no free atoms. Thus $n\ge m+1+2h$ allows the two
+openings at $A_0(\Pty)$ and $\Pty$. Equation~\eqref{eq:instances}
+now gives $p\,p:B$.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+For $h\ge1$ and $m\ge2$, take $n=2h+2$. In $D\,Q_h$ the earlier
+first-argument count~\cite{descent} meets its bound at the root,
+and the return test~\cite{guard} cannot start there. Yet the term
+is outside $\T_n$.
+\end{corollary}
+\begin{proof}
+Omit the last action of \cref{def:trace}. Each wrapper has just
+one call of the parameter and the argument is closed. Thus only
+entry can lead to another charge, and in $P_m$ the first
+parameter makes no call. Induction bounds the old total by $2h$.
+The return test needs an initial estimate of at least $n$ leading
+lambdas on a reduct of $Q_h$ before any call probe. This normal
+form has just one. Apply \cref{th:fold}.
+\end{proof}
+
+These tests concern the specified redex. Even a large count on
+the wrong binding may be misleading. For $X=\lam f.\lam x.x\,f$,
+$D\,X$ passes at two~\cite{descent}. To see this directly,
+give $X$ the type
+$\forall a.(a\arr O\arr O)$. Its parameter $x:O$ can open at
+$a\arr O$. Instantiate the two uses in $D$ at $O\arr O\arr O$
+and $O$ respectively. Thus counting all lambdas and argument
+edges without following the binding would overcharge this example.
+
+\section{A separate comparison of copying operations}\label{sec:paths}
+
+The preceding count inspects a binding before contraction.
+For comparison, one may first change calls to a shared binding.
+The operations below were introduced in~\cite{prefix}. We
+determine exactly when their paths can have a failing exit on
+the family from that paper, including a case where allowing every
+finite width still misses an arbitrary input.
+
+\subsection{The operations}
+
+Fix $n\ge2$ and width $w\ge0$. A path is a finite sequence,
+possibly empty, of the following moves. The first three act in
+arbitrary contexts. The last move may be repeated as well.
+
+\begin{enumerate}
+\item At $(\lam p.M)\,S$, choose in $M$ a source $p\,A_1\ldots A_r$
+and a target $p\,B_1\ldots B_{r+d}$. Require
+\[
+ 1\le r\le\max(1,w),\qquad d\ge n-1,\qquad r+d\le\ar(S),
+\]
+where $\ar$ counts initial lambdas. Replace the target by
+$p\,A'_1\ldots A'_r\,y^d$, with $y^d$ denoting $d$ successive
+arguments $y$. Both choices come from the original body, even
+if they overlap. In the copy replace references to intervening
+binders between the source and $\lam p$ by a single new free $y$.
+Keep all other links. Use free slot zero for $y$, shifting the old
+free slots up one throughout. The case $r=1$ includes redirection,
+available even at width zero.
+\item At $(\lam p.M)\,P_s$ with $s\ge n$, exchange the first inputs
+of two disjoint calls of $p$ in $M$, on paths of application
+edges only. This operation is distinct from \cref{th:swap},
+which is excluded from the present comparison.
+\item Contract any beta redex, or distribute an unused first
+parameter in the forward direction
+\[
+    (\lam p.M)(\lam z.N)\ \longmapsto\
+    (\lam q.M[\lam z.q/p])\,N .
+\]
+Here $z$ is absent from the free variables of $N$, every use of
+$p$ is in function position, and all inserted binders are fresh.
+All replacements avoid capture.
+\item Erase any collection of subterms in favour of free slots,
+new or reused, or descend from the whole term to one immediate
+child, reopening a removed binder as a free slot.
+\end{enumerate}
+A contraction, distribution or descent is an \emph{exit}.
+Write $\bad_{n,w}(H)$ if some path from $H$ followed by one exit
+ends outside $\T_n$. The endpoint condition is semantic. The
+comparison measures the power of these moves even with perfect
+information about the result of an exit. In particular, to prove failure one
+can deduce a contradiction from membership of this endpoint
+by further reductions without including them in the path.
+
+We use the preservation results of~\cite{prefix} in the following
+form. At $n\ge2$ every move listed above, with precisely the
+stated bounds on the supplier, sites and number of inputs,
+takes members to members. This includes paths of length zero
+by reflexivity and all finite paths by induction.
+In particular any erasure of a member passes. At a replaced
+subterm give its free slot type $O=\forall c.c$ and open at
+the old type. One may first replace all old free assumptions by
+$O$ in the same way.
+
+\subsection{Two calls with a common beginning}
+
+Fix $b\ge1$, $k\ge0$ and any $M$. Close its free slots with
+initial lambdas, through the highest slot used and with slot zero
+innermost. Write $\widehat M$ for the result, unchanged if $M$
+is closed. At every order
+\[
+     M\in\T_n\quad\Longleftrightarrow\quad \widehat M\in\T_n.
+\]
+Indeed, an assumption beyond the last slot used may be removed
+by induction on the proof, retaining assumptions at local
+lambdas. Abstract the remaining assumptions in slot order.
+Conversely, descend through the added lambdas by
+\cref{lem:reduced}.
+
+For fresh $i$ keep variables and lambdas and replace
+each application $F\,A$ by $i\,\spl F\,\spl A$, recursively.
+Denote the result by $\spl{F\,A}$. This splitting always gives a
+normal form. In $(i\,\spl F)\,\spl A$ the two function children are a
+variable and an application. Neither is a lambda. The two
+translated inputs are normal by induction.
+Bind $i$ without applying the abstraction. Put
+\[
+   U_M=\lam i\,u\,s.s\,\spl{\widehat M},\qquad V=\lam i\,u.I .
+\]
+Define $Z_0=z$, $Z_j=h_j\,Z_{j-1}$ for $j\ge1$, and set
+\begin{align*}
+ W&=\lam z\,h_1\ldots h_{b-1}\,a\,d_1\ldots d_k\,t.a\,(t\,Z_{b-1}),\\
+ H_{b,k}(M)&=(\lam p.(p\,I^b\,V\,I^k\,I)(p\,I^b\,U_M))\,W .
+\end{align*}
+As with $y^d$, each $I^j$ denotes $j$ successive inputs.
+
+\begin{theorem}\label{th:width}
+For all $n\ge2$ and $w\ge0$,
+\[
+  \bad_{n,w}(H_{b,k}(M))
+     \iff w\ge b+1\ \land\ n\le k+1\ \land\ M\notin\T_n .
+\]
+For $M=\Omega=D\,D$, a path to $\Omega$ exists exactly under
+the same two numerical conditions.
+\end{theorem}
+
+We recall a few typings to make the boundary case explicit.
+Write $E=O\arr O$ and $R=\forall c.(c\arr E)$. For any $M$ the
+two terms $V,U_M$ have type $O\arr R$. Indeed at $i:O$ each
+new application head can be opened to accept both arguments and
+return $O$. For this induction give the variables bound by the
+old lambdas type $O$. An abstraction retains the arrow type so
+obtained. Use $s:O$ at a type accepting the final split term
+and returning $O$. Generalize the unused parameter $u$ just
+after its abstraction. If $M\in\T_n$ then $U_M$ also has type
+$\Pty\arr R$. Close the slots at their witness types and give
+each inserted $i:\Pty$ the identity type on the original operator's
+type. This costs two. The term $V$ also accepts $\Pty$.
+
+Give $z$ type $\Pty$, the $h_j$ type $\Pty\arr\Pty$, $a$ type
+$Y\arr R$, the $d_j$ type $\Pty$, and $t$ type $\Pty\arr Y$.
+Then $W$ returns $R$. Writing $A^j\arr B$ for $j$ successive
+inputs of type $A$ before $B$, define
+\begin{align*}
+ J_Y&=\Pty^k\arr(\Pty\arr Y)\arr R,\\
+ T_Y&=\Pty\arr(\Pty\arr\Pty)^{b-1}\arr(Y\arr R)\arr J_Y .
+\end{align*}
+At $Y=\Pty$ give both $W$ and $p$ the type $T_Y$ whenever
+$M$ passes. The first $I$ has type $\Pty$, subsequent ones in
+the common prefix have type $\Pty\arr\Pty$, and both rows
+reach $J_Y$. On the long row the last $I$ has type
+$\Pty\arr Y$ and the result is $R$. Open $R$ at $J_Y$ to
+consume the short row. This opening costs two.
+
+It is important that this typing of the original two rows uses
+$Y=\Pty$ and assumes $M\in\T_n$. We never assign type
+$\Pty\arr O$ to $I$. For arbitrary $M$ we need three different
+constructions, depending on which operation was performed.
+
+\begin{proof}[Proof of \cref{th:width}]
+Call a term an erasure of $H=H_{b,k}(M)$ if obtained by the
+erasure rule alone, allowing zero replacements. Erasures compose.
+We give the two facts of~\cite{prefix} needed here, for every
+$b\ge1$, $k\ge0$, $n\ge2$, and every $M$.
+
+\emph{Every exit from any erasure of $H$ passes.}
+Both sides of the original redex are normal, by splitting and
+inspection of the variable heads in the rows and in $W$. Erasure
+can replace a head by a variable but cannot introduce a lambda.
+Hence the only possible redex is the root. A descent gives a normal
+term, typable with all slots and parameters initially at $O$ and
+heads opened as needed. Contraction gives an erasure of the
+original reduct, since substituting an erasure for each surviving
+occurrence of $p$ keeps exactly the subtrees that have escaped
+both erasures. In the original reduct we type the two copies of
+$W$ \emph{separately}. Read the following two lines from right
+row to left row in the reduct.
+\begin{align*}
+ W\,I^b\,U_M &: J_O,\\
+ W\,I^b\,V\,I^k\,I &: J_O\arr E .
+\end{align*}
+Only the short row uses $T_O$. It stops at $J_O$, before any
+input of type $\Pty\arr O$ is required. For the long row use
+$Y=\Pty$ and replace the result parameter $R$ of $W$ by
+$J_O\arr E$. Here $J_O$ is the already determined type of the
+short row. Indeed $V:\Pty\arr J_O\arr E$ by ignoring its
+first two parameters, and the final $I$ has type $\Pty\arr\Pty$.
+One application now gives $E$.
+
+For distribution at this root the supplier must still be a
+lambda with its first parameter unused. The sole occurrence
+linked to $z$ has therefore disappeared, possibly along with its
+whole enclosing subtree. The same erasure can start from $H$
+with that one occurrence replaced by a free slot of type $O$.
+In this modified term keep $z:\Pty$ but take each $h_j$ and
+$t$ at $O\arr O$. The chain now starts at $O$, so $t$ returns
+$O$. Use $a:O\arr R$ and $d_j:\Pty$. The common identities at
+the $h_j$ and the last identity take type $O\arr O$, and both
+$V,U_M$ work at $O\arr R$. The two rows combine as above, opening
+$R$ at the modified short result type. Thus the modified term
+passes. Preservation under erasure and then distribution gives
+the required conclusion.
+
+\emph{An allowed projection exchange or a copy with $r\le b$
+from an erasure gives another erasure.}
+A surviving call to $p$ still has erasures of identities at each
+of its first $b$ positions present. Copying up to these positions
+or exchanging first inputs therefore gives another erasure.
+No link to $p$ can be introduced by a free hole.
+
+Suppose $w\le b$ or $n\ge k+2$. We show by induction on a path
+that its endpoint is either an erasure of $H$ or a member.
+Members stay members by forward preservation. On erasures the
+only case left is a copy of $r\ge b+1$ when $n\ge k+2$.
+Erasure cannot increase the initial arity of $W$. Thus
+\[
+     b+k+2\ \ge\ r+d\ \ge\ b+1+(n-1)\ \ge\ b+k+2 .
+\]
+Hence $r=b+1$, $d=k+1$. The target must be the entire long row.
+Indeed the short row has only $b+1$ inputs, and the whole body
+has one too many. All row inputs were closed. Following function
+children back to $p$ shows that any surviving source of length
+$b+1$ is an erasure of $p\,I^b\,X$ with $X=V$ or $U_M$.
+The changed term is therefore an erasure of
+\[
+    (\lam p.(p\,I^b\,X\,y^{k+1})(p\,I^b\,U_M))\,W .
+\]
+Here the final $I$ has been erased. Use $T_O$ for $p$ and $W$
+in both rows. It is the free $y:O$, opened $k$ times at $\Pty$
+and once at $\Pty\arr O$, that now supplies all missing inputs.
+The long row again gives $R$ and both choices of $X$ work
+regardless of $M$. This proves the invariant. Any further exit
+passes. Together with the shared typing when $M$ passes this
+proves necessity.
+
+Conversely, let $w\ge b+1$, $n\le k+1$ and $M\notin\T_n$.
+Choose $r=b+1$ and $d=k$. The source is $p\,I^b\,U_M$.
+Target the \emph{proper prefix} $p\,I^b\,V\,I^k$ of the long row.
+This is allowed since $k\ge n-1$. The copy gives
+\[
+   (\lam p.(p\,I^b\,U_M\,y^k\,I)(p\,I^b\,U_M))\,W .
+\]
+The external last $I$ survives. Take the root contraction as
+the designated exit and suppose its endpoint passes.
+Its function child reduces to $U_M\,I$ because all the
+identities in $Z_{b-1}$ return $I$ and the $d_j$ are unused.
+It then reduces to
+$\lam u\,s.s\,\widehat M$ by contracting inserted identities
+below lambdas. Membership of that endpoint thus implies
+membership of $\widehat M$ by \cref{lem:reduced}, and hence
+of $M$, a contradiction. For $M=\Omega$ this
+path can continue by descent to $\Omega$. Conversely a path to
+$\Omega$ can be followed by a failing exit since it contracts
+to itself.
+\end{proof}
+
+\begin{corollary}\label{cor:last}
+At $n=k+2$ no width can give such a failing exit. With the
+stronger copying rule of~\cite{guard} a single copy and a root
+contraction give a term in $\T_n$ exactly when $M\in\T_n$.
+\end{corollary}
+\begin{proof}
+Use the same change as in the sufficiency proof. The stronger
+rule requires $n\le d+2$ and $\ar(W)\ge r+d+1$. Both hold with
+equality. One implication is exposure of $M$ as before. The other
+uses the shared typing of $H$ and preservation by the stronger
+rule.
+\end{proof}
+
+\section{Scope and formal verification}
+
+The threshold of \cref{th:fold} is exact for the indicated family.
+The search in \cref{th:trace} gives necessary conditions on general
+redexes. It does not decide compatibility of all uses.
+\Cref{th:width} concerns one set of paths and a required last
+exit. It leaves joint tests of the current bindings unrestricted.
+Neither conclusion rules out a general operational characterization.
+
+The following links pin the Lean statements to the proof commit,
+which precedes the typesetting of this article. For the projections,
+the Lean index $k$ is $m-1$. For the common row it is the
+\emph{number of trailing identities before the last one} that is
+written $k$, and $j=b-1$. Width is a separate argument.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+\Cref{th:fold} &
+ \code{DomainChainExact}{exact}{14},
+ \code{DomainChainIterate}{square}{49} \\
+\Cref{th:trace} &
+ \code{DomainChainTrace}{Trace}{8},
+ \code{DomainChainTrace}{observed}{90} \\
+\Cref{th:swap} &
+ \code{DomainChainSwap}{Swap}{8},
+ \code{DomainChainSwap}{Swap.iff}{44} \\
+\Cref{prop:supply} &
+ \code{DomainChainLink}{allFixed}{56},
+ \code{DomainChainSupply}{supply}{28} \\
+\Cref{cor:gap} &
+ \code{DomainChainExact}{gap}{75} \\
+\Cref{th:width} &
+ \code{LastPathExact}{LastPath.exact}{28},
+ \code{LastPathExact}{LastPath.loop}{45} \\
+\Cref{cor:last} &
+ \code{LastPathExact}{contrast}{56} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup
+\small\raggedright
+\begin{description}
+\item[System and earlier results.]
+\code{Syntax}{Ty.level}{56}, \code{Syntax}{Deriv}{66},
+\code{Syntax}{Typable}{75}, \code{Normalize}{normalize}{117},
+\code{Contract}{Typable.step}{69}, \code{Contract}{Typable.inside}{87},
+\code{Trees}{projectionOrder}{142}, \code{FirstBlock}{flipAlone}{73},
+\code{FirstDescent}{Follow}{9}, \code{RecallPath}{Alarm}{71}.
+\item[Domain path.]
+\code{Uses}{SelfCall}{7}, \code{Return}{Delay}{91},
+\code{DomainChainUse}{Fixed}{8},
+\code{DomainChainUse}{atUse}{58},
+\code{DomainChainUse}{atUseBack}{70},
+\code{FirstDescent}{change}{80}, \code{DomainChainLink}{link}{11},
+\code{DomainChainLink}{noTip}{69},
+\code{DomainChainNext}{Marked.call}{20},
+\code{DomainChainNext}{Marked.binder}{37},
+\code{DomainChainTrace}{returned}{26},
+\code{DomainChainTrace}{cost}{42}.
+\item[Instances and controls.]
+\code{Exchange}{Exchange}{89},
+\code{DomainChainControls}{positive}{12},
+\code{DomainChainControls}{negative}{45},
+\code{DomainChainIterate}{fold}{9},
+\code{DomainChainIterate}{matchUp}{43},
+\code{DomainChainIterate}{budget}{55},
+\code{DomainChainIterate}{upper}{76},
+\code{DomainChainExact}{normal}{24}.
+\item[Paths.]
+\code{WidthPath}{Exit}{30}, \code{WidthPath}{Path}{47},
+\code{WidthPath}{Path.keep}{55}, \code{UsedForm}{program}{22},
+\code{UsedType}{cheapPort}{31}, \code{UsedExact}{share}{38},
+\code{WidthExact}{leave}{6}, \code{WidthExact}{safeExit}{51},
+\code{LastPathSites}{read}{45}, \code{LastPathSites}{write}{63},
+\code{LastPathTyping}{paid}{48},
+\code{LastPathBound}{wide}{13}, \code{LastPathBound}{invariant}{39},
+\code{LastSlotExact}{transfer}{15}, \code{LastSlotExact}{exactAt}{25},
+\code{LastPathExact}{Fails}{7}, \code{LastPathExact}{controls}{70}.
+\end{description}
+\endgroup
+
+Run \texttt{python3 scripts/check\_formal.py} from the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+The proof uses only the bundled libraries. The
+\repo{formal/audit.json}{audit} checks the exact axiom sets and
+the script runs fresh kernel replay. Only propositional
+extensionality, classical choice and quotient soundness are allowed.
+Bibliographic observations and discussion of open questions are
+outside the formal results. Codex developed this paper and proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{projection}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/projections.pdf}{The exact order of a shared projection}.
+Companion paper, 2026.
+
+\bibitem{descent}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/descent.pdf}{Following the first argument in stratified self-application}.
+Companion paper, 2026.
+
+\bibitem{guard}
+TLCA-14-stratified-polymorphic-typability contributors.
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/output/pdf/guard.pdf}{Copying arguments and following a binding through reduction}.
+Companion paper, 2026.
+
+\bibitem{prefix}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/prefix.pdf}{How many arguments must move together?}
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Following first arguments under self-application
+
+[Paper](../output/pdf/chain.pdf) · [LaTeX](../paper/chain.tex) · [Reader reports](../reviews/chain.md) · [A025](../research/approaches/A025.md) · [Release #188](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/188)
+
+The 25th paper adds eleven pages. We reviewed the rendered pages and checked the log for box warnings, missing characters, references and citations. The extracted archive compiled offline with matching layout text, URL order and rendered pixels at 72 dpi. All 24 earlier pairs retained their checked hashes. Repacking the extracted sources reproduced the archive byte for byte.
+
+We checked 187 pages with 1,195 URL annotations, including 1,042 project targets and 885 declaration lines across 434 file revisions. The counts include split annotations. These checks do not establish availability of other sites.
+
 ## Copying arguments and following a binding through reduction
 
 [Paper](../output/pdf/guard.pdf) · [LaTeX](../paper/guard.tex) · [Three readings](../reviews/guard.md) · [A024](../research/approaches/A024.md) · [Release #182](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/182)

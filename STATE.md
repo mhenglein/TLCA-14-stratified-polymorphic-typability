@@ -1,10 +1,18 @@
 # Research state
 
-13 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
+14 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
 ## Publication
 
-[All 24 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 25 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Following first arguments under self-application
+
+[Paper](output/pdf/chain.pdf) · [LaTeX](paper/chain.tex) · [Proof map](formal/README.md#following-successive-first-arguments) · [Review](reviews/chain.md) · [Receipt](results/chain-check.json) · [Replay](results/chain-formal.txt) · [Release #188](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/188)
+
+[A025](research/approaches/A025.md) shows that self-application fixes [successive input types](research/claims/C068.md) in a reduced proof. This lets us exchange two first arguments inside the operand and [charge a final projection](research/claims/C069.md) encountered while following calls. On [a family of nested calls](research/claims/C070.md) the count gives both directions even though the first reduct passes at zero. [C067](research/claims/C067.md) separately determines when any earlier path width can compensate for losing the final argument. At order k+2 even unbounded width fails for that set of moves.
+
+[Q002](research/questions/Q002.md) stays open. Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
 
 ## When a call returns to the original binder
 

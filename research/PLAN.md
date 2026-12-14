@@ -118,6 +118,10 @@ Find a direct test before an exit that distinguishes D S from S S for arbitrary 
 
 Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms. Check whether direct observations handle obligations that concern the argument rather than the result. Keep the [separate path investigation](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/177) distinct from these claims.
 
+## Following the first input
+
+[A025](approaches/A025.md) combines two independent routes. [C067](claims/C067.md) settles the all-width comparison left open in A024. [C068](claims/C068.md) starts from the first position at which an opening can change a domain. Propagate the constraint down the shared type, check [the last projection](claims/C069.md), then construct [matching instances](claims/C070.md). The [proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2f13b8d83ec92333599133d1a8de6d158e81d7db) includes counterexamples to dropping the receiver premise and to the older tests at a single redex. Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).
