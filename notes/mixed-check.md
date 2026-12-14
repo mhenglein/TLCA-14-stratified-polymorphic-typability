@@ -1,0 +1,13 @@
+# Why both closures matter
+
+14 December 2026 · [#263](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/263) · [base](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/4caf545f1ee5ff77454b4f89464d94a602cd425a)
+
+Take the triple [x y, r x, r z] of [the first example](mixed-pair.md). In preorder the four slots r,x,z,y are numbered 0–3. The three operators are vertices 5, 8 and 11. Only the specified arity can reach position zero of each of these operators. This follows by induction on marks, since a reversed comparison at relative position zero is forbidden and only a slot comparison can send a mark into those positions. Balance all activated edges by assigning the input y height zero, x and z the arity of x, and r that height plus its own arity. Give each result one less than its operator. Use [the characterization](mixed-close.md) and the independent answer for the triple to determine the second condition. Test whether agreement on ordinary lists and the empty case need extra guards.
+
+## Result
+
+[Only the supplied arity](../formal/FrontierResearch/MixedCheckRoot.lean#L11) can reach each operator head. [Every active comparison balances](../formal/FrontierResearch/MixedCheckBalance.lean#L24). At orders from two through the least of the four arities, [the second closure](../formal/FrontierResearch/MixedCheckExact.lean#L6) passes exactly when x and z receive the same arity. The shorter pair always passes. [Uniform lists and empty inputs](../formal/FrontierResearch/MixedCheckExact.lean#L31) agree with the earlier result where the tests overlap.
+
+All three Lean modules and seven inventories passed on Lean 4.33.1 with one worker. Only propext, Classical.choice and Quot.sound occurred. The [Python illustration](../scripts/mixed.py) uses actual arities, so P₂ is 2. It recomputes the first closure by rounds, adding each activated edge before the next propagation. It checks balance at each round since a failed cycle persists. The second closure uses an undirected graph on reached positions. The illustration has no formal refinement proof.
+
+`python3 -B -m unittest discover -s tests -p test_mixed.py -v` passed the [five tests](../tests/test_mixed.py). They exercise 972 instances of the two lists with individual arities and slot permutations, 1,152 common-arity comparisons with the separate queue program, seven further cases including a returned operator, and seven malformed or out-of-scope inputs. These sample counts give no completeness argument. Neither the result nor the illustration covers a mixture of arities below and above n.
