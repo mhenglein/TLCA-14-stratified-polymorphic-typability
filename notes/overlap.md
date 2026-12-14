@@ -29,3 +29,11 @@ For a rule on raw terms, keep one common context for the whole block. In a trimm
 * With the same guard on r, seeing r y and r (δ^d V) permits the replacement of selected uses of y by δ^d V, provided n≤d+1 and y's supplier can expose at least d+1 lambdas.
 
 The original block passes exactly when it passes with an arbitrary such observation added as a discarded argument in the body. Dropping the original gives only necessity. This proves an operation on raw terms. It does not decide typability.
+
+## The counterexample works
+
+Take k≥1. In [the three-entry list](../formal/FrontierResearch/OverlapFamily.lean), the [guaranteed count](reserve.md) starts at k after y z. All k remaining inputs can use one unit each. Thus every walk in the earlier closure balances. Nevertheless the last entry becomes (δ^k x) z x … x. The z and the first k−1 copies of x disappear, leaving x x. [The threshold](../formal/FrontierResearch/OverlapFail.lean) follows at all n≥2. It fails through k+1 and passes from k+2. This refutes sufficiency of G+ for each tested order by taking k=n−1.
+
+[Controls](../formal/FrontierResearch/OverlapControls.lean) cover k=1 at orders two and three and a nonvacuous transfer at k=d=0 and order one. At zero delay there are no trailing copies and the changed term is x z. Both blocks pass. The displayed order guard forbids this zero-delay transfer at n≥2.
+
+Targeted Lean and forty inventories for the ten Overlap modules passed against #234. Full replay and review belong to integration. Can the change be used positively for a whole family of lists by redirecting the last skipped input to x?
