@@ -40,3 +40,5 @@ import FrontierResearch.TransferBoundExact
 import FrontierResearch.RecallControls
 import FrontierResearch.LastPathExact
 import FrontierResearch.DomainChainControls
+import FrontierResearch.ManyCallsLimit
+import FrontierResearch.InheritControls
