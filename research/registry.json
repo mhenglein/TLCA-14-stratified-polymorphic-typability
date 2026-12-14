@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
       "depends_on": [
         "C016",
         "C017",
@@ -1439,7 +1439,13 @@
         "research/claims/C082.md",
         "research/claims/C083.md",
         "research/claims/C084.md",
-        "research/claims/C085.md"
+        "research/claims/C085.md",
+        "research/claims/C086.md",
+        "research/claims/C087.md",
+        "research/claims/C088.md",
+        "research/claims/C089.md",
+        "research/claims/C090.md",
+        "research/claims/C091.md"
       ],
       "reviews": []
     },
@@ -3076,6 +3082,185 @@
       ],
       "reviews": [
         "reviews/shell.md"
+      ]
+    },
+    {
+      "id": "A030",
+      "title": "Communication across a closed argument in stratified polymorphism",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "Q002",
+        "C048",
+        "C049",
+        "C072",
+        "C073",
+        "C074"
+      ],
+      "evidence": [
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "Two closed tables require a single height assignment below the cutoff",
+      "status": "established",
+      "path": "research/claims/C086.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "C072",
+        "C073",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairRow.lean",
+        "formal/FrontierResearch/PairExtract.lean",
+        "formal/FrontierResearch/PairBuild.lean",
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "One redex compares two binding lists and its first substitution loses the comparison",
+      "status": "established",
+      "path": "research/claims/C087.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairLists.lean",
+        "formal/FrontierResearch/PairMetrics.lean",
+        "formal/FrontierResearch/PairCopies.lean",
+        "formal/FrontierResearch/PairChecks.lean",
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "Different equal words need different accepting message lists",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "C087",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CutRun.lean",
+        "formal/FrontierResearch/CutCount.lean",
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "One equal pair requires many crossings over all the boundaries together",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "C088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CutTraffic.lean",
+        "formal/FrontierResearch/CutScale.lean",
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "A region that starts fresh cannot compare unbounded words with fixed messages",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "C087",
+        "C088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CutVisits.lean",
+        "formal/FrontierResearch/CutAccept.lean",
+        "formal/FrontierResearch/CutLimit.lean",
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "Two explicit comparisons attain a quadratic number of bits",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "Codex TLCA-14-cut-release",
+      "next_step": "Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.",
+      "depends_on": [
+        "C090"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CutGrid.lean",
+        "formal/FrontierResearch/CutGridRead.lean",
+        "notes/pair.md",
+        "notes/cut.md",
+        "paper/cut.tex",
+        "output/pdf/cut.pdf",
+        "results/cut-check.json",
+        "results/cut-formal.txt"
+      ],
+      "reviews": [
+        "reviews/cut.md"
       ]
     }
   ]

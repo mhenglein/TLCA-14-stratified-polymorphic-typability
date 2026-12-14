@@ -122,6 +122,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-shell-release
   - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
+- [A030: Communication across a closed argument in stratified polymorphism](../research/approaches/A030.md) (completed)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -464,6 +468,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-shell-release
   - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
+- [C086: Two closed tables require a single height assignment below the cutoff](../research/claims/C086.md) (established)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
+- [C087: One redex compares two binding lists and its first substitution loses the comparison](../research/claims/C087.md) (established)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
+- [C088: Different equal words need different accepting message lists](../research/claims/C088.md) (established)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
+- [C089: One equal pair requires many crossings over all the boundaries together](../research/claims/C089.md) (established)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
+- [C090: A region that starts fresh cannot compare unbounded words with fixed messages](../research/claims/C090.md) (established)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
+- [C091: Two explicit comparisons attain a quadratic number of bits](../research/claims/C091.md) (established)
+  - Owner: Codex TLCA-14-cut-release
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -482,4 +510,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
+  - Next: Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.

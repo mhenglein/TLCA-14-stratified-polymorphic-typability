@@ -2,6 +2,17 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Communication across a closed argument
+
+Run `(cd formal && lake build FrontierResearch.CutGridRead)`. [Paper](../output/pdf/cut.pdf) · [Review](../reviews/cut.md) · [Receipt](../results/cut-check.json) · [Replay](../results/cut-formal.txt)
+
+- [One row](FrontierResearch/PairRow.lean#L30) at the [receiver](FrontierResearch/PairExtract.lean#L8) gives the [joint graph test](FrontierResearch/PairBuild.lean#L51).
+- [Word equality](FrontierResearch/PairLists.lean#L31) · [Extra unused slots](FrontierResearch/PairMetrics.lean#L28) · [Size](FrontierResearch/PairMetrics.lean#L53) · [All copies](FrontierResearch/PairCopies.lean#L69) · [Loss after one step](FrontierResearch/PairChecks.lean#L22)
+- [Mix runs](FrontierResearch/CutRun.lean#L27) · [List count](FrontierResearch/CutCount.lean#L21) · [Many boundaries](FrontierResearch/CutTraffic.lean#L65) · [Scaled family](FrontierResearch/CutScale.lean#L18) · [One message](FrontierResearch/CutScale.lean#L44)
+- [Strong termination](FrontierResearch/CutVisits.lean#L79) · [Finite acceptance](FrontierResearch/CutAccept.lean#L31) · [Capacity](FrontierResearch/CutLimit.lean#L52) · [Failure at fixed width](FrontierResearch/CutLimit.lean#L64) · [Binary controls](FrontierResearch/CutGridRead.lean#L67)
+
+The Lean theorems take the two words as separate inputs to the participants. The article gives conditions for a walk to induce these protocols. There is no general machine translation in Lean.
+
 ## Ordinary schemes at any root
 
 Run `(cd formal && lake build FrontierResearch.ShellControls)`. [Paper](../output/pdf/shell.pdf) · [Review](../reviews/shell.md) · [Receipt](../results/shell-check.json) · [Replay](../results/shell-formal.txt)

@@ -144,6 +144,12 @@ For one closed normal input V, decide H* V directly by operations on the binding
 
 Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
+## Comparing two regions
+
+[A030](approaches/A030.md) makes two closed tables use [the same row](claims/C086.md) at one receiver, giving [equality of two words](claims/C087.md). One substitution step already loses the comparison. With private storage, [mixing local histories](claims/C088.md) and [counting over many cuts](claims/C089.md) bound communication on some equal input. With a fresh visit to one region each time, [a finite record](claims/C090.md) rules out fixed finite control. [Two comparisons](claims/C091.md) explain the exponent. Full access to separated binding links does not imply an efficient way to compare them.
+
+[Q002](questions/Q002.md) remains open. Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

@@ -1,0 +1,809 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/9943029c65231ca75aed43e2a6556145b3aa1b12/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/9943029c65231ca75aed43e2a6556145b3aa1b12/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\seq}[1]{[#1]}
+\newcommand{\len}{\operatorname{L}}
+\newcommand{\cmp}{\mathsf{C}}
+\newcommand{\req}{\mathsf{in}}
+\title{Communication across a closed argument in stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A single redex can compare two lists of binding choices.
+For each order $n\ge2$ we construct a closed term containing
+two independent closed normal arguments. It is typable exactly
+when the lists agree. Even the first substitution at one
+occurrence destroys the distinction. This gives limits on direct
+tests using the entire binding graph. If one argument starts
+fresh on each visit, $w$ possible entry and reply states can
+distinguish at most $2^{w(w+1)}$ lists, even with unlimited
+outside memory. We give comparisons showing that the quadratic
+exponent has the right order. If both sides retain private
+storage, we instead bound their total communication.
+\end{abstract}
+
+\section{The cost of comparing uses}
+
+TLCA Problem~14~\cite{tlca} asks which terms are typable at
+each order of the stratification of Giannini and Ronchi Della
+Rocca. We write $\T_n$ for the class under the displayed
+elimination rule, given in \cref{sec:types}. An existing
+characterization uses a terminating auxiliary computation
+\cite{local}. Can we simplify the test by walking on the
+term itself, keeping all links from occurrences to binders?
+This companion gives obstructions for specific walks.
+The general question about direct operations remains open.
+
+One way to test the power of such a walk is to put two
+independent inputs in the same term. We make one selector
+receive each input as a first argument. Only one call gets
+far enough to run its input. Yet the input in the other call
+has to meet the same requirements. This lets us compare
+arbitrarily long lists before the first reduction.
+
+Write $\seq h=\{0,\ldots,h-1\}$ and call a function
+$a:\seq d\to\seq h$ a word. In the following statements the
+two words have the same dimensions. Application associates
+to the left. Each variable, application or lambda counts as
+one node. Strong beta contracts any redex, including under
+lambdas. Selective copying substitutes at a nonempty subset
+of uses and retains the redex. Both avoid capture.
+
+\begin{theorem}\label{th:overview}
+Fix $n\ge2$. For every $h,d,r\ge0$ there is an explicit
+closed program $\cmp(a,b)$ with one beta redex and the
+following properties.
+\begin{enumerate}
+\item The inputs are separate closed normal arguments.
+Each has $r$ extra unused parameters. The program has
+$O_n(1+h+d+r)$ syntax nodes.
+\item $\cmp(a,b)\in\T_n$ if and only if $a=b$.
+\item Every immediate successor under strong beta or
+selective copying belongs to $\T_1$.
+\end{enumerate}
+\end{theorem}
+
+An exact test gives a positive observation precisely on
+members, for every pair of words of the fixed dimensions.
+The graph has syntax edges and all binding edges, traversable
+in both directions. No binding edge crosses the boundary of
+a closed argument.
+
+\begin{theorem}\label{th:overviewvisits}
+Suppose the first argument starts fresh on every entry,
+with $w$ possible requests and $w$ possible replies.
+Allow arbitrary outside storage and unbounded visits as in
+\cref{sec:visits}. For either finite acceptance or termination
+of every run, exactness on $\cmp(a,b)$ implies
+\[
+                       h^d \le 2^{w(w+1)} .
+\]
+Conversely $w=2t$ symbols in each direction suffice under
+either observation for comparing $2t^2$ bits on this family.
+\end{theorem}
+
+\begin{theorem}\label{th:overviewtime}
+Cut above each of the $r$ extra lambdas on the first table.
+At each cut take any exact finite-acceptance protocol with
+arbitrary private storage and $q\ge2$ possible messages
+as in \cref{sec:traffic}. For $h=d=r=q^e$ with $e\ge1$,
+some equal pair requires at least $d(ed-1)/2$ crossings in
+total for every choice of an accepting run at each cut.
+\end{theorem}
+
+In \cref{sec:traffic} we derive a conditional time bound
+for sequential walks that induce these protocols.
+
+\section{The program}\label{sec:program}
+
+Let $s=k+1$, $I=\lam x.x$ and
+$P=\lam x y_1\ldots y_k.x$. A superscript on an argument
+means that many successive copies as inputs. For a finite
+list $G$ of edges on $\seq m$, put
+\[
+ B_{[]} = z,\qquad B_{(i,j)::G}=B_G\,(x_i\,x_j),\qquad
+ R_G=\lam x_{m-1}\ldots x_0 z.B_G .
+\]
+Here $::$ prepends one edge. The calls thus occur in reverse
+list order. Both tables below have $m$ slots. Take
+\begin{equation}\label{eq:test}
+  T(G,H)=
+   (\lam p z.z\,(p\,R_G)\,(p\,R_H\,I^k\,P^m))\,P .
+\end{equation}
+The two tables have no free variables. Every application
+inside either operand has a variable at its head. Thus the
+only initial redex is at the root.
+
+Say that a list $E$ is balanced if it admits natural numbers
+$u_i$ satisfying
+\begin{equation}\label{eq:unit}
+                       u_i=u_j+1\quad(i\to j\text{ in }E).
+\end{equation}
+Equivalently, every closed walk using edges in either direction
+has net weight zero, with forward weight one and reverse
+weight minus one. Heights telescope around a walk. Conversely
+the weight from a vertex to a chosen component root gives
+its height, independent of the path. Translate each finite
+component to make its heights nonnegative.
+
+\begin{theorem}[Two tables]\label{th:tables}
+For $n\ge1$ and any two lists, including empty lists,
+\[
+   T(G,H)\in\T_n\quad\Longleftrightarrow\quad
+          n>s\ \text{ or }\ G\mathbin{+\!\!+}H
+                        \text{ is balanced}.
+\]
+Here $\mathbin{+\!\!+}$ denotes concatenation.
+\end{theorem}
+
+We prove this in \cref{sec:types}. The earlier graph
+criterion~\cite{together} treats a single table of calls
+and a selector with separate one-edge entries. Here two
+independently formed tables may have any number of edges.
+The shared height vector is essential.
+
+\subsection{Words as graphs}
+
+Take $m=h+d+r$. Define $G_a$ by the following two groups of edges.
+\[
+  i+1\to i \quad(i+1<h),\qquad
+  h+j\to a(j) \quad(j<d).
+\]
+List each group in increasing order. Slots $h+d$ through
+$m-1$ are unused. Set $\cmp(a,b)=T(G_a,G_b)$ with
+$k=n-1$, so $P$ has arity $n$.
+
+The chain forces $u_i=u_0+i$ for $i<h$. The two edges
+from $h+j$ therefore require $a(j)=b(j)$. Conversely for
+an equal pair set $u_i=i$ on the chain, give $h+j$ height
+$a(j)+1$ and use zero elsewhere. Each list alone is balanced.
+This proves the equivalence in \cref{th:overview}, including
+repetitions and the empty word. With $h=0$ there are no
+nonempty words.
+
+\begin{example}
+At order two take $h=d=2$, $r=0$ and compare $(0,0)$ to
+$(0,1)$. Both tables require $u_1=u_0+1$. Slot three must
+have height both $u_0+1$ and $u_1+1$. Thus the program
+fails. Keeping $P=\lam x y.x$ and increasing the order to
+three makes it pass. Changing the last digit back to zero
+makes it pass at two.
+\end{example}
+
+Each table has
+$D=m+2+4(\max(h-1,0)+d)$ nodes. Each edge contributes
+two variable leaves and two applications. Counting the two
+tables, the final $m$ projections, the $k$ identities and
+the rest of \eqref{eq:test} gives
+\begin{equation}\label{eq:size}
+                    N=2D+m(k+3)+4k+12 .
+\end{equation}
+All changes of word entries preserve the shape of each
+table. Only the binding links change.
+
+\section{Proof of the two-table criterion}\label{sec:types}
+
+Use Curry-style System F on finite terms up to renaming of
+bound variables. Judgments $\Gamma\vdash_n M:A$ use lookup,
+the two arrow rules and generalization at a type variable
+absent from the free variables of the context. Use elimination
+\[
+ \frac{\Gamma\vdash_n M:\forall a.B\qquad \dep_a(B)\le n}
+      {\Gamma\vdash_n M:B[U/a]} .
+\]
+The replacement $U$ is arbitrary. The level is the maximum
+of one plus the number of enclosing arrows at a free occurrence
+of $a$ in $B$, counting either branch. Quantifiers contribute
+no depth and respect shadowing. The empty maximum is zero.
+All substitution avoids capture. Membership in $\T_n$ asks
+for some finite context and some result type.
+
+The \href{https://tlca.di.unito.it/opltlca/opltlca175x.png}{display
+in the problem} has $n$ on both turnstiles. Its text
+alternative places the upper subscript on the inference bar.
+We follow the image. We retain ordinary arrow rules at
+every order. For $A=a\to a$, use the two ordinary identity
+derivations at $A\to A$ and $A$ to obtain $I\,I:A$ without
+any quantifier rule. Thus the separate claim on the problem
+page that only normal forms pass at one is false under these
+rules. All uses of order one here refer to this system.
+
+\subsection{Reading the first domain}
+
+We recall the proof transformations from
+\cite[Section~4]{shell} and \cite[Section~2]{together}.
+A proof is reduced when its types retain only quantifiers
+at levels from one to $n$ and no generalization is immediately
+followed by elimination.
+
+\begin{lemma}\label{lem:reduce}
+A common map of contexts and types preserving arrows and
+equalities reduces any finite family of judgments. In a
+reduced proof a lambda at an arrow ends in abstraction.
+Beta contraction preserves its judgment for a term with a
+reduced proof, though the resulting proof may need reducing
+again.
+\end{lemma}
+\begin{proof}
+Reserve a fresh type atom $o$. Keep arrows and atoms.
+At a quantifier keep the binder if its level is positive
+and at most $n$. Otherwise drop it and replace its bound
+references by $o$. Use this same map throughout the family.
+The level of every surviving binder is unchanged. Mapping
+commutes with opening a retained binder at the mapped
+replacement. Indeed, under any further binder freshen
+its name away from the replacement. Opening cannot change
+paths to that binder's occurrences. When deleting it,
+substitution of $o$ commutes with the opening. This proves
+the assertion by induction on types.
+
+Rebuild proofs by induction. The term rules commute with
+the map. For a deleted generalization substitute $o$ in
+its mapped premise, fixing the context by freshness. A
+deleted elimination could only have opened a vacuous binder.
+When a retained elimination meets a final generalization,
+substitute the mapped replacement into the premise of that
+generalization. Type substitution preserves derivations by
+induction, freshening each type binder away from the images.
+It changes no path to an occurrence bound by such a binder
+and creates no new adjacent rule pair. Restore all remaining
+quantifier rules.
+
+In the final quantifier block of a reduced proof, openings
+precede generalizations. The arrow from abstraction admits
+no opening, and a final generalization cannot give an arrow.
+At a redex $(\lam x.M)U$, read the application premises
+below any outer quantifier rules. Invert abstraction at the
+required arrow. Substitute the argument proof at the
+discharged lookups of $x$. This last substitution works for
+arbitrary derivations. Under further term binders weaken the
+argument proof, first freshening generalized names away from
+the extra types. Other lookups survive and generalization
+remains legal when dropping the assumption on $x$. Rebuild
+the rules above the step. This also works inside a context.
+\end{proof}
+
+For a type $T$ let $\len(T)$ be the number of arrows on
+its leftmost path, ignoring universals. At an arrow $E\to C$
+it is $1+\len(E)$.
+
+\begin{lemma}\label{lem:lock}
+Suppose $n\le s$ and $P$ has type $T$. Below the leading
+quantifiers of $T$ there is an arrow with first domain $E$.
+If $\Gamma(x)=T$ and $\Gamma\vdash_n x:U$, then the first
+domain below the prefix of $U$ is still $E$, with bound
+names identified up to renaming. In particular
+$\len(U)=1+\len(E)=\len(T)$.
+\end{lemma}
+\begin{proof}
+Start at the outermost abstraction of $P$, with domain $E$.
+If $E$ has no free atoms, no leading quantifier can bind
+a reference in it. Adding or opening leading quantifiers
+then leaves $E$ unchanged, both here and after lookup.
+
+Otherwise consider each atom free in $E$. It occurs in the
+type at lookup of the returned variable. While that variable
+is in the context its assumption prevents generalization
+of the atom. Opening only replaces bound references.
+Hence a free occurrence survives in the result, under all
+$s$ arrows after abstraction. Its level is at least $s+1$.
+Track this occurrence through the final quantifier rules.
+A generalization touching $E$ binds its atom also at the
+tracked position. Such a binder is too deep to open.
+Other openings change neither $E$ nor the path to the
+tracked position. This proves the assertion for $T$.
+
+From lookup of $x:T$ to $x:U$ only quantifier rules occur.
+A prefix binder touching $E$ is still too deep to open.
+An atom of $E$ free outside the prefix is free in $T$,
+so cannot be generalized. The same argument applies at
+each step, leaving the first domain intact. Ignoring the
+prefix now gives the claimed left path length.
+\end{proof}
+
+\subsection{One row of inputs}
+
+\begin{lemma}\label{lem:row}
+Let $F\,P^m$ have a reduced proof. Read the type $A$ of $F$
+at the start of the applications, and the successive types
+$T_{m-1},\ldots,T_0$ of the supplied projections. The same
+row of domains can be used on every reduced proof of
+$\lam x_{m-1}\ldots x_0.M:A$ in the same context. It gives
+a proof of $M$ under all $x_i:T_i$ simultaneously.
+\end{lemma}
+\begin{proof}
+Read the application premises from the outside in.
+Between successive applications a result is needed at an
+arrow, so only openings can intervene. Record those openings
+along with the domains, ignoring rules above the last
+application. For $m=0$ there is nothing to do. Otherwise
+invert the first abstraction at $T_{m-1}\to B$. Perform
+the recorded openings on the proof of its body at $B$,
+now under $x_{m-1}:T_{m-1}$. The level test is unchanged.
+Cancel adjacent generalizations as in \cref{lem:reduce}.
+This gives exactly the next arrow if more arguments
+remain. Continue down the row.
+\end{proof}
+
+\begin{proof}[Proof of necessity in \cref{th:tables}]
+Suppose $n\le s$. Reduce the proof of \eqref{eq:test}.
+Invert the outer application and the abstractions. In the
+body context $\Delta$, the parameter $p$ has a type $S$
+of $P$, and $z$ has some assumption. Put
+\[
+    t=p\,R_H\,I^k,\qquad D_m=\lam x.x\,P^m .
+\]
+Extract from $t\,P^m$ the row in \cref{lem:row}, starting
+at $t:A$. Replaying the applications and openings on a
+fresh $x:A$, weakening the supplied projection proofs,
+gives $D_m:A\to B$ for some $B$ in $\Delta$.
+
+In this same context the two occurrences of $p$ are used at
+$E\to C$ and $E\to C'$ with the same first domain $E$
+by \cref{lem:lock}. Their result types may differ.
+In the proof of $t:A$ replace only the argument premise
+$R_H:E$ with the existing $R_G:E$. The operator proof,
+all later applications and all freshness conditions remain
+unchanged. This gives $p\,R_G\,I^k:A$ as well.
+Substitute the proof of $P:S$ for $p$ in both calls,
+retaining the now unused assumption so the context stays
+$\Delta$. Both tables are closed. We obtain together
+\[
+           D_m:A\to B,\qquad P\,R_G\,I^k:A,\qquad
+                                   P\,R_H\,I^k:A.
+\]
+Contract the two calls to their first arguments in $s$ steps
+each. Before each step reduce all three judgments together
+by \cref{lem:reduce}. We still have a shared domain, again
+denoted by $A$, for $R_G$ and $R_H$ at $D_m$.
+
+Reduce this family together once more. Invert abstraction on
+$D_m$ and read the row for $x\,P^m$. If $m=0$ there are no
+edges. Otherwise the first arrow at $x$ comes from $A$ by
+openings alone. Perform these openings on both table proofs
+and cancel any adjacent generalizations. For each successive
+argument of the receiver, \cref{lem:row} takes the same
+projection proof and the same recorded openings to both
+tables. Thus the slot assumptions $x_i:T_i$ agree, even
+if the proofs inside the tables differ. Each $T_i$ is a
+type of $P$. In either table a call $x_i\,x_j$ has
+premises $x_i:U\to V$ and $x_j:U$ under those assumptions.
+Apply \cref{lem:lock} separately to these two lookups,
+including any openings on the argument. We obtain
+\[
+ \len(T_i)=\len(U\to V)=1+\len(U)=1+\len(T_j).
+\]
+Thus $u_i=\len(T_i)$ works for every edge of both lists.
+\end{proof}
+
+\subsection{Building the two calls}
+
+\begin{proof}[Proof of sufficiency in \cref{th:tables}]
+Let $O=\forall a.a$ and $J=\forall a.(a\to a)$.
+For a fresh $c$ at each stage put
+\[
+ W_0(X)=X,\quad W_{i+1}(X)=\forall c.(c\to W_i(X)),
+ \qquad F(X)=X\to W_k(X).
+\]
+Then $P:F(X)$ by abstracting the ignored inputs and
+generalizing their types separately. If heights exist, give
+slot $i$ the type $T_i=F^{u_i+1}(O)$.
+For every edge $T_i=F(T_j)$, which types its call.
+If $n>s$, use $T_i=\forall a.F(a)$ for all slots instead.
+The level of $a$ is $s+1$, so at each edge the operator can
+open its assumption at $T_j$.
+
+Both tables now have type
+$A=T_{m-1}\to\cdots\to T_0\to O\to O$.
+Indeed their observer at $O$ can take any argument of
+type $X$ by opening at $X\to O$, at cost one per use.
+Give the selector and its parameter type $A\to J^k\to A$,
+where $J^k$ denotes $k$ successive domains. The first
+call has type $J^k\to A$. The second recovers $A$ after
+the identities and $O\to O$ after the projections.
+Give the outer observer an arrow accepting these two
+results in order and returning $O$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:overview}]
+Only the successor assertion remains.
+Selective copying replaces a nonempty subset of occurrences
+of a redex parameter by capture-avoiding copies of its
+argument while retaining the redex. The only occurrences
+here are the two heads $p$. For each word separately its
+heights give the preceding construction at order one.
+After contracting, give each copy of $P$ its own selector
+type, using the table type for that word. If only one use
+is copied, give the remaining parameter and its supplier
+the type for the other table. If both uses are copied,
+either type suffices for the now unused parameter.
+Choose the observer's two domains separately as above.
+The other operands are normal, so these cases exhaust
+the first steps.
+\end{proof}
+
+\section{A region that starts fresh}\label{sec:visits}
+
+Here and below use $k=n-1$. The bounds also hold whenever
+$1\le n\le k+1$. Fix the dimensions before choosing the two
+words. Cut the edge just above $R_{G_a}$ and start outside it.
+Give the inside access to $a$ and the outside access to $b$.
+All remaining structure on each side is fixed and known.
+Neither side has direct access to the other word.
+
+\subsection{Entries and replies}
+
+Let $Q$ have size $w$. The outside has an arbitrary set
+of configurations with a start, internal moves, possible
+acceptance and calls. A call specifies a request $i\in Q$
+and a continuation $K$ taking a reply in $Q$ to an outside
+configuration. The outside can remember its entire history
+in $K$.
+
+On a request $i$, the inside starts at $\req_a(i)$.
+Its internal moves, acceptance and possible replies depend
+on its configuration and $a$ only. A reply $j$ transfers
+control to $K(j)$. The region cannot inspect $K$, nor does
+it keep any information for the next visit. Both sides may
+branch arbitrarily. We consider two observations separately.
+\begin{enumerate}
+\item \emph{Finite acceptance} means that some finite path
+reaches an accepting configuration on either side.
+\item \emph{Strong termination} means that the start is
+accessible toward successors. This is the least class
+containing each configuration all of whose successors are
+in the class. Classically it excludes every infinite path,
+since from outside the class one can keep choosing a successor
+outside it.
+\end{enumerate}
+Acceptance marks a state and leaves its moves unchanged.
+A branch looping inside defeats strong termination but
+cannot preclude acceptance along another branch.
+
+\begin{lemma}\label{lem:replace}
+For either observation one can replace a region in any
+outside computation by another with the same following
+data. For each entry record the set of reachable replies
+and one bit. For finite acceptance this bit records whether
+acceptance is reachable inside before returning. For strong
+termination it records accessibility for the internal moves
+alone.
+\end{lemma}
+\begin{proof}
+For finite acceptance decompose a successful path at its
+visits. Replay each completed visit with the same reply.
+The outside continuation is unchanged. If the path ends
+inside, the local bit supplies a successful final visit.
+This works in either direction.
+
+For strong termination consider an entry with continuation
+$K$. The resulting configuration is accessible precisely
+when internal movement from that entry is accessible and
+every $K(j)$ with reachable reply $j$ is accessible.
+Necessity follows by restricting movement and following a
+finite path. For sufficiency induct on internal accessibility.
+An internal successor inherits the hypothesis about replies,
+since its reply set is contained in the old one. A reply
+step goes directly to one of the specified $K(j)$.
+
+Now start with an accessible outside configuration. Induct on
+accessibility for the nonempty transitive closure of the old
+steps. Ordinary accessibility implies this stronger induction
+principle. Indeed, induct on ordinary accessibility and for
+any nonempty path take the first step, then use accessibility
+of the successor and its descendants. Each local outside
+move therefore preserves accessibility after replacement.
+For a call the old entry has the required internal bit.
+Every reachable reply leads to a proper descendant of the
+old outside configuration, so the induction applies at its
+continuation. The entry criterion gives accessibility of
+the new call. All new successors have now been accounted for.
+Interchanging the regions proves the converse.
+\end{proof}
+
+\begin{proof}[Proof of the bound in \cref{th:overviewvisits}]
+The data of \cref{lem:replace} take $w(w+1)$ bits. Suppose
+$a$ and $a'$ have identical data. Fix the outside input at
+$a$. The pair $(a,a)$ passes, hence so does $(a',a)$.
+By \cref{th:overview} we have $a'=a$. All $h^d$ words
+therefore need distinct data.
+\end{proof}
+
+A walk with finitely many control states, one position and
+no stored marks inside the region fits this model when it
+moves along original edges. At the boundary it always
+arrives at the same node. Include any observable direction
+or other carried information in the state. The proof allows
+unlimited computation between crossings. With two choices
+per position, $d=w(w+1)+1$ already rules out exactness.
+This argument would not apply if a walk could retain a
+private pointer in the region between visits.
+
+\subsection{A comparison with a growing state set}
+
+\begin{proof}[Construction for \cref{th:overviewvisits}]
+Arrange $2t^2$ bits in $2t$ rows and $t$ columns.
+A request names a row. The region can reply with any
+column of that row paired with its actual bit. There are
+$2t$ possible replies. The choice of column is private
+to the region.
+
+For finite acceptance the outside checks all positions in
+order. At a position it sends the row. It continues only
+if the reply contains both the required column and the
+expected bit. Otherwise the path stops without accepting.
+A successful path through a suffix exists exactly when all
+bits in that suffix agree, by induction from the empty suffix.
+
+For strong termination let the outside choose any row and
+call once. It stops on a reply consistent with its own
+word and loops forever on every other reply. A mismatch
+gives a choice of row and column that reaches the loop.
+On equal words every path ends. With $t=0$ there are no
+positions, and consequently no call is needed in either
+construction.
+\end{proof}
+
+These constructions concern the word family. They show
+why the exponent cannot be reduced to a function of
+strictly smaller order than $w^2$.
+
+\section{Communication with private storage}\label{sec:traffic}
+
+We now allow both sides to remember previous visits. A
+participant starts with its own word and its own initial
+state. The starting side is fixed and receives no initial message. On each
+turn the active side may accept or choose an outgoing
+message and an updated private state. After sending, it
+suspends until it receives the next message. All choices
+depend only on the local word, local state and latest
+message or start signal. A missing move can end a path
+without acceptance. The local relations can include any
+amount of private computation. We ask for existence of a
+finite acceptance, with no condition on other runs.
+
+\begin{lemma}\label{lem:splice}
+If two equal pairs $(a,a)$ and $(b,b)$ have accepting runs
+with the same message list, then $(a,b)$ and $(b,a)$
+have accepting runs with that list. An exact protocol
+therefore needs at least $h^d$ distinct accepting lists.
+\end{lemma}
+\begin{proof}
+More generally, mix the two local histories starting from
+the same incoming signal. Keep one side's input and state
+from the first run and the other side's from the second.
+With no further message, the active participant can accept
+as before. Otherwise its private choice produces the same
+first message as in both runs. Keep its new private state
+and apply induction to the remaining list with the active
+party reversed. This proves both mixed cases, regardless
+of which side accepts. Exactness now forces $a=b$.
+\end{proof}
+
+For $q$ possible messages set $V_q(l)=\sum_{i<l}q^i$.
+If every equal pair has an acceptance with at most $L$
+crossings, \cref{lem:splice} gives $h^d\le V_q(L+1)$.
+One message can suffice if it transmits a whole word.
+This bound addresses accepting equality. A single mismatch
+can be witnessed by a position and the two distinct digits.
+
+\begin{theorem}\label{th:many}
+Use $r$ exact protocols for the same comparison, with
+$q$ messages each. Put $D'=h^d>0$. If
+$2V_q(l)\le D'$, there is an equal input on which every
+selection of one accepting run per protocol has combined
+message count at least $rl/2$.
+\end{theorem}
+\begin{proof}
+Suppose every equal input admitted a cheaper selection.
+Choose such a selection at each input. In one protocol
+the selected lists are distinct by \cref{lem:splice}.
+At most $V_q(l)$ of them have length below $l$. Therefore
+the total length over all equal inputs is at least
+$D'l/2$. Summing over the $r$ protocols gives at least
+$rD'l/2$. Summing first over protocols within each input
+gives strictly less, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:overviewtime}]
+Take $l=ed-1$. Since $q\ge2$, $V_q(l)<q^l$ and
+$2V_q(l)\le q^{ed}=d^d$. The extra $r$ lambdas on the
+first table have no bound occurrences. Cut immediately
+above each of them. Each cut still separates the two
+words, since the table is closed even after removing the
+extra lambdas. Thus there are $r$ distinct boundaries,
+each with just one crossing edge. Use \cref{th:many}
+with $r=d$.
+\end{proof}
+
+\begin{corollary}\label{cor:time}
+Fix $n$ and $q\ge2$. Consider an exact sequential walk
+accepting by a finite path, with a fixed start outside
+the first table. At each indicated cut suppose only the
+current side acts, using local state and private choices.
+All communication passes on crossings in one of $q$ symbols.
+If a step crosses at most one indicated edge, some members
+of arbitrarily large size $N$ require $\Omega(N^2\log N)$
+steps on every accepting path.
+\end{corollary}
+\begin{proof}
+Project any successful walk onto each cut by recording its
+successive crossings there. Between crossings only one side
+acts. Its storage and choices are local, so it supplies the
+required protocol. Conversely these local pieces can be
+concatenated whenever their crossing messages match. Thus
+if the walk is exact, so is each protocol. The combined
+count is at most the number of steps. By \eqref{eq:size},
+$N=\Theta_n(d)$ in this family, and $e=\log_q d$.
+All information visible to both sides must be carried in
+the messages. In particular shared clocks, uncounted
+addresses, public choices or newly created links across
+the boundary could invalidate this deduction.
+\end{proof}
+
+\section{Related work and limits}
+
+Giannini and Ronchi Della Rocca reported fixed-order
+inference in 1991~\cite[pp.~18--19]{tacs}. We use the
+displayed TLCA rule. Its journal reference differs from
+the DOI record~\cite{inco} in title and volume, and we
+have not compared the full journal text. The \repo{sources/README.md}{source log} records the earlier one-way inclusion
+of all normal forms and the order-one discrepancy.
+We make no priority claim.
+
+Earlier work in this project studied observations at single
+nodes and recovery of links from pairs of nodes~\cite{unary}.
+Here every binding link on a participant's side is available.
+The restrictions concern what can cross a boundary. The
+pattern obstruction~\cite{shell} concerns a different class
+of operations, which can change the term.
+
+The communication argument uses the classical rectangle
+property of protocol transcripts~\cite[Section~2.2]{sherstov}.
+Counting crossings of an intervening region follows the
+method of Hennie~\cite{hennie,katz}. A separate Lean
+development on deterministic single-tape palindromes uses
+a related averaging argument~\cite{pal}. Our proofs use no
+machine theorem from that development.
+
+None of the bounds excludes operations that directly inspect
+two arbitrary positions at once. Nor do they exclude all
+methods that change the term. Finding a simpler exact
+operation on the full binding structure without the
+auxiliary computation remains open.
+
+\section{Formal verification}
+
+The Lean statements concern strong beta and selective
+successors of the displayed programs, protocols with private
+states, and the visit model. The walk and running-time
+consequences are mathematical applications of these models.
+The formalization takes the two words separately as inputs
+to the participants. It does not formalize a general
+translation from graph algorithms. Sizes count syntax nodes.
+The finite estimates include empty lists. The traffic
+theorem explicitly assumes a positive number of words.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations \\
+\midrule
+Domains and receiver & \code{DifferenceBlock}{Row.under}{46},
+\code{ManyCallsFactor}{factor}{24}, \code{PairRow}{row}{30} \\
+Shared call & \code{PairExtract}{common}{8},
+\code{PairExtract}{necessary}{50} \\
+\Cref{th:tables} & \code{PairBuild}{prepare}{10},
+\code{PairBuild}{exact}{51} \\
+Words and padding & \code{PairLists}{agree}{31}, \code{PairMetrics}{padding}{23},
+\code{PairMetrics}{padded}{28} \\
+Shape and size & \code{PairMetrics}{singleRoot}{32},
+\code{PairMetrics}{blockSize}{37}, \code{PairMetrics}{programSize}{53} \\
+Substitution & \code{PairCopies}{copies}{69}, \code{PairChecks}{lost}{22},
+\code{PairChecks}{control}{56} \\
+Repeated visits & \code{CutVisits}{exchange}{79}, \code{CutAccept}{reach}{31},
+\code{CutLimit}{capacity}{52}, \code{CutLimit}{impossible}{64} \\
+Binary comparison & \code{CutGrid}{safe}{68}, \code{CutGridRead}{reads}{60},
+\code{CutGridRead}{realizes}{67} \\
+Message lists & \code{CutRun}{splice}{27}, \code{CutRun}{distinct}{70},
+\code{CutCount}{messages}{21} \\
+Total traffic & \code{CutTraffic}{many}{65}, \code{CutScale}{scaled}{18},
+\code{CutScale}{direct}{44} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+Only bundled libraries are used. The
+\repo{formal/audit.json}{inventory} records exact axiom sets,
+limited to propositional extensionality, classical choice
+and quotient soundness. The script also replays the compiled
+modules in a fresh kernel. Codex developed the proofs and
+this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+
+\bibitem{together}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/together.pdf}{Simultaneous calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{shell}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/shell.pdf}{A pattern obstruction to recognizing stratified polymorphism by normalization}.
+Companion paper, 2026.
+
+\bibitem{unary}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/unary.pdf}{How many binding links must a reduction test retain?}
+Companion paper, 2026.
+
+\bibitem{sherstov}
+A.~Sherstov, notes by M.~Ohlendorf.
+\href{https://web.cs.ucla.edu/~sherstov/teaching/2012-winter/docs/lecture02.pdf}{Lecture 2}.
+CS 289A, Communication Complexity, UCLA, 11 January 2012.
+
+\bibitem{hennie}
+F.~C.~Hennie.
+\href{https://doi.org/10.1016/S0019-9958(65)90399-2}{One-tape, off-line Turing machine computations}.
+\emph{Information and Control} 8(6), 553--578, 1965.
+
+\bibitem{katz}
+J.~Katz.
+\href{https://www.cs.umd.edu/~jkatz/complexity/f05/lower_bounds.pdf}{Lower bounds via crossing sequence arguments}.
+Lecture~5, Notes on Complexity Theory, pp.~5-1--5-2, September 2007.
+
+\bibitem{pal}
+CslibFrontier.
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Machines/Turing/SingleTape/Palindrome.html}{SingleTape.Palindrome}.
+Lean documentation, accessed 14 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,8 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
+**[How much must a walk remember?](output/pdf/cut.pdf)** At every n ≥ 2, one redex can compare two arbitrary lists of binding links. Even the first partial substitution loses the distinction. A walk with one position, fixed finite control and no marks can follow every original link and still fail. [LaTeX](paper/cut.tex) · [Lean](formal/FrontierResearch/CutLimit.lean#L64) · [Review](reviews/cut.md)
+
 **[Can a finite set of extra rules suffice?](output/pdf/shell.pdf)** No, if the test asks whether every reduction terminates. This covers strong beta with any finite list of unconditional rules using ordinary capture-avoiding substitution. Rules can act on lambdas. A step can even copy an argument to selected uses of its binder. The result holds for closed programs alone. [LaTeX](paper/shell.tex) · [Lean](formal/FrontierResearch/ShellClosed.lean#L100) · [Review](reviews/shell.md)
 
 **[One fixed receiver](output/pdf/fixed.pdf)** suffices for every n ≥ 2. Even when its argument is a closed normal form, the application can express the full question. When several inputs must share a type, [no fixed number of them](research/claims/C077.md) suffices to detect failure. [LaTeX](paper/fixed.tex) · [Lean](formal/FrontierResearch/UniversalLimit.lean#L60) · [Review](reviews/fixed.md)
@@ -34,7 +36,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/shell-check.json) · [Fresh replay](results/shell-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/cut-check.json) · [Fresh replay](results/cut-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -47,6 +49,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| Communication across a closed argument in stratified polymorphism | [cut.tex](paper/cut.tex) | [Read](output/pdf/cut.pdf) |
 | A pattern obstruction to recognizing stratified polymorphism by normalization | [shell.tex](paper/shell.tex) | [Read](output/pdf/shell.pdf) |
 | A limit of normalization tests for stratified polymorphism | [rules.tex](paper/rules.tex) | [Read](output/pdf/rules.pdf) |
 | One receiver for simultaneous polymorphic use | [fixed.tex](paper/fixed.tex) | [Read](output/pdf/fixed.pdf) |

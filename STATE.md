@@ -4,15 +4,23 @@
 
 ## Publication
 
-[All 29 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 30 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Communication across a closed argument
+
+[Paper](output/pdf/cut.pdf) · [LaTeX](paper/cut.tex) · [Proof map](formal/README.md#communication-across-a-closed-argument) · [Review](reviews/cut.md) · [Receipt](results/cut-check.json) · [Replay](results/cut-formal.txt) · [Release #223](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/223)
+
+[A030](research/approaches/A030.md) compares [two independent tables](research/claims/C086.md) in one redex. At each n≥2, [membership tests equality](research/claims/C087.md) of two lists of binding choices. Every immediate beta or selective copying step passes at one.
+
+With [private storage](research/claims/C088.md) on both sides, some equal word requires [many messages](research/claims/C089.md) across the cuts. If the first table instead [starts fresh](research/claims/C090.md) at every visit, w possible requests and w replies permit at most w(w+1) bits. For even w [two constructions](research/claims/C091.md) compare w²/2 bits. The bounds concern the specified models. The walk and time consequences are proved on paper.
+
+[Q002](research/questions/Q002.md) remains open. Can we decide compatibility by comparing two positions directly and changing the term? A test must keep information that even one selective copy may destroy. It must also handle nested calls on arbitrary arguments.
 
 ## Ordinary schemes acting anywhere
 
 [Paper](output/pdf/shell.pdf) · [LaTeX](paper/shell.tex) · [Proof map](formal/README.md#ordinary-schemes-at-any-root) · [Review](reviews/shell.md) · [Receipt](results/shell-check.json) · [Replay](results/shell-formal.txt) · [Release #213](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/213)
 
 [A029](research/approaches/A029.md) now allows arbitrary roots. At each n≥2, [no finite set of unconditional ordinary rewrite schemes](research/claims/C085.md) added to beta can recognize members by strong normalization. Even the restriction to [closed terms](research/claims/C084.md) fails. An exact test would have to leave [two open families](research/claims/C082.md) unchanged and include [one of six literal patterns](research/claims/C083.md) for every pair of depths.
-
-[Q002](research/questions/Q002.md) remains open. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 ## Strong normalization on untyped terms
 

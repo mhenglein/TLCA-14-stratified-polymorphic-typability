@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "db474b7e0d480239517db972c9ad80dca3feddd80edd3bbcdb2891274da9e0e2",
+  "archive_sha256": "a59b7f21ee4a20cb37ddaca31e119c0cf37f4259aee80e4dcc742be796d3884b",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -46,6 +46,15 @@
       "tex_sha256": "6e155b748b5481b56af5646d648bf37866a9e0c019bca6b99972e03f5a1f6158",
       "pdf_sha256": "f4f929058e822024ed989977023c4fb31797a88bd9332c3a580b5ce2d2046721",
       "ppm_72dpi_sha256": "d7b2102ed4920d947f0fb80f342403cde2c8db3e6ed6b59d4d83a5810461d12f"
+    },
+    {
+      "source": "paper/cut.tex",
+      "pdf": "output/pdf/cut.pdf",
+      "pages": 10,
+      "urls": 49,
+      "tex_sha256": "9ace17e870b302dcf0d61846c0271b09c91ba9b1dee9b2bdb98457dfecf17f94",
+      "pdf_sha256": "75fa9aa0fe6742358917c5f3ce82d1669ce59ae963a4c26cbfcbcce5f1c898fd",
+      "ppm_72dpi_sha256": "e780b058ebf50500dcce9e7a9e4d654b53138e84a8d7bbda754b720af3889c0f"
     },
     {
       "source": "paper/cutoff.tex",

@@ -1,0 +1,36 @@
+# Reading the comparison of two binding lists
+
+14 December 2026 · [Program #215](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/215) · [First steps #217](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/217) · [Private storage #218](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/218) · [Fresh visits #219](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/219) · [Examples #221](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/221) · [Release #223](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/223)
+
+## Scope
+
+For each n≥2 choose a projection of arity n. Membership of the displayed program compares two lists of binding choices before the first step. The results about visits and crossings are implications for specified computation models. A walk on the binding graph must satisfy the hypotheses to inherit them. The proof does not exclude operations that read two positions at once or change the graph. [Q002](../research/questions/Q002.md) remains open.
+
+## Independent mathematical attack
+
+The [reader for #216](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/216#issuecomment-7686654155) examined the proposed construction before integration. They stressed that the first domains agree, while the call results can differ. One must factor the active call and get one common row, with the right slot ordering and for all edges simultaneously. The [common receiver](../formal/FrontierResearch/PairExtract.lean#L8) transfers the argument proof alone. The [row lemma](../formal/FrontierResearch/PairRow.lean#L30) works for every table at that domain.
+
+The critic also asked about nondeterminism, public choices, uncounted time, addresses, shared writes and the final side. The [splicing argument](../formal/FrontierResearch/CutRun.lean#L27) handles both final sides and private choices. All information visible on both sides must cross in counted messages. A short certificate of a mismatch has no bearing on the bound for accepting equality.
+
+## Independent source and Lean readings
+
+The [reader for #220](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/220#issuecomment-7686824862) compared the displayed TLCA rule, the [seven Pair modules](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/dfcce82cba055384614397f7e444e2eee8333cc0/formal/FrontierResearch) and the proof note. They found no soundness gap and stressed that [loss after substitution](../formal/FrontierResearch/PairChecks.lean#L22) concerns immediate steps. We added citations of the single-table and selector arguments [C073](../research/claims/C073.md) and [C074](../research/claims/C074.md) to the [note](../notes/pair.md). This was a static reading before aggregate audit.
+
+The [reader for #222](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/222) checked the [nine communication modules](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/bef5c9cff27cef8c98d0ed99400249dbf0299900/formal/FrontierResearch), the word theorem, mixing of private states, summation over distinct protocols, accessibility under fresh visits and both row constructions. They found no counterexample but challenged several interpretations. We revised the [note](../notes/cut.md). Only strong termination excludes a divergent branch when a separate path accepts. Acceptance is a predicate and does not remove possible moves. The state spaces on each side may be arbitrary. The message bound counts possible symbols in each direction. In particular the controls do not construct finite walks. Lean verifies the unused parameters and sizes. Identifying the distinct edges of the syntax graph and inducing the protocols from a walk are arguments on paper. The bound on total messages is for a separate protocol at each cut. This reader did no builds.
+
+## Independent article reading
+
+The fresh [reader for #224](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/224) read the [TLCA statement](https://tlca.di.unito.it/opltlca/opltlcasu21.html) and then only the manuscript. Draft SHA256 `345893ac1c7030054970f8a80070d62eefcc9a6ba7189bd2c70d5356afc961bd`. They reconstructed the chain comparison and judged the communication arguments sound within the two stated models. They advised against publishing that draft without the following repairs.
+
+- The reader asked if the premise of elimination was unrestricted. We checked the [equation image](https://tlca.di.unito.it/opltlca/opltlca175x.png) itself on 14 December 2026. SHA256 `c0b555cd1fae5712b98d3f38bd7e9807c6ae51e786a0db2e8fd29c998ae5a38b`. Both judgments have subscript n. In the alternative text, the first subscript sits on the bar. Section 3 follows the rendered equation and types I I by arrows alone. This refutes the converse about normal forms at one under that rule. The full journal text remains unverified.
+- The reader asked about a first domain with no free atom, for instance ∀a.a. Lemma 3.2 handles it separately. No quantifier added outside can bind anything there. For a general first domain the proof tracks every free atom through the abstractions and every subsequent quantifier rule. The statement now includes the path length of an arbitrary lookup result.
+- In the necessity proof, Lemma 3.3 uses the receiver's fixed projection proofs to supply a single list of slot assumptions. Apply Lemma 3.2 twice at each edge. This includes any instantiations in the argument premise.
+- The [revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/224#issuecomment-7687137359) defines the table recursively, states the conventions on steps, syntax size and exactness, and makes the sequential walk consequence conditional in Corollary 5.3. The introduction describes the scope of this companion.
+
+On rereading Sections 1–3 and 5 of draft SHA256 `9ace17e870b302dcf0d61846c0271b09c91ba9b1dee9b2bdb98457dfecf17f94`, the reader considered the objections resolved for this companion. They still found the row and lookup argument dense. They could not retrieve the image independently. The image check above is the integrator's. Order zero is outside this article. Neither this reading nor the paper supplies a general solution to #111.
+
+## Verification
+
+A clean checkout of [the combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/9943029c65231ca75aed43e2a6556145b3aa1b12) passed `python3 scripts/reproduce.py --formal --output <fresh-directory>` with one Lean worker. The [receipt](../results/cut-check.json) and [replay](../results/cut-formal.txt) cover Lean 4.33.1, 2,454 exact axiom inventories and 353 modules in fresh replay. All 793 hashes match the checked revision. The current 365 formal inputs excluding the guide, and the check scripts, remain identical. The 45 infrastructure tests and E001 passed. E002 timing was unscheduled.
+
+[Publication checks](../notes/publication.md) · [Checksums](../results/publication.json) · [Reproduce](../docs/reproduction.md)

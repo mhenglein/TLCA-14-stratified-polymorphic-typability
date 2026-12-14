@@ -4,6 +4,12 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Communication across a closed argument in stratified polymorphism
+
+[Article](../output/pdf/cut.pdf) · [LaTeX](../paper/cut.tex) · [Reader reports](../reviews/cut.md) · [A030](../research/approaches/A030.md) · [Release #223](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/223)
+
+We inspected all ten pages, including the two tables, the displayed elimination rule, the common row of inputs and the conditional time bound. The log has no box warnings, missing glyphs, unresolved references or undefined citations. The standalone package reproduced itself. An offline build from that archive matched the published text layout, ordered URL annotations and pixels at 72 dpi. The earlier 29 pairs retained their checked hashes. The edition has 232 pages and 1,404 URL annotations including 1,223 project targets. We checked all 1,015 declaration names and lines. External links are an inventory, without any claim about availability.
+
 ## A pattern obstruction to recognizing stratified polymorphism by normalization
 
 [Article](../output/pdf/shell.pdf) · [LaTeX](../paper/shell.tex) · [Reader reports](../reviews/shell.md) · [A029](../research/approaches/A029.md) · [Release #213](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/213)
