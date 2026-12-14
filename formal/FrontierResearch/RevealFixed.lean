@@ -1,4 +1,4 @@
-import FrontierResearch.RevealWalk
+import FrontierResearch.SkipControls
 
 namespace FrontierResearch.Reveal
 open Span Span.Tree Skip Term

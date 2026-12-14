@@ -67,21 +67,4 @@ theorem observeAt {t : Tree m} (d : Deriv n Γ u b) (c : Clean (.scope 0) Γ)
       rw [stage]
       exact ih (Γ := pruneEnv n Γ) (w.contract (pruneClean c) step) (pruneClean c) p (by omega)
 
-theorem Obtained.common {t : Tree m} {h : Fin m → Nat} (z : Obtained u t)
-    (l : n ≤ k+1) (g : Given n k 0 h Γ) (c : Clean (.scope 0) Γ) (d : Deriv n Γ u b) :
-    ∃ j, ∀ r ≥ j, ∃ a, Deriv n (stage n Γ r) (t.term 0) a := by
-  induction z with
-  | see s p => exact ⟨_,fun _ e => observeAt d c s p e⟩
-  | @copy _ _ _ i _ _ _ _ _ donor target a b =>
-    obtain ⟨j,a⟩ := a g
-    obtain ⟨p,b⟩ := b g
-    refine ⟨max j p,?_⟩
-    intro r e
-    obtain ⟨_,x⟩ := a r (by omega)
-    obtain ⟨_,y⟩ := b r (by omega)
-    obtain ⟨f,w⟩ := inputs g c r
-    obtain ⟨_,v,q,_⟩ := f i
-    have z := (firstLocked q w l).2
-    exact ⟨_,(target.route w y v z).2 (donor.route w x v z).1⟩
-
 end FrontierResearch.Skip

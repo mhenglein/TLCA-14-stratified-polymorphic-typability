@@ -7,7 +7,7 @@ theorem Closure.common {t : Tree m} {h : Fin m → Nat} (z : Closure k u t)
     (l : n ≤ k+1) (g : Given n k 0 h Γ) (c : Clean (.scope 0) Γ) (d : Deriv n Γ u b) :
     ∃ j, ∀ r ≥ j, ∃ a, Deriv n (stage n Γ r) (t.term 0) a := by
   induction z with
-  | start e => exact e.common l g c d
+  | see s p => exact ⟨_,fun _ e => observeAt d c s p e⟩
   | @reveal _ j _ _ _ _ v s p ih =>
     obtain ⟨b,w⟩ := ih
     obtain ⟨_,q⟩ := w b (Nat.le_refl _)

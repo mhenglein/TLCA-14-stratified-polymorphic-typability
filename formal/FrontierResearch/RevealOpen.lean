@@ -1,4 +1,4 @@
-import FrontierResearch.SkipControls
+import FrontierResearch.SkipSites
 
 namespace FrontierResearch.Reveal
 open Span Skip Term Ty
@@ -45,10 +45,15 @@ theorem Plug.preserve {h : Fin m → Nat} {t : Tree m} (s : Plug k o t u)
 /-- In addition to copying, allow a partial supply followed by
 reductions and selection of a new tree site. -/
 inductive Closure (k : Nat) (u : Term) : Tree m → Prop where
-  | start : Obtained u t → Closure k u t
+  | see {t : Tree m} : Steps j u v → Site t 0 v → Closure k u t
   | reveal {t a : Tree m} : Closure k u t → Plug k 0 t w → Steps j w v → Site a 0 v → Closure k u a
   | copy : Closure k u d → Closure k u t → Change i a a d d → Change i b a t w →
       Closure k u w
+
+theorem Closure.start {t : Tree m} (z : Obtained u t) : Closure k u t := by
+  induction z with
+  | see s p => exact .see s p
+  | copy _ _ a b x y => exact .copy x y a b
 
 theorem add (n Γ i j) : stage n Γ (i+j) = stage n (stage n Γ i) j := by
   induction i generalizing Γ with
