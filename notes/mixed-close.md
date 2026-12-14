@@ -1,0 +1,17 @@
+# Two closures on the original positions
+
+14 December 2026 · [#261](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/261) · [base](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/9b92568c659e714e8bee3683309e16ec6f8b3707)
+
+Take the same syntax vertices and comparisons as in [the common-arity proof](tail-close.md). The gap for a first-input comparison now comes from the arity of an actual mark at its operator, replacing the placeholder in the rule. A mark carries a single slot arity. It travels forwards without restriction and backwards at relative position d≥n−1. Start the second closure only after the first. Marked operators require a long input. This requirement spreads in either direction between marked positions on each active comparison. Require zero total weight on every signed closed walk, and a single arity at each position that requires a long input.
+
+Prove necessity by placing [the intermediate rows](mixed-lower.md) at the syntax vertices. Every position reached by the first closure is present and every long input requested by the second is long. Conversely assign the heights given by signed walks, shifted up by the largest supplier arity. Use the marks and requirements themselves for the rest of each row. Check the cutoff for every mark by the band argument with the largest gap. Unpack the rows by syntax induction and apply [realization](mixed-build.md). The second closure never needs new positions. Both closures are finite even on rejected lists.
+
+## Result
+
+[Exact test](../formal/FrontierResearch/MixedCloseExact.lean#L55) for every n≥2, every finite list and every assignment of first projections whose arities are at least n. The parameter s i in Lean is one less than the arity. The default maximum arity is one on the empty set. Choose k=0 as witness on the ordinary rules, since their gap is independent of k. On an input rule use one instance for each actual operator mark.
+
+[Necessity](../formal/FrontierResearch/MixedCloseSound.lean#L29) uses a row at each occurrence, with positions counted relative to its own root. The forward and guarded backward steps preserve marks. A called mark needs a long domain. When both endpoints are marked the comparison gives agreement on length at its source, regardless of which endpoint already required the long domain. Every enabled equation is exact since all occurrence heights are positive and a called mark has enough room for its arity. Hence the heights balance every walk.
+
+[Finite support](../formal/FrontierResearch/MixedCloseRange.lean#L34) bounds all reached positions by B+S for S the largest arity and B=(N−1)S in natural arithmetic. Every label originates at a slot. [Balance](../formal/FrontierResearch/MixedCloseBound.lean#L39) improves the bound to B. A walk reaching offset d from a slot goes up by at most S at each step. The attained heights must meet each band of width S above the origin, which needs too many vertices if d>B. [Sufficiency](../formal/FrontierResearch/MixedCloseExact.lean#L8) follows since every mark can now propagate on every enabled comparison and both marked endpoints can exchange a requirement.
+
+The nine modules and 29 new axiom lists passed targeted one-worker checks on Lean 4.33.1. Only propext, Classical.choice and Quot.sound occurred. The test is a mathematical predicate. It specifies the least sets without a Lean Boolean implementation. No claim covers arities below n in a mixed list, other suppliers or arbitrary inner binders.
