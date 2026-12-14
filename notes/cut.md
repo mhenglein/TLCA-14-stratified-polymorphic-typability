@@ -1,0 +1,27 @@
+# Communication across a closed argument
+
+14 December 2026 · [Two-way interaction](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/218) · [Repeated visits](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/219) · [Test family](pair.md)
+
+Use the closed comparisons in [#215](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/dfcce82cba055384614397f7e444e2eee8333cc0). At any order n≥1 set k=n−1. On words of length d with h choices, the input passes iff the words agree. Each word lies in its own closed argument. Consider one edge joining the first argument to the rest of the tree. Inserting r unused parameters gives r distinct such separating edges. Neither side needs to omit any of its binding links.
+
+## Arbitrary private storage
+
+[Run](../formal/FrontierResearch/CutRun.lean) alternates two local participants. On a turn the active side alone can use its own input, state and latest incoming message or start signal. It may make arbitrary private choices, accept, or send a message and suspend. Failure to produce a finite acceptance rejects that branch. The whole input is accepted when some run accepts. Equal transcripts allow mixing the two private histories. Thus different equal pairs require different accepting transcripts. This argument also covers stopping during the first turn.
+
+For q messages, [a limit of L crossings](../formal/FrontierResearch/CutCount.lean) gives at most 1+q+…+q^L transcripts. In fact [one equal word](../formal/FrontierResearch/CutTraffic.lean) requires large total traffic over all r boundaries, even if each boundary uses a different protocol and each is free to choose its own accepting run. Put N=h^d>0. If at most N/2 transcripts have length less than l, the combined length on this input is at least rl/2. This follows by summing over N distinct words and the r boundaries in opposite orders.
+
+In [the scaled instance](../formal/FrontierResearch/CutScale.lean) take q≥2 and h=d=r=q^b, b≥1. Use l=bd−1. For fixed q and n the input size in constructor nodes is linear in d. At least d(bd−1)/2 crossings are needed on the selected input. The time conclusion requires a sequential run in which every crossing traverses one original edge. Include all observable shared events in the messages, including readable addresses or clocks. Direct jumps across several edges, extra shared memory and timing channels are outside the time claim. A single message is enough if it can carry the whole first word.
+
+## Fresh visits to one side
+
+The [second model](../formal/FrontierResearch/CutVisits.lean) allows arbitrary outside state, local movement, branching and nonreturning visits. At every entry to one region it resets the inside to a state determined by the incoming state and that region alone. There are w possible entries and w possible replies. Between crossings the visitor cannot inspect the outside continuation. In particular an unmarked finite-control walk with all original binder edges available has this property at a closed argument boundary. The other side can retain its whole history.
+
+For [strong termination](../formal/FrontierResearch/CutVisits.lean) the relevant observations at each entry are termination of all purely local paths and the set of possible replies. For [finite acceptance](../formal/FrontierResearch/CutAccept.lean) use possible local acceptance in place of termination. A computation that does not return must still be counted. The [resulting table](../formal/FrontierResearch/CutLimit.lean) has w(w+1) bits for either observation. Therefore h^d≤2^(w(w+1)). No bound on the number of crossings is assumed. This excludes every fixed w for all terms. It leaves larger state sets, stored local marks, direct comparisons and operations on a changing graph open.
+
+## Size of the visit table
+
+[Two explicit controls](../formal/FrontierResearch/CutGridRead.lean) compare 2t² binary digits with only 2t possible incoming or outgoing messages. Index a bit by a row in 2t and a column in t. Request a row. The fresh region may [reply](../formal/FrontierResearch/CutGrid.lean) with any column and its actual bit. With universal termination, let the outside choose any row and loop exactly on a reply inconsistent with its own word. With finite acceptance, let it request each cell's row in turn, continuing only on a reply giving the requested column and expected bit. The continuation is private. These controls compare the words directly on this family. They do not test arbitrary inputs. The quadratic dependence in the capacity bound is necessary up to a constant factor.
+
+## Attribution
+
+The counting methods are standard. See A. Sherstov, scribe M. Ohlendorf, [CS 289A, Lecture 2](https://web.cs.ucla.edu/~sherstov/teaching/2012-winter/docs/lecture02.pdf#page=2), 11 January 2012, Section 2.2, on rectangles, and J. Katz, [Lecture 5](https://www.cs.umd.edu/~jkatz/complexity/f05/lower_bounds.pdf#page=1), September 2007, pp. 5-1 to 5-2, on crossing sequences. [CslibFrontier's palindrome result](https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Machines/Turing/SingleTape/Palindrome.html) uses Hennie's method with averaging for deterministic single-tape machines. We checked these sources on 14 December 2026. The present formal proofs use Lean core, with no imported machine or communication results. The input reduction and separation hypotheses matter. These bounds are not costs of unrestricted type inference.
