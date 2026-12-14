@@ -18,4 +18,11 @@ The exponents stand for lists of successive arguments, I being the identity. The
 4. [For a word](../formal/FrontierResearch/PairLists.lean) take the chain i+1 → i for i+1<h. Add h+q → a(q) at every position q<d. Heights on choices are strictly increasing, so the two outgoing edges at each position force equal entries. When entries agree set the chain heights to their indices and the position heights to one plus the indicated index.
 5. [Add r unused slots](../formal/FrontierResearch/PairMetrics.lean) outside each closed table, increasing m to h+d+r. These add no edges. Every extra outer lambda has an unused parameter. The exact sizes in constructor nodes are independent of the words. The total is linear in h+d+r+1 at fixed k.
 
-The word theorem includes repeated values, the empty word, the singleton alphabet and all n≥1. At k=n−1 it is exactly equality. Above k+1 all pairs pass. This result concerns these programs only. [#217](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/217) asks whether partial substitution loses the distinction too. The consequence for procedures on full binding graphs requires a separate model and proof.
+The word theorem includes repeated values, the empty word, the singleton alphabet and all n≥1. At k=n−1 it is exactly equality. Above k+1 all pairs pass. This result concerns these programs only. The consequence for procedures on full binding graphs requires a separate model and proof.
+
+
+## What is left after copying?
+
+The [three cases](../formal/FrontierResearch/PairCopies.lean) exhaust every nonempty selection of the two occurrences. The tables and extra inputs are closed, so no selected occurrence can be inside them. Give each copy of the projection the type for its own table. A retained occurrence, if any, can use the parameter at the other type. A beta step uses separate projections as well.
+
+[The result](../formal/FrontierResearch/PairChecks.lean) holds at one for both kinds of step on the comparison of any words. At order two and k=1, the lists (0,0) and (0,1) fail together. They pass together at three, and the first substitution already passes at one. The control includes any number of extra unused parameters.
