@@ -63,7 +63,7 @@ theorem Compile.upper (w : Compile p s t e) : Upper p s t e := by
       | slot _ z =>
         rw [pushSucc] at z
         exact useLink (x.valid i) vb (z.trans e') (.app (.var e) d)
-  | @fn _ _ _ _ i d _ _ _ _ _ _ _ oa _ _ _ _ _ _ ib it =>
+  | @fn _ _ _ _ _ _ i d _ _ _ _ _ _ _ _ ib it =>
     intro Γ a b x c v
     cases v with
     | bind vb arg body e =>
@@ -75,7 +75,7 @@ theorem Compile.upper (w : Compile p s t e) : Upper p s t e := by
           (List.forall_mem_cons.mpr ⟨closedModel p u,c⟩) z
         have supplier := Deriv.lam (closedModel p u) r
         have h := x.extendAt (t := .head i d) (y := _) g temp
-          ⟨u,input.valid,(oa.principal input x.valid).2,rfl⟩
+          ⟨u,input.valid,((spurOrigin i d).principal input x.valid).2,rfl⟩
         have cl := supplier.closed c
         have k := it h (List.forall_mem_cons.mpr ⟨cl,c⟩) body
         exact useLink body.valid vb e (.app (.lam cl k) supplier)

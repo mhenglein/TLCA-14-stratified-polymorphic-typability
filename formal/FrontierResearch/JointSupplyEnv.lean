@@ -21,9 +21,13 @@ def Supports (p : Nat) (y : Ty) :=
     ∀ ⦃b⦄, Closed b → Trim (p+2) b → Redirect.Aligned (p-1) b u →
       Present (witness (p+2) b)
 
+def HeadSupport (n : Nat) (y : Ty) (a : Series) (d : Nat) :=
+  Feeds n a d ∧ ∃ u z k, Opens n y (.arr u z) k ∧ Link n (a.drop d) (witness n u) ∧
+    Present (witness n u)
+
 def From (n : Nat) (y : Ty) (q : Series) : Role Series → Prop
   | .value => q = witness n y
-  | .head r d => Handles n y (r.drop d) q
+  | .head r d => HeadSupport n y r d → Handles n y (r.drop d) q
   | .input v => Supports (n-2) y → Shared (n-2) y q v
   | .spare => True
 

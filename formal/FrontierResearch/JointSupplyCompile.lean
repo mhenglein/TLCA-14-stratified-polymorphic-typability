@@ -1,4 +1,4 @@
-import FrontierResearch.JointSupplyNarrow
+import FrontierResearch.JointSupplyHead
 
 namespace FrontierResearch.JointSupply
 open Term
@@ -34,9 +34,9 @@ def double (s : Modes m) : Modes (m+2) :=
 /-- An explicitly delayed argument, allowing zero delays at orders two and three. -/
 def delayed (d : Nat) (a : Term) := ∃ t, a = Shell.hold d t
 
-/-- Pure syntax. The parameter p is the order minus two. At a function
-binding the head rule selects an actual call in the surrounding scope.
-The demand rule allows every argument to stay in its original scope. -/
+/-- Pure syntax. The parameter p is the order minus two. Both function
+rules leave the actual arguments in their original scopes. The guards
+on the receiver ensure there is a real use of the new binding. -/
 inductive Compile (p : Nat) : {m : Nat} → Modes m → Term → Expr m → Prop where
   | slot {s : Modes m} {i : Fin m} : s i = .value → Compile p s (.var i.val) (.slot i)
   | later : Compile p s t u → Compile p s t.discard (.later u)
@@ -46,15 +46,13 @@ inductive Compile (p : Nat) : {m : Nat} → Modes m → Term → Expr m → Prop
   | call {s : Modes m} {i : Fin m} : s i = .head r d →
       Compile p s a x → Origin x r d →
       Compile p s (.app (.var i.val) a) (.bind x (.slot i.succ))
-  | fn : Compile p s a x → Origin x r d →
-      Compile p (extend s .value) b y → Origin y j k → Loose y 0 →
-      Overlap.Find (.app (.var 0) a.shift) t →
-      Compile p (extend s (.head r d)) t z →
-      Compile p s (.app (.lam t) (.lam b)) (.bind (.bind x y) z)
+  | fn : Compile p (extend s .value) b y → Origin y j k → Loose y 0 →
+      Compile p (extend s (.head r d)) t z → ¬ Absent z 0 → ¬ Absent z r.succ →
+      Compile p s (.app (.lam t) (.lam b)) (.bind (.bind (spur r d) y) z)
   | use {s : Modes m} {i : Fin m} : s i = .input j → Compile p s a x →
       delayed (p-1) a → Compile p s (.app (.var i.val) a) (.check i j x)
   | shared : Compile p (extend s .value) b y → Acts 0 (p+1) y →
-      Compile p (double s) t.shift z → ¬ Loose z 1 →
+      Compile p (double s) t.shift z → ¬ Absent z 1 →
       Compile p s (.app (.lam t) (.lam b)) (.bind .blank (.bind y z))
 
 theorem extendPlain (m) : extend (plain m) .value = plain (m+1) := by

@@ -130,6 +130,19 @@ class JointSupplyTests(unittest.TestCase):
                 self.verify(n, slots, [t, *rest], "ACCEPT" if b == n else "CONFLICT")
                 self.verify(n, slots, [["c", v], ["d", v], *rest], "ACCEPT")
 
+    def test_no_liftable_head_call(self):
+        for n in (2, 3, 4):
+            for b in (n, n + 1):
+                # Both arguments use the new local variable u. In each
+                # scope the origin is r at depth one.
+                right = ["let", "u", "x", walk(["f", ["r", "u"]], "y", n - 1)]
+                left = ["let", "u", "z", ["f", ["r", "u"]]]
+                receiver = ["let", "_", left, right]
+                term = ["fn", "f", "q", ["q", "q"], receiver]
+                self.verify(n, dict(r=n, x=n, y=n, z=b), [term], "ACCEPT" if b == n else "CYCLE")
+        nested = ["fn", "f", "q", "q", ["fn", "g", "p", "p", ["g", ["f", "x"]]]]
+        self.verify(3, {"x": 3}, [nested], "ACCEPT")
+
     def test_lexical_scope(self):
         slots = dict(x=2, y=2)
         self.verify(2, slots, [["let", "u", ["x", "x"], "y"]], "CYCLE")

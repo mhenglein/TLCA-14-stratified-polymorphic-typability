@@ -47,21 +47,6 @@ def _nodes(t):
             yield from _nodes(part)
 
 
-def _free(t):
-    match t:
-        case ("v", i):
-            return {i}
-        case ("delay", a):
-            return _free(a)
-        case ("app", f, a):
-            return _free(f) | _free(a)
-        case ("let", i, a, b):
-            return _free(a) | (_free(b) - {i})
-        case ("fn", i, j, b, t):
-            return (_free(b) - {j}) | (_free(t) - {i})
-    raise AssertionError(t)
-
-
 def _loose(t, i):
     return all(u[0] != "check" or u[1] is not i for u in _nodes(t))
 
@@ -94,14 +79,15 @@ def _delayed(t, count):
     return True
 
 
-class _Function(tuple):
-    """Retain the rule and any selected call for optional Lean proof export."""
+class _HeadCall(tuple):
+    """The actual argument is retained below an unused value binding."""
 
-    def __new__(cls, graph, rule, call):
-        result = super().__new__(cls, graph)
-        result.rule = rule
-        result.call = call
-        return result
+
+def _spur(name, d):
+    t = ("v", name)
+    for _ in range(d):
+        t = ("app", t, ("blank",))
+    return t
 
 
 def _compile(n, env, term):
@@ -120,8 +106,8 @@ def _compile(n, env, term):
         case ("app", ("v", i), a) if env[i] is not None:
             mode, data = env[i]
             for e in _compile(n, env, a):
-                if mode == "head" and _origin(e) == data:
-                    yield ("let", object(), e, ("v", i))
+                if mode == "head" and _origin(e):
+                    yield _HeadCall(("let", object(), e, ("v", i)))
                 if mode == "input" and _delayed(a, n - 3):
                     yield ("check", data, i, e)
         case ("app", f, a):
@@ -133,20 +119,17 @@ def _compile(n, env, term):
                 if _acts(h, x, n - 1):
                     for z in _compile(n, env | {i: ("input", x)}, t):
                         if not _loose(z, x):
-                            yield _Function(("let", x, ("blank",), ("let", i, h, z)), "shared", None)
-            for call in _nodes(t):
-                if call[:2] != ("app", ("v", i)):
-                    continue
-                a = call[2]
-                # This actual call can be lifted to the surrounding scope.
-                if not _free(a) <= env.keys():
-                    continue
-                for e in _compile(n, env, a):
-                    for h in _compile(n, env | {x: None}, b):
-                        head = _origin(e)
-                        if head and _origin(h) and _loose(h, x):
-                            for z in _compile(n, env | {i: ("head", head)}, t):
-                                yield _Function(("let", i, ("let", x, e, h), z), "fn", call)
+                            yield ("let", x, ("blank",), ("let", i, h, z))
+                if _origin(h) and _loose(h, x):
+                    for z in _compile(n, env | {i: ("head", None)}, t):
+                        # Infer the common origin from actual first calls. Their
+                        # arguments may use different names in different scopes.
+                        heads = {_origin(node[2]) for node in _nodes(z)
+                                 if isinstance(node, _HeadCall) and node[3][1] is i}
+                        if len(heads) == 1:
+                            r, d = heads.pop()
+                            if r in env:
+                                yield ("let", i, ("let", x, _spur(r, d), h), z)
 
 
 def elaborate(order, arities, entries):

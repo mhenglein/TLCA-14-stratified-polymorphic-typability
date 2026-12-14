@@ -150,3 +150,30 @@ arbitrary rows under the assumption that no support is possible. A
 mandatory comparison contradicts that assumption. The second passes
 the actual domain and result. The padded rows solve the reverse problem.
 The earlier bounds on the order and delays still have their examples.
+
+## Fifth route for the common head rule
+
+For an input with origin (r,d), recover a reading of the spine r with
+d arbitrary marked arguments. Compare each call to r at the same depth.
+Use this synthetic spine in place of the copied representative. Its
+argument vertices have no initial mark. This retains the origin even
+when the function returns its input. Check that a real call provides
+the reading by following the head path across local bindings.
+
+Make the support condition depend on the role of each name. When it is
+a shared head function, support requires that spine, a marked actual
+input and the link to the actual input. The same provisional argument
+as for unrelated inputs should give a supporting opening. Require use
+of both the function and the named origin in the receiver. Infer the
+origin by checking the actual first inputs, so the algorithm need not
+enumerate unbounded d. Check nested functions, both support conditions
+and a case with no liftable first argument. Preserve the previous
+route in the history.
+
+The fifth route also works. In the head rule the proof reconstructs
+the argument at the common suffix, while each real argument remains
+in its own scope. At an application of a known head the proof of support
+uses its actual argument and the feedable spine extracted from that
+argument. The algorithm infers the root and depth from all such calls.
+Both rules now work without lifting a particular call. The head rule
+still requires the common origin to be in scope at the binding.

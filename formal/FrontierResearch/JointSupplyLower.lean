@@ -3,33 +3,18 @@ import FrontierResearch.JointSupplyShare
 namespace FrontierResearch.JointSupply
 open Term Ty MixedLower
 
-/-- No preliminary choice of an occurrence is needed. If no opening
-supported this name, the receiver could be read with two arbitrary
-rows. The control condition would then forbid its mandatory check. -/
-theorem used {s : Modes m} (v : Env (p+2) (From (p+2)) s Γ a)
-    (it : Lower (p+2) (double s) t e) (seen : ¬ Loose e 1)
-    (c : Clean (.scope 0) (.atom 0 :: y :: Γ)) (g : TrimEnv (p+2) (.atom 0 :: y :: Γ))
-    (h : Reduced (p+2) (.atom 0 :: y :: Γ) t b q) : Supports p y := by
-  apply Classical.byContradiction
-  intro bad
-  let row : Series := ⟨1,fun _ _ => False,fun _ => False⟩
-  have ok : MixedClose.Good (p+2) row :=
-    ⟨⟨fun _ _ z => z.elim,fun _ _ _ z => z.elim⟩,Nat.zero_lt_one⟩
-  have val := (padGood (by omega) ok).1
-  have mark := padPresent (p+2) row
-  have dummy := v.pair (u := .atom 0) (y := y) val mark val mark
-    (fun sup => (bad sup).elim) True.intro
-  exact seen ((it dummy c g h).2 1 y rfl bad)
-
 theorem Compile.lower (w : Compile p s t e) : Lower (p+2) s t e := by
   induction w with
   | slot u =>
     intro Γ a b q x c g v
     obtain ⟨y,h,l⟩ := x.value u
     change a _ = witness (p+2) y at l
-    refine ⟨.slot (valid (v.trim g)) ?_,fun _ _ _ _ => True.intro⟩
-    rw [l]
-    exact lookup c g h (l ▸ x.present _) v
+    refine ⟨.slot (valid (v.trim g)) ?_,?_⟩
+    · rw [l]
+      exact lookup c g h (l ▸ x.present _) v
+    · intro i z eq
+      subst i
+      exact available h u True.intro z
   | later _ ih =>
     intro Γ a b q x c g v
     obtain ⟨_,_,_,_,f,o,z,_⟩ := v.decompose
@@ -53,7 +38,7 @@ theorem Compile.lower (w : Compile p s t e) : Lower (p+2) s t e := by
         rw [arrow (d.forget.closed c) (d.trim g)]; exact Link.refl _ _)
         (MixedLower.call (d.trim g) (r.tall x.present))
       exact ⟨j.change (after cl tr (j.tall x.present) o z) (valid (v.trim g)),
-        fun i t u a => ⟨sf i t u a,st i t u a⟩⟩
+        fun i z => ⟨sf i z,st i z⟩⟩
   | bind _ _ left right =>
     intro Γ a b q x c g v
     obtain ⟨_,_,_,_,f,o,z,_⟩ := v.decompose
@@ -77,14 +62,20 @@ theorem Compile.lower (w : Compile p s t e) : Lower (p+2) s t e := by
       obtain ⟨_,e,y⟩ := x.function w
       obtain ⟨_,op⟩ := Redirect.lookupArrow d e
       obtain ⟨r,safe⟩ := ih x c g p
-      have l := y op (root.principal r x.valid).2 (r.present x.present)
+      have link := (root.principal r x.valid).2
+      have sup : HeadSupport _ _ _ _ :=
+        ⟨root.feeds r x.valid x.present,_,_,_,op,link,r.present x.present⟩
+      have l := y sup op link (r.present x.present)
       have tall := tallOf (x.valid i) (x.present i)
       rw [l.eq] at tall
       refine ⟨.bind (valid (v.trim g)) r (.slot (x.valid i) ?_) (l.trans (after cl tr tall o z)),
-        fun j t u a => ⟨safe j t u a,True.intro⟩⟩
-      rw [pushSucc]
-      exact Link.refl _ _
-  | fn _ oa _ ob free f _ ia ib it =>
+        fun j z => ⟨safe j z,?_⟩⟩
+      · rw [pushSucc]
+        exact Link.refl _ _
+      · intro eq
+        obtain rfl := Fin.succ_inj.mp eq
+        exact available e w sup z
+  | fn _ ob free _ seen source ib it =>
     intro Γ a b q x c g v
     obtain ⟨_,_,_,_,u,o,z,_⟩ := v.decompose
     have cl := u.reduced.forget.closed c
@@ -92,11 +83,19 @@ theorem Compile.lower (w : Compile p s t e) : Lower (p+2) s t e := by
     cases u with
     | app d p =>
       obtain ⟨_,body⟩ := Relay.bodyAt d
-      obtain ⟨_,r,l,sf⟩ := shareBody x c g ia oa ib ob free f p body
-      have h := x.extendAt (t := .head _ _) r.valid (r.present x.present) l
-      obtain ⟨k,st⟩ := it h (List.forall_mem_cons.mpr ⟨p.forget.closed c,c⟩)
-        (List.forall_mem_cons.mpr ⟨p.trim g,g⟩) body
-      exact ⟨.bind (valid (v.trim g)) r k (after cl tr (k.tall h.present) o z),sf.bind st⟩
+      have cy := List.forall_mem_cons.mpr ⟨p.forget.closed c,c⟩
+      have gy := List.forall_mem_cons.mpr ⟨p.trim g,g⟩
+      have sup := headUsed x (by omega) it seen cy gy body
+      obtain ⟨_,r,l,sf⟩ := shareBody x c g ib ob free p sup
+      have h := x.extendAt (t := .head _ _) r.valid (r.present x.present) (fun _ => l)
+      obtain ⟨k,st⟩ := it h cy gy body
+      refine ⟨.bind (valid (v.trim g)) r k (after cl tr (k.tall h.present) o z),?_⟩
+      intro i miss
+      have none := st _ miss.next
+      refine ⟨⟨?_,sf i miss⟩,none⟩
+      apply spurAbsent
+      rintro rfl
+      exact source none
 
   | @use _ j _ _ _ i w _ del ih =>
     intro Γ a b q x c g v
@@ -121,12 +120,10 @@ theorem Compile.lower (w : Compile p s t e) : Lower (p+2) s t e := by
       rw [l.eq] at tall
       refine ⟨.check (valid (v.trim g)) r (by rw [m]; exact Link.refl _ _)
         (l.trans (after cl tr tall o z)),?_⟩
-      intro b t z bad
-      refine ⟨?_,safe b t z bad⟩
+      intro b bad
+      refine ⟨?_,safe b bad⟩
       rintro rfl
-      rw [e] at z
-      cases z
-      exact bad sup
+      exact available (n := p+2) (a := a) e w sup bad
   | shared _ uses _ seen ib it =>
     intro Γ a b q x c g v
     obtain ⟨_,_,_,_,u,o,z,_⟩ := v.decompose
@@ -149,6 +146,6 @@ theorem Compile.lower (w : Compile p s t e) : Lower (p+2) s t e := by
       obtain ⟨k,st⟩ := it e c' g' shifted
       refine ⟨.bind (valid (v.trim g)) r (.bind k.valid l k (Link.refl _ _))
         (after cl tr (k.tall e.present) o z),?_⟩
-      exact fun i y t bad => ⟨True.intro,(sf i y t bad).2,st i.succ.succ y t bad⟩
+      exact fun i v => ⟨True.intro,sf i v,st _ v.pair⟩
 
 end FrontierResearch.JointSupply

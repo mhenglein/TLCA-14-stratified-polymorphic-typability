@@ -47,25 +47,6 @@ def _expr(t, scope):
     raise AssertionError(t)
 
 
-def _find(term, target):
-    if term is target:
-        return ".here"
-    paths = {
-        "v": (),
-        "delay": ((1, ("under",)),),
-        "app": ((1, ("fn",)), (2, ("arg",))),
-        "let": ((2, ("arg",)), (3, ("fn", "under"))),
-        "fn": ((3, ("arg", "under")), (4, ("fn", "under"))),
-    }
-    for k, steps in paths[term[0]]:
-        p = _find(term[k], target)
-        if p:
-            for op in reversed(steps):
-                p = f"(.{op} {p})"
-            return p
-    return None
-
-
 def _origin(t):
     match t:
         case ("v", _):
@@ -126,25 +107,23 @@ def _compile(t, e, source, graph, modes, n):
             return (f"(.call {op} (r := {graph.index(r)}) (d := {d}) rfl "
                     f"{rec(a, e[2])} {_origin(e[2])})")
         case ("fn", i, x, b, t):
-            if e.rule == "shared":
+            if e[2] == ("blank",):
                 arg, h, body = e[2], e[3][2], e[3][3]
             else:
                 arg, h, body = e[2][2], e[2][3], e[3]
             middle = rec(b, h, [x] + source, [x] + graph, f"(extend {modes} .value)")
-            if e.rule == "shared":
+            if e[2] == ("blank",):
                 right = rec(t, body, [None, i] + source, [i, x] + graph, f"(double {modes})")
                 return (f"(.shared (s := {modes}) {middle} {_acts(h, x, n)} {right} "
-                        "(by simp only [Loose]; decide))")
-            a = e.call[2]
-            find = _find(t, e.call)
-            head = f"(s := {modes}) (a := {_term(a, source)})"
-            left = rec(a, arg)
+                        "(by simp only [Absent]; decide))")
+            head = f"(s := {modes})"
             r, d = joint._origin(arg)
             j, k = joint._origin(h)
             pos = graph.index(r)
             right = rec(t, body, [i] + source, [i] + graph, f"(extend {modes} (.head {pos} {d}))")
             return (f"(.fn {head} (r := {pos}) (d := {d}) (j := {([x] + graph).index(j)}) (k := {k}) "
-                    f"{left} {_origin(arg)} {middle} {_origin(h)} (by simp [Loose]) {find} {right})")
+                    f"{middle} {_origin(h)} (by simp [Loose]) {right} "
+                    "(by simp only [Absent]; decide) (by simp only [Absent]; decide))")
     raise AssertionError(t)
 
 
