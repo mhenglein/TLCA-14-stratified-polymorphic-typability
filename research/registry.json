@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C016",
         "C017",
@@ -3866,7 +3866,7 @@
       "status": "completed",
       "path": "research/approaches/A034.md",
       "owner": "Codex TLCA-14-tail-release",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "Q002",
         "C092",
@@ -3895,7 +3895,7 @@
       "status": "established",
       "path": "research/claims/C109.md",
       "owner": "Codex TLCA-14-tail-release",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C092",
         "C098"
@@ -3921,7 +3921,7 @@
       "status": "established",
       "path": "research/claims/C110.md",
       "owner": "Codex TLCA-14-tail-release",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C092",
         "C103"
@@ -3952,7 +3952,7 @@
       "status": "established",
       "path": "research/claims/C111.md",
       "owner": "Codex TLCA-14-tail-release",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C092"
       ],
@@ -3978,7 +3978,7 @@
       "status": "established",
       "path": "research/claims/C112.md",
       "owner": "Codex TLCA-14-tail-release",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C109",
         "C110",
@@ -4010,7 +4010,7 @@
       "status": "established",
       "path": "research/claims/C113.md",
       "owner": "Codex TLCA-14-tail-release",
-      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C104",
         "C107",
@@ -4030,6 +4030,203 @@
       ],
       "reviews": [
         "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "When shared projections take different numbers of arguments",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "Q002",
+        "C109",
+        "C110",
+        "C111",
+        "C112"
+      ],
+      "evidence": [
+        "notes/mixed-pair.md",
+        "notes/mixed-lock.md",
+        "notes/mixed-lower.md",
+        "notes/mixed-build.md",
+        "notes/mixed-close.md",
+        "notes/mixed-check.md",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "A third call forces two projection arities to agree",
+      "status": "established",
+      "path": "research/claims/C114.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C098",
+        "C103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedPairList.lean",
+        "formal/FrontierResearch/MixedPairLower.lean",
+        "formal/FrontierResearch/MixedPairUpper.lean",
+        "formal/FrontierResearch/MixedPairExact.lean",
+        "notes/mixed-pair.md",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C115",
+      "title": "A delayed projection fixes its selected input through an opening",
+      "status": "established",
+      "path": "research/claims/C115.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C109"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedLockField.lean",
+        "formal/FrontierResearch/MixedLockDepth.lean",
+        "formal/FrontierResearch/MixedLockExact.lean",
+        "formal/FrontierResearch/MixedLockControl.lean",
+        "notes/mixed-lock.md",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "A returned parameter preserves every marked arity and its length condition",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C109",
+        "C115"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedLowerSeries.lean",
+        "formal/FrontierResearch/MixedLowerWitness.lean",
+        "formal/FrontierResearch/MixedLowerReturn.lean",
+        "formal/FrontierResearch/MixedLowerPresent.lean",
+        "formal/FrontierResearch/MixedLowerRead.lean",
+        "notes/mixed-lower.md",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "Short marks share one input and long marks copy a determined suffix",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C110",
+        "C116"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedBuildRow.lean",
+        "formal/FrontierResearch/MixedBuildPrefix.lean",
+        "formal/FrontierResearch/MixedBuildUse.lean",
+        "formal/FrontierResearch/MixedBuildRoute.lean",
+        "formal/FrontierResearch/MixedBuildCompare.lean",
+        "formal/FrontierResearch/MixedBuildSupply.lean",
+        "formal/FrontierResearch/MixedBuildExact.lean",
+        "notes/mixed-build.md",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "Two closures on the original positions suffice for different arities",
+      "status": "established",
+      "path": "research/claims/C118.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C111",
+        "C116",
+        "C117"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedCloseAssign.lean",
+        "formal/FrontierResearch/MixedCloseFill.lean",
+        "formal/FrontierResearch/MixedCloseForest.lean",
+        "formal/FrontierResearch/MixedCloseRules.lean",
+        "formal/FrontierResearch/MixedCloseTransport.lean",
+        "formal/FrontierResearch/MixedCloseSound.lean",
+        "formal/FrontierResearch/MixedCloseRange.lean",
+        "formal/FrontierResearch/MixedCloseBound.lean",
+        "formal/FrontierResearch/MixedCloseExact.lean",
+        "notes/mixed-close.md",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C119",
+      "title": "The second closure can fail when every activated equation holds",
+      "status": "established",
+      "path": "research/claims/C119.md",
+      "owner": "Codex TLCA-14-mixed-release",
+      "next_step": "Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C112",
+        "C114",
+        "C118"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedCheckRoot.lean",
+        "formal/FrontierResearch/MixedCheckBalance.lean",
+        "formal/FrontierResearch/MixedCheckExact.lean",
+        "notes/mixed-check.md",
+        "scripts/mixed.py",
+        "tests/test_mixed.py",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/mixed-check.json",
+        "results/mixed-formal.txt"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
       ]
     }
   ]

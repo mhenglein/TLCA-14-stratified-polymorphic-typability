@@ -14,6 +14,17 @@ python3 scripts/standalone.py
 - The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
 - The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
 
+## Different projection arities
+
+For the lists of [C118](../research/claims/C118.md), supply each name with its actual arity, at least the order. Use a name for a slot, `[t]` for an unused abstraction and `[f,t]` for an application. These two examples give `ACCEPT` and `REJECT CONFLICT`, respectively.
+
+```sh
+python3 scripts/mixed.py 2 '{"r":2,"x":2,"z":3,"y":2}' '[["r","x"],["r","z"]]'
+python3 scripts/mixed.py 2 '{"r":2,"x":2,"z":3,"y":2}' '[["x","y"],["r","x"],["r","z"]]'
+```
+
+The [Python illustration](../scripts/mixed.py) has [separate tests](../tests/test_mixed.py). Lean proves the mathematical equivalence. Run `(cd formal && lake build FrontierResearch.MixedCheckExact)` to build the 32 new modules and their dependencies.
+
 ## All modules and earlier results
 
 From a clean checkout with Lean and Lake 4.33.1 and Python 3.11 or later on PATH, run
@@ -32,6 +43,8 @@ TMPDIR="$run_dir" python3 scripts/reproduce.py --formal --output "$run_dir/repor
 ```
 
 Inspect the top-level `formal`, `gate`, `infrastructure` and `research_experiments.status` fields and the formal log. With the formal flag all four must read `PASS`. Omitting it skips the Lean run. The separate infrastructure log covers the tests only.
+
+The [mixed projection receipt](../results/mixed-check.json) covers [the proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/eafd7133b06f835b0d2b8ca49f3b7c1159a634d6) through [C119](../research/claims/C119.md). A [fresh kernel](../results/mixed-formal.txt) replayed 474 modules after 2,922 exact axiom checks. All 56 tests and E001 passed. E002 timing was unscheduled. [Paper](../output/pdf/mixed.pdf) · [LaTeX](../paper/mixed.tex) · [Review](../reviews/mixed.md)
 
 The [forced position receipt](../results/positions-check.json) covers the [combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/7f417a96f122f711e0344f4d8f36844f25a6f48f) through [C113](../research/claims/C113.md). A [fresh kernel](../results/positions-formal.txt) replayed 442 modules after 2,811 exact axiom checks. All 51 tests and E001 passed. E002 timing was unscheduled. For the 24 new modules run `(cd formal && lake build FrontierResearch.TailCheckExamples)`. The [Python illustration and examples](../notes/tail-check.md) have separate tests. [Paper](../output/pdf/positions.pdf) · [LaTeX](../paper/positions.tex) · [Review](../reviews/positions.md)
 

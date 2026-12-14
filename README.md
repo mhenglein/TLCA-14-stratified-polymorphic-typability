@@ -8,7 +8,9 @@
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
-**[A direct test for shared projections](output/pdf/positions.pdf)** now covers every list built by application and unused abstraction from slots supplied with the same first projection. Follow positions through the original binding links. A comparison can travel back to the binder from offset n−1. Above the projection arity, every list passes. Otherwise reject on a closed walk with nonzero total weight. This handles calls that appear only after substitution. [LaTeX](paper/positions.tex) · [Lean](formal/FrontierResearch/TailCloseExact.lean#L35) · [Examples](notes/tail-check.md) · [Review](reviews/positions.md)
+**[A direct test for different projections](output/pdf/mixed.pdf)** covers lists built from shared slots by application and unused abstraction. Each slot receives a first projection taking at least n arguments. First propagate the arities along binding links and check length equations. Then check where the arities must agree. At order two, supplying r, x, z, y with arities 2, 2, 3, 2 makes [r x, r z] pass. Adding x y makes it fail, although all lengths still agree. [LaTeX](paper/mixed.tex) · [Lean](formal/FrontierResearch/MixedCloseExact.lean#L55) · [Try the example](docs/reproduction.md#different-projection-arities) · [Review](reviews/mixed.md)
+
+If every slot receives [the same projection](output/pdf/positions.pdf), lengths alone suffice once all comparisons have been found. Above that common arity every list passes. [LaTeX](paper/positions.tex) · [Lean](formal/FrontierResearch/TailCloseExact.lean#L35) · [Review](reviews/positions.md)
 
 **Earlier tests.** [Short calls](output/pdf/calls.pdf) need only their first inputs. At exactly n inputs, a skipped argument can change the answer. [Counting skips](output/pdf/span.pdf) and [redirecting the last argument](output/pdf/overlap.pdf) explain how to expose such conflicts.
 
@@ -40,7 +42,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/positions-check.json) · [Fresh replay](results/positions-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/mixed-check.json) · [Fresh replay](results/mixed-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -53,6 +55,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| When shared projections take different numbers of arguments | [mixed.tex](paper/mixed.tex) | [Read](output/pdf/mixed.pdf) |
 | Following the inputs of shared projections | [positions.tex](paper/positions.tex) | [Read](output/pdf/positions.pdf) |
 | How many arguments of a projection must be compared? | [calls.tex](paper/calls.tex) | [Read](output/pdf/calls.pdf) |
 | When the last argument of a projection matters | [overlap.tex](paper/overlap.tex) | [Read](output/pdf/overlap.pdf) |

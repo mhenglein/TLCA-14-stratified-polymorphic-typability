@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## When shared projections take different numbers of arguments
+
+[Article](../output/pdf/mixed.pdf) · [LaTeX](../paper/mixed.tex) · [Reader reports](../reviews/mixed.md) · [A035](../research/approaches/A035.md) · [Release #264](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/264)
+
+The first draft exceeded the line width and requested a bold subscript font missing from the offline bundle. We shortened the lemma and wrote the arity vector as σ. We inspected all eight pages, including both closures, the equations, cases for the domain, links and transitions. After the proof revisions we inspected the seven changed pages again. Page two retained the same render. The final log has no box warning, missing glyph, undefined reference or citation. The standalone package reproduced itself. A clean offline build of the new paper from that package matched the layout text, ordered URL annotations and 72 dpi pixels. All previous 34 source and PDF pairs retained their verified hashes.
+
+The 35 articles contain 275 pages and 1,686 URL annotations. Of these, 1,479 point into the project. We checked 1,221 linked declarations by revision, name and line across 652 source snapshots. The other 207 addresses were inventoried without testing live availability of every external site.
+
 ## Following the inputs of shared projections
 
 [Article](../output/pdf/positions.pdf) · [LaTeX](../paper/positions.tex) · [Reader reports](../reviews/positions.md) · [A034](../research/approaches/A034.md) · [Release #253](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/253)

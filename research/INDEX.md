@@ -140,7 +140,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A034: Following the inputs of shared projections](../research/approaches/A034.md) (completed)
   - Owner: Codex TLCA-14-tail-release
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [A035: When shared projections take different numbers of arguments](../research/approaches/A035.md) (completed)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
 ## Claims
 
@@ -578,23 +582,47 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C109: Every typing supplies the directed comparisons](../research/claims/C109.md) (established)
   - Owner: Codex TLCA-14-tail-release
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
 - [C110: The directed comparisons suffice for a common typing](../research/claims/C110.md) (established)
   - Owner: Codex TLCA-14-tail-release
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
 - [C111: Forced positions have a finite cutoff on all inputs](../research/claims/C111.md) (established)
   - Owner: Codex TLCA-14-tail-release
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
 - [C112: Signed walks decide every list of shared first projections](../research/claims/C112.md) (established)
   - Owner: Codex TLCA-14-tail-release
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
 - [C113: The guard distinguishes ignored and computed arguments](../research/claims/C113.md) (established)
   - Owner: Codex TLCA-14-tail-release
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [C114: A third call forces two projection arities to agree](../research/claims/C114.md) (established)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [C115: A delayed projection fixes its selected input through an opening](../research/claims/C115.md) (established)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [C116: A returned parameter preserves every marked arity and its length condition](../research/claims/C116.md) (established)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [C117: Short marks share one input and long marks copy a determined suffix](../research/claims/C117.md) (established)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [C118: Two closures on the original positions suffice for different arities](../research/claims/C118.md) (established)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
+
+- [C119: The second closure can fail when every activated equation holds](../research/claims/C119.md) (established)
+  - Owner: Codex TLCA-14-mixed-release
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
 ## Experiments
 
@@ -614,4 +642,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+  - Next: Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.

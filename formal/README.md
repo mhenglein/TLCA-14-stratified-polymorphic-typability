@@ -2,6 +2,15 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Different projection arities
+
+Run `(cd formal && lake build FrontierResearch.MixedCheckExact)`. [Paper](../output/pdf/mixed.pdf) · [Review](../reviews/mixed.md) · [Receipt](../results/mixed-check.json) · [Replay](../results/mixed-formal.txt)
+
+- [Program](FrontierResearch/MixedPairList.lean#L18) · [Mark propagation](FrontierResearch/MixedCloseRules.lean#L18) · [Requirements](FrontierResearch/MixedCloseRules.lean#L30) · [Test](FrontierResearch/MixedCloseRules.lean#L52) · [Equivalence](FrontierResearch/MixedCloseExact.lean#L55)
+- [Selected domain](FrontierResearch/MixedLockField.lean#L8) · [Rigidity](FrontierResearch/MixedLockExact.lean#L8) · [Transfer](FrontierResearch/MixedLowerReturn.lean#L8) · [Presence](FrontierResearch/MixedLowerPresent.lean#L11) · [Necessity](FrontierResearch/MixedLowerRead.lean#L51)
+- [Setting a position](FrontierResearch/MixedBuildPrefix.lean#L37) · [Comparing domains](FrontierResearch/MixedBuildCompare.lean#L34) · [Supply](FrontierResearch/MixedBuildSupply.lean#L20) · [Sufficiency](FrontierResearch/MixedBuildExact.lean#L40)
+- [All inputs](FrontierResearch/MixedCloseRange.lean#L34) · [Balanced paths](FrontierResearch/MixedCloseBound.lean#L39) · [Completeness](FrontierResearch/MixedCloseExact.lean#L8) · [Two lists](FrontierResearch/MixedPairExact.lean#L20) · [Balance alone fails](FrontierResearch/MixedCheckExact.lean#L24) · [Python illustration](../scripts/mixed.py)
+
 ## Forced positions
 
 Run `(cd formal && lake build FrontierResearch.TailCheckExamples)`. [Paper](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Receipt](../results/positions-check.json) · [Replay](../results/positions-formal.txt)
