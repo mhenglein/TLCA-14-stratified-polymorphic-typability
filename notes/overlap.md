@@ -18,3 +18,14 @@ A solution on these lists would still need extension to unrestricted supplied te
 [Recovery](../formal/FrontierResearch/OverlapTransfer.lean) holds with no restriction on V. [Selective replacement](../formal/FrontierResearch/OverlapUse.lean) works under new binders and permits V itself to mention y. The result uses one simultaneous pruning of the environment and the output. This is a proof step, not an instruction for examining a raw term.
 
 For a rule on raw terms, keep one common context for the whole block. In a trimmed environment one can normalize a proof at a trimmed result without changing either. After pruning, send each shifted free name back to its predecessor. This should allow independent reductions of the supplied terms and the body. Collect subterms that ignore all intervening binders, and retain earlier observations. At a slot r known to reduce to a long projection, look for r y and r (δ^d V). Require the supplier of y to reduce to at least d+1 leading lambdas. Try adding each modified observation as an argument to a vacuous abstraction around the original body. Contraction must give the reverse direction.
+
+## One context for unrestricted repetitions
+
+[Stability](../formal/FrontierResearch/OverlapStable.lean) removes the shift on free names after normalization. A [row](../formal/FrontierResearch/OverlapRow.lean) now supplies a single trimmed context, even if some suppliers are open or have free names in common. [Pool](../formal/FrontierResearch/OverlapPool.lean) starts with the body. Keep earlier observations and allow the following operations.
+
+* Take a reduct or a subterm independent of intervening binders.
+* Supply any nonempty selection of occurrences of one slot. Shift its actual supplier under the block.
+* If the supplier at r reduces to a first projection of arity at least n, copy an observed argument of r to another call of r.
+* With the same guard on r, seeing r y and r (δ^d V) permits the replacement of selected uses of y by δ^d V, provided n≤d+1 and y's supplier can expose at least d+1 lambdas.
+
+The original block passes exactly when it passes with an arbitrary such observation added as a discarded argument in the body. Dropping the original gives only necessity. This proves an operation on raw terms. It does not decide typability.
