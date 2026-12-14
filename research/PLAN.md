@@ -138,7 +138,11 @@ For one closed normal input V, decide H* V directly by operations on the binding
 
 [A028](approaches/A028.md) first tested a [single redex](claims/C079.md) whose every direct substitution passes. Ordinary schemes could still rewrite its body. The [two inductions](claims/C080.md) cover all those steps. This [rules out](claims/C081.md) exact strong normalization tests with a bounded family of ordinary application schemes, even together with selective substitution. The broader [Q002](questions/Q002.md) remains open.
 
-Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+## Allowing arbitrary roots
+
+[A029](approaches/A029.md) uses [C082](claims/C082.md) to force two families to have no step. [C083](claims/C083.md) requires one of six literal patterns for each pair of depths. [C084](claims/C084.md) closes both ends of a step. [C085](claims/C085.md) therefore excludes all finite lists of ordinary schemes even when every term must remain closed.
+
+Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 ## Publication standard
 

@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 28 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 29 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Ordinary schemes acting anywhere
+
+[Paper](output/pdf/shell.pdf) · [LaTeX](paper/shell.tex) · [Proof map](formal/README.md#ordinary-schemes-at-any-root) · [Review](reviews/shell.md) · [Receipt](results/shell-check.json) · [Replay](results/shell-formal.txt) · [Release #213](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/213)
+
+[A029](research/approaches/A029.md) now allows arbitrary roots. At each n≥2, [no finite set of unconditional ordinary rewrite schemes](research/claims/C085.md) added to beta can recognize members by strong normalization. Even the restriction to [closed terms](research/claims/C084.md) fails. An exact test would have to leave [two open families](research/claims/C082.md) unchanged and include [one of six literal patterns](research/claims/C083.md) for every pair of depths.
+
+[Q002](research/questions/Q002.md) remains open. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 ## Strong normalization on untyped terms
 
@@ -12,7 +20,7 @@
 
 [A028](research/approaches/A028.md) rules out a proposed test at every positive order. Add any finite list of ordinary application schemes to strong beta. Even allowing simultaneous substitution at selected occurrences, [strong normalization cannot characterize membership](research/claims/C081.md). A [closed redex](research/claims/C079.md) fails although all its direct substitutions pass. [Following the contractum](research/claims/C080.md) handles ordinary schemes that can act repeatedly inside the term.
 
-[Q002](research/questions/Q002.md) remains open. Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+The [closed-input extension](research/claims/C084.md) also applies at order one. The earlier distance bound permits arbitrarily long strings of unused parameters.
 
 ## One receiver for simultaneous use
 

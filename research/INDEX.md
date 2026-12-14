@@ -116,7 +116,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A028: A limit of normalization tests for stratified polymorphism](../research/approaches/A028.md) (completed)
   - Owner: Codex TLCA-14-rules-release
-  - Next: Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+  - Next: A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
+
+- [A029: A pattern obstruction to recognizing stratified polymorphism by normalization](../research/approaches/A029.md) (completed)
+  - Owner: Codex TLCA-14-shell-release
+  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 ## Claims
 
@@ -434,15 +438,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C079: A failing redex whose every immediate substitution passes at zero](../research/claims/C079.md) (established)
   - Owner: Codex TLCA-14-rules-release
-  - Next: Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+  - Next: A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 - [C080: Termination lifts from a contractum below enough binders](../research/claims/C080.md) (established)
   - Owner: Codex TLCA-14-rules-release
-  - Next: Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+  - Next: A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 - [C081: Strong normalization fails as a test for all bounded application schemes](../research/claims/C081.md) (established)
   - Owner: Codex TLCA-14-rules-release
-  - Next: Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+  - Next: A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
+
+- [C082: Two open families are irreducible under any admissible ordinary extension](../research/claims/C082.md) (established)
+  - Owner: Codex TLCA-14-shell-release
+  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
+
+- [C083: A delayed copy forces one of six literal left sides](../research/claims/C083.md) (established)
+  - Owner: Codex TLCA-14-shell-release
+  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
+
+- [C084: Closed observations imply the two open-term conditions](../research/claims/C084.md) (established)
+  - Owner: Codex TLCA-14-shell-release
+  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
+
+- [C085: No finite ordinary rewrite extension recognizes the order even on closed inputs](../research/claims/C085.md) (established)
+  - Owner: Codex TLCA-14-shell-release
+  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.
 
 ## Experiments
 
@@ -462,4 +482,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+  - Next: Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.

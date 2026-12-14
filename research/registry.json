@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
       "depends_on": [
         "C016",
         "C017",
@@ -1435,7 +1435,11 @@
         "research/claims/C078.md",
         "research/claims/C079.md",
         "research/claims/C080.md",
-        "research/claims/C081.md"
+        "research/claims/C081.md",
+        "research/claims/C082.md",
+        "research/claims/C083.md",
+        "research/claims/C084.md",
+        "research/claims/C085.md"
       ],
       "reviews": []
     },
@@ -2854,7 +2858,7 @@
       "status": "completed",
       "path": "research/approaches/A028.md",
       "owner": "Codex TLCA-14-rules-release",
-      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "next_step": "A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
       "depends_on": [
         "Q002",
         "C006"
@@ -2876,7 +2880,7 @@
       "status": "established",
       "path": "research/claims/C079.md",
       "owner": "Codex TLCA-14-rules-release",
-      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "next_step": "A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
       "depends_on": [
         "C006"
       ],
@@ -2900,7 +2904,7 @@
       "status": "established",
       "path": "research/claims/C080.md",
       "owner": "Codex TLCA-14-rules-release",
-      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "next_step": "A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
       "depends_on": [
         "C079"
       ],
@@ -2926,7 +2930,7 @@
       "status": "established",
       "path": "research/claims/C081.md",
       "owner": "Codex TLCA-14-rules-release",
-      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "next_step": "A029 answers the arbitrary-root question at n≥2. Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
       "depends_on": [
         "C079",
         "C080"
@@ -2942,6 +2946,136 @@
       ],
       "reviews": [
         "reviews/rules.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "A pattern obstruction to recognizing stratified polymorphism by normalization",
+      "status": "completed",
+      "path": "research/approaches/A029.md",
+      "owner": "Codex TLCA-14-shell-release",
+      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
+      "depends_on": [
+        "Q002",
+        "C006",
+        "C019",
+        "C042",
+        "C043",
+        "C081"
+      ],
+      "evidence": [
+        "notes/shell.md",
+        "paper/shell.tex",
+        "output/pdf/shell.pdf",
+        "results/shell-check.json",
+        "results/shell-formal.txt"
+      ],
+      "reviews": [
+        "reviews/shell.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Two open families are irreducible under any admissible ordinary extension",
+      "status": "established",
+      "path": "research/claims/C082.md",
+      "owner": "Codex TLCA-14-shell-release",
+      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
+      "depends_on": [
+        "C019",
+        "C042",
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ShellRules.lean",
+        "formal/FrontierResearch/ShellProbe.lean",
+        "formal/FrontierResearch/ShellSpine.lean",
+        "formal/FrontierResearch/ShellForce.lean",
+        "formal/FrontierResearch/ShellSupply.lean",
+        "formal/FrontierResearch/ShellQuiet.lean",
+        "notes/shell.md",
+        "paper/shell.tex",
+        "output/pdf/shell.pdf",
+        "results/shell-check.json",
+        "results/shell-formal.txt"
+      ],
+      "reviews": [
+        "reviews/shell.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "A delayed copy forces one of six literal left sides",
+      "status": "established",
+      "path": "research/claims/C083.md",
+      "owner": "Codex TLCA-14-shell-release",
+      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
+      "depends_on": [
+        "C006",
+        "C082"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ShellMatch.lean",
+        "formal/FrontierResearch/ShellCover.lean",
+        "formal/FrontierResearch/ShellFailure.lean",
+        "formal/FrontierResearch/ShellCopies.lean",
+        "formal/FrontierResearch/ShellLimit.lean",
+        "notes/shell.md",
+        "paper/shell.tex",
+        "output/pdf/shell.pdf",
+        "results/shell-check.json",
+        "results/shell-formal.txt"
+      ],
+      "reviews": [
+        "reviews/shell.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "Closed observations imply the two open-term conditions",
+      "status": "established",
+      "path": "research/claims/C084.md",
+      "owner": "Codex TLCA-14-shell-release",
+      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
+      "depends_on": [
+        "C081"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ShellClosed.lean",
+        "formal/FrontierResearch/ShellControls.lean",
+        "notes/shell.md",
+        "paper/shell.tex",
+        "output/pdf/shell.pdf",
+        "results/shell-check.json",
+        "results/shell-formal.txt"
+      ],
+      "reviews": [
+        "reviews/shell.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "No finite ordinary rewrite extension recognizes the order even on closed inputs",
+      "status": "established",
+      "path": "research/claims/C085.md",
+      "owner": "Codex TLCA-14-shell-release",
+      "next_step": "Can a direct operation use a matched body that refers to its own parameter? It must handle both independent and shared uses at arbitrary depth. Test conditional or higher-order steps, and distinguish them from the unconditional schemes excluded here.",
+      "depends_on": [
+        "C083",
+        "C084"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ShellClosed.lean",
+        "formal/FrontierResearch/ShellLimit.lean",
+        "formal/FrontierResearch/ShellControls.lean",
+        "notes/shell.md",
+        "paper/shell.tex",
+        "output/pdf/shell.pdf",
+        "results/shell-check.json",
+        "results/shell-formal.txt"
+      ],
+      "reviews": [
+        "reviews/shell.md"
       ]
     }
   ]

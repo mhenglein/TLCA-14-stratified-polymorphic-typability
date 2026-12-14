@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Ordinary schemes at any root
+
+Run `(cd formal && lake build FrontierResearch.ShellControls)`. [Paper](../output/pdf/shell.pdf) · [Review](../reviews/shell.md) · [Receipt](../results/shell-check.json) · [Replay](../results/shell-formal.txt)
+
+- [All schemes](FrontierResearch/ShellRules.lean#L9) · [Hypotheses](FrontierResearch/ShellRules.lean#L22) · [Selector context](FrontierResearch/ShellProbe.lean#L22) · [Number of arguments](FrontierResearch/ShellProbe.lean#L43)
+- Force [unused parameters](FrontierResearch/ShellForce.lean#L46) with long constants. Then [identify the argument](FrontierResearch/ShellQuiet.lean#L45). The resulting [pattern restriction](FrontierResearch/ShellCover.lean#L87) uses no bound on the scheme set.
+- [Closed failure](FrontierResearch/ShellFailure.lean#L50) · [Passing copies](FrontierResearch/ShellCopies.lean#L67) · [Closed input transfer](FrontierResearch/ShellClosed.lean#L66) · [Necessary pattern coverage](FrontierResearch/ShellClosed.lean#L85) · [Finite lists](FrontierResearch/ShellClosed.lean#L100) · [Controls](FrontierResearch/ShellControls.lean)
+
 ## Strong normalization
 
 Run `(cd formal && lake build FrontierResearch.OpaqueControls)`. [Paper](../output/pdf/rules.pdf) · [Review](../reviews/rules.md) · [Receipt](../results/rules-check.json) · [Replay](../results/rules-formal.txt)
