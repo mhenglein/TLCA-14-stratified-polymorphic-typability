@@ -2,6 +2,10 @@
 
 14 December 2026 · [Issue 270](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/270) · Starting revision `9c67fe81043439a05f662383d3c90b9d55166770`
 
+This is the chronological record. The [final test and proof](joint-supply-test.md)
+and [checked examples](joint-supply-examples.md) supersede the intermediate
+conditions on the number of delays and the location of a representative call.
+
 ## Route before implementation
 
 Work at n ≥ 2 under the [displayed rule](../research/problem.md). Use the
