@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
       "depends_on": [
         "C016",
         "C017",
@@ -1458,7 +1458,14 @@
         "research/claims/C099.md",
         "research/claims/C100.md",
         "research/claims/C101.md",
-        "research/claims/C102.md"
+        "research/claims/C102.md",
+        "research/approaches/A033.md",
+        "research/claims/C103.md",
+        "research/claims/C104.md",
+        "research/claims/C105.md",
+        "research/claims/C106.md",
+        "research/claims/C107.md",
+        "research/claims/C108.md"
       ],
       "reviews": []
     },
@@ -3641,6 +3648,210 @@
       ],
       "reviews": [
         "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "A033",
+      "title": "How many arguments of a projection must be compared?",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "Q002",
+        "C092",
+        "C093",
+        "C096",
+        "C097",
+        "C098",
+        "C100",
+        "C102"
+      ],
+      "evidence": [
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "C103",
+      "title": "A common construction allows independent early arguments",
+      "status": "established",
+      "path": "research/claims/C103.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "C092",
+        "C093"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpineBoundFields.lean",
+        "formal/FrontierResearch/SpineBoundOpen.lean",
+        "formal/FrontierResearch/SpineBoundBase.lean",
+        "formal/FrontierResearch/SpineBoundChoose.lean",
+        "formal/FrontierResearch/SpineBoundRead.lean",
+        "formal/FrontierResearch/SpineBoundBuild.lean",
+        "formal/FrontierResearch/SpineBoundExact.lean",
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "Below n waiting arguments the first graph is exact",
+      "status": "established",
+      "path": "research/claims/C104.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "C092",
+        "C093",
+        "C103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpineBoundRead.lean",
+        "formal/FrontierResearch/SpineBoundExact.lean",
+        "formal/FrontierResearch/SpanWalk.lean",
+        "formal/FrontierResearch/SpanTable.lean",
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "The first graph can fail at exactly n arguments",
+      "status": "established",
+      "path": "research/claims/C105.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "C096",
+        "C098",
+        "C099",
+        "C100",
+        "C102",
+        "C104"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpineBoundExample.lean",
+        "formal/FrontierResearch/SpineBoundSharp.lean",
+        "formal/FrontierResearch/ReserveList.lean",
+        "formal/FrontierResearch/OverlapFail.lean",
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "A pair of shared inputs can determine an arbitrarily late call",
+      "status": "established",
+      "path": "research/claims/C106.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "C092",
+        "C098",
+        "C103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LateCallHead.lean",
+        "formal/FrontierResearch/LateCallExpose.lean",
+        "formal/FrontierResearch/LateCallLower.lean",
+        "formal/FrontierResearch/LateCallExact.lean",
+        "formal/FrontierResearch/OverlapTransfer.lean",
+        "formal/FrontierResearch/SpineBoundExact.lean",
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "The last of arbitrarily many arguments can change the answer",
+      "status": "established",
+      "path": "research/claims/C107.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "C103",
+        "C104",
+        "C106"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LateCallFamily.lean",
+        "formal/FrontierResearch/LateCallHeights.lean",
+        "formal/FrontierResearch/LateCallSkip.lean",
+        "formal/FrontierResearch/LateCallControls.lean",
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "Without a witnessing pair both answers occur",
+      "status": "established",
+      "path": "research/claims/C108.md",
+      "owner": "Codex TLCA-14-call-release",
+      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "depends_on": [
+        "C097",
+        "C103",
+        "C106",
+        "C107"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LateCallLimits.lean",
+        "formal/FrontierResearch/LateCallControls.lean",
+        "formal/FrontierResearch/RevealFail.lean",
+        "notes/spine-bound.md",
+        "notes/late-calls.md",
+        "paper/calls.tex",
+        "output/pdf/calls.pdf",
+        "results/calls-check.json",
+        "results/calls-formal.txt"
+      ],
+      "reviews": [
+        "reviews/calls.md"
       ]
     }
   ]

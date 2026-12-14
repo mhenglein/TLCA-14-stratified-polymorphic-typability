@@ -134,6 +134,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-overlap-release
   - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
+- [A033: How many arguments of a projection must be compared?](../research/approaches/A033.md) (completed)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -544,6 +548,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-overlap-release
   - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
+- [C103: A common construction allows independent early arguments](../research/claims/C103.md) (established)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
+- [C104: Below n waiting arguments the first graph is exact](../research/claims/C104.md) (established)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
+- [C105: The first graph can fail at exactly n arguments](../research/claims/C105.md) (established)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
+- [C106: A pair of shared inputs can determine an arbitrarily late call](../research/claims/C106.md) (established)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
+- [C107: The last of arbitrarily many arguments can change the answer](../research/claims/C107.md) (established)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
+- [C108: Without a witnessing pair both answers occur](../research/claims/C108.md) (established)
+  - Owner: Codex TLCA-14-call-release
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -562,4 +590,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.

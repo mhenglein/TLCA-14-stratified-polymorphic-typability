@@ -4,9 +4,13 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
-**[When does a discarded argument matter?](output/pdf/overlap.pdf)** Two calls to the same variable can force the last input of a different call to work elsewhere. For [a family of lists](research/claims/C101.md), redirecting that input gives an exact test at every n ≥ 2. Even unlimited copying, partial supply and reduction in the earlier test [miss this conflict](research/claims/C102.md). [LaTeX](paper/overlap.tex) · [Lean](formal/FrontierResearch/LastInputExact.lean#L36) · [Review](reviews/overlap.md)
+**[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction.
 
-**[When can we count skipped arguments?](output/pdf/span.pdf)** For nested calls to first projections, a walk on the binding links decides membership at every n ≥ 2. On general applications even unlimited copying between visible calls misses some conflicts. Supplying a projection at one occurrence can expose a hidden call. [LaTeX](paper/span.tex) · [Lean](formal/FrontierResearch/SpanExact.lean#L83) · [Example](formal/FrontierResearch/RevealFail.lean#L51) · [Review](reviews/span.md)
+Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
+
+**[How many arguments matter?](output/pdf/calls.pdf)** In [lists of shared first projections](research/approaches/A033.md), each supplied function returns its first argument and ignores the rest. Count the inputs reaching each occurrence before substitution. If every count is below n, [the first arguments suffice](research/claims/C104.md). At exactly n inputs, a skipped argument can change the answer. A [second test](research/claims/C106.md) handles arbitrarily long calls when pairs of uses identify where the later arguments go. [LaTeX](paper/calls.tex) · [Lean](formal/FrontierResearch/LateCallExact.lean#L40) · [Review](reviews/calls.md)
+
+**Earlier tests.** [Counting skipped arguments](output/pdf/span.pdf) works for nested first calls. [Redirecting the last argument](output/pdf/overlap.pdf) detects a conflict missed by unlimited copying, partial supply and reduction in the earlier test.
 
 **[How much must a walk remember?](output/pdf/cut.pdf)** At every n ≥ 2, one redex can compare two arbitrary lists of binding links. Even the first partial substitution loses the distinction. A walk with one position, fixed finite control and no marks can follow every original link and still fail. [LaTeX](paper/cut.tex) · [Lean](formal/FrontierResearch/CutLimit.lean#L64) · [Review](reviews/cut.md)
 
@@ -16,15 +20,11 @@
 
 **[How many calls must agree?](output/pdf/together.pdf)** At every positive order a closed term with one redex can fail while every smaller selection of its passive calls passes. The first reduction removes the conflict. A [signed walk](research/claims/C073.md) decides two families exactly. For arbitrary programs it gives a [necessary test](research/claims/C072.md). [LaTeX](paper/together.tex) · [Lean](formal/FrontierResearch/ManyCallsLimit.lean#L24) · [Review](reviews/together.md)
 
-**[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction.
-
 **Direct tests so far.** We have exact answers for [nested first arguments](output/pdf/chain.pdf), [calls returning to the original binding](output/pdf/guard.pdf), [nested iterates](output/pdf/descent.pdf), [two rows of calls](output/pdf/columns.pdf) and [normal partners of the identity at two and three](output/pdf/partners.pdf). A [four-step rule](research/claims/C050.md) reduces a family of self-applications to smaller terms.
-
-Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
 ## The experiment
 
-Let I = λz.z, D = λx.x x and P = λy.λz.y. Both D I and D P reduce to normal forms. At two D I passes and D P fails. D P passes at three. [Why sharing matters](output/pdf/local.pdf#page=11)
+Let I = λz.z, D = λx.x x and P = λy.λz.y. Both D I and D P reduce to normal forms. At order two D I passes and D P fails. D P passes at three. [Why sharing matters](output/pdf/local.pdf#page=11)
 
 1. Give each binding an address. Inspect bodies and arguments, including those ordinary evaluation discards.
 2. Track calls and copy requests. Both uses of x in D share one address. Counters limit how far requests can split.
@@ -40,7 +40,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/overlap-check.json) · [Fresh replay](results/overlap-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/calls-check.json) · [Fresh replay](results/calls-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -53,6 +53,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| How many arguments of a projection must be compared? | [calls.tex](paper/calls.tex) | [Read](output/pdf/calls.pdf) |
 | When the last argument of a projection matters | [overlap.tex](paper/overlap.tex) | [Read](output/pdf/overlap.pdf) |
 | Counting skipped arguments in stratified polymorphism | [span.tex](paper/span.tex) | [Read](output/pdf/span.pdf) |
 | Communication across a closed argument in stratified polymorphism | [cut.tex](paper/cut.tex) | [Read](output/pdf/cut.pdf) |

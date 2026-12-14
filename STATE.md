@@ -4,7 +4,17 @@
 
 ## Publication
 
-[All 32 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 33 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Short and long calls
+
+[Paper](output/pdf/calls.pdf) · [LaTeX](paper/calls.tex) · [Proof map](formal/README.md#short-and-long-calls) · [Review](reviews/calls.md) · [Receipt](results/calls-check.json) · [Replay](results/calls-formal.txt) · [Release #243](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/243)
+
+[A033](research/approaches/A033.md) gives [one construction](research/claims/C103.md) for two exact tests on lists of shared first projections of arity s. For each n≥2, count waiting arguments before supplying the projections. If every occurrence gets [fewer than n](research/claims/C104.md), check only the first inputs for n≤s. At n>s every list passes. [At exactly n inputs](research/claims/C105.md) the test can fail for any s≥n.
+
+For longer calls [look for two uses of a shared slot](research/claims/C106.md) that determine each late skipped input. Add the resulting calls to the graph. This handles [arbitrarily many arguments](research/claims/C107.md), even for s=2. With a missing pair [either outcome is possible](research/claims/C108.md). [Article](output/pdf/calls.pdf) · [Proof](formal/FrontierResearch/LateCallExact.lean#L40)
+
+[Q002](research/questions/Q002.md) remains open. When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
 
 ## Redirecting the last input
 
@@ -14,7 +24,7 @@
 
 [Redirecting the last input](research/claims/C101.md) gives an exact answer for a list beginning with r y and r (δ^k x). When n≤k+1 check y A and x W together for each call y A U₁ … Uₖ₋₁ W. The two endpoints must be nested first calls with unused lambdas allowed. The middle arguments can be arbitrary delayed slots. Above k+1 all such lists pass. [Article](output/pdf/overlap.pdf) · [Proof](formal/FrontierResearch/LastInputExact.lean#L36)
 
-[Q002](research/questions/Q002.md) remains open. For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+[A033](research/approaches/A033.md) extends the test to other positions, including calls beyond the arity of the projection.
 
 ## Counting skipped arguments
 

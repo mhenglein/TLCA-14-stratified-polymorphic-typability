@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/754674f09150f8d95508ec46745671a9de9db857/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/754674f09150f8d95508ec46745671a9de9db857/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\len}{\ell}
+\newcommand{\R}{\operatorname{res}}
+\newcommand{\Hed}{\operatorname{head}}
+\newcommand{\prog}{\mathsf L}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\minus}{\mathbin{\dot-}}
+
+\title{How many arguments of a projection\\must be compared?}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At order $n\ge2$, a call to a first projection can hide a constraint
+at its $n$th argument. We prove that this position is sharp. For
+lists of applications of shared projections with unused abstractions,
+a graph of first arguments alone suffices if every call is shorter.
+A second test handles arbitrarily long calls when shared inputs
+identify where to send certain later arguments. This can work
+even beyond the arity of the projection. We give both passing and
+failing examples outside the hypothesis of the second test.
+\end{abstract}
+
+\section{Two ways to follow a call}
+
+In the stratification of Giannini and Ronchi Della Rocca,
+the allowed uses of a type variable depend on its depth in
+the body of a quantifier. TLCA Problem~14~\cite{tlca} asks which
+terms are typable at each order $n\ge2$. The general test
+of~\cite{local} uses an auxiliary machine. Here we give a direct
+test on a restricted family. The idea is to count the arguments
+waiting at each variable before substituting its value.
+
+Write $\delta M=\lam b.M$ with $b$ fresh, fix $s\ge1$ and put
+$P_s=\lam a.\delta^{s-1}a$. Choose $m\ge0$ slots $v_0,\ldots,v_{m-1}$.
+For any finite list $B=(t_1,\ldots,t_b)$ of trees
+\[
+                   t ::= v_i\mid \delta t\mid t\,t ,
+\]
+write
+\[
+ \prog_s(B)=(\lam v_{m-1}\ldots v_0.\lam c.c\,t_b\cdots t_1)
+                  \underbrace{P_s\cdots P_s}_{m}
+\]
+with $c$ fresh. Application associates to the left. The same slot
+may occur any number of times. Both tests below concern exactly
+these programs $\prog_s(B)$. Write $\T_n$ for membership under
+the rule in \cref{sec:system}.
+
+\begin{definition}\label{def:count}
+Read each tree with zero waiting arguments. At $f\,A$ read $f$
+with one more than the current count and $A$ with zero. At
+$\delta t$ read $t$ with one less, stopping the count at zero.
+The list is \emph{short at $n$} if every slot occurrence receives
+a count less than $n$.
+\end{definition}
+
+\begin{theorem}\label{th:short}
+For all $n\ge2$, if $B$ is short at $n$, then
+\[
+     \prog_s(B)\in\T_n
+       \quad\Longleftrightarrow\quad
+     n>s \ \text{or the first-argument graph $G_s(B)$ is balanced}.
+\]
+For every $2\le n\le s$ the conclusion can fail if the count
+is allowed to reach $n$.
+\end{theorem}
+
+\subsection{The first-argument graph}
+
+To build $G_s(B)$, now follow the projections as well. Put $k=s-1$.
+The result $\R(t)=(i,d)$ means that after supply the value is the
+projection from slot $i$ with $d$ further unused parameters in front.
+Retain the slot identity even though all suppliers are identical.
+The rules of~\cite{span} are
+\begin{align*}
+ \R(v_i)&=(i,0),\\
+ \R(\delta t)&=(i,d+1) &&\text{if }\R(t)=(i,d),\\
+ \R(f\,A)&=(i,d) &&\text{if }\R(f)=(i,d+1),\\
+ \R(f\,A)&=(j,k+e) &&\text{if }\R(f)=(i,0),\quad\R(A)=(j,e).
+\end{align*}
+Call the third case a \emph{skip} and the last a \emph{first input}.
+At each first input draw the edge $i\xrightarrow{s+e}j$.
+Inspect every subtree, even inside a skipped argument. Thus the
+count in \cref{def:count} and the calculation of $\R$ run in
+opposite directions on the tree.
+
+A walk may follow an edge backwards with its weight negated.
+A graph is \emph{balanced} if every closed walk has weight zero.
+Equivalently there are heights $h_i\ge s$ such that
+$h_i=h_j+w$ for each edge $i\xrightarrow{w}j$. Indeed, take the
+weight of any walk to a chosen root in each component, then add
+a sufficiently large constant there. Conversely the differences
+telescope. This gives a finite test by propagating heights and
+checking every edge.
+
+\begin{example}\label{ex:first}
+Take $s=5$ and the three entries
+\[
+              r\,y,\qquad r\,(\delta x),\qquad y\,z\,x
+\]
+with four distinct slots. The equations are
+$h_r=h_y+5=h_x+6$ and $h_y=h_z+5$, solved by
+$(h_r,h_y,h_x,h_z)=(15,10,9,5)$. The longest call has two
+inputs, so \cref{th:short} gives membership at three.
+At two the first two entries allow us to replace the head $y$
+in the third entry by $\delta x$. This exposes $x\,x$, forcing
+$h_x=h_x+5$. We justify this change below.
+\end{example}
+
+\subsection{A test for longer calls}
+
+At each occurrence $f\,A$ compute $\Hed(f,0)$ by following only
+the operator. To compute $\Hed(v_i,j)$ return $(v_i,j)$.
+At an application continue into its operator with $j+1$.
+At a delay with $j>0$ continue into its body with $j-1$.
+At a delay with $j=0$ stop without an answer. In that case the
+waiting argument in question meets an unused binder.
+
+\begin{definition}\label{def:cover}
+Suppose $\Hed(f,0)=(y,d)$ and $d+1\ge n$.
+For every choice of slots $r,x$ for which both
+\begin{equation}\label{eq:shared}
+                      r\,y,\qquad r\,(\delta^d x)
+\end{equation}
+occur as subtrees in $B$, add the tree $x\,A$.
+Use only the original occurrences as premises. The new graph
+$G^*_{n,s}(B)$ is the first-argument graph of the enlarged list.
+We say $B$ is \emph{covered} if at least one such pair exists
+whenever these two conditions hold and $f\,A$ is a skip.
+\end{definition}
+
+\begin{theorem}\label{th:long}
+For every $n\ge2$ and every covered list $B$,
+\[
+       \prog_s(B)\in\T_n
+           \quad\Longleftrightarrow\quad
+       n>s \ \text{or } G^*_{n,s}(B)\text{ is balanced}.
+\]
+The forward direction holds for every list. There is no bound
+on $d$, even for fixed $n,s$.
+\end{theorem}
+
+The test uses neither types nor choices of labels on the syntax.
+Each added call sends one actual argument to another slot. The two
+premises in~\eqref{eq:shared} can lie inside different arguments,
+including arguments discarded at the first opportunity.
+
+\section{The typing facts used by the tests}\label{sec:system}
+
+Use the Curry rules of System F for lookup, abstraction, application
+and generalization with the usual freshness condition on the
+context. Types contain variables, arrows and universal quantifiers.
+Substitution avoids capture. We follow the
+\href{https://tlca.di.unito.it/opltlca/opltlca175x.png}{displayed rule}
+of~\cite{tlca}, with $n$ on both judgments,
+\[
+ \frac{\Gamma\vdash_n M:\forall a.C\qquad \lev_a(C)\le n}
+      {\Gamma\vdash_n M:C[U/a]} .
+\]
+The replacement $U$ is arbitrary. In $C$, take the maximum of
+one plus the number of enclosing arrows at each free occurrence
+of $a$, with maximum zero for absence. Both branches count,
+quantifiers add nothing, and shadowed occurrences do not count.
+Membership means existence of a finite context and a result type.
+Every beta normal form passes at one. Give free and bound term
+variables $O=\forall a.a$. At each variable head, open $O$
+successively at $U\to O$ for the types $U$ obtained recursively
+for its arguments. Abstract at each lambda. The converse on
+the problem page fails. The redex $I\,I$ with $I=\lam u.u$
+passes even at zero by ordinary simple typing. Moreover
+$(\lam x.x\,x)I$ normalizes but fails at
+one~\cite[Remark~3.3]{overlap}.
+
+\subsection{Shared assumptions}
+
+Let $\len(C)$ count arrows along the codomain of $C$, ignoring
+quantifiers. A type is trimmed if every quantifier binds at level
+between one and $n$ in its own body. We recall the following facts
+from~\cite[Lemmas~2.1, 2.2, 3.1 and 3.2]{overlap}
+and~\cite{span}. We spell out how the hypotheses are used.
+
+\begin{lemma}\label{lem:row}
+Suppose $2\le n\le s$ and $\prog_s(B)\in\T_n$. There is one
+trimmed context $\Delta$ containing the slots $v_i:T_i$ such
+that $P_s:T_i$ and every subtree of $B$ admits a trimmed
+derivation in $\Delta$. Let $h_i=\len(T_i)$. Then $h_i\ge s$.
+If $\R(t)=(i,d)$, every derivation of $t$ in this context has
+result length
+\[
+                            L(t)=h_i+d .
+\]
+The heights satisfy every equation of $G_s(B)$. All uses of the
+same slot as a literal operator have one fixed first domain.
+\end{lemma}
+\begin{proof}
+Prune inaccessible and vacuous quantifiers and cancel
+generalization immediately followed by elimination. Pruning
+can change the context and result type but preserves their
+codomain lengths. Reduction then keeps these trimmed boundaries
+fixed. Read the successive application domains
+at the outer abstractions. Each gives the same assumption for
+the supplier and its uses in the body. The observer and unused
+binders can be removed from a derivation of a subtree since none
+of its variables refer to them. A supplier has $s$ leading
+lambdas. The fixed first domain follows from the projection
+lemma of~\cite{overlap}. A free atom in this domain must occur
+again in the returned first parameter below at least $s$ arrows,
+so an outer opening cannot alter it.
+
+For the length calculation induct on a derivation. A slot
+lookup starts at $h_i\ge s$. Generalization preserves length,
+and opening cannot change a path of length at least $n$,
+since the terminal atom lies too deep. A delay adds one.
+At $f\,A$ the premise types have the form $D\to E$ and $D$.
+For a skip, subtracting one from $L(f)$ gives the stated length.
+For a first input, replace the slots in $f$ by their suppliers.
+By induction on the four rules for $\R$, the filled operator
+reduces to $P_s$. Prune its derivation before reducing.
+We obtain $P_s:D'\to E'$ with the trimmed types $D',E'$ of
+the same lengths as $D,E$. Invert the first lambda. The
+remaining $k$ unused parameters return the first parameter,
+whose length starts at $\len(D')\ge s$ by induction on the
+argument premise. Along its lookup and the $k$ abstractions
+only the arrows added by abstraction affect this length.
+Thus $\len(E)=\len(E')=\len(D')+k$. This proves the formula and
+$L(f)=L(A)+s$, precisely the edge equation. The same calculation
+applies to any additional tree derivable in $\Delta$.
+\end{proof}
+
+\begin{lemma}[Delayed transfer]\label{lem:delay}
+In the context of \cref{lem:row}, if $y:T$ and $y$ and
+$\delta^d V$ admit a common trimmed type in $\Delta$, then
+$\Delta\vdash_n\delta^d V:T$ provided $n\le d+1\le\len(T)$.
+\end{lemma}
+\begin{proof}
+This is the transfer lemma of~\cite{overlap}. To recall the
+argument, in a proof without quantifier detours the last openings
+precede the last generalizations. At their junction in the
+derivation for $y$, open any remaining leading quantifiers
+at fresh atoms and immediately generalize them back. Reverse
+all the final generalizations on the other term by opening
+at the same atoms. Trimming makes each opening legal. Both
+terms now have the same fully opened instance of $T$.
+Compare this opening of $T$ with the one using fresh atoms.
+The two results can differ in their first
+$d$ domains, but have matching intervening quantifiers and agree
+after the $d$th arrow. Indeed at least one more arrow remains,
+and a variable there or deeper would have level at least $d+2$
+in a leading binder. To change one domain, open the intervening
+quantifiers at the same fresh names, remove the unused assumption
+and reintroduce it with the desired domain. Induct down the $d$
+lambdas and restore the quantifiers. Closing the outer fresh
+atoms recovers $T$.
+\end{proof}
+
+\subsection{Why the new calls are necessary}
+
+Take $n\le s$ and the context of \cref{lem:row}. The calls
+in~\eqref{eq:shared} give, writing the slot names as indices,
+\begin{equation}\label{eq:gap}
+             h_r=h_y+s=h_x+d+s,\qquad h_y=h_x+d .
+\end{equation}
+Their arguments have the same trimmed type at the fixed first
+domain of $r$. Since $h_x\ge s$, we have $h_y\ge d+1$
+\emph{even when $d\ge s$}. Thus \cref{lem:delay} applies to
+$y$ and $\delta^d x$ whenever $d+1\ge n$.
+
+Suppose $\Hed(f,j)=(y,d)$. Replace the indicated occurrence of
+$y$ by $\delta^d x$ with the same binding of $x$. The resulting
+term reduces to $\delta^j x$. This follows by induction on the
+path. At a slot it is immediate. An unused lambda adds one delay
+to the result obtained from its body. At an application the
+operator reduces to $\delta^{j+1}x$ and consumes its argument.
+Consequently at $f\,A$ with $j=0$ we can replace just the head
+lookup in the derivation and reduce to $x\,A$. This leaves
+$\Delta$ fixed. Applying the length calculation to all the
+added calls establishes balance of $G^*_{n,s}(B)$, without
+any coverage assumption.
+
+\section{The common construction}\label{sec:build}
+
+For $2\le n\le s$, take heights $h_i\ge s$ satisfying the
+equations of $G_s(B)$ and define $L(t)$ as in \cref{lem:row},
+without assuming typability. Every application satisfies
+\begin{equation}\label{eq:length}
+                       L(f\,A)=L(f)-1 .
+\end{equation}
+For a skip this is the definition. For a first input it follows
+from its equation $L(f)=L(A)+s$.
+
+\begin{definition}\label{def:fixed}
+Write $N(t,j)$ when $\Hed(t,j)=(y,d)$ for some $y,d$ with
+$d=0$ or $d+1\ge n$. Require the additional equation
+\begin{equation}\label{eq:extra}
+                L(f)=L(A)+s \qquad\text{if }N(f,0)
+\end{equation}
+at every application $f\,A$.
+\end{definition}
+
+\begin{lemma}\label{lem:construct}
+Heights satisfying the original and additional equations suffice
+for $\prog_s(B)\in\T_n$.
+\end{lemma}
+
+\begin{proof}
+Put $p=n-2$, write $u\minus v=\max(0,u-v)$, and fix an atom $o$.
+Define simple types by
+\[
+          F_0=o,\qquad F_{r+1}=F_{r\minus k}\to F_r .
+\]
+At a slot of height $h$ give the projection the type
+\begin{equation}\label{eq:type}
+        \forall a_1\cdots a_p.\,
+           F_{h-s}\to a_1\to\cdots\to a_p\to F_{h-1-p}.
+\end{equation}
+The $a_i$ are distinct and fresh. After its first input the
+projection ignores $p$ inputs of these types. It then ignores
+$k-p$ further inputs with the successive domains of $F_{h-1-p}$
+and returns its first parameter at $F_{h-s}$. Generalize the
+$p$ names. Each may be opened independently at an occurrence of
+the slot. The variable $a_i$ has level $i+2\le n$. For $p=0$ the type
+is simply $F_h$.
+
+Here is a simultaneous induction that also treats calls stopping
+partway through the prefix. Take any subtree $t$ and a list
+$U_0,\ldots,U_{b-1}$ of types with $b\le L(t)$, requiring
+\[
+       U_j=F_{(L(t)-j)\minus s}
+          \qquad\text{whenever }0\le j<b\text{ and }N(t,j).
+\]
+We claim that the slot assumptions~\eqref{eq:type} give
+\begin{equation}\label{eq:target}
+              t:U_0\to\cdots\to U_{b-1}\to F_{L(t)-b}.
+\end{equation}
+When $b=0$, only the final type remains.
+
+At a slot the first input, if present, has type $F_{h-s}$.
+Open $a_i$ at $U_i$ if $i<b$, and otherwise at the
+corresponding domain $F_{(h-i)\minus s}$. Every $i$ from
+$p+1$ onwards already has the prescribed domain, since
+$i+1\ge n$. Expanding or folding the definition of $F$ proves
+\eqref{eq:target}. In particular the same slot may stop at
+different positions at different occurrences.
+
+At $\delta t$ with $b>0$, the first type is arbitrary.
+Use the induction hypothesis on the tail of the list, weaken
+and abstract. This is legal because $N(\delta t,j+1)$ is
+$N(t,j)$. With $b=0$, abstract an unused variable of the first
+domain of $F_{L(t)+1}$.
+
+At $f\,A$ first obtain $A:F_{L(A)}$ using the empty list.
+Prepend $F_{L(A)}$ to the list for $f$. The new length is
+allowed by~\eqref{eq:length}. At position zero the needed
+equality follows from~\eqref{eq:extra}. At the other positions
+use $N(f,j+1)=N(f\,A,j)$ and~\eqref{eq:length}. Application
+now gives~\eqref{eq:target}.
+
+Use the empty list for each entry. Give the observer type
+$\forall a.a$ and repeatedly open it at the current input type
+followed by the observer type itself. Finally abstract the
+observer and the slots and supply the projections.
+\end{proof}
+
+\begin{proof}[Proof of the two tests]
+When $n>s$ every list passes, as in~\cite{span}. Put
+$D_0(C)=C$ and $D_{j+1}(C)=\forall a.(a\to D_j(C))$ with
+$a$ fresh. Give every slot $S=\forall a.(a\to D_k(a))$,
+inhabited by $P_s$. The four result rules give each tree of
+count $d$ type $D_d(S)$. At a skip open the first binder at
+the type of the argument, at cost two. At a first input open
+$S$ at that type, at cost $s+1$. A delay uses weakening,
+abstraction and generalization. Finish with the same observer.
+
+Now let $2\le n\le s$. We have proved necessity.
+For the converse it remains to check~\eqref{eq:extra} at skips.
+If $\Hed(f,j)=(y,0)$ then the pending count of $\R(f)$
+is $j$. Induct along the path. At an application the operator
+has count $j+1$ and so skips, and at a delay the count
+increases by one. Thus $N(f,0)$ at a skip requires a head
+$(y,d)$ with $d+1\ge n$. On a short list this is impossible.
+Indeed the path starting at zero in $f$ starts with at least
+one more waiting argument when reading the entire enclosing
+application. Every delay traversed by the path preserves the
+difference, so $y$ would receive at least $d+1$.
+
+On a covered list choose a pair~\eqref{eq:shared}. Use heights
+from the enlarged graph. The same path induction, now
+using~\eqref{eq:length}, gives
+$L(f)+d=h_y+j$ whenever $\Hed(f,j)=(y,d)$.
+At $j=0$, \eqref{eq:gap} gives $L(f)=h_x$.
+The added call $x\,A$ forces $h_x=L(A)+s$. In both cases
+\cref{lem:construct} finishes the converse. Sharpness in
+\cref{th:short} follows from \cref{prop:sharp} below.
+\end{proof}
+
+\section{Sharpness and long examples}
+
+\begin{proposition}\label{prop:sharp}
+Take $0\le d<s$ and distinct slots $r,y,x,z$. Use the entries
+\[
+            r\,y,\qquad r\,(\delta^d x),\qquad
+                  y\,z\,\underbrace{x\cdots x}_{d}.
+\]
+The greatest count is $d+1$. The graph is balanced, but for
+$n\ge2$ the list passes exactly when $n>d+1$.
+\end{proposition}
+\begin{proof}
+The count follows by reading the final entry. The assignment
+\[
+            (h_r,h_y,h_x,h_z)=(3s,2s,2s-d,s)
+\]
+works since all $d$ copies of $x$ are skipped.
+When $n>d+1$, use \cref{th:short}. When $n\le d+1$,
+the last copy is reached after $d$ earlier inputs and the
+pair exposes $x\,x$. A loop of weight $s>0$ contradicts
+the necessary direction of \cref{th:long}.
+\end{proof}
+
+In fact this assignment also survives the following older test
+from~\cite[Section~6]{span}. Keep every observed tree of every
+body reduct. In one tree, supply $P_s$ at any selection of
+occurrences and reduce again, retaining any tree subterm.
+Also allow copying the first input at one literal slot call to
+another such call of the same slot. Retain earlier observations
+throughout. The sufficient count invariant
+of~\cite[Section~5]{overlap} gives zero guaranteed skips to a
+slot and adds one at a delay. A literal first call satisfying its
+equation guarantees $s-1$ skips. Each following application
+consumes one guarantee. Here the final entry has exactly the
+required $d\le s-1$ skips, and the two calls to $r$ satisfy
+their equations. The invariant therefore proves balance even
+after arbitrary interleavings of the older operations.
+
+\begin{proposition}\label{prop:long}
+Fix $q\ge1$ and use distinct slots $r,z,v_0,\ldots,v_q$. Include
+all $r\,(\delta^i v_i)$ for $0\le i\le q$ and the entry
+\begin{equation}\label{eq:long}
+         v_0\, A_0\cdots A_{q-1}\,W,\qquad
+         A_i=\delta^{q-i}z\quad (0\le i<q).
+\end{equation}
+For any slot $W$ this list is covered and its original graph
+is balanced. At every $n\ge2$ the choice $W=z$ passes.
+The choice $W=v_q$ passes exactly when $n>\min(s,q+1)$.
+\end{proposition}
+\begin{proof}
+Every call with an earlier input has head $v_0$ and some
+number $i\le q$ of preceding arguments. The pair of calls to
+$r$ at $0,i$ witnesses coverage. Take
+\[
+                  h_r=3s+q,\qquad h_z=s,\qquad h_{v_i}=2s+q-i .
+\]
+The first argument of~\eqref{eq:long} contributes count $q$,
+so $s-1+q$ arguments can now be skipped. Immediately before
+$W$ there are $s$ skips left. This proves balance of the
+original graph for every choice. For $W=z$, the argument after
+$i$ previous inputs has length $s+q-i$ for $0\le i\le q$,
+and the operator has length $2s+q-i$. These are precisely the
+equations of \cref{lem:construct} when $n\le s$. Above $s$ use
+the automatic case.
+
+For $W=v_q$ and $n\le\min(s,q+1)$ the last pair adds $v_q\,v_q$.
+Otherwise either $n>s$ or this is a short list. This proves
+both assertions.
+\end{proof}
+
+For $q=1$ the entry is $v_0\,(\delta z)\,W$. Before the second
+input there are exactly $s$ skips left. At $s=2$ and $q=3$
+the fourth argument is skipped
+but the term with $W=v_3$ fails at two and passes at three.
+Transfer is possible at distance three because the type at
+$v_0$ has length at least $h_{v_3}+3$.
+
+\subsection{When a pair is missing}\label{sec:missing}
+
+Both outcomes occur. Remove all the calls to $r$ from the
+passing case $W=z$ of \cref{prop:long}. The same proof of
+membership works. For $q+1\ge n$ coverage fails at the final
+input. There is only one literal call to $v_0$ with its first
+argument, and no other slot is used as an operator.
+
+For failure take $2\le n\le s$ and the entries
+\[
+ p\,r\,\underbrace{x\cdots x}_{k}\,y,\qquad
+ r\,(\delta x)\,\underbrace{x\cdots x}_{k}\,y
+\]
+on distinct slots. This is the computed operator
+of~\cite[Section~6]{span}. The only first calls at literal slots
+are $p\,r$ and $r\,(\delta x)$. They have different heads,
+so no pair of the form~\eqref{eq:shared} occurs. Heights
+$(h_p,h_r,h_y,h_x)=(4s,3s,2s,2s-1)$ balance the graph.
+Supply $P_s$ only at $p$ in the first entry. Reduction
+exposes $r\,y$. Its argument can replace $\delta x$ in the
+second entry at the fixed first domain of $r$. Supplying
+$P_s$ at this latter $r$ and reducing gives $y\,y$, impossible
+by the first-input equation. This uses a pair of calls seen
+at different times. The graph restricted to the original
+premises misses the conflict.
+
+Thus a missing pair can leave the answer undetermined by these
+tests. The outstanding problem includes both uncovered calls
+and terms with arbitrary suppliers and used binders.
+
+\section{Scope and formal verification}
+
+Giannini and Ronchi Della Rocca distinguished fixed-order
+inference from the characterization question in
+\cite[pp.~18--19]{tacs}. We follow the problem display.
+Both the rule image and the
+\href{https://tlca.di.unito.it/opltlca/problem14.pdf}{official print version}
+show $n$ on both judgments. The text alternative displaces
+the first subscript to the fraction bar. The \repo{sources/README.md}{source notes} record
+the bibliographic discrepancy with the 1994 article~\cite{inco}.
+We have not compared its full text and make no claim of priority.
+
+Lean takes $k=s-1$, so its $k+2\le n$ means $s<n$.
+De Bruijn index zero denotes the last supplied slot before
+introducing the observer. The definition of a graph uses an
+edge relation and quantifies over finite walks. The simple
+propagation algorithm is an observation on paper. A missing
+pair does not certify failure at any order.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations\\
+\midrule
+Order and redexes & \code{Syntax}{Deriv}{66}, \code{Low}{redex}{103}, \code{Low}{belowTwo}{141}, \code{Low}{normalOne}{189}\\
+First inputs & \code{SpanTree}{result}{25}, \code{SpanWalk}{graph}{37}, \code{SpanRank}{lengths}{41}\\
+Pruning & \code{Normalize}{normalize}{117}, \code{GrowLength}{pruneLength}{6}, \code{OverlapStable}{run}{34}\\
+First domains & \code{Exchange}{sameInput}{34}, \code{OverlapCalls}{Inputs.lock}{31}\\
+\Cref{lem:row,lem:delay} & \code{OverlapRow}{unpack}{42}, \code{SpanMeasure}{measure}{39}, \code{OverlapTransfer}{recover}{21}\\
+\Cref{th:short} & \code{SpineBoundRead}{short}{8}, \code{SpineBoundRead}{live}{23}, \code{SpineBoundExact}{exact}{16}\\
+Opening a prefix & \code{SpineBoundFields}{next}{62}, \code{SpineBoundOpen}{abstractFields}{14}, \code{SpineBoundOpen}{openFields}{33}\\
+\Cref{lem:construct} & \code{SpineBoundBase}{supply}{46}, \code{SpineBoundChoose}{choose}{27}, \code{SpineBoundBuild}{read}{43}, \code{SpineBoundExact}{realize}{6}\\
+\Cref{def:cover} & \code{LateCallHead}{Head}{10}, \code{LateCallHead}{Added}{63}, \code{LateCallHead}{edges}{68}, \code{LateCallHead}{Covered}{71}\\
+New calls & \code{LateCallExpose}{expose}{11}, \code{LateCallLower}{delayed}{31}, \code{LateCallLower}{necessary}{65}\\
+\Cref{th:long} & \code{LateCallExact}{extra}{14}, \code{LateCallExact}{allInputs}{25}, \code{LateCallExact}{exact}{40}, \code{SpanTable}{upper}{67}\\
+\Cref{prop:sharp} & \code{SpineBoundExample}{width}{45}, \code{SpineBoundSharp}{sharp}{22}, \code{SpineBoundSharp}{controls}{37}\\
+\Cref{prop:long} & \code{LateCallFamily}{covered}{81}, \code{LateCallControls}{contrast}{19}, \code{LateCallControls}{beyond}{36}\\
+\Cref{sec:missing} & \code{LateCallLimits}{missed}{26}, \code{LateCallLimits}{unanswered}{67}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+Only bundled libraries are used. The script checks the
+\repo{formal/audit.json}{exact axiom sets}, limited to
+propositional extensionality, classical choice and quotient
+soundness, and replays the compiled modules in a fresh kernel.
+Codex developed the proofs and this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+
+\bibitem{span}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/span.pdf}{Counting skipped arguments in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{overlap}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/overlap.pdf}{When the last argument of a projection matters}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

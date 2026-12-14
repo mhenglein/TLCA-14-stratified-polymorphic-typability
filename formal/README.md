@@ -2,6 +2,13 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Short and long calls
+
+Run `(cd formal && lake build FrontierResearch.SpineBoundSharp FrontierResearch.LateCallLimits)`. [Paper](../output/pdf/calls.pdf) · [Review](../reviews/calls.md) · [Receipt](../results/calls-check.json) · [Replay](../results/calls-formal.txt)
+
+- [Count](FrontierResearch/SpineBoundRead.lean#L8) · [Extra equations](FrontierResearch/SpineBoundRead.lean#L43) · [Opening cost](FrontierResearch/SpineBoundFields.lean#L62) · [Quantifiers](FrontierResearch/SpineBoundOpen.lean#L33) · [Projection](FrontierResearch/SpineBoundBase.lean#L46) · [Early stops](FrontierResearch/SpineBoundChoose.lean#L27) · [Induction](FrontierResearch/SpineBoundBuild.lean#L43) · [Short list](FrontierResearch/SpineBoundExact.lean#L16) · [Width](FrontierResearch/SpineBoundExample.lean#L45) · [Threshold](FrontierResearch/SpineBoundSharp.lean#L22)
+- [Coverage](FrontierResearch/LateCallHead.lean#L71) · [Expose](FrontierResearch/LateCallExpose.lean#L11) · [Shared context](FrontierResearch/LateCallLower.lean#L31) · [Necessity](FrontierResearch/LateCallLower.lean#L65) · [Covered list](FrontierResearch/LateCallExact.lean#L40) · [Family](FrontierResearch/LateCallFamily.lean#L81) · [Heights](FrontierResearch/LateCallHeights.lean#L62) · [Original graph](FrontierResearch/LateCallSkip.lean#L32) · [Change one input](FrontierResearch/LateCallControls.lean#L19) · [Two limits](FrontierResearch/LateCallLimits.lean#L26)
+
 ## Redirecting the last input
 
 Run `(cd formal && lake build FrontierResearch.LastInputControls)`. [Paper](../output/pdf/overlap.pdf) · [Review](../reviews/overlap.md) · [Receipt](../results/overlap-check.json) · [Replay](../results/overlap-formal.txt)

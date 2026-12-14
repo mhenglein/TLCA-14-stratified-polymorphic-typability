@@ -10,6 +10,10 @@ Checked 13 December 2026. Copyrighted texts stay at the linked sources. SHA-256 
 
 Searches by both titles, DOI, question wording, [OpenAlex citations](https://api.openalex.org/works?filter=cites:W2062730120), recent arXiv terms and GitHub TLCA-14 and Lean keyword queries have not identified a full solution so far. Coverage is partial. No priority claim.
 
+## Order on the two judgments
+
+On 14 December 2026 the [reader for #241](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/241) and the [reader for #245](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/245) questioned whether the premise of elimination carries the same order as the conclusion. In the text alternative on the [problem page](https://tlca.di.unito.it/opltlca/opltlcasu21.html), the first n appears on the line of the fraction bar. I rechecked the [display itself](https://tlca.di.unito.it/opltlca/opltlca175x.png), SHA-256 `c0b555cd1fae5712b98d3f38bd7e9807c6ae51e786a0db2e8fd29c998ae5a38b`. Both turnstiles carry the subscript n. The [official printable problem, p. 1](https://tlca.di.unito.it/opltlca/problem14.pdf) dated 4 February 2014 confirms both subscripts in the display immediately above clauses i–iv. I checked the rendered PDF and its text, SHA-256 `c38f3450e5fb7c08d9a17b029ab77341d20d223c8e03ff05587a1fee1c30b7b6`. The [formal rule](../formal/FrontierResearch/Syntax.lean#L72) uses that same n throughout. In [the level function](../formal/FrontierResearch/Syntax.lean#L56), crossing a quantifier increases the index used to find the binder. It adds zero to the level. This reading resolves the display question only. The full journal comparison remains unverified.
+
 ## Related work and search limits
 
 The independent literature pass found no full answer in the records it examined. The [OpenAlex query](https://api.openalex.org/works?filter=cites:W2062730120) returned six citing records. That index is incomplete. No inference of priority follows. The checked proof is for the formula on the TLCA page, with the journal text comparison left unverified.

@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## How many arguments of a projection must be compared?
+
+[Article](../output/pdf/calls.pdf) · [LaTeX](../paper/calls.tex) · [Reader reports](../reviews/calls.md) · [A033](../research/approaches/A033.md) · [Release #243](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/243)
+
+The first build revealed a long line and a link to the wrong line of the graph definition. We corrected both. We inspected all eight pages after the repairs and again after the changes to the pruning step, the order-one proof and the case of a single delayed argument. We checked the displayed rules, the worked examples, page transitions, the declaration table and references. After adding links to the official print version, pruning and the fixed-domain lemmas, we rechecked pages 7 and 8. Pages 1 through 6 rendered identically. The final log has no box warning, missing character, undefined reference or citation. The [standalone package](../output/tlca14-latex.zip) reproduced itself. An offline build of the new article from the extracted archive gave the same layout text, ordered URLs and 72 dpi pixels. The previous 32 source and PDF pairs retained their checked hashes.
+
+The 33 articles contain 258 pages and 1,570 URL annotations. Of these, 1,373 point into the project. We checked all 1,138 declaration links by revision, name and line across 594 source snapshots. The other 197 URLs were inventoried without testing availability at every address.
+
 ## When the last argument of a projection matters
 
 [Article](../output/pdf/overlap.pdf) · [LaTeX](../paper/overlap.tex) · [Reader reports](../reviews/overlap.md) · [A032](../research/approaches/A032.md) · [Release #237](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/237)

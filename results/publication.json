@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "721795a73e08109fd7801abf8f75eb84eef445034e4988dbb1c224d5d502142f",
+  "archive_sha256": "99aa60a6003ccbb583d67247d9fc1ea4ce16c6415a07fe9659dd23b6d0d910d6",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -19,6 +19,15 @@
       "tex_sha256": "e8fd55ae490d001bcaefeb71d7cc3a2eaa2cdcf30fcc3869a59c5e72021fcd39",
       "pdf_sha256": "b8ffb488d2de0edfc88b891c8564bb4a72dbbba275955f2c15f71e60d1403fa8",
       "ppm_72dpi_sha256": "049a1ba6774883ce767ba08b10bdbf5f97bf41110c6e864790e71d9be015cc8b"
+    },
+    {
+      "source": "paper/calls.tex",
+      "pdf": "output/pdf/calls.pdf",
+      "pages": 8,
+      "urls": 59,
+      "tex_sha256": "66263feec0c8113dbc019a15385df1a312a9cb0c26316b24c2d2733d05a8d373",
+      "pdf_sha256": "ecac1ac8f2f60930b56607117bdb0ba07c39df92a88270ff01269d52115b4c53",
+      "ppm_72dpi_sha256": "1146bf8257378c05c72d7c8a1b563b93cda2e1aff6de31d2fcef64f6b699fee7"
     },
     {
       "source": "paper/chain.tex",

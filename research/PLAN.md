@@ -162,7 +162,13 @@ Can a direct operation use a matched body that refers to its own parameter? It m
 
 [Redirecting the last input](claims/C101.md) gives an exact answer for a list beginning with r y and r (δ^k x). When n≤k+1 check y A and x W together for each call y A U₁ … Uₖ₋₁ W. The two endpoints must be nested first calls with unused lambdas allowed. The middle arguments can be arbitrary delayed slots. Above k+1 all such lists pass. [Article](../output/pdf/overlap.pdf) · [Proof](../formal/FrontierResearch/LastInputExact.lean#L36)
 
-For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+## Short and long calls
+
+[A033](approaches/A033.md) gives [one construction](claims/C103.md) for two exact tests on lists of shared first projections of arity s. For each n≥2, count waiting arguments before supplying the projections. If every occurrence gets [fewer than n](claims/C104.md), check only the first inputs for n≤s. At n>s every list passes. [At exactly n inputs](claims/C105.md) the test can fail for any s≥n.
+
+For longer calls [look for two uses of a shared slot](claims/C106.md) that determine each late skipped input. Add the resulting calls to the graph. This handles [arbitrarily many arguments](claims/C107.md), even for s=2. With a missing pair [either outcome is possible](claims/C108.md). [Article](../output/pdf/calls.pdf) · [Proof](../formal/FrontierResearch/LateCallExact.lean#L40)
+
+When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
 
 ## Publication standard
 
