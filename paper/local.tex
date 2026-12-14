@@ -34,13 +34,13 @@
 
 \title{Local bounds for stratified polymorphic typability}
 \author{TLCA-14-stratified-polymorphic-typability contributors}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We characterize typability of finite pure lambda terms at each positive order of the displayed Giannini--Ronchi Della Rocca stratification by a terminating operational test. It follows binding addresses, including those in unused arguments. A local counter limits each request to copy an earlier call. One safe stop certifies membership, and a finite tree closing every reply certifies failure. We prove termination independently of the existence of a typing and derive an explicit bound on search positions. The formal proof and executable test use Lean.
+We characterize typability of finite pure lambda terms at each positive order of the displayed Giannini--Ronchi Della Rocca stratification by a terminating operational test. It follows binding addresses, including those in unused arguments. A local counter limits each request to copy an earlier call. One safe stop certifies membership, and a finite tree closing every reply certifies failure. We prove termination independently of the existence of a typing and derive an explicit bound on search positions. Lean checks the test. \Cref{sec:joint} gives a later direct test for a restricted family.
 \end{abstract}
 
 \section{Introduction}\label{sec:p1}
@@ -395,6 +395,58 @@ The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability
 Run \texttt{python3 scripts/check\_formal.py} at the repository root to verify the proofs,
 compare their axiom sets with the published inventory and replay the kernel checks.
 Codex developed the manuscript and formalization.
+
+\section{A direct test for some shared calls}\label{sec:joint}
+A later result narrows a separate open question. Can one decide
+typability directly from the links between variables and their binders,
+without the machine of \cref{th:1}? Here is a family for which the answer
+is known, together with the limit of the simpler test.
+
+Fix $n\geq2$. Bind three variables $X,Z,Y$ to the respective first
+projections $P_a,P_b,P_c$, where $P_s=\lambda x_1\ldots x_s.x_1$ and
+$a,b,c\geq n$. Write $\delta M$ for $\lambda u.M$ with $u$ fresh and
+$\mathsf{let}\ x=A\ \mathsf{in}\ B$ for $(\lambda x.B)\,A$.
+For any $j\geq0$ put
+\[
+\begin{aligned}
+ S_j &= \lambda x.x\,\underbrace{Y\,\cdots\,Y}_{j\text{ arguments}},\\
+ T_j &= \mathsf{let}\ f=S_j\ \mathsf{in}\
+         \mathsf{let}\ u=f\,(\delta^j X)\ \mathsf{in}\ f\,(\delta^j Z).
+\end{aligned}
+\]
+The first call is checked even though $u$ is unused. Collect $T_j$
+and $X\,Y$ with a fresh variable $h$. The
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/1df685e81ba2ef5388d99f9c36af4a01f47c97b2/formal/FrontierResearch/JointSupplyLength.lean\#L26}{Lean theorem \texttt{allLengths}}
+gives the following exact answer under the displayed rule.
+\[
+ (\lambda Y\,Z\,X\,h.h\,(X\,Y)\,T_j)\,P_c\,P_b\,P_a
+ \quad\text{is typable at order }n
+ \quad\Longleftrightarrow\quad j+2\leq n\ \text{or}\ a=b.
+\]
+For example, at order two with $a=c=2$ and $b=3$, the program passes
+at $j=0$ and fails at $j=1$. The bound on the three arities is independent
+of $j$.
+
+For $j+2\leq n$, the
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/1df685e81ba2ef5388d99f9c36af4a01f47c97b2/notes/joint-supply-short.md}{short path argument}
+replaces each call by its payload, keeping the $j$ side arguments in
+unused bindings. Here that leaves $X$ and $Z$ at their respective calls
+and keeps all $j$ copies of $Y$. At $j\geq n-1$, the two calls must
+agree at a common input position. The extra entry $X\,Y$ makes that
+position necessary. Agreement forces $a=b$, and equal arities suffice.
+
+The more general
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/1df685e81ba2ef5388d99f9c36af4a01f47c97b2/notes/joint-supply-test.md}{joint test}
+requires a successful compilation of the entries and outer first
+projections of arity at least $n$. Its graph must have consistent
+length equations and a unique arity at every required position.
+Under these hypotheses the
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/1df685e81ba2ef5388d99f9c36af4a01f47c97b2/formal/FrontierResearch/JointSupplyDirect.lean\#L62}{agreement theorem}
+connects the test to the full machine. Arbitrary suppliers remain
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/research/questions/Q002.md}{open}
+for a direct test. The
+\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/README.md\#papers}{paper catalogue}
+links the earlier special cases and their sources.
 
 \begin{thebibliography}{9}
 \bibitem{tlca}

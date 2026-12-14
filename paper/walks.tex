@@ -51,7 +51,7 @@ An unbounded family of finite tables could enumerate all possible type data. Her
 
 We follow the \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{displayed TLCA 14 rule} of Giannini and Ronchi Della Rocca. Use ordinary Curry-style System F with lookup, abstraction, application and generalization of a type variable absent from the context. From $\forall a.B$ one may take $B[U/a]$ with \emph{any} type $U$ provided $\lv_a(B)\le n$. For each free occurrence of $a$ count one plus the number of enclosing arrows on either branch. Take the maximum, zero for absence. Quantifiers add no depth. Rename to avoid capture. Typability allows any context and result.
 
-The authors distinguish fixed-order inference from characterization in their \href{https://www.academia.edu/120219366/Type_inference_in_polymorphic_type_discipline}{introduction}~\cite[pp.~18--19]{tacs}. A \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0d7ee87edc090e7ab46e57ece78b69dfeea35966/output/pdf/operations.pdf}{separate paper} treats specific reductions. The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} discuss the order-one wording and limits of the journal comparison.
+The authors distinguish fixed-order inference from characterization in their \href{https://doi.org/10.1007/3-540-54415-1_39}{introduction}~\cite[pp.~18--19]{tacs}. A \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0d7ee87edc090e7ab46e57ece78b69dfeea35966/output/pdf/operations.pdf}{separate paper} treats specific reductions. The \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} discuss the order-one wording and limits of the journal comparison.
 
 \subsection{Syntax alone}
 For fixed $n$ one can run the test as a finite set of rules on the term itself. Regard each private vertex as a state at its syntax node. Each letter specifies a fixed subset of local states and links. Child and binder links follow the syntax. Names for joins can be taken as pairs of a node and a slot in its letter, by the fresh-name argument in \cref{sec:p4}. Thus the test can use position equality alone for dot names. A ban at an enclosing binder uses the ancestor relation, obtained by following parent edges.
@@ -286,7 +286,7 @@ P.~Giannini and S.~Ronchi Della Rocca.
 
 \bibitem{wells}
 J.~B. Wells.
-\href{https://www.sciencedirect.com/science/article/pii/S0168007298000475}{Typability and type checking in System F are equivalent and undecidable}.
+\href{https://doi.org/10.1016/S0168-0072(98)00047-5}{Typability and type checking in System F are equivalent and undecidable}.
 \emph{Annals of Pure and Applied Logic} 98(1--3), 111--156, 1999.
 \end{thebibliography}
 \end{document}

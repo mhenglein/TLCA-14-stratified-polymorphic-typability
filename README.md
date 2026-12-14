@@ -1,6 +1,6 @@
 # TLCA 14 · Which terms are typable at each order?
 
-[Read the main paper](output/pdf/local.pdf) · [Editable LaTeX](paper/local.tex) · [All sources (ZIP)](output/tlca14-latex.zip) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Reproduce](docs/reproduction.md) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html)
+[Read the main paper](output/pdf/local.pdf) · [New section on shared calls](output/pdf/local.pdf#page=13) · [Editable LaTeX](paper/local.tex) · [All sources (ZIP)](output/tlca14-latex.zip) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Reproduce](docs/reproduction.md) · [Original question](https://tlca.di.unito.it/opltlca/opltlcasu21.html)
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
@@ -52,7 +52,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 
 ## Papers
 
-[Download the standalone LaTeX sources](output/tlca14-latex.zip). With Python 3.11+ and Tectonic 0.17.0, run `python3 scripts/build_papers.py` at the root or inside the extracted package. [Build instructions](docs/reproduction.md#paper) · [Publication checks](notes/publication.md) · [Reader reports](reviews/publication.md)
+[Download the standalone LaTeX sources](output/tlca14-latex.zip). With Python 3.11+ and Tectonic 0.17.0, run `python3 scripts/build_papers.py` at the root or inside the extracted package. Run `python3 scripts/build_papers.py --check` in the repository to compare the PDFs and ZIP byte for byte. [Build instructions](docs/reproduction.md#paper) · [Publication checks](notes/publication.md) · [Reader reports](reviews/publication.md)
 
 | Paper | Editable source | PDF |
 | --- | --- | --- |
