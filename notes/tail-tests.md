@@ -1,5 +1,7 @@
 # Following forced positions in every projection list
 
+**Outcome.** [C112](../research/claims/C112.md) proves the direct test for all these lists. [Article](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Clean verification](../results/positions-check.json). The dated note below records the original stage of work.
+
 14 December 2026 · [#246](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/246) · [independent attack #247](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/247) · [base](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/0e7431cb8e541566d56ef95c40b147e627fd6a92) · Candidate proof pending verification
 
 ## Question and scope

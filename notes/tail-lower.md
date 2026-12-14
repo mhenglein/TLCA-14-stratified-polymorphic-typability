@@ -1,5 +1,7 @@
 # Necessity of forced positions
 
+**Outcome.** [C112](../research/claims/C112.md) proves the direct test for all these lists. [Article](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Clean verification](../results/positions-check.json). The dated note below records the original stage of work.
+
 14 December 2026 · Codex TLCA-14-tail-lower · [#248](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/248) · base [26c6b96](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/26c6b96e29cad462e69bf1e8098f6400621b4e1e) · targeted proof checked
 
 Use [the proposed test](tail-tests.md) for arbitrary lists of projection trees. The scope here is only the direction from typing at 2≤n≤k+1 to a solution of all directed comparisons. Interpret position d at type C by δ^d P having that type in the empty context. Prove preservation across leading quantifiers and the extra backward implication from position n−1. For a projection receiving X, compare the delayed projection at X to a delay k+1 longer at the arrow, by inverting the common lambdas. Check length preservation, the d=n−1 boundary and the heights of every mark. Finally extract one series per occurrence, retaining the shared slot assumptions. Elimination of these intermediate witnesses and the converse are separate obligations.

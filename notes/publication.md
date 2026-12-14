@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Following the inputs of shared projections
+
+[Article](../output/pdf/positions.pdf) · [LaTeX](../paper/positions.tex) · [Reader reports](../reviews/positions.md) · [A034](../research/approaches/A034.md) · [Release #253](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/253)
+
+The first build revealed two links to the wrong declaration lines. We corrected both. We inspected the first eight pages and reread each page after expanding the argument. We corrected another declaration link, reduced bibliography spacing to keep the final reference with the others, and checked all nine final pages by direct inspection or pixel identity with the inspected page. We checked the inference rule, table of comparisons, both examples, equations, page transitions, verification table and references. The final log has no box warning, missing glyph, undefined reference or citation. The standalone package reproduced itself. A clean offline build of the new paper from that package matched the layout text, ordered URL annotations and 72 dpi pixels. All previous 33 source and PDF pairs retained their verified hashes.
+
+The 34 articles contain 267 pages and 1,634 URL annotations. Of these, 1,432 point into the project. We checked 1,183 linked declarations by revision, name and line across 626 source snapshots. The other 202 addresses were inventoried without testing live availability of every external site.
+
 ## How many arguments of a projection must be compared?
 
 [Article](../output/pdf/calls.pdf) · [LaTeX](../paper/calls.tex) · [Reader reports](../reviews/calls.md) · [A033](../research/approaches/A033.md) · [Release #243](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/243)

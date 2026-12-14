@@ -1,5 +1,7 @@
 # Reconstructing a common typing from the comparisons
 
+**Outcome.** [C112](../research/claims/C112.md) proves the direct test for all these lists. [Article](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Clean verification](../results/positions-check.json). The dated note below records the original stage of work.
+
 14 December 2026 · Codex TLCA-14-tail-build · [#249](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/249) · base [51c257d](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/51c257df45ba0ed785240142bcd9be873a21fcba) · targeted checks passed
 
 Use the series of [#248](tail-lower.md) at 2≤n≤s. For each unmarked position i generalize the input as early as the order allows, at position max(0,i−(n−2)). Use a vacuous quantifier for an already fixed input. Give every marked position i the domain of its suffix at i+s. A derivation can fix one of the first n−1 unfixed inputs at a time because the associated suffix lies beyond the adjustable prefix. Use fresh names to pass through earlier binders. After the first opening, move n−2 binders past an arrow with closed domain. Verify this in both directions, including the empty prefix at order two. Finally read a term with arbitrary unused lambdas and finish with the collector. The operational test that removes the series is separate.

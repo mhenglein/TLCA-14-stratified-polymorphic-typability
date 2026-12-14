@@ -136,7 +136,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A033: How many arguments of a projection must be compared?](../research/approaches/A033.md) (completed)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+
+- [A034: Following the inputs of shared projections](../research/approaches/A034.md) (completed)
+  - Owner: Codex TLCA-14-tail-release
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 ## Claims
 
@@ -550,27 +554,47 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C103: A common construction allows independent early arguments](../research/claims/C103.md) (established)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 - [C104: Below n waiting arguments the first graph is exact](../research/claims/C104.md) (established)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 - [C105: The first graph can fail at exactly n arguments](../research/claims/C105.md) (established)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 - [C106: A pair of shared inputs can determine an arbitrarily late call](../research/claims/C106.md) (established)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 - [C107: The last of arbitrarily many arguments can change the answer](../research/claims/C107.md) (established)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 - [C108: Without a witnessing pair both answers occur](../research/claims/C108.md) (established)
   - Owner: Codex TLCA-14-call-release
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+
+- [C109: Every typing supplies the directed comparisons](../research/claims/C109.md) (established)
+  - Owner: Codex TLCA-14-tail-release
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+
+- [C110: The directed comparisons suffice for a common typing](../research/claims/C110.md) (established)
+  - Owner: Codex TLCA-14-tail-release
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+
+- [C111: Forced positions have a finite cutoff on all inputs](../research/claims/C111.md) (established)
+  - Owner: Codex TLCA-14-tail-release
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+
+- [C112: Signed walks decide every list of shared first projections](../research/claims/C112.md) (established)
+  - Owner: Codex TLCA-14-tail-release
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
+
+- [C113: The guard distinguishes ignored and computed arguments](../research/claims/C113.md) (established)
+  - Owner: Codex TLCA-14-tail-release
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 ## Experiments
 
@@ -590,4 +614,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+  - Next: Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.

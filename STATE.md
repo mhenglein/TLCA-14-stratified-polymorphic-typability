@@ -4,7 +4,17 @@
 
 ## Publication
 
-[All 33 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 34 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## All lists of first projections
+
+[Paper](output/pdf/positions.pdf) · [LaTeX](paper/positions.tex) · [Proof map](formal/README.md#forced-positions) · [Review](reviews/positions.md) · [Receipt](results/positions-check.json) · [Replay](results/positions-formal.txt) · [Release #253](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/253)
+
+[A034](research/approaches/A034.md) answers the missing comparison question for all lists built from slots, application and unused abstraction with the same first projection of arity s at every slot. Mark position zero at the slots. Move requirements along comparisons of the original occurrences, returning across a use from offset n−1. A mark at zero of an operator activates the comparison of its input with position s. [C109](research/claims/C109.md) reads these comparisons from a typing. [C110](research/claims/C110.md) gives the converse by placing a new quantifier after each arrow.
+
+The [bounded closure](research/claims/C111.md) needs no guesses. At n>s every list passes. Otherwise [balance of signed closed walks](research/claims/C112.md) gives an exact answer, even when [the operator is computed](research/claims/C113.md). [Article](output/pdf/positions.pdf) · [Lean](formal/FrontierResearch/TailCloseExact.lean#L35)
+
+[Q002](research/questions/Q002.md) remains open. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.
 
 ## Short and long calls
 
@@ -14,7 +24,7 @@
 
 For longer calls [look for two uses of a shared slot](research/claims/C106.md) that determine each late skipped input. Add the resulting calls to the graph. This handles [arbitrarily many arguments](research/claims/C107.md), even for s=2. With a missing pair [either outcome is possible](research/claims/C108.md). [Article](output/pdf/calls.pdf) · [Proof](formal/FrontierResearch/LateCallExact.lean#L40)
 
-[Q002](research/questions/Q002.md) remains open. When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.
+[C112](research/claims/C112.md) removes both restrictions on these lists.
 
 ## Redirecting the last input
 

@@ -8,9 +8,9 @@
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
-**[How many arguments matter?](output/pdf/calls.pdf)** In [lists of shared first projections](research/approaches/A033.md), each supplied function returns its first argument and ignores the rest. Count the inputs reaching each occurrence before substitution. If every count is below n, [the first arguments suffice](research/claims/C104.md). At exactly n inputs, a skipped argument can change the answer. A [second test](research/claims/C106.md) handles arbitrarily long calls when pairs of uses identify where the later arguments go. [LaTeX](paper/calls.tex) · [Lean](formal/FrontierResearch/LateCallExact.lean#L40) · [Review](reviews/calls.md)
+**[A direct test for shared projections](output/pdf/positions.pdf)** now covers every list built by application and unused abstraction from slots supplied with the same first projection. Follow positions through the original binding links. A comparison can travel back to the binder from offset n−1. Above the projection arity, every list passes. Otherwise reject on a closed walk with nonzero total weight. This handles calls that appear only after substitution. [LaTeX](paper/positions.tex) · [Lean](formal/FrontierResearch/TailCloseExact.lean#L35) · [Examples](notes/tail-check.md) · [Review](reviews/positions.md)
 
-**Earlier tests.** [Counting skipped arguments](output/pdf/span.pdf) works for nested first calls. [Redirecting the last argument](output/pdf/overlap.pdf) detects a conflict missed by unlimited copying, partial supply and reduction in the earlier test.
+**Earlier tests.** [Short calls](output/pdf/calls.pdf) need only their first inputs. At exactly n inputs, a skipped argument can change the answer. [Counting skips](output/pdf/span.pdf) and [redirecting the last argument](output/pdf/overlap.pdf) explain how to expose such conflicts.
 
 **[How much must a walk remember?](output/pdf/cut.pdf)** At every n ≥ 2, one redex can compare two arbitrary lists of binding links. Even the first partial substitution loses the distinction. A walk with one position, fixed finite control and no marks can follow every original link and still fail. [LaTeX](paper/cut.tex) · [Lean](formal/FrontierResearch/CutLimit.lean#L64) · [Review](reviews/cut.md)
 
@@ -40,7 +40,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/calls-check.json) · [Fresh replay](results/calls-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/positions-check.json) · [Fresh replay](results/positions-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -53,6 +53,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| Following the inputs of shared projections | [positions.tex](paper/positions.tex) | [Read](output/pdf/positions.pdf) |
 | How many arguments of a projection must be compared? | [calls.tex](paper/calls.tex) | [Read](output/pdf/calls.pdf) |
 | When the last argument of a projection matters | [overlap.tex](paper/overlap.tex) | [Read](output/pdf/overlap.pdf) |
 | Counting skipped arguments in stratified polymorphism | [span.tex](paper/span.tex) | [Read](output/pdf/span.pdf) |

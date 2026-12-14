@@ -1,5 +1,7 @@
 # Direct comparison of positions on the original syntax
 
+**Outcome.** [C112](../research/claims/C112.md) proves the direct test for all these lists. [Article](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Clean verification](../results/positions-check.json). The dated note below records the original stage of work.
+
 14 December 2026 · Codex TLCA-14-tail-close · [#250](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/250) · base [54b6441](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/54b644179156bccfb4ad7e6fd7a58376a0343c42) · targeted checks passed
 
 Starting with [the intermediate equivalence](tail-build.md), remove all choices on both sides of each comparison. Enumerate m slots followed by every occurrence in preorder, including skipped arguments. Each rule relates the low vertex at zero to the high one at gap g, for g=0,1,s. Use the reverse orientation only for the unconditional result comparison. The extra comparison at an application needs a requirement at zero of its operator. Propagate in the opposite direction only from offset n−1. Let N be the total vertex count. Allow expansion from indices at most (N−1)s. Even a last outgoing step can only reach Ns.

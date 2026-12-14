@@ -1,0 +1,738 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/7f417a96f122f711e0344f4d8f36844f25a6f48f/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/7f417a96f122f711e0344f4d8f36844f25a6f48f/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\prog}{\mathsf L}
+\newcommand{\len}{\ell}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\req}[2]{#1[#2]}
+\newcommand{\cmp}{\rightsquigarrow}
+\newcommand{\wordof}{\mathcal W}
+\newcommand{\drop}[2]{#1^{\langle #2\rangle}}
+\newcommand{\rel}{\preccurlyeq}
+
+\title{Following the inputs of shared projections}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A first projection ignores all but the first of its parameters, yet
+typing a shared projection can depend on any of them. We give a
+finite test for every list built by application and unused abstraction
+from slots supplied with the same first projection. A requirement
+travels forward through a use and can return to the binder only
+from an order-dependent offset onwards. The resulting comparisons
+decide typability by signed closed walks on the original syntax.
+We prove both implications for every order $n\ge2$, with no length
+or coverage condition on calls.
+\end{abstract}
+
+\section{Which arguments matter?}
+
+Write $\delta t=\lambda b.t$ with $b$ fresh and
+$P_s=\lambda a.\delta^{s-1}a$ for the first projection of arity
+$s\ge1$. Consider the two expressions
+\[
+                 p\,r\,x\,y,\qquad r\,(\delta x)\,x\,y .
+\]
+Supply $P_2$ to each of the four variables, sharing a single
+binding for each variable across both expressions. The first
+expression exposes a call $r\,y$ when $p$ is supplied. The second
+contains $r\,(\delta x)$. Only one of these calls to $r$ appears
+literally in the list. Their interaction makes the program fail at
+order two. We will detect it without performing the substitutions.
+
+\subsection{The result}
+
+TLCA Problem~14~\cite{tlca} asks for the terms typable at every
+given order $n\ge2$ of the stratification of Giannini and Ronchi
+Della Rocca. Write $\T_n$ for the class at order $n$, with the
+displayed rule specified in \cref{sec:typing}. Here we seek a
+direct operation on terms. The general test in~\cite{local} uses
+an auxiliary machine. Our result applies to a restricted family.
+
+Choose $m\ge0$ slots $v_0,\ldots,v_{m-1}$. For a finite list
+$B=(t_1,\ldots,t_b)$ define
+\[
+ t ::= v_i\mid\delta t\mid t\,t,\qquad
+ \prog_s(B)=(\lambda v_{m-1}\ldots v_0.\lambda c.c\,t_b\cdots t_1)
+           \underbrace{P_s\cdots P_s}_{m}.
+\]
+The observer $c$ is fresh. Applications associate to the left.
+Slots may be unused or occur arbitrarily often.
+
+\begin{theorem}\label{th:main}
+For every $n\ge2$, $s\ge1$, $m\ge0$ and list $B$ as above,
+\[
+ \prog_s(B)\in\T_n
+ \quad\Longleftrightarrow\quad
+ n>s\quad\text{or the graph of \cref{sec:test} is balanced}.
+\]
+The test terminates for every input.
+\end{theorem}
+
+The earlier first-argument test~\cite{span} suffices for short
+calls. A second test~\cite{calls} uses pairs of literal calls
+to account for further arguments. Neither settles the example
+above from those comparisons alone. We instead ask at each
+occurrence which positions can act as first inputs. The key
+step in the proof interprets a position by placing a delayed
+projection at the same type as that occurrence. The test itself
+uses no types.
+
+\section{The test}\label{sec:test}
+
+Suppose $2\le n\le s$. Take one vertex for each slot and one for
+each occurrence of a subtree of $B$, including each variable use.
+Identical subtrees at different sites get separate vertices.
+Let $N$ be the total. If $N=0$, the empty graph accepts and
+there are no rules to apply. Otherwise put $D=(N-1)s$. Write $\req{u}{d}$ for
+a position $d$ arguments past vertex $u$, counting from zero.
+
+\begin{definition}[Forcing positions]\label{def:rules}
+Initially require $\req{v_i}{0}$ at every slot. A comparison
+$\req{u}{i}\cmp\req{v}{j}$ allows the two implications
+\begin{align*}
+ \req{u}{i+d}\ \text{required}&\implies\req{v}{j+d}\ \text{required}
+   &&(d\ge0),\\
+ \req{v}{j+d}\ \text{required}&\implies\req{u}{i+d}\ \text{required}
+   &&(d\ge n-1).
+\end{align*}
+Use a premise only if its index is at most $D$.
+Make exactly the following comparisons, retaining all previous
+requirements and comparisons.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Site & Comparison\\
+\midrule
+Occurrence $u$ of slot $v_i$ & $\req{v_i}{0}\cmp\req{u}{0}$\\
+Abstraction $u=\delta t$ & $\req{t}{0}\cmp\req{u}{1}$\\
+Application $u=f\,A$ & $\req{f}{1}\cmp\req{u}{0}$\\
+Same application, if $\req{f}{0}$ is required
+    & $\req{A}{0}\cmp\req{f}{s}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take the least closure. Start with the slots and the first
+three rows. In each round use the positions already reached
+to enable the last row, then apply all available implications
+to all reached positions. Stop when neither set changes.
+In particular, a cycle of conditional comparisons cannot
+activate itself without a prior requirement. A new comparison
+also acts on positions reached before it was added.
+\end{definition}
+
+At closure each active comparison gives the equation
+\begin{equation}\label{eq:length}
+                        h(u)-i=h(v)-j.
+\end{equation}
+Put an edge of weight $i-j$ from $u$ to $v$. Traversing it
+backwards negates the weight. The graph is \emph{balanced} if
+every closed walk has weight zero. Equivalently the equations
+have a solution in integers. Necessity follows by summing.
+For sufficiency choose a root in each component and assign to
+each vertex the weight of a walk from it to the root. Two walks
+give the same answer by balance. Add a constant per component
+to make all heights at least $s$. Thus it suffices to assign
+heights along a spanning forest and check all edges.
+
+Every derived index is at most $D+s$, including on a failing
+input. This gives at most $N(D+s+1)$ possible positions.
+Each application can add only one conditional comparison.
+Saturation therefore stops. A nonzero closed walk persists
+and permits immediate rejection. We justify the cutoff below.
+
+\begin{example}[A computed operator]\label{ex:computed}
+Return to $n=s=2$ and write $u=p\,r\,x$ and $w=r\,(\delta x)\,x$.
+The two entries sent to the observer are $u\,y$ and $w\,y$.
+Use subscripts 1 and 2 for the two occurrences of $r$.
+The call $p\,r_1$ compares $\req{r_1}{0}$ with position two of
+the occurrence of $p$. Hence $\req{u}{0}$ is required after
+two result steps. The call $u\,y$ now forces $\req{u}{2}$
+from the first occurrence of $y$. Following the two result
+comparisons backwards reaches position four of the occurrence
+of $p$. Return across the input comparison at offset two,
+then across the binding link, to obtain
+\[
+            \req{r_1}{2},\qquad\req{r}{2},\qquad\req{r_2}{2}.
+\]
+Here $r$ in the middle denotes the slot. Two forward result
+steps force $\req{w}{0}$. In terms of slot heights, the first
+entry gives $h(u)=h(r)=h(y)+2$. The second gives
+$h(w)=h(r)-2=h(y)+2$, a contradiction. At three the program
+passes by the first alternative of \cref{th:main}.
+\end{example}
+
+\begin{example}[An ignored input]\label{ex:guard}
+At $n=s=2$ take $r\,x$, $r\,y$ and $(\delta x)\,y$.
+The first two calls force $h(x)=h(y)$. At the last operator
+$\delta x$ only position one is reached. Forcing its position
+zero as well would give the false equation $h(x)+1=h(y)+2$.
+Indeed, for an atom $o$, give $x,y$ the type $A=o\to o\to o$
+and $r$ the type $A\to o\to A$. The projection $P_2$ has
+both types. The observer can accept the three results at
+their respective simple types.
+\end{example}
+
+\section{Eliminating choices}\label{sec:words}
+
+The next lemma isolates the combinatorial part of the proof.
+Use finite binary words with positions numbered from zero.
+A mark is a bit equal to one. Write $\drop U i$ for the suffix
+after dropping the first $i$ bits, empty if $i\ge |U|$.
+For equal-length words put $U\rel V$ if every mark of $U$
+is a mark of $V$ and the words agree from position $n-1$
+onwards. This relation is transitive and preserved by taking
+corresponding suffixes.
+
+\begin{definition}\label{def:assignment}
+An assignment gives a word $W_u$ of length at least $s$ to
+each vertex. Every mark at $d$ must satisfy $d+s\le |W_u|$.
+Each slot has a mark at zero. Use all the comparisons in
+\cref{def:rules}, now enabling the last row whenever $W_f$
+has a mark at zero. Require
+\begin{equation}\label{eq:assign}
+           \drop{W_u}i\rel\drop{W_v}j
+           \qquad\text{for }\req{u}{i}\cmp\req{v}{j}.
+\end{equation}
+There is no cutoff on this condition. An assignment may have
+more marks than the least closure, in which case all the
+additional comparisons it enables must also hold.
+\end{definition}
+
+\begin{lemma}\label{lem:finite}
+The graph is balanced if and only if an assignment exists.
+On a balanced graph every required index is at most $D$.
+\end{lemma}
+\begin{proof}
+Any assignment includes all forced marks, by induction over the
+implications, including the premise of every conditional comparison.
+All drops are by at most $s$. Equal suffix lengths therefore
+give~\eqref{eq:length} with $h(u)=|W_u|$.
+
+Conversely fix heights at least $s$ solving~\eqref{eq:length}
+for the graph at closure. Each required $\req{u}{d}$ comes
+from a slot of some height $a$ with $h(u)=a+d$. Indeed, trace
+back the premise being moved, ignoring the extra premise that
+enabled the comparison. At each step the change in height is
+the change in index, of absolute value at most $s$. Hence
+$d+s\le h(u)$.
+
+For $0\le b\le d$ the path from this slot to $u$ encounters a
+height in $[a+b,a+b+s)$. Take the first height at least $a+b$.
+If $d>D$, choose $b=1,1+s,\ldots,1+(N-1)s$. These $N$ disjoint
+intervals exclude the height $a$ of the initial slot. This would
+require at least $N+1$ vertices. Thus the cutoff cannot prevent
+an implication on a balanced graph. Mark precisely the required
+indices in words of lengths $h(u)$. All enabled comparisons
+were made, and both directions of propagation give exactly
+\eqref{eq:assign}. For $N=0$ use the empty assignment.
+\end{proof}
+
+\section{Reading a typing}\label{sec:typing}
+
+We use Curry-style System~F with lookup, abstraction, application
+and generalization at a type variable absent from the free
+variables of the context. Types are variables, arrows and
+universal quantifications. The
+\href{https://tlca.di.unito.it/opltlca/problem14.pdf}{printed rule}
+in~\cite{tlca} restricts elimination to
+\[
+ \frac{\Gamma\vdash_n M:\forall a.C\qquad \lev_a(C)\le n}
+      {\Gamma\vdash_n M:C[U/a]} .
+\]
+Substitution avoids capture and $U$ is arbitrary. Count one plus
+the number of arrows enclosing each free occurrence of $a$ in
+$C$. Take the maximum, zero for absence. Both branches count,
+quantifiers add nothing and shadowed occurrences do not count.
+Membership in $\T_n$ means existence of a finite context and
+a result type. The assertion on the problem page that order one types only
+normal forms conflicts with this rule for beta normal forms.
+Put $I=\lambda z.z$ and $A=o\to o$ for an atom $o$. In $I\,I$
+give the first copy $A\to A$ and the second $A$. This redex
+has type $A$ already at zero, hence at one. We leave the source's
+intended meaning unresolved.
+
+\subsection{Facts about trimmed derivations}
+
+Fix $2\le n\le s$. Write $\len(C)$ for the number of arrows
+on the codomain path, ignoring quantifiers. Call a type
+\emph{trimmed} if every quantifier binds at a level in
+$[1,n]$ in its own body. We recall the pruning and inversion
+arguments of~\cite{span,overlap,calls}.
+
+\begin{lemma}[Pruning and inversion]\label{lem:prune}
+A derivation can be transformed uniformly to trimmed types with
+no generalization immediately followed by elimination. Codomain
+lengths and equalities of types are preserved. If the context
+and conclusion type are already trimmed, they can be kept fixed,
+also through a beta step anywhere in the term.
+\end{lemma}
+\begin{proof}
+Call a derivation reduced when it has trimmed types, including
+the replacements in eliminations, and has no such adjacent pair.
+First observe that substitution of a trimmed type for a free atom
+in a reduced proof preserves reducedness. Induct on the proof.
+Rename the bound variables and the variables of generalization
+away from the replacement. In an elimination, the occurrences
+of the tested variable are at exactly their old positions.
+Both substitutions commute with these fresh names. At a
+generalization the variable is still absent from the context.
+The other rules commute with substitution directly. The rule
+sequence has not changed.
+
+For the transformation reserve a spare atom fresh for the
+finite proof. Traverse each type, retaining its free atoms
+and arrows. Keep quantifiers binding at levels $1,\ldots,n$.
+Discard every other quantifier and replace its bound occurrences
+by the spare atom. The bound names are chosen distinct in advance.
+The occurrences of every retained variable keep exactly their
+arrow depths. Thus the transformation preserves codomain length
+and commutes with opening a retained binder, provided the
+replacement is transformed too.
+
+Induct on the original proof. Lookup, abstraction and application
+use the transformed premises. For a retained generalization
+use the same generalization. For a discarded one substitute
+the spare atom for its variable in the transformed premise.
+Freshness leaves the context unchanged. A discarded elimination
+must have been vacuous, so its premise suffices. For a retained
+elimination use the transformed replacement. If the transformed
+premise ends in generalization, substitute that replacement
+through the proof just above the generalization instead. By the
+first paragraph this is reduced, and the generalization condition
+again leaves the context unchanged. This handles all cases.
+
+On trimmed boundaries the transformation changes no types.
+In a reduced proof the quantifier steps above a term rule are
+openings followed by generalizations. An abstraction starts
+with an arrow. It admits no immediate opening, and a final
+generalization would leave a quantifier at the root. Hence an
+abstraction typed at an arrow can be inverted at that very arrow.
+For a redex, substitute the argument derivation at the parameter
+lookups in the inverted body. Under binders weaken it and rename
+generalized variables fresh for the new context. The result
+has the required type. For a step below another rule retain
+the enclosing inference. Reduce the resulting proof again by
+the transformation, which now fixes the boundary.
+\end{proof}
+
+\begin{lemma}\label{lem:basic}
+If $\prog_s(B)\in\T_n$, there are common trimmed assumptions
+$v_i:T_i$ under which all entries have trimmed derivations,
+and $\varnothing\vdash_n P_s:T_i$ for each $i$. The result
+type of every subtree in these derivations has length at
+least $s$, including at each intervening quantifier step.
+\end{lemma}
+\begin{proof}
+Apply \cref{lem:prune}. Read the applications of the suppliers
+from the head outwards. Each gives a domain $T_i$ and a
+derivation of its argument at $T_i$. Between successive
+applications there can only be openings, since the next
+operator must have arrow type. Ignore any final quantifier steps
+after the last application.
+
+Now return to the head abstraction. Invert it at the first
+arrow and keep its parameter as an assumption. Perform the
+recorded openings on its body under this assumption. Elimination
+has no context freshness condition. After cancelling detours
+we have the precise arrow needed to invert the next abstraction.
+Repeat for the remaining slots. Open any leading quantifiers
+of the observer abstraction at fresh atoms and invert it too.
+Each observer application supplies a derivation of its argument.
+Remove the unused observer assumption in these derivations.
+Remove all assumptions for each closed supplier. Dropping unused
+assumptions preserves lookup and only relaxes freshness.
+
+To check the length bound, each slot type has length at least
+$s$ by inversion of the $s$ lambdas. For each subtree, substitute
+the supplied projections. The resulting term reduces to
+$\delta^j P_s$ for some $j\ge0$. This follows by induction on
+trees. At an application the operator either discards one
+argument by decreasing $j>0$, or returns the argument behind
+$s-1$ delays. Substitution and reduction preserve the trimmed
+result type. Its length is at least $s+j$, by opening leading
+quantifiers at fresh variables and inverting lambdas. This
+argument also applies at intermediate steps and under unused
+binders.
+\end{proof}
+
+\begin{lemma}[Variable lookup]\label{lem:lookup}
+A reduced proof for a variable first looks it up, then opens
+a prefix of its type and finally generalizes zero or more
+times. Either block of quantifier steps may be empty.
+\end{lemma}
+\begin{proof}
+Follow the proof from its conclusion towards the premises.
+All rules that can conclude a judgement on this variable,
+except lookup, are unary quantifier rules on the same variable.
+Read this finite chain in the direction from lookup to the
+conclusion. If any opening followed any generalization, the first
+such opening would immediately follow a generalization. Reduced
+proofs exclude that adjacent pair by \cref{lem:prune}.
+\end{proof}
+
+\begin{lemma}[Delayed transfer, {\cite{overlap}}]\label{lem:transfer}
+In a trimmed context containing $y:T$, suppose $y$ and
+$\delta^d V$ have a common trimmed type. If
+$n\le d+1\le\len(T)$, the delayed term also has type $T$.
+\end{lemma}
+\begin{proof}
+Write $C$ for the common type and reduce both proofs by
+\cref{lem:prune}. By \cref{lem:lookup} the proof for $y$ starts at the assumption
+$T$ and has only openings followed by generalizations.
+At their junction, fully open any remaining leading quantifiers
+at fresh atoms and immediately generalize those atoms back.
+Thus we have an instance $R$ of $T$ beginning with an arrow
+and a sequence of generalizations from $R$ to $C$.
+Starting from the delayed term at $C$, reverse that sequence
+by openings at the very atoms that were generalized. All
+are permitted by trimming. The delayed term now has type $R$.
+
+Let $S$ result from opening the leading quantifiers of $T$
+at distinct fresh atoms instead. Compare $R$ and $S$ down the
+first $d$ codomain arrows, keeping the intervening quantifiers.
+The path in $T$ has at least $d+1$ arrows. A variable in
+the domain or codomain of arrow $d+1$, numbering from one,
+has at least $d+1$ enclosing arrows, hence level at least
+$d+2>n$ in any leading binder. Such a binder therefore cannot
+affect either branch there. Its substitutions may change the
+first $d$ domains. They cannot change an intervening quantifier
+or replace an arrow on that path. In particular $R$ and $S$
+agree after those $d$ arrows, up to renaming.
+
+Rename only bound type variables, using fresh names and keeping
+the context fixed. Put $R\sim_0 S$ for equality up to this
+renaming. For $j\ge0$ put $R\sim_{j+1}S$ if, up to renaming,
+\[
+ R=\forall\vec a.(X\to R'),\qquad
+ S=\forall\vec a.(Y\to S'),\qquad R'\sim_j S'.
+\]
+Read the common prefix variables as distinct fresh atoms in
+the last condition. The comparison just proved gives $R\sim_d S$.
+
+We claim that for any trimmed pair $U\sim_j U'$ in a trimmed
+context, a typing of $\delta^j V$ at $U$ gives one at $U'$.
+Induct on $j$. Equality gives the base case. In the successor
+case write $U,U'$ in the displayed form with the prefix fresh
+for the context. Open that prefix of the given typing at those
+atoms. By \cref{lem:prune}, invert at $X\to R'$ and obtain
+$\delta^j V:R'$ with the extra assumption $b:X$. Drop this
+assumption since $b$ is unused. The induction hypothesis now
+gives $\delta^j V:S'$ without $b$. Weaken under $b:Y$, abstract
+$b$ and generalize the prefix variables in reverse order.
+This gives precisely $U'$. Applying the claim at $R,S$ and
+closing the fresh atoms of $S$ recovers $T$.
+\end{proof}
+
+\subsection{The meaning of a position}
+
+For a trimmed type $C$ put a mark at $d$ in a word $\wordof(C)$
+of length $\len(C)$ exactly when
+\begin{equation}\label{eq:meaning}
+             \varnothing\vdash_n\delta^d P_s:C .
+\end{equation}
+Such a typing forces $d+s\le\len(C)$ by inversion. This
+interpretation uses the same closed term at every occurrence.
+
+\begin{lemma}\label{lem:link}
+A final quantifier step from $C$ to $C'$ in the entry
+derivations gives $\wordof(C)\rel\wordof(C')$. Moreover
+\[
+            \drop{\wordof(X\to E)}1=\wordof(E)
+\]
+for trimmed arrows.
+\end{lemma}
+\begin{proof}
+A generalization preserves length. An opening preserves it as
+well, since the final atom under at least $s\ge n$ arrows is
+out of reach. Any mark moves forward by the same rule in the
+empty context. For generalization reverse the step by opening
+at the original variable. For an opening, suppose $C'$ has
+a mark at $d\ge n-1$. In the context $y:C$ the lookup reaches
+$C'$ by that opening. Weaken~\eqref{eq:meaning} into the
+same context and apply \cref{lem:transfer}. Indeed
+$\len(C)=\len(C')\ge d+s$. Drop the unused assumption.
+The arrow identity follows by inverting an unused abstraction
+in one direction and introducing it in the other.
+\end{proof}
+
+\begin{lemma}[First input]\label{lem:input}
+Suppose $X\to E$ is trimmed, $\len(X)\ge s$ and
+$\wordof(X\to E)$ has a mark at zero. Then
+\[
+                  \wordof(X)\rel\drop{\wordof(X\to E)}s .
+\]
+\end{lemma}
+\begin{proof}
+Invert the typing of $P_s$ at this arrow. Its first parameter
+$y:X$ is returned after $s-1$ unused lambdas. Its lookup begins
+at length at least $n$, so only abstraction changes length,
+by one each time. Thus $\len(X\to E)=\len(X)+s$.
+For a mark at $d$ of $X$, substitute $\delta^d P_s$ for $y$
+in the body derivation. Introduce a fresh unused first parameter
+of type $X$. This marks $s+d$ at the arrow.
+
+Conversely suppose $s+d$ is marked there and $d\ge n-1$.
+The terms $P_s$ and $\delta^{s+d}P_s$ have the same arrow type.
+Invert the first $s$ lambdas together. Before each inversion
+open the intervening quantifiers at the same fresh atoms in
+both proofs. At the end $y$ and $\delta^d P_s$ share a trimmed
+type in the extended context. Since
+$\len(X\to E)\ge s+d+s$, we have $\len(X)\ge d+s$.
+Apply \cref{lem:transfer} and drop the context. This proves
+the reverse implication at every required offset.
+\end{proof}
+
+\begin{proposition}\label{prop:read}
+Every typing of $\prog_s(B)$ yields an assignment.
+\end{proposition}
+\begin{proof}
+Use \cref{lem:basic} and take the word of the type at each
+slot and each subtree occurrence, including the final quantifier
+steps at that occurrence. Each slot starts marked at zero.
+Lookup, unused abstraction and application give the first three
+comparisons by \cref{lem:link}. For the fourth, use
+\cref{lem:input} at the actual operator premise $X\to E$.
+The argument has type $X$ of length at least $s$. Quantifier
+steps above the application affect its result alone. In all
+cases transitivity and passage to suffixes preserve the
+comparisons already obtained.
+\end{proof}
+
+\section{Building a typing}\label{sec:build}
+
+Continue to assume $2\le n\le s$ and put $p=n-2$.
+The first $p+1$ inputs of a word may change on a use. We
+bind their variables at the front. Passing one arrow brings
+one further variable into scope. This keeps all the remaining
+inputs available at exactly the permitted depth.
+
+\subsection{A type for a word}
+
+Fix a free atom $o$. For each nonempty suffix of a word $W$
+we need its first domain. At a mark it is a fresh, locally
+closed copy of the type for the suffix $s$ places later.
+At an unmarked position it is a variable. Here is a precise
+definition. For $H=|W|$ take fresh variables $a_0,\ldots,a_{H+p}$
+and put
+\begin{align*}
+ F(W)&=\forall a_0\ldots a_p.R_0, & R_H&=o,\\
+ R_i&=X_i\to\forall a_{i+p+1}.R_{i+1}
+          &&(0\le i<H),\\
+ X_i&=
+ \begin{cases}
+ F(\drop W{i+s})&\text{if $i$ is marked},\\
+ a_i&\text{otherwise}.
+ \end{cases}
+\end{align*}
+The recursion on words decreases length. Quantifiers for fixed
+or missing inputs may be vacuous. No variable bound outside a
+copy occurs free in it. Every nonvacuous $a_i$ occurs just
+once, in the domain of arrow $i$ counting from zero. Its binder
+precedes arrow $\max(0,i-p)$, so its level is at most $p+2=n$.
+
+\begin{lemma}[Change of use]\label{lem:change}
+If $U\rel V$ and $\Gamma\vdash_n t:F(U)$, then
+$\Gamma\vdash_n t:F(V)$.
+\end{lemma}
+\begin{proof}
+The only changes add marks at positions $i\le p$. Each
+already marked domain uses a suffix starting at index at least
+$s>p$, so stays identical up to renaming. For a new mark at
+$i$, open the preceding $i$ binders of the leading prefix at
+fresh atoms. Open the next at $F(\drop V{i+s})$. This changes
+exactly the desired domain. Reinsert a vacuous binder there
+and restore the earlier binders by generalization in reverse
+order. The atoms were chosen fresh also for the inserted type.
+Repeat for each new mark.
+\end{proof}
+
+\begin{lemma}[One arrow]\label{lem:move}
+Let $W$ be nonempty. Call a domain $X$ admissible if it is
+$F(\drop W s)$ when position zero is marked, and arbitrary
+otherwise.
+\begin{enumerate}
+\item From $f:F(W)$ and $t:X$ in $\Gamma$ with $X$ admissible,
+derive $f\,t:F(\drop W1)$.
+\item If $t:F(\drop W1)$ in $\Gamma,x:X$ for every admissible
+$X$, derive $\lambda x.t:F(W)$ in $\Gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Open $a_0$ at $X$ in the first assertion, then open
+$a_1,\ldots,a_p$ at distinct atoms fresh for the context,
+the domain and the type. Apply and generalize those $p$
+atoms back. The binder $a_{p+1}$ was already at the start
+of the codomain, so this gives precisely the tail type.
+
+For the second assertion choose the prescribed domain at a
+mark and a fresh atom otherwise. Open the first $p$ binders
+of the tail at distinct fresh atoms avoiding $X$. Abstract
+$x$ and restore those $p$ binders. Generalize at the first
+atom, or insert the vacuous binder at a mark. In both directions
+each opened variable keeps its permitted level because the
+inserted domain is independent of the remaining binders.
+For $n=2$ the middle sequence of $p$ openings is empty.
+\end{proof}
+
+\begin{proposition}\label{prop:build}
+Every assignment gives a typing of $\prog_s(B)$.
+\end{proposition}
+\begin{proof}
+Give slot $v_i$ the type $F(W_{v_i})$. At its marked initial
+position the first parameter has the prescribed type
+$F(\drop{W_{v_i}}s)$. After $s-1$ further unused parameters,
+lookup gives exactly that type. Use the second part of \cref{lem:move}
+from the inside out, then abstract the first parameter.
+This derives the supplier at the slot type.
+
+Induct on each entry. Use \cref{lem:change} from slot to
+occurrence. At $\delta t$, change the body type to the required
+tail type and weaken under any admissible domain. Apply
+\cref{lem:move}. At $f\,A$, if the first position of $f$ is
+marked, the conditional comparison and \cref{lem:change} give
+the argument its prescribed domain. Otherwise use its actual
+type. Apply \cref{lem:move} and change the tail to the result
+word by the unconditional comparison.
+
+Give $c$ the type $O=\forall a.a$. Open $O$ at $U\to O$ for
+each successive entry of type $U$. Abstract the observer and
+the slots, then apply to their typed suppliers.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}]
+For $2\le n\le s$ combine \cref{lem:finite,prop:read,prop:build}.
+For $n>s$ use the earlier construction~\cite{span}. Write
+$J(C)=\forall b.b\to C$ with $b$ fresh. Give each slot
+$S=\forall a.a\to J^{s-1}(a)$, inhabited by $P_s$.
+The outer variable has level $s+1\le n$. Every subtree has
+type $J^j(S)$ for some $j$. An unused abstraction adds one
+$J$. Application removes a $J$ if present. At $j=0$ open
+$S$ at the argument type and add $s-1$ copies of $J$ to that
+type. Finish with the same observer. This includes $s=1$.
+Termination was shown in \cref{sec:test}.
+\end{proof}
+
+\section{Scope and verification}
+
+Giannini and Ronchi Della Rocca reported fixed-order inference
+in~\cite[pp.~18--19]{tacs}. We follow the printed TLCA rule,
+with $n$ on both judgements. The
+\repo{sources/README.md}{source notes} record the discrepancy
+between the TLCA bibliography and the journal metadata.
+We have not checked the full text of~\cite{inco} and make
+no priority claim.
+
+Calls can be arbitrarily long and operators can be computed.
+The proof uses the same $P_s$ at every slot and freely changes
+domains at unused binders. Different suppliers require more
+information at a position. A direct test on arbitrary terms,
+including open ones, remains unresolved here.
+
+\subsection{Formal correspondence}
+
+Lean uses $k=s-1$. It writes $P_s$ as \texttt{first k}
+and $\delta^d P_s$ as \texttt{hold d (first k)}. It numbers the slots first, then the tree
+occurrences in preorder. Each edge is stored with nonnegative
+weight from the higher endpoint to the lower, reversing the
+equation if necessary. Its kind retains the direction for
+propagation. The walk condition quantifies over finite walks.
+Lean checks the inductive closure, the index bounds and the
+equivalence. The spanning forest algorithm is described on paper.
+The \repo{scripts/positions.py}{Python illustration} has separate
+\repo{tests/test_positions.py}{regression tests}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations\\
+\midrule
+Terms and types & \code{SpanTree}{term}{18}, \code{SpanTable}{program}{11}, \code{Syntax}{Deriv}{66}\\
+\Cref{def:rules} & \code{TailCloseRules}{rules}{32}, \code{TailCloseRules}{Reach}{44}, \code{TailCloseRules}{active}{51}, \code{TailCloseRules}{test}{57}\\
+\Cref{def:assignment} & \code{TailDemandSeries}{Link}{19}, \code{TailDemandSeries}{Read}{34}, \code{TailCloseForest}{matching}{42}\\
+\Cref{lem:finite} & \code{TailCloseSound}{sound}{34}, \code{TailCloseBound}{finite}{26}, \code{TailCloseBands}{Bands.bound}{20}, \code{TailCloseExact}{complete}{13}\\
+\Cref{lem:prune} & \code{Normalize}{normalize}{117}, \code{Contract}{contract}{47}, \code{OverlapStable}{stable}{26}\\
+\Cref{lem:basic} & \code{DifferenceBlock}{Row.under}{46}, \code{OverlapRow}{unpack}{42}, \code{SpanMeasure}{measure}{39}, \code{TailDemandRead}{height}{9}\\
+\Cref{lem:lookup,lem:transfer} & \code{Blocks}{decompose}{70}, \code{FixedPrefix}{through}{72}, \code{OverlapTransfer}{recover}{21}\\
+\Cref{lem:link} & \code{TailDemandWitness}{arrow}{36}, \code{TailDemandWitness}{close}{50}, \code{TailDemandWitness}{opening}{58}\\
+\Cref{lem:input,prop:read} & \code{TailDemandProjection}{underBoth}{8}, \code{TailDemandProjection}{sendInput}{49}, \code{TailDemandRead}{necessary}{68}\\
+\Cref{lem:change} & \code{TailBuildForm}{valid}{55}, \code{TailBuildCost}{cost}{6}, \code{TailBuildMark}{markRaw}{21}, \code{TailBuildUse}{useLink}{29}\\
+\Cref{lem:move} & \code{TailBuildMove}{consume}{14}, \code{TailBuildMove}{abstractInput}{27}, \code{TailBuildArrow}{eliminate}{24}, \code{TailBuildArrow}{introduce}{35}\\
+\Cref{prop:build,th:main} & \code{TailBuildSupplier}{supply}{22}, \code{TailBuildExact}{sufficient}{32}, \code{SpanTable}{upper}{67}, \code{TailCloseExact}{exact}{35}\\
+Controls & \code{TailCheckGuard}{guard}{26}, \code{TailCheckExamples}{computed}{15}, \code{TailCheckExamples}{threshold}{23}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+The proof uses only bundled libraries. The script checks
+\repo{formal/audit.json}{exact axiom sets}, limited to
+propositional extensionality, classical choice and quotient
+soundness, and replays the project in a fresh kernel.
+Codex developed the proofs and this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+
+\bibitem{span}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/span.pdf}{Counting skipped arguments in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{overlap}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/overlap.pdf}{When the last argument of a projection matters}.
+Companion paper, 2026.
+
+\bibitem{calls}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/calls.pdf}{How many arguments of a projection must be compared?}
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

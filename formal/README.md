@@ -2,6 +2,16 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Forced positions
+
+Run `(cd formal && lake build FrontierResearch.TailCheckExamples)`. [Paper](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Receipt](../results/positions-check.json) · [Replay](../results/positions-formal.txt)
+
+- [Tree grammar](FrontierResearch/SpanTree.lean#L10) · [Whole program](FrontierResearch/SpanTable.lean#L11) · [Preorder comparisons](FrontierResearch/TailCloseRules.lean#L32) · [Position closure](FrontierResearch/TailCloseRules.lean#L44) · [Test](FrontierResearch/TailCloseRules.lean#L57) · [Exact theorem](FrontierResearch/TailCloseExact.lean#L35)
+- [Empty-context witness](FrontierResearch/TailDemandWitness.lean#L8) · [Common openings](FrontierResearch/TailDemandProjection.lean#L8) · [First inputs](FrontierResearch/TailDemandProjection.lean#L49) · [Read a typing](FrontierResearch/TailDemandRead.lean#L68)
+- [Closed suffixes](FrontierResearch/TailBuildForm.lean#L55) · [Cost](FrontierResearch/TailBuildCost.lean#L6) · [Change of use](FrontierResearch/TailBuildUse.lean#L29) · [One arrow](FrontierResearch/TailBuildArrow.lean#L24) · [Supply](FrontierResearch/TailBuildSupplier.lean#L22) · [Build a typing](FrontierResearch/TailBuildExact.lean#L32)
+- [Flattening](FrontierResearch/TailCloseForest.lean#L42) · [Balanced walks](FrontierResearch/TailCloseSound.lean#L34) · [Finite range](FrontierResearch/TailCloseBound.lean#L26) · [Bound on consistent inputs](FrontierResearch/TailCloseExact.lean#L7) · [Sufficiency](FrontierResearch/TailCloseExact.lean#L13)
+- [Ignored argument](FrontierResearch/TailCheckGuard.lean#L26) · [Computed operator](FrontierResearch/TailCheckExamples.lean#L15) · [Separate Python illustration](../scripts/positions.py)
+
 ## Short and long calls
 
 Run `(cd formal && lake build FrontierResearch.SpineBoundSharp FrontierResearch.LateCallLimits)`. [Paper](../output/pdf/calls.pdf) · [Review](../reviews/calls.md) · [Receipt](../results/calls-check.json) · [Replay](../results/calls-formal.txt)

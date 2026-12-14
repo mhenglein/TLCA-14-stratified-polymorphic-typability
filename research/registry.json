@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C016",
         "C017",
@@ -1465,7 +1465,13 @@
         "research/claims/C105.md",
         "research/claims/C106.md",
         "research/claims/C107.md",
-        "research/claims/C108.md"
+        "research/claims/C108.md",
+        "research/approaches/A034.md",
+        "research/claims/C109.md",
+        "research/claims/C110.md",
+        "research/claims/C111.md",
+        "research/claims/C112.md",
+        "research/claims/C113.md"
       ],
       "reviews": []
     },
@@ -3656,7 +3662,7 @@
       "status": "completed",
       "path": "research/approaches/A033.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "Q002",
         "C092",
@@ -3685,7 +3691,7 @@
       "status": "established",
       "path": "research/claims/C103.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C092",
         "C093"
@@ -3715,7 +3721,7 @@
       "status": "established",
       "path": "research/claims/C104.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C092",
         "C093",
@@ -3743,7 +3749,7 @@
       "status": "established",
       "path": "research/claims/C105.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C096",
         "C098",
@@ -3774,7 +3780,7 @@
       "status": "established",
       "path": "research/claims/C106.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C092",
         "C098",
@@ -3804,7 +3810,7 @@
       "status": "established",
       "path": "research/claims/C107.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C103",
         "C104",
@@ -3832,7 +3838,7 @@
       "status": "established",
       "path": "research/claims/C108.md",
       "owner": "Codex TLCA-14-call-release",
-      "next_step": "When a first call appears only after substituting a projection, can it supply a missing comparison? Determine whether such observations suffice on all projection lists, then address arbitrary suppliers and used binders.",
+      "next_step": "Use C112 for arbitrary lists of the same first projection. Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
       "depends_on": [
         "C097",
         "C103",
@@ -3852,6 +3858,178 @@
       ],
       "reviews": [
         "reviews/calls.md"
+      ]
+    },
+    {
+      "id": "A034",
+      "title": "Following the inputs of shared projections",
+      "status": "completed",
+      "path": "research/approaches/A034.md",
+      "owner": "Codex TLCA-14-tail-release",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "Q002",
+        "C092",
+        "C098",
+        "C103",
+        "C108"
+      ],
+      "evidence": [
+        "notes/tail-tests.md",
+        "notes/tail-lower.md",
+        "notes/tail-build.md",
+        "notes/tail-close.md",
+        "notes/tail-check.md",
+        "paper/positions.tex",
+        "output/pdf/positions.pdf",
+        "results/positions-check.json",
+        "results/positions-formal.txt"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Every typing supplies the directed comparisons",
+      "status": "established",
+      "path": "research/claims/C109.md",
+      "owner": "Codex TLCA-14-tail-release",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C092",
+        "C098"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailDemandSeries.lean",
+        "formal/FrontierResearch/TailDemandWitness.lean",
+        "formal/FrontierResearch/TailDemandProjection.lean",
+        "formal/FrontierResearch/TailDemandRead.lean",
+        "notes/tail-lower.md",
+        "paper/positions.tex",
+        "output/pdf/positions.pdf",
+        "results/positions-check.json",
+        "results/positions-formal.txt"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "The directed comparisons suffice for a common typing",
+      "status": "established",
+      "path": "research/claims/C110.md",
+      "owner": "Codex TLCA-14-tail-release",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C092",
+        "C103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailBuildForm.lean",
+        "formal/FrontierResearch/TailBuildCost.lean",
+        "formal/FrontierResearch/TailBuildPrefix.lean",
+        "formal/FrontierResearch/TailBuildMark.lean",
+        "formal/FrontierResearch/TailBuildUse.lean",
+        "formal/FrontierResearch/TailBuildMove.lean",
+        "formal/FrontierResearch/TailBuildArrow.lean",
+        "formal/FrontierResearch/TailBuildSupplier.lean",
+        "formal/FrontierResearch/TailBuildExact.lean",
+        "notes/tail-build.md",
+        "paper/positions.tex",
+        "output/pdf/positions.pdf",
+        "results/positions-check.json",
+        "results/positions-formal.txt"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "Forced positions have a finite cutoff on all inputs",
+      "status": "established",
+      "path": "research/claims/C111.md",
+      "owner": "Codex TLCA-14-tail-release",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailCloseRules.lean",
+        "formal/FrontierResearch/TailCloseRange.lean",
+        "formal/FrontierResearch/TailCloseBands.lean",
+        "formal/FrontierResearch/TailCloseBound.lean",
+        "formal/FrontierResearch/TailCloseExact.lean",
+        "notes/tail-close.md",
+        "paper/positions.tex",
+        "output/pdf/positions.pdf",
+        "results/positions-check.json",
+        "results/positions-formal.txt"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "Signed walks decide every list of shared first projections",
+      "status": "established",
+      "path": "research/claims/C112.md",
+      "owner": "Codex TLCA-14-tail-release",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C109",
+        "C110",
+        "C111"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailCloseRules.lean",
+        "formal/FrontierResearch/TailCloseRange.lean",
+        "formal/FrontierResearch/TailCloseAssign.lean",
+        "formal/FrontierResearch/TailCloseFill.lean",
+        "formal/FrontierResearch/TailCloseForest.lean",
+        "formal/FrontierResearch/TailCloseSound.lean",
+        "formal/FrontierResearch/TailCloseBands.lean",
+        "formal/FrontierResearch/TailCloseBound.lean",
+        "formal/FrontierResearch/TailCloseExact.lean",
+        "notes/tail-close.md",
+        "paper/positions.tex",
+        "output/pdf/positions.pdf",
+        "results/positions-check.json",
+        "results/positions-formal.txt"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "The guard distinguishes ignored and computed arguments",
+      "status": "established",
+      "path": "research/claims/C113.md",
+      "owner": "Codex TLCA-14-tail-release",
+      "next_step": "Can the same propagation distinguish inputs of projections of different arities at one shared position? Then address arbitrary suppliers and used inner binders.",
+      "depends_on": [
+        "C104",
+        "C107",
+        "C108",
+        "C112"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailCheckGuard.lean",
+        "formal/FrontierResearch/TailCheckExamples.lean",
+        "scripts/positions.py",
+        "tests/test_positions.py",
+        "notes/tail-check.md",
+        "paper/positions.tex",
+        "output/pdf/positions.pdf",
+        "results/positions-check.json",
+        "results/positions-formal.txt"
+      ],
+      "reviews": [
+        "reviews/positions.md"
       ]
     }
   ]

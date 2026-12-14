@@ -1,5 +1,7 @@
 # Checking late and ignored inputs
 
+**Outcome.** [C112](../research/claims/C112.md) proves the direct test for all these lists. [Article](../output/pdf/positions.pdf) · [Review](../reviews/positions.md) · [Clean verification](../results/positions-check.json). The dated note below records the original stage of work.
+
 14 December 2026 · [#252](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/252) · [base](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/aaa2ea2ab8ca2a9285ab68626a2c04f5ddbd637f)
 
 Use [the earlier short-call theorem](../research/claims/C104.md) to type the reviewer's list [r x, r y, (δ x)y] with s=n=2, then prove that the guard stays off at δ x. Check the old missing-pair examples and threshold through their prior theorems. Independently implement the finite propagation on raw trees, checking differences as soon as comparisons are added. Verify against known families, invalid inputs and empty lists. This implementation is an illustration, separate from the Lean proof.
