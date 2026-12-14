@@ -204,3 +204,24 @@ Balance.conflictOnly proves the unprobed trial always passes and the
 combined forest balances. Its requirement closure passes exactly at
 equal arities. The case with a discarded first result therefore needs
 the second closure even when the function has a used parameter.
+
+## Seventh route after the short-path counterexample
+
+At 2d1b454 the demand rule has a false negative if a shorter path is
+accepted by the same comparison. Try a different comparison for an
+entire short path. Put j+2 ≤ n. Take λx.x R₁ … Rⱼ where the Rᵢ are
+arbitrary terms in scope outside x. Require every use of the shared f
+to begin with f (δ^j A). Keep A locally, recursively doing the same
+inside it. Retain all Rᵢ once at the binding in unused local bindings.
+Allow j = 0 and zero calls.
+
+Seek equivalence at every surrounding context. In the forward direction
+extract typings of the Rᵢ from the original supplier. Keep them outside
+the original redex and use ordinary reductions under those bindings.
+For the converse read the retained arguments and the erased receiver
+in one context. Give f the single scheme ∀α.(D₁ → … → Dⱼ → α) → α,
+where Dᵢ is the type of Rᵢ in this context. Check the opening level
+j+2. Insert f around each payload top down at its own result type.
+Use the preceding graph theorem after these contextual replacements.
+Test the boundary on the trial, an identity shared across different
+heads, nested calls in arbitrary scopes and a discarded failing Rᵢ.
