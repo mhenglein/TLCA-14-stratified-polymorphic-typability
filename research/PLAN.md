@@ -122,6 +122,12 @@ Find a direct criterion for D S when S S passes but the return test is silent, t
 
 [A025](approaches/A025.md) combines two independent routes. [C067](claims/C067.md) settles the all-width comparison left open in A024. [C068](claims/C068.md) starts from the first position at which an opening can change a domain. Propagate the constraint down the shared type, check [the last projection](claims/C069.md), then construct [matching instances](claims/C070.md). The [proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/2f13b8d83ec92333599133d1a8de6d158e81d7db) includes counterexamples to dropping the receiver premise and to the older tests at a single redex. Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
 
+## Simultaneous calls
+
+[A026](approaches/A026.md) compares [two descents](claims/C071.md), follows [all the edges of a block](claims/C072.md) and proves the converse for [a graph of calls](claims/C073.md) and [one redex](claims/C074.md). [C075](claims/C075.md) rules out a bound on how many entries one must test together. [Article](../output/pdf/together.pdf) · [Review](../reviews/together.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/196)
+
+What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions. Separate any restriction to small subfamilies from a method that can follow an unbounded number of links. Compare the receiver that grows with a cycle against a receiver fixed before the graph is chosen.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

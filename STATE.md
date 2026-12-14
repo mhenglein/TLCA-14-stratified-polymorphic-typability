@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 25 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 26 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Simultaneous calls
+
+[Paper](output/pdf/together.pdf) · [LaTeX](paper/together.tex) · [Proof map](formal/README.md#simultaneous-calls) · [Review](reviews/together.md) · [Receipt](results/together-check.json) · [Replay](results/together-formal.txt) · [Release #196](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/196)
+
+[A026](research/approaches/A026.md) compares [two independently reduced inputs](research/claims/C071.md) and [all the calls in a block](research/claims/C072.md). The latter test counts forward and backward steps on a closed walk through the original bindings. It is exact on [the graph program](research/claims/C073.md) and [a single redex](research/claims/C074.md). At every order n≥1, even all selections of up to b calls can miss a failure on b+1 calls. [No fixed b works](research/claims/C075.md). After the only first step these counterexamples pass even at zero.
+
+[Q002](research/questions/Q002.md) and [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) remain open. What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
 
 ## Following first arguments under self-application
 

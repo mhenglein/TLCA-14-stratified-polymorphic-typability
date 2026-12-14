@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Simultaneous calls
+
+Run `(cd formal && lake build FrontierResearch.InheritControls FrontierResearch.ManyCallsLimit)`. [Paper](../output/pdf/together.pdf) · [Review](../reviews/together.md) · [Receipt](../results/together-check.json) · [Replay](../results/together-formal.txt)
+
+- Follow [two descents](FrontierResearch/InheritWalk.lean#L8) from a self-call. The [projection](FrontierResearch/InheritProject.lean#L63) and [selected arguments](FrontierResearch/InheritInput.lean#L35) supply the [shared judgment](FrontierResearch/InheritJoint.lean#L8). [Observation](FrontierResearch/InheritWalk.lean#L42) · [Collision](FrontierResearch/InheritWalk.lean#L50) · [No converse](FrontierResearch/InheritControls.lean#L36).
+- [Extract](FrontierResearch/DifferenceBlock.lean#L26) and [reuse](FrontierResearch/DifferenceBlock.lean#L46) one list of domains. At two long projections each [edge](FrontierResearch/DifferenceEdge.lean#L29) forces a unit difference. [Independent reductions](FrontierResearch/DifferenceObserve.lean#L78) preserve [zero signed weight](FrontierResearch/DifferenceCycle.lean#L105) on every closed walk. [Exact on graph programs](FrontierResearch/DifferenceWalk.lean#L72).
+- [One redex](FrontierResearch/ManyCallsTerm.lean#L61) tests the family. [Factor](FrontierResearch/ManyCallsFactor.lean#L24) the active call, [recover](FrontierResearch/ManyCallsExtract.lean#L74) one shared domain and apply [the receiver theorem](FrontierResearch/ManyCallsJoint.lean#L57). The [criterion](FrontierResearch/ManyCallsBuild.lean#L46) for the redex uses only signed walks and the order. [Arbitrarily large minimal failures](FrontierResearch/ManyCallsLimit.lean#L14) and [strict reducts at zero](FrontierResearch/ManyCallsLimit.lean#L24).
+
 ## Following successive first arguments
 
 Run `(cd formal && lake build FrontierResearch.DomainChainControls FrontierResearch.LastPathExact)`. [Paper](../output/pdf/chain.pdf) · [Readings](../reviews/chain.md) · [Clean check](../results/chain-check.json) · [Replay](../results/chain-formal.txt)

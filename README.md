@@ -4,13 +4,11 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
-**[Following first arguments](output/pdf/chain.pdf)**. Let D = λp.p p and start with the m-argument first projection Q. Replace Q by λf.f Q a total of h times. D Q passes [exactly from order m+1+2h](research/claims/C070.md), even though its only first step gives a term typable at zero. The same argument gives an [exchange rule](research/claims/C068.md) under self-application. [LaTeX](paper/chain.tex) · [Lean](formal/FrontierResearch/DomainChainExact.lean#L14) · [Review](reviews/chain.md)
-
-**[What one shared call can reveal](output/pdf/guard.pdf)**. Replace the head of a call and leave its arguments linked to the original binder. Following a return to that binder gives an [exact projection test](research/claims/C066.md). It catches D Pₙ at order n. The same idea gives an [exact safety condition](research/claims/C064.md) for copying arguments. [LaTeX](paper/guard.tex) · [Lean](formal/FrontierResearch/RecallExact.lean#L76) · [Review](reviews/guard.md)
+**[How many calls must agree?](output/pdf/together.pdf)** At every positive order a closed term with one redex can fail while every smaller selection of its passive calls passes. The first reduction removes the conflict. A [signed walk](research/claims/C073.md) decides two families exactly. For arbitrary programs it gives a [necessary test](research/claims/C072.md). [LaTeX](paper/together.tex) · [Lean](formal/FrontierResearch/ManyCallsLimit.lean#L24) · [Review](reviews/together.md)
 
 **[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction.
 
-**Direct tests so far.** We have exact answers for [nested iterates](output/pdf/descent.pdf), [two rows of calls](output/pdf/columns.pdf) and [normal partners of the identity at two and three](output/pdf/partners.pdf). A [four-step rule](research/claims/C050.md) reduces a family of self-applications to smaller terms.
+**Direct tests so far.** We have exact answers for [nested first arguments](output/pdf/chain.pdf), [calls returning to the original binding](output/pdf/guard.pdf), [nested iterates](output/pdf/descent.pdf), [two rows of calls](output/pdf/columns.pdf) and [normal partners of the identity at two and three](output/pdf/partners.pdf). A [four-step rule](research/claims/C050.md) reduces a family of self-applications to smaller terms.
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
@@ -32,7 +30,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/chain-check.json) · [Fresh replay](results/chain-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/together-check.json) · [Fresh replay](results/together-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -45,6 +43,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| Simultaneous calls in stratified polymorphism | [together.tex](paper/together.tex) | [Read](output/pdf/together.pdf) |
 | Following first arguments under self-application | [chain.tex](paper/chain.tex) | [Read](output/pdf/chain.pdf) |
 | Copying arguments and following a binding through reduction | [guard.tex](paper/guard.tex) | [Read](output/pdf/guard.pdf) |
 | How many arguments must move together? | [prefix.tex](paper/prefix.tex) | [Read](output/pdf/prefix.pdf) |

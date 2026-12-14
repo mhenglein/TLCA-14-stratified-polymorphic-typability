@@ -106,6 +106,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-chain-release
   - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
 
+- [A026: Simultaneous calls in stratified polymorphism](../research/approaches/A026.md) (completed)
+  - Owner: Codex TLCA-14-together-release
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -388,6 +392,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-chain-release
   - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
 
+- [C071: A self-call compares independent descents at the same positive depth](../research/claims/C071.md) (established)
+  - Owner: Codex TLCA-14-together-release
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+
+- [C072: One height vector survives independent reductions of a whole block](../research/claims/C072.md) (established)
+  - Owner: Codex TLCA-14-together-release
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+
+- [C073: Signed walks decide a graph of calls on equal projections](../research/claims/C073.md) (established)
+  - Owner: Codex TLCA-14-together-release
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+
+- [C074: One selector with normal arguments has the same signed-walk criterion](../research/claims/C074.md) (established)
+  - Owner: Codex TLCA-14-together-release
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+
+- [C075: No fixed number of entries suffices to detect failure at a common receiver](../research/claims/C075.md) (established)
+  - Owner: Codex TLCA-14-together-release
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -406,4 +430,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.
+  - Next: What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.

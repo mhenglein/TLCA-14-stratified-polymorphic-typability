@@ -1,0 +1,911 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/92c07dee37bc512ea8689ac77521988ed415c5a0/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/92c07dee37bc512ea8689ac77521988ed415c5a0/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\face}{\partial}
+
+\title{Simultaneous calls in stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many uses of one binding must be checked together? At every
+positive order, a single closed redex can fail although every
+proper subfamily of its passive calls succeeds. Every strict
+reduct of the example is typable at order zero. We give an exact
+test for two families of programs. Walk along the calls in either
+direction. Up to the arity of the supplied projection, every closed walk
+must use as many forward as backward steps. The
+same condition is necessary on blocks inside arbitrary reducts.
+We also show how to compare inputs to a self-application after
+independent reductions. A direct criterion for arbitrary terms remains open.
+\end{abstract}
+
+\section{One redex and an arbitrary number of calls}
+
+Let $\T_n$ consist of the open or closed terms typable at order $n$
+under the rule displayed in TLCA Problem~14~\cite{tlca}. Take
+$P_s=\lam x_1\ldots x_s.x_1$ for $s\ge1$ and $I=P_1$. Write
+$F\,U^r$ for $F$ applied to $r$ copies of $U$, associating to the
+left. The superscript counts arguments, so $F\,U^0=F$.
+
+Choose $m\ge0$ and a list $G=(e_1,\ldots,e_l)$ of directed
+edges on $0,\ldots,m-1$. Loops and repetitions are allowed.
+Each vertex names a parameter. Put
+\begin{align*}
+ C_{(i,j)} &= x_i\,x_j,\\
+ R_G &= \lam x_{m-1}\ldots x_0 z.z\,C_{e_l}\cdots C_{e_1},\\
+ A_G &= R_G\,P_s^m, \qquad H=\lam r.r\,P_s^m .
+\end{align*}
+The list is read backwards so that adjoining an edge at its front
+adds one argument on the right. Write $R_e=R_{(e)}$ for a single
+edge and $R_\varnothing$ for the empty list, keeping all $m$
+parameters. Now separate the calls into different closed normal
+forms. The following term has just one redex, at its root.
+\begin{equation}\label{eq:B}
+ B_G =
+ \bigl(\lam p z.z\,(p\,R_{e_l})\cdots(p\,R_{e_1})
+       \,(p\,R_\varnothing\, I^{s-1}\,P_s^m)\bigr)\,P_s .
+\end{equation}
+Call the first $l$ arguments of $z$ \emph{passive}. The last is
+\emph{active}. Its first $s$ arguments allow the selector $P_s$
+to deliver the empty entry, to which we supply $m$ projections.
+
+\begin{definition}
+A walk in $G$ can take each edge in either direction and can
+repeat edges. A forward step has weight $1$, a backward step
+weight $-1$. Write $Z(G)$ if every closed walk has weight zero,
+where weights add along a walk.
+\end{definition}
+
+\begin{theorem}\label{th:main}
+Under the displayed rule, for $n\ge1$,
+\[
+  A_G\in\T_n \quad\Longleftrightarrow\quad B_G\in\T_n
+  \quad\Longleftrightarrow\quad n>s\ \text{or}\ Z(G).
+\]
+Equivalently, $H$ accepts all $R_e$ at one domain in one context.
+\end{theorem}
+
+\begin{example}\label{ex:shortcut}
+At $n=s=2$, the two edges $0\to1\to2$ work. Adding $0\to2$
+makes both programs fail. There is no directed cycle, but the
+walk $0,1,2,0$ weighs $1+1-1=1$. At order three both programs
+work with all three edges. This example separates the test from
+a check for directed cycles.
+\end{example}
+
+\begin{corollary}\label{cor:many}
+Fix $1\le n\le s$. For every $b\ge1$ let $m=b+1$ and take
+the directed cycle $G$ on these $m$ vertices in cyclic order.
+Then $B_G\notin\T_n$, yet every positive number of strong beta steps
+from $B_G$ gives a member of $\T_0$. For every list $F$ of at
+most $b$ edges drawn from $G$, in any order and with repetitions,
+$B_F\in\T_n$. Likewise, the whole family of entries fails at
+$H$, while each such list succeeds at that same $H$. Each list may use
+its own typing.
+\end{corollary}
+
+Thus even at a fixed order there is no uniform bound on the size
+of an incompatible subfamily needed to witness failure. The receiver
+can vary with the bound. A test that inspects all the links together
+can still be short, as \cref{th:main} illustrates.
+
+The question concerns the stratification of Giannini and Ronchi
+Della Rocca~\cite{tacs,inco}. The 1991 paper discusses fixed-order
+inference on pp.~18--19. For the same authors and pages
+115--173, the problem list gives a different title and volume~110.
+We use the title and volume~109 recorded for the DOI
+of~\cite{inco}. Comparison of the displayed rule with the full journal
+text remains open. A terminating auxiliary procedure for this rule
+is given in~\cite{local}. Here we seek operations on the untyped term.
+The proof explains why one vector of numbers must work across the
+whole program, even when no evaluation shows the calls together.
+Section~\ref{sec:descent} gives a second way to compare calls at
+arbitrary sites.
+
+\section{What an application remembers}\label{sec:rules}
+
+We use finite pure lambda terms up to renaming bound variables,
+finite contexts and Curry-style System~F. Take lookup, application,
+abstraction and generalization as usual. The generalized atom must
+be absent from the free type variables of the context. For
+elimination use capture-free substitution and the rule
+\[
+  \frac{\Gamma\vdash_n M:\forall a.S \qquad \dep_a(S)\le n}
+       {\Gamma\vdash_n M:S[U/a]} .
+\]
+The replacement $U$ is arbitrary. The level $\dep_a(S)$ is the
+maximum of one plus the number of enclosing arrows over free
+occurrences of $a$ in $S$, zero for no occurrences. Count both
+arrow branches. Quantifiers add nothing and shadow their own names.
+Membership in $\T_n$ asks for some context and result type.
+
+\begin{remark}[The order-one sentence]\label{rem:order}
+The question asks for $n\ge2$. Our extra case $n=1$ uses
+the same displayed rules. The list also describes the order-one
+terms as precisely the normal forms. That sentence conflicts
+with the unrestricted arrow rules. For instance, take $m=s=1$
+and $G=\varnothing$. With $X$ an atom, at every order we have
+\[
+ \frac{\vdash_n\lam x z.z:(X\arr X)\arr(X\arr X)
+           \qquad\vdash_n I:X\arr X}
+      {\vdash_n(\lam x z.z)\,I:X\arr X} .
+\]
+Both premises use only lookup and abstraction. This instance
+of $A_G$ has a redex, as does $I\,I\in\T_0$. No opening occurs
+in either derivation. We take the rule as defining the system.
+\end{remark}
+
+For an atom $a$ and types $B,C$ define the path length by
+\[
+ L(a)=0,\qquad L(B\arr C)=1+L(B),\qquad
+ L(\forall a.B)=L(B).
+\]
+
+\begin{lemma}[Proof reduction, cf.~{\cite{chain}}]\label{lem:reduce}
+For membership we may assume that every quantifier has level
+between $1$ and $n$ and that at each term node openings precede
+generalizations. This reduction of proofs acts uniformly on
+shared contexts and types. It preserves the number $L(T)$ of arrows
+seen by following domains from the root of a type $T$, skipping
+quantifiers. Membership passes to subterms and to all finite strong
+beta reducts.
+\end{lemma}
+\begin{proof}
+Call a quantifier live if its level lies in $[1,n]$. Call a type
+trim if all its quantifiers are live. In a reduced proof every
+type, including every replacement, is trim, and no opening follows
+a generalization immediately. We establish two facts.
+\begin{align}
+ \Gamma\vdash_n t:A
+   &\ \Longrightarrow\ \pi\Gamma\vdash_n t:\pi A
+           \quad\text{by a reduced proof},\label{eq:prune}\\
+ \Gamma\vdash_n t:A\ \text{by a reduced proof},\quad t\to_\beta u
+   &\ \Longrightarrow\ \Gamma\vdash_n u:A .\label{eq:step}
+\end{align}
+Only the first implication changes types.
+
+\emph{Pruning.} Fix an injective renaming of free atoms that
+misses an atom $o$. Apply it everywhere. At each quantifier
+retain the binder if live. Otherwise delete it and send only
+its own occurrences to $o$. Decide on the original levels,
+using fresh bound names. Write $\pi$ for this map and apply it
+pointwise to contexts. In a body below a prefix, use the same
+map for occurrences of the prefix variables, keeping the names
+of the survivors. No arrow or path to a surviving occurrence
+changes. In particular $L(\pi A)=L(A)$.
+
+For a free atom $a$ renamed to $a'$, we have
+$\pi(S[U/a])=(\pi S)[\pi U/a']$. At a variable this is lookup
+in the renaming, and at an arrow use induction on both children.
+At $\forall b.C$ choose $b$ fresh for $a,U$ and the target
+names. Its bound occurrences are disjoint from the substituted
+leaves, so neither their paths nor their set changes. Make the
+same decision on $b$ on both sides, then apply induction in
+the extended map. This also proves commutation with opening a
+retained binder by treating its name as free in the body.
+
+\emph{Cancellation.} Substituting trim types for free atoms in a
+reduced proof preserves reduction of the proof. Induct on the
+rules, choosing a generalized name fresh for the new context and
+the substituends, and extending the substitution by that renaming
+under the generalization. More explicitly, if $\rho$ fixes $a$
+and its replacements for all other atoms omit $a$, then
+\[
+                   \dep_a(\rho S)=\dep_a(S).
+\]
+For a leaf the equality follows from these two conditions,
+regardless of the arrow depth inside a replacement. For an
+arrow use the two inductive equalities and take the maximum,
+adding one just when positive. At a binder for $a$ both
+levels vanish. Rename any other binder fresh and use the
+induction hypothesis inside it. This applies at each opening
+after choosing its bound name fresh. Substitution at other
+atoms commutes with that opening if we also act on its
+replacement, by the same structural induction. No rule changes kind. Thus a new opening of a trim universal by
+a trim type can always be performed in reduced form. If the last
+rule generalized $a$, substitute the replacement throughout its
+premise. Freshness for the context fixes every assumption. In
+all other cases just append the opening.
+
+We prove \eqref{eq:prune} by induction over the last rule.
+\begin{itemize}
+\item Lookup in $\pi\Gamma$ reads exactly the mapped type.
+Abstraction takes a premise with the mapped assumption and
+introduces the mapped arrow. In application the two mapped
+domain types are identical.
+\item For generalization of $a$ to $\forall a.S$, the renamed
+$a'$ is fresh for $\pi\Gamma$. If live, generalize $a'$ in
+the reduced premise. Otherwise substitute $o$ for $a'$
+throughout it. The context stays put and the result is
+$(\pi S)[o/a']=\pi(\forall a.S)$, with no new rule needed.
+\item For opening, a deleted binder had level zero, since
+an over-level binder cannot be opened. Its substitution was
+vacuous. For a retained binder, open the pruned premise at
+$\pi U$ by cancellation. The commutation formula gives
+exactly the pruned conclusion. Every replacement or assumption
+introduced in these cases is trim.
+\end{itemize}
+
+\emph{Contraction.} In a reduced proof a lambda at an arrow
+ends in abstraction. Its term rule produces an arrow, so cannot
+be followed immediately by an opening. Generalizations, if any,
+would leave a universal result. At a root redex the application
+premises therefore provide
+\[
+   \Gamma,x:B\vdash_n V:C,\qquad \Gamma\vdash_n W:B .
+\]
+Substitution gives $\Gamma\vdash_n V[W/x]:C$. Induct on the
+first proof. Replace a lookup of $x$ by the second proof,
+weakening below intervening lambdas. Keep other lookups,
+rebuild the two arrow rules, freshen generalizations to avoid
+capture, and replay each opening with its unchanged premise type.
+Restore any rules above the application. This proves
+\eqref{eq:step} at the root. For a step in a child use induction
+on its enclosing term rules and restore all rules above the
+changed child. The new proof need not be reduced.
+
+Iterate \eqref{eq:prune} and \eqref{eq:step} in that order.
+A subterm has its own subproof, with enclosing parameters
+available as free slots. For several judgments, use the same
+$\pi$ in each round, including on proofs whose terms stand
+still. Equal types remain equal.
+\end{proof}
+
+\begin{lemma}[One list of domains]\label{lem:block}
+In a reduced proof of $F\,U_{m-1}\cdots U_0$ in context $\Gamma$,
+one can read a type $A$ of $F$ and types $T_i$ of the $U_i$.
+Starting at $A$, remove one arrow of domain $T_i$ at each step
+in decreasing order of $i$, opening a prefix on the result before
+the next step. Every reduced proof of
+$\lam x_{m-1}\ldots x_0.t$ at $A$ in the same context gives a
+proof of $t$ with all $x_i:T_i$ present together.
+\end{lemma}
+\begin{proof}
+Read the application rules from outside in. After an intermediate
+application the type needed is an arrow. No final generalization
+can supply that arrow. Retain the intervening openings. At the very
+last application ignore final generalizations. This gives the stated
+list, empty if $m=0$.
+
+Now read the list forwards. At the first arrow invert abstraction,
+retaining its domain assumption. Carry out the recorded openings
+on the proof of the body. This is legitimate under the extended
+context since openings only require the level condition. To keep
+the proof reduced, cancel any generalization that meets an opening
+as in \cref{lem:reduce}. No premise context changes in this
+cancellation. More explicitly, a recorded segment
+$T_i\arr B_i$ followed by openings $B_i\leadsto C_i$ transforms
+a reduced proof of $\lam x_i.V:T_i\arr B_i$ in $\Delta$ into
+\[
+ \Delta,x_i:T_i\vdash_n V:B_i
+ \quad\Longrightarrow\quad
+ \Delta,x_i:T_i\vdash_n V:C_i .
+\]
+Apply the cancellation argument once per opening. The replacement
+types are trim since the recorded list comes from a reduced proof.
+If another argument remains, $C_i$ is its arrow. Induction on
+the remaining list proves the assertion.
+\end{proof}
+
+\begin{lemma}[A long projection~{\cite{projection}}]\label{lem:long}
+Suppose $P_s$ has type $T$ at $n\le s$. Then $L(T)>0$. No
+eligible quantifier before its first arrow binds any occurrence
+in the domain of that arrow. Every use of a variable of type $T$
+has that same domain and the same length $L(T)$, even after
+quantifier rules.
+\end{lemma}
+\begin{proof}
+Write $T=\forall\vec b.(E\arr R)$, using pairwise distinct
+names. The first arrow exists because abstraction introduces
+one and quantifier rules preserve every existing arrow.
+Prove the following two invariants from introduction of the
+outermost lambda upwards.
+\begin{enumerate}
+\item Each $b_i$ occurring in $E$ has level at least $s+1$
+at its binder.
+\item Each atom free in $E$ outside that prefix has level at
+least $s+1$ in the whole type.
+\end{enumerate}
+At introduction the prefix is empty. A free atom of $E$ occurs
+in the returned variable at lookup. Generalization cannot bind
+it while the first variable has assumption $E$. Opening replaces
+only bound occurrences. Each of the $s$ abstractions therefore
+adds one arrow above a surviving occurrence. This gives the
+second invariant. A subsequent generalization either transfers
+an atom from the second invariant to the first or leaves both
+unchanged. When opening, the first invariant implies that the
+removed binder misses $E$. Substitution keeps all other bound
+names fresh and preserves the deep occurrences of free atoms.
+Hence both invariants hold throughout.
+
+For a variable with assumption $T$ use induction again, now
+on the rules above lookup. Keep the arrow and $E$ up to bound
+renaming. Keep also the first invariant and the fact that every
+atom free in $E$ outside the prefix is free in the assumption.
+Freshness for the assumption prevents generalizing such an atom.
+An eligible opening misses $E$ and preserves the levels of the
+remaining prefix binders. This proves the claim, including
+$L=1+L(E)$ after every use.
+\end{proof}
+
+\begin{proposition}\label{prop:observation}
+Suppose a finite strong reduction from $M\in\T_n$ reaches a term
+containing
+\[
+  (\lam x_{m-1}\ldots x_0.t)\,U_{m-1}\cdots U_0 .
+\]
+Draw $i\to j$ if each of $U_i,U_j$ reduces to some $P_s$ with
+$s\ge n$ and some reduct of $t$ contains $x_i\,x_j$ with the
+indicated bindings. The two arities may differ. Each reduction
+is independent and may have length zero. Then every closed walk
+in this graph has weight zero, at any order $n\ge0$.
+\end{proposition}
+\begin{proof}
+Apply \cref{lem:reduce,lem:block} to the occurrence. Give vertex
+$i$ the number $h_i=L(T_i)$. For one edge at a time, use the
+chosen reductions in the body and the two arguments. At each
+step reduce the proofs of all three together. The assumption and
+its supplier still agree and the original numbers are unchanged,
+by \cref{lem:reduce}. The slots remain identified under extra
+binders. For precision, the three judgments initially have the form
+\[
+ \Delta\vdash_n t:B,\quad
+ \Gamma_i\vdash_n U_i:T_i,\quad
+ \Gamma_j\vdash_n U_j:T_j,\qquad
+ \Delta(x_i)=T_i,\quad\Delta(x_j)=T_j .
+\]
+The supplier contexts need not coincide with the body context.
+At a step in just one of the terms apply \eqref{eq:prune} to
+all three and \eqref{eq:step} only to that one. The displayed
+lookup equalities now hold with $\pi$ on both sides. Even at
+$i=j$ the two supplier proofs can move independently. Iterating
+leaves the same two lengths, whatever the reductions. At the
+indicated application the function has type
+$E\arr B$ and the argument has type $E$. By \cref{lem:long},
+\begin{equation}\label{eq:height}
+           h_i=L(E\arr B)=1+L(E)=1+h_j .
+\end{equation}
+The last equality needs rigidity on the argument side too.
+The numbers were fixed before choosing an edge. Thus every walk
+has weight equal to its starting height minus its ending height.
+\end{proof}
+
+\section{Exactness for the two programs}
+
+Conversely, if $Z(G)$ holds, choose a root in each connected
+component of the underlying undirected graph. Let $h_i$ be the
+weight of any walk from $i$ to its root. It is independent of the
+walk by reversing one choice and appending it to the other.
+Translate all heights by a constant to make them nonnegative,
+possible since the graph is finite. Prepending one edge gives
+\eqref{eq:height}. This also gives a finite test. Compute heights
+along a spanning forest, then check each edge once.
+
+\subsection{Building a common type}\label{sec:build}
+
+Write $O=\forall a.a$, $J=\forall a.(a\arr a)$ and $k=s-1$.
+Define, with $c$ fresh at each step,
+\[
+ W_0(X)=X,\qquad W_{d+1}(X)=\forall c.(c\arr W_d(X)),
+ \qquad F(X)=X\arr W_k(X).
+\]
+For every $X$, the projection has type $F(X)$. Abstract its
+ignored arguments from the inside out, generalizing their fresh
+types separately. If $Z(G)$, take $T_i=F^{h_i+1}(O)$.
+For each edge $i\to j$, $T_i=F(T_j)$, so $x_i\,x_j$ is typable.
+If instead $n>s$, take all $T_i=\forall a.F(a)$. The outer
+binder has level $s+1$. At each function occurrence open it at
+$T_j$ itself. This works for every graph.
+
+In either construction every $R_e$ for $e\in G$, $R_\varnothing$
+and $R_G$ have the common type
+\[
+       A=T_{m-1}\arr\cdots\arr T_0\arr O\arr O .
+\]
+Indeed, give the observer $z$ type $O$. After each argument its
+result can again have type $O$, since at $n\ge1$ we may open $O$
+at $B\arr O$ for any argument type $B$. Supply each projection
+at its $T_i$. This proves membership of $A_G$ and types
+$H$ at $A\arr(O\arr O)$.
+
+Let $J^k\arr X$ denote $k$ successive domains $J$ with result
+$X$. In \eqref{eq:B} give $p$ and its supplier the type
+$A\arr J^k\arr A$. Each passive use now works, and the active
+use recovers $A$ after the $k$ identities. The remaining
+projections give $O\arr O$. Use $z:O$ again. This proves the
+sufficient direction for $B_G$.
+
+\subsection{Recovering all edges from one domain}
+
+Write $\J_n(H;(V_e)_{e\in G})$ when some $\Gamma,A,B$ satisfy
+\[
+    \Gamma\vdash_n H:A\arr B,\qquad
+    \Gamma\vdash_n V_e:A\quad(e\in G).
+\]
+This is an intermediate assertion. The test in \cref{th:main}
+needs only the graph and the two integers $n,s$.
+
+\begin{lemma}\label{lem:shared}
+If $n\le s$ and $\J_n(H;(R_e)_{e\in G})$, then $Z(G)$.
+\end{lemma}
+\begin{proof}
+Reduce all the proofs together. Invert abstraction on $H$ and
+apply \cref{lem:block} to $r\,P_s^m$ under $r:A$. For $m=0$
+there are no edges. Otherwise the first arrow at $r$ was obtained
+from $A$ by openings alone. Perform those same openings on each
+$R_e:A$, cancelling adjacent generalizations where necessary.
+Indeed, for $m>0$ write $A\leadsto T_{m-1}\arr B$
+for this initial segment. Each premise $R_e:A$ can undergo it
+in the original context, since openings only test the quantified
+body and the chosen replacement. Invert the first lambda at
+this very arrow and use the recorded openings on $B$, now
+under $x_{m-1}:T_{m-1}$. The rest is the induction in
+\cref{lem:block}. Thus we put the very same $T_i$ on all
+parameters of all entries. The projection proofs may use the
+extra assumption $r:A$. Their types are what matters in
+\cref{lem:long}. At each entry's unique edge obtain
+\eqref{eq:height}, hence $Z(G)$.
+\end{proof}
+
+\begin{lemma}\label{lem:active}
+If $n\le s$ and $B_G\in\T_n$, then $\J_n(H;(R_e)_{e\in G})$.
+\end{lemma}
+\begin{proof}
+Reduce the proof and invert the root application and the
+abstractions. In the body let $p:T$, where $P_s$ has type $T$.
+Write $t=p\,R_\varnothing\,I^k$. Apply \cref{lem:block} to
+$t\,P_s^m$ and let $A$ be the type read at $t$. Replay that
+list of applications and openings on a fresh variable $r:A$,
+weakening the projection proofs. Abstracting gives a proof
+of $H:A\arr B$ in the body context, for some $B$.
+
+By \cref{lem:long}, at every passive and active call the first
+domain of $p$ is the same. Thus for each $e$ take the proof of
+$R_e$ at its passive call and replace the proof of
+$R_\varnothing$ at the active call. Both uses are under the
+same assumptions $\Delta$, including $p:T$ and $z$.
+In particular the active proof has a premise pair
+$p:E\arr C$ and $R_\varnothing:E$. The passive proof gives
+$p:E\arr C_e$ and $R_e:E$, with no need for $C=C_e$. Keep
+the first active premise and the second passive premise. The
+result type is still $C$, so every intervening generalization
+keeps its freshness condition. Replaying the remainder gives
+$p\,R_e\,I^k:A$. Substitute the supplied projection for $p$,
+weakening its proof into the body context. Retain $\Delta$,
+including the now unused assumption for $p$, so that $H$ keeps
+its typing. All the $R_e$ are closed. We have obtained
+$\J_n(H;(P_s\,R_e\,I^k)_{e\in G})$.
+
+Let $V_e^j$ be the result after $j$ of the $s$ successive
+head contractions in $P_s\,R_e\,I^k$. At $j=0$ we have the
+judgments just proved. For $0\le j\le s$ the invariant is
+\[
+ \pi^j\Delta\vdash_n H:\pi^j A\arr\pi^j B,\qquad
+ \pi^j\Delta\vdash_n V_e^j:\pi^j A\quad(e\in G).
+\]
+For $j<s$ use \eqref{eq:prune} on every judgment, then
+\eqref{eq:step} on each entry. This keeps the receiver
+proof and the newly pruned domain. At $j=s$ all the ignored
+arguments have gone, so $V_e^s=R_e$, as required.
+\end{proof}
+
+\begin{proof}[Completion of \cref{th:main}]
+For necessity assume $n\le s$. Apply \cref{prop:observation}
+to $A_G$ without any steps. For $B_G$ apply
+\cref{lem:active,lem:shared}. The common-domain case follows
+from \cref{lem:shared}. Section~\ref{sec:build} proves all three
+converses.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:many}]
+The cycle has weight $m$. Any list of at most $b$ of its edges
+misses an edge. Cut there and assign consecutive heights
+decreasing along the remaining path. This satisfies every
+retained edge even with repetitions. Apply \cref{th:main}.
+
+All entries and $H$ are closed normal forms. In the body of
+\eqref{eq:B} the heads $p,z$ are variables. The only first
+step substitutes $P_s$ for $p$. The copies can now use different
+types. In each passive $R_{(i,j)}$ use $x_i:O\arr O$,
+$x_j:O$ and $z:O\arr O$, taking the other parameters at $O$.
+This works because $i\ne j$. If the resulting entry type is
+$E$, its copy of $P_s$ takes $E\arr J^k\arr E$.
+
+For the active copy, type the empty entry with all $m$
+parameters at $\forall a.F(a)$ and the observer at $O$.
+The empty entry simply returns that observer. Use the same
+selector construction at this entry's own type. Each $I$ has
+type $J$ and each remaining projection has the prescribed type
+by generalization alone. Give the outer observer the successive
+actual result types as domains and $O$ as final result. No
+quantifier was opened. Thus the first reduct belongs to
+$\T_0$, and \cref{lem:reduce} covers every further step.
+\end{proof}
+
+\section{Following two inputs independently}\label{sec:descent}
+
+The graph test uses an explicit block. A different operation
+works when a single parameter is applied to itself. Write
+$D=\lam p.p\,p$. Start at $U$. Reduce by any finite number of
+strong beta steps to $\lam f.N$. Choose any occurrence of
+$f\,V$ in $N$ referring to this binder and continue at $V$.
+This is one \emph{descent}. Keep enclosing variables as free
+slots numbered outwards from the nearest surrounding binder.
+In particular a site may lie under further lambdas. In a call
+$f\,V\,W$ only $V$ is selected at that head. Repeat, allowing
+also a final finite reduction.
+
+For fresh $z,w,p$ and $d\ge0$ form the following untyped
+two-input test of~\cite{observation}.
+\[
+ S_d(X,Y)=
+ \lam z.(\lam w.I)
+ \bigl((\lam p.z\,(p\,X)\,(D\,(p\,Y\,I^d)))\,P_{d+1}\bigr).
+\]
+Free slots in $X,Y$ with equal indices agree. The new binders
+do not capture them.
+
+\begin{theorem}\label{th:inherit}
+In any finite strong reduct of $M\in\T_n$ choose a subterm
+$(\lam p.N)\,U$ with a subterm $p\,p$ of $N$ using that binding.
+Start twice at $U$ and make the same positive number of descents
+on each side. Reduction lengths and sites are independent.
+Let the final terms be $X,Y$.
+\begin{enumerate}
+\item At $n\ge1$, $\J_n(D;(X,Y))$ holds, with one common domain.
+\item At $n\ge2$, $S_d(X,Y)\in\T_n$ for every $d\ge0$.
+\item At any order the endpoints cannot be $I$ and $\lam u.P_a$
+with $a\ge2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Here $\J_n(D;(X,Y))$ uses a single domain for both inputs.
+We first show how one descent on each side preserves this
+agreement.
+
+\emph{The common assumption.}
+The induction step starts with two possibly different lambdas
+$\lam f.N_1,\lam f.N_2$ at one input type $T$ of $\lam p.N$.
+Reduce all three proofs together and keep the names of their
+new types. The receiver proof at an arrow ends in abstraction. Thus
+$p:T$ occurs unchanged at the self-call even below other
+lambdas. Inverting the application there gives the two uses
+\[
+         p:C\arr E,\qquad p:C .
+\]
+We recall why the domain of the assumption of $f$ is fixed
+when $f$ is called~\cite{chain}. After lookup, quantifier rules
+cannot decrease $L$. The function use therefore reaches length
+$L(C)+1>L(T)$. Both supplied terms are lambdas. In a reduced
+proof each first receives an arrow $A\arr B$ by abstraction
+and only generalizations can follow. Thus
+$T=\forall\vec a.(A\arr B)$ with $L(T)=1+L(A)>0$.
+This last inequality matters. From $\forall a.a$ an opening
+could supply a new leading universal. Here every substitution
+below the prefix is protected by the existing arrow.
+
+Suppose the terminal leaf on the domain path were not bound
+by $\vec a$. Then opening the first binder leaves this path
+intact, including its tip. It removes exactly that binder
+from the prefix. This follows by traversing the path. Each
+arrow and each inner quantifier remains, and the terminal
+leaf is not a replacement site. Induction on the number of
+openings preserves the length, contradicting strict growth.
+The function proof ends at an arrow so no generalization
+intervenes. Hence a binder of $\vec a$ binds that leaf. It
+was free in $A$ before the final generalizations. In particular
+$L(A)>0$. Otherwise $A$ consists of a prefix followed by
+this free atom. No sequence of openings from $f:A$ could
+expose the arrow needed to call $f$. We have proved
+$L(C)\ge L(T)\ge2$.
+
+Number arrow positions on a domain path from zero. After
+$i<L(T)$ turns, write the remaining type as
+$\forall\vec a.(G\arr R)$. Position $i$ is fixed if
+$\vec a$ binds no occurrence in $G$. Only this local prefix
+is tested. In the reduced proof, at old positive
+positions this property is invariant under quantifier rules
+at the root. To check this, generalization only extends
+the root prefix. For opening, removing the leading binder
+cannot remove an inner prefix binder. Substitute for its
+occurrences. Every old arrow on the path remains. At each
+positive position strictly before the old leaf, the old
+prefix still immediately precedes that arrow. By freshness,
+no insertion can add an occurrence of a binder from this
+prefix. No such occurrence is removed either. Thus the same
+prefix binders affect the indicated domain before and after
+substitution. No assertion is needed about positions created
+at the former leaf. Let $l=L(T)$. Denote fixedness
+of position $i$ in $S$ by $F_i(S)$. By induction over the
+two sequences of quantifier rules starting at lookup, for
+every $0<i<l$ we have
+\[
+ F_i(T)\iff F_i(C\arr E),\qquad F_i(T)\iff F_i(C).
+\]
+The base case is equality. Each step uses the invariance just
+proved, since the length at the previous step is at least $l$.
+At position $l-1$ the domain has no further arrow. Its single
+leaf is free in $A$, so no local prefix binds it. This gives
+$F_{l-1}(T)$. For $1\le i<l-1$ use the first equivalence at
+$i+1$, remove one arrow by definition and then use the second at $i$:
+\[
+ F_{i+1}(T)\ \Longrightarrow\ F_{i+1}(C\arr E)
+          \iff F_i(C)\ \Longrightarrow\ F_i(T).
+\]
+Descending induction gives every $F_i(T)$ for $1\le i<l$.
+Taking $i=1$ gives $F_0(A)$.
+
+\emph{The inputs.}
+Define domain projection, retaining the leading prefix, by
+\[
+ \face a=a,\qquad \face(G\arr R)=G,\qquad
+ \face(\forall a.S)=\forall a.\face S .
+\]
+Write $A=\forall\vec b.(G\arr R)$.
+By $F_0(A)$ no $b_j$ occurs free in $G$. At a selected
+$f\,V$ the function proof must open this entire prefix.
+After $j$ openings the suffix of the prefix still precedes
+an arrow with domain $G$. Indeed the next substitution
+acts only on the result, since its name is absent from
+$G$. Induction on $j$ gives the premise $V:G$.
+Restore that prefix on the type of $V$ by
+vacuous generalizations. This gives $\face A$. For example, an opening at
+$\forall a.(G\arr R)$ with $a$ absent from $G$ leaves
+$G$ at the input. A vacuous generalization of its proof
+recovers $\forall a.G$ up to renaming. Repeat in reverse
+order for the whole prefix. Replace all
+surrounding assumptions by $O$, possible at $n\ge1$ since a
+lookup at $O$ can recover each old assumption. Repeat the
+generalizations on the supplied lambda, now on this proof of
+$V$. They are fresh for the new context. Projection commutes
+with generalization, so the result is precisely $\face^2 T$.
+Use enough $O$ slots for both selected inputs.
+
+\emph{The receiver.}
+It remains to type $D$ with domain $\face^2 T$. Project each
+of the two original lookup proofs twice. At positive length,
+projection commutes with opening, since the first arrow already
+exists. A level can only decrease and a fresh atom stays fresh.
+Indeed
+$\face(\forall a.S)=\forall a.\face S$ and, when $L(S)>0$,
+$\face(S[U/a])=(\face S)[U/a]$. For the latter identity
+strip the prefix. Substitution reaches the existing arrow
+and acts separately on its two children. Taking its domain
+commutes with this action. Every retained occurrence has lost
+one arrow and no new occurrence is introduced by projection.
+Thus a legal opening remains legal, even when vacuous.
+Generalization is still fresh since the new assumption has
+no new free atoms. Inducting along either sequence above
+lookup gives a sequence above lookup of the projected type.
+Since $L(T)\ge2$ and subsequent lengths cannot decrease, we
+may repeat the argument. For a fresh parameter $v$ we get
+\[
+ v:\face^2 T\vdash_n v:\face^2(C\arr E)=\face C,
+ \qquad v:\face^2 T\vdash_n v:\face^2 C .
+\] Since $L(C)\ge2$, open the leading prefix of
+$C$ at atoms to reach an arrow $B\arr R$. Replay these openings
+on the two projections to give $B$ and $\face B$. Open the
+prefix of $B$ on both. We now have an arrow and its exact
+domain. All openings are allowed because the original proof
+is reduced, the atom substitutions add no depth and projection
+cannot increase a level. Apply and abstract to obtain $D$.
+
+\emph{Iteration.}
+To start, use the two copies of the argument proof at the chosen
+redex. Each independent reduction preserves a common domain by
+\cref{lem:reduce}. Apply the step just proved and continue with
+receiver $D$, which itself contains the requisite self-call.
+This proves the first assertion.
+
+For the second assertion, if the common domain is $A$, use
+$p:A\arr J^d\arr A$ with $z:O$. Both calls work and the active
+result can be handed to $D$. The unused $w$ takes the resulting
+type. It remains to check the excluded endpoints.
+
+\emph{Why the endpoints conflict.}
+We recall the special case of~\cite[Section~6]{columns}
+that we need. Suppose $I,\lam u.P_a$ have a common type $T$
+accepted by $D$. Use reduced proofs. Let $R(S)$ count arrows
+on the path following results, skipping quantifiers, and put
+$Q(S)=R(\face S)$. Opening cannot decrease $R$, since it replaces leaves only.
+It cannot decrease $Q$ either. If $L(S)=0$ then $Q(S)=0$.
+Otherwise an arrow precedes any replacement on this path,
+so projecting after opening is opening the projection.
+Apply monotonicity of $R$ to the projection. Generalization
+changes neither count. Induction gives both inequalities for
+every sequence after lookup.
+Before the final generalizations on $I$ we have $B\arr C$,
+where a variable of type $B$ is used at $C$. Thus
+$R(B)\le R(C)$. There are two cases for the end of the
+result path of $B$.
+\begin{enumerate}
+\item If bound inside $B$, no instantiation of the outer
+prefix of $T$ can extend that path. At every use $Z$ of $T$
+we have $Q(Z)=R(B)<R(T)$.
+\item Otherwise its free atom must remain at the same tip
+of $C$. The variable assumption prevents generalizing that
+atom. Thus the result paths of $B,C$ have equal length and
+end in the same atom. Instantiating an atom in the leading
+prefix of $T$ adds the same length on both paths. Therefore
+$R(Z)=1+Q(Z)$ at every use $Z$.
+\end{enumerate}
+The case is determined before either use. For clarity, induct
+on the openings above lookup. An internally bound tip is
+untouched. Two identical free tips receive identical substitutions
+when their binder is opened, so their new suffixes have equal
+length and either identical free tips or matching internal
+binders. Internal binders stay out of reach beneath the first
+arrow. A final generalization changes neither count.
+
+In particular, whether the original tip in $B$ is bound
+inside $B$ does not depend on a choice of use. The conclusion
+is a disjunction of two universal statements. Either
+$Q(Z)<R(T)$ for \emph{all} uses $Z$, or
+$R(Z)=1+Q(Z)$ for \emph{all} uses $Z$.
+At the self-call take the two uses $X\arr Y$ and $X$.
+Since $Q(X\arr Y)=R(X)\ge R(T)$, the first case is impossible.
+Applying the second case twice yields
+\[
+ 1+R(Y)=R(X\arr Y)=1+Q(X\arr Y)=1+R(X),
+       \qquad R(X)=1+Q(X).
+\] Replay the openings to $X\arr Y$ on
+both entries. From $I$ we get a use of $X$ at $Y$, hence
+$Q(Y)\ge Q(X)$. From the other lambda we get $P_a:Y$.
+The returned first variable keeps at least the result length
+of its assumption. The $a$ lambdas add $a$ arrows, so
+$R(Y)\ge Q(Y)+a$. Together these imply $a\le1$, a contradiction.
+For $n=0$ first use $\T_0\subseteq\T_1$ by weakening the order
+bound, and then apply the descent argument.
+\end{proof}
+
+\begin{example}
+With $a\ge2$, take $U=\lam f.v\,(f\,I)\,(\lam z.f\,(\lam u.P_a))$.
+One descent on each side rules out $D\,U$ at every order.
+Yet $D\,I$ and $D\,(\lam u.P_a)$ both pass at two, and every
+application of either endpoint to either endpoint passes at
+zero~\cite{observation}. Conversely, in $D\,(\lam f.f\,I)$
+the sole first input gives $I,I$. All tests $S_d(I,I)$ pass at
+two, while the original term first passes at four~\cite{chain}.
+\end{example}
+
+The equal-depth comparison is necessary only. It does not decide
+which reductions to explore. The cycle example rules out a fixed
+size for tests of simultaneous compatibility, even on normal
+entries. Neither argument rules out a general operation following
+arbitrarily many binding links. Finding one with a converse is
+the remaining question.
+
+\section{Formal verification}
+
+In the Lean development, \texttt{first k} denotes $P_{k+1}$.
+Variables use de Bruijn indices. The following links point to
+the declarations at the proof revision.
+\begingroup
+\small\raggedright
+\begin{description}
+\item[Low order and blocks.]
+\code{Low}{redex}{103},
+\code{DifferenceBlock}{extract}{26},
+\code{DifferenceBlock}{Row.under}{46},
+\code{Return}{firstLocked}{126},
+\code{DifferenceEdge}{unit}{29},
+\code{DifferenceObserve}{observed}{78},
+\code{DifferenceCycle}{audit}{105}.
+\item[Direct program.]
+\code{DifferenceGraph}{program}{16},
+\code{DifferenceGraph}{exact}{89},
+\code{DifferenceWalk}{Walk}{7},
+\code{DifferenceWalk}{criterion}{72},
+\code{DifferenceCycle}{shortcut}{75},
+\code{DifferenceCycle}{unbounded}{64}.
+\item[One selector.]
+\code{ManyCallsJoint}{Joint}{10},
+\code{ManyCallsJoint}{jointIff}{57},
+\code{ManyCallsFactor}{factor}{24},
+\code{ManyCallsFactor}{unwrap}{65},
+\code{ManyCallsTerm}{test}{18},
+\code{ManyCallsTerm}{singleRedex}{61},
+\code{ManyCallsExtract}{requireJoint}{74},
+\code{ManyCallsBuild}{exact}{46},
+\code{ManyCallsBuild}{equivalence}{56}.
+\item[No fixed bound.]
+\code{ManyCallsAfter}{strictZero}{82},
+\code{ManyCallsLimit}{family}{14},
+\code{ManyCallsLimit}{unbounded}{24},
+\code{ManyCallsLimit}{controls}{37}.
+\item[Paired descents.]
+\code{InheritInput}{Site}{8},
+\code{InheritProject}{self}{63},
+\code{InheritJoint}{pass}{8},
+\code{InheritWalk}{Walk}{8},
+\code{Switch}{test}{20},
+\code{InheritWalk}{observed}{42},
+\code{TailGap}{impossible}{104},
+\code{InheritWalk}{conflict}{50},
+\code{InheritControls}{mixed}{16},
+\code{InheritControls}{insufficient}{36}.
+\end{description}
+\endgroup
+
+Run \texttt{python3 scripts/check\_formal.py} from the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+The proof uses only the bundled libraries. The
+\repo{formal/audit.json}{audit} checks the exact axiom sets and
+the script runs fresh kernel replay. Only propositional
+extensionality, classical choice and quotient soundness are allowed.
+Bibliographic observations and discussion of open questions are
+outside the formal results. Codex developed this paper and proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{projection}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/projections.pdf}{The exact order of a shared projection}.
+Companion paper, 2026.
+
+\bibitem{chain}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/chain.pdf}{Following first arguments under self-application}.
+Companion paper, 2026.
+
+\bibitem{columns}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/columns.pdf}{Comparing two calls before they meet}.
+Companion paper, 2026.
+
+\bibitem{observation}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/observation.pdf}{What can a reduction observe?}
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

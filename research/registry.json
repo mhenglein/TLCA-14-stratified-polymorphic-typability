@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Which direct operation can test compatibility of all first arguments, including calls under distinct intervening binders, for an arbitrary receiver? Require necessity and sufficiency for open and closed inputs.",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
       "depends_on": [
         "C016",
         "C017",
@@ -1424,7 +1424,12 @@
         "research/claims/C067.md",
         "research/claims/C068.md",
         "research/claims/C069.md",
-        "research/claims/C070.md"
+        "research/claims/C070.md",
+        "research/claims/C071.md",
+        "research/claims/C072.md",
+        "research/claims/C073.md",
+        "research/claims/C074.md",
+        "research/claims/C075.md"
       ],
       "reviews": []
     },
@@ -2571,6 +2576,165 @@
       ],
       "reviews": [
         "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "Simultaneous calls in stratified polymorphism",
+      "status": "completed",
+      "path": "research/approaches/A026.md",
+      "owner": "Codex TLCA-14-together-release",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "depends_on": [
+        "Q002",
+        "C016",
+        "C019",
+        "C041",
+        "C068"
+      ],
+      "evidence": [
+        "notes/inherit.md",
+        "notes/differences.md",
+        "notes/manycalls.md",
+        "paper/together.tex",
+        "output/pdf/together.pdf",
+        "results/together-check.json",
+        "results/together-formal.txt"
+      ],
+      "reviews": [
+        "reviews/together.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "A self-call compares independent descents at the same positive depth",
+      "status": "established",
+      "path": "research/claims/C071.md",
+      "owner": "Codex TLCA-14-together-release",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "depends_on": [
+        "C019",
+        "C041",
+        "C068",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/InheritFace.lean",
+        "formal/FrontierResearch/InheritProject.lean",
+        "formal/FrontierResearch/InheritInput.lean",
+        "formal/FrontierResearch/InheritJoint.lean",
+        "formal/FrontierResearch/InheritWalk.lean",
+        "formal/FrontierResearch/InheritControls.lean",
+        "notes/inherit.md",
+        "paper/together.tex",
+        "output/pdf/together.pdf",
+        "results/together-check.json",
+        "results/together-formal.txt"
+      ],
+      "reviews": [
+        "reviews/together.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "One height vector survives independent reductions of a whole block",
+      "status": "established",
+      "path": "research/claims/C072.md",
+      "owner": "Codex TLCA-14-together-release",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "depends_on": [
+        "C006",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DifferenceBlock.lean",
+        "formal/FrontierResearch/DifferenceEdge.lean",
+        "formal/FrontierResearch/DifferenceObserve.lean",
+        "formal/FrontierResearch/DifferenceCycle.lean",
+        "notes/differences.md",
+        "paper/together.tex",
+        "output/pdf/together.pdf",
+        "results/together-check.json",
+        "results/together-formal.txt"
+      ],
+      "reviews": [
+        "reviews/together.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "Signed walks decide a graph of calls on equal projections",
+      "status": "established",
+      "path": "research/claims/C073.md",
+      "owner": "Codex TLCA-14-together-release",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "depends_on": [
+        "C072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DifferenceGraph.lean",
+        "formal/FrontierResearch/DifferenceWalk.lean",
+        "formal/FrontierResearch/DifferenceCycle.lean",
+        "notes/differences.md",
+        "paper/together.tex",
+        "output/pdf/together.pdf",
+        "results/together-check.json",
+        "results/together-formal.txt"
+      ],
+      "reviews": [
+        "reviews/together.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "One selector with normal arguments has the same signed-walk criterion",
+      "status": "established",
+      "path": "research/claims/C074.md",
+      "owner": "Codex TLCA-14-together-release",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "depends_on": [
+        "C016",
+        "C019",
+        "C073"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManyCallsTerm.lean",
+        "formal/FrontierResearch/ManyCallsJoint.lean",
+        "formal/FrontierResearch/ManyCallsFactor.lean",
+        "formal/FrontierResearch/ManyCallsExtract.lean",
+        "formal/FrontierResearch/ManyCallsBuild.lean",
+        "notes/manycalls.md",
+        "paper/together.tex",
+        "output/pdf/together.pdf",
+        "results/together-check.json",
+        "results/together-formal.txt"
+      ],
+      "reviews": [
+        "reviews/together.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "No fixed number of entries suffices to detect failure at a common receiver",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "Codex TLCA-14-together-release",
+      "next_step": "What operation checks a whole family of uses under the same binder when neither the receiver nor the supplied arguments have a prescribed form? Test it on arbitrary open terms and prove both directions.",
+      "depends_on": [
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManyCallsAfter.lean",
+        "formal/FrontierResearch/ManyCallsLimit.lean",
+        "formal/FrontierResearch/DifferenceCycle.lean",
+        "notes/manycalls.md",
+        "paper/together.tex",
+        "output/pdf/together.pdf",
+        "results/together-check.json",
+        "results/together-formal.txt"
+      ],
+      "reviews": [
+        "reviews/together.md"
       ]
     }
   ]
