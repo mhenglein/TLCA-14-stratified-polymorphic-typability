@@ -1,0 +1,64 @@
+{
+  "revision": "67c0220550346fc343d85255d9e6d926393d8d0e",
+  "created_utc": "2026-12-14T10:35:49.742107+00:00",
+  "python": "3.13.13",
+  "status": "PASS",
+  "gate": "PASS",
+  "infrastructure": "PASS",
+  "formal": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Clean checkout of the recorded commit with existing installed runtimes. The separate labelled replay is in joint-supply-check.json.",
+  "unit_tests": 73,
+  "lean_toolchain": "v4.33.1",
+  "formal_summary": "formal checks: PASS (v4.33.1; 3171 audited declaration(s); 520 modules; fresh kernel replay)",
+  "research_experiments": {
+    "status": "PASS",
+    "registered": 2,
+    "scheduled": 1,
+    "not_scheduled": [
+      "E002"
+    ],
+    "rows": [
+      {
+        "id": "E001",
+        "mode": "acceptance",
+        "status": "PASS",
+        "command": [
+          "{python}",
+          "experiments/order_two.py"
+        ],
+        "timeout_seconds": 180,
+        "exit_code": 0
+      }
+    ]
+  },
+  "source_file_count": 1072,
+  "clean_source_manifest_sha256": "e5ded707745415851f1b2a2ecf7f2f1d3dc8ffda209c74dc4f88536d3bc11f44",
+  "manifest_encoding": "SHA-256 of the UTF-8 Python json.dumps of the tracked path to file SHA-256 map, with sort_keys=True and separators=(',', ':')."
+}

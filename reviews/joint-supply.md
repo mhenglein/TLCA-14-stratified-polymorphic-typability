@@ -171,3 +171,21 @@ results give 24 without axioms, 53 with `propext` only, five with
 `Quot.sound` only, 97 with both and 70 with those two and
 `Classical.choice`. [Full replay](../results/joint-supply-formal.txt)
 covers the aggregate with the original inventory.
+
+## Clean reproduction of all seven claims
+
+At `67c0220550346fc343d85255d9e6d926393d8d0e` the command
+`python3 scripts/reproduce.py --output <fresh-directory> --formal`
+passed in a fresh checkout using the installed runtimes. Choose a new
+output directory outside the source tree. The [compact receipt](../results/joint-supply-reproduction.json)
+records all 73 tests passing, E001 passing and E002 unscheduled.
+Lean 4.33.1 checked the axiom inventories of 3,171 declarations,
+replayed 520 modules and replayed the aggregate in a fresh kernel.
+The original 2,922 inventory entries were unchanged.
+
+All 1,072 file hashes in the clean receipt agreed with the committed
+tree. The formal sources, scripts and tests were unchanged since
+`7eb518c`. Regenerating the separate labelled suite reproduced its
+input, source and certificate digests. The subsequent evidence commit
+only records this review, the compact receipt and the formal check
+output. The next open comparison is recorded in [Q002](../research/questions/Q002.md#simultaneous-calls-at-local-bindings).
