@@ -38,3 +38,5 @@ import FrontierResearch.ParityLimit
 import FrontierResearch.SquarePathExact
 import FrontierResearch.TransferBoundExact
 import FrontierResearch.RecallControls
+import FrontierResearch.LastPathExact
+import FrontierResearch.DomainChainControls
