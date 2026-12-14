@@ -43,3 +43,4 @@ import FrontierResearch.DomainChainControls
 import FrontierResearch.ManyCallsLimit
 import FrontierResearch.InheritControls
 import FrontierResearch.UniversalLimit
+import FrontierResearch.OpaqueControls
