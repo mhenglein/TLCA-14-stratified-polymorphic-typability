@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 23 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 24 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## When a call returns to the original binder
+
+[Paper](output/pdf/guard.pdf) · [LaTeX](paper/guard.tex) · [Proof map](formal/README.md#following-a-binding-through-reduction) · [Review](reviews/guard.md) · [Receipt](results/guard-check.json) · [Replay](results/guard-formal.txt) · [Release #182](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/182)
+
+[A024](research/approaches/A024.md) proves that an [extra lambda](research/claims/C063.md) saves a trailing erasure. For r ≥ 1 copied inputs, k trailing erasures and a supply with m leading lambdas the [exact universal conditions](research/claims/C064.md) at n ≥ 2 are k ≥ n−2 and m ≥ r+n−1. An [observed call](research/claims/C065.md) can justify a stronger bound for a particular term.
+
+[Following a returned binding](research/claims/C066.md) catches D Pₙ at order n and classifies a family of projections at every order from two up. It stays silent on D D. [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) remains open. Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
 
 ## How many arguments must move together?
 

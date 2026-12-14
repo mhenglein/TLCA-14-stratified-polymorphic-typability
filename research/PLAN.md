@@ -112,6 +112,12 @@ Use the full index and compare what the two calls actually return. Seek a revers
 
 Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers. Require both directions. Test D Pₙ, D D and the open inputs of [C060](claims/C060.md). A path ending at a known obstruction is a sufficient rejection, with no general converse yet.
 
+## Returning to the same binding
+
+[A024](approaches/A024.md) uses the last available arrow [to preserve copying](claims/C063.md), separates the [two necessary conditions](claims/C064.md), and allows [longer copies](claims/C065.md) when called arguments expose extra lambdas. [C066](claims/C066.md) gives a direct test for a return to the same binder and proves it exact for shared projections with a variable number of identities. [Paper](../output/pdf/guard.pdf) · [Review](../reviews/guard.md) · [Release](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/182)
+
+Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms. Check whether direct observations handle obligations that concern the argument rather than the result. Keep the [separate path investigation](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/177) distinct from these claims.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

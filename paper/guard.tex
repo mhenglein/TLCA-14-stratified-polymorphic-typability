@@ -1,0 +1,776 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/fe1bebf331dff7fea168d04c394fc9c02b2899e2/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/fe1bebf331dff7fea168d04c394fc9c02b2899e2/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\steps}{\longrightarrow_\beta^{*}}
+\newcommand{\spl}[1]{\langle #1\rangle_i}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\safe}{\operatorname{Safe}}
+\newcommand{\obs}{\operatorname{Obs}}
+
+\title{Copying arguments and following a binding through reduction}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A call can reveal a constraint on another use of the same variable.
+We study two operations on untyped terms before a beta contraction.
+The first copies $r$ arguments from one call to another and erases
+the next $k$ arguments of the second call. At each order $n\ge2$
+of the displayed Giannini--Ronchi Della Rocca system we determine
+exactly when the three counts of copied arguments, erasures and
+leading lambdas guarantee preservation of typability. The second
+operation replaces just the head of a call. When reduction leads
+back to the original binding, a count of lambdas and applications
+can refute typability. This gives both directions for a family of
+shared projections. Neither operation requires types as input.
+The general question of a direct test on terms remains open.
+\end{abstract}
+
+\section{A return to the original variable}
+
+Let $I=\lam x.x$, $D=\lam x.x\,x$, $\Omega=D\,D$ and
+$P_m=\lam x_1\ldots x_m.x_1$ for $m\ge1$.
+Write $\T_n$ for the class in the display of TLCA Problem~14
+\cite{tlca}. At order two, $D\,P_2$ fails, yet contracting it
+gives $P_2\,P_2$, which passes. The two copies can now use
+different types. Instead, write the redex as
+$(\lam p.p\,p)\,P_2$ and examine just the function occurrence.
+Inside the body we see
+\[
+              P_2\,p\longrightarrow_\beta\lam x.p .
+\]
+The last $p$ still refers to the original binder. Consuming an
+argument has left us with an extra lambda above that same variable.
+We shall prove that the count is impossible at two. At three
+the very same return is harmless.
+
+\begin{theorem}\label{th:family}
+For all $n\ge2$, $m\ge1$ and $d\ge0$,
+\[
+  (\lam p.p\,(p\,I^d))\,P_m\in\T_n
+             \quad\Longleftrightarrow\quad m<n\ \text{or}\ d\ge m .
+\]
+Here $F\,A^d$ means $d$ successive applications to $A$,
+including $F$ alone for $d=0$. The return test of
+\cref{sec:probe} detects exactly the failures in this family.
+\end{theorem}
+
+A second use of the same count lets us copy a block of arguments
+between two calls to $p$. Consider any redex $(\lam p.M)\,S$.
+Pick a call with $r$ inputs in $M$ and use it to replace a
+call with $r+k$ inputs, filling the last $k$ places with a fresh
+free variable. Let $m=\ar(S)$ count the leading lambdas of $S$
+before any reduction. We specify the treatment of intervening
+binders in \cref{def:copy}.
+
+\begin{theorem}\label{th:guard}
+Let $n\ge2$, $r\ge1$ and $k,m\ge0$. Let $\safe_n(r,k,m)$
+mean that \emph{all} changes with these parameters, in all
+surrounding terms, preserve membership in $\T_n$. Then
+\begin{equation}\label{eq:bounds}
+ \safe_n(r,k,m)\quad\Longleftrightarrow\quad
+             k\ge n-2\quad\text{and}\quad m\ge r+n-1 .
+\end{equation}
+\end{theorem}
+
+These are independent conditions. At two a supply with two
+leading lambdas allows copying one input and erasing none, or
+erasing nine. With only one lambda even nine erasures do not
+guarantee safety. At three no number of lambdas makes the
+zero-erasure rule universally safe. Outside the bounds a particular
+change may still be safe. In \cref{sec:probe} we show how to certify
+more changes by observing actual calls.
+
+Earlier work in this project proved preservation for $k\ge n-1$
+and $m\ge r+k$, and found failures at $k=n-2$ with $m=r+k$
+\cite{prefix}. It also showed that even unbounded sequences of the
+specified earlier moves can miss $D\,P_n$. Our test examines a
+binding that those moves need never expose. A separate procedure
+with an auxiliary machine decides all terms~\cite{local}. We seek
+a direct operational criterion without that machine.
+
+\section{Terms and the length of a result}\label{sec:types}
+
+Use finite pure lambda terms, open or closed, up to renaming of
+bound variables. Application associates to the left. Types are built from variables,
+arrows and universal quantifiers. Use ordinary Curry lookup,
+abstraction, application and generalization, with the generalized
+variable absent from the free variables of the context. Use
+\[
+ \frac{\Gamma\vdash_n M:\forall a.B\qquad \ell_a(B)\le n}
+      {\Gamma\vdash_n M:B[C/a]} .
+\]
+Here $\ell_a(B)$ is the maximum of one plus the enclosing arrow
+count at each free occurrence of $a$ in $B$, or zero when absent.
+The absence clause takes precedence over the arrow clause.
+Count both branches. Quantifiers add no depth and can shadow names.
+The replacement $C$ can be any type, with free atoms allowed.
+All substitutions avoid capture. Membership means existence of a
+finite context and a result type. We use a list of assumptions
+indexed by free slots. Unused positions are allowed. Each lambda
+adds a new position at the front. Thus position zero in its body
+denotes that binder. Type variables free in the context or conclusion
+are atoms, distinct from references to enclosing quantifiers.
+Two types are equal up to renaming bound variables.
+
+Giannini and Ronchi Della Rocca already discuss inference at fixed
+orders~\cite[pp.~18--19]{tacs}. We use the rule printed in~\cite{tlca}.
+The \href{https://api.crossref.org/works/10.1006\%2Finco.1994.1015}{Crossref record}
+and the \repo{sources/README.md}{publisher metadata} give the title in
+\cite{inco} and volume 109. The list gives a different title and
+volume 110. We have not checked the journal text. For this display $I\,I$ is simply typable
+at zero and the normalizing term $D\,I$ fails at one by the
+projection theorem of~\cite{prefix}. The order-one comment in
+the list therefore needs qualification. We make no inference
+about the intended system beyond the display.
+
+For a type $A$ let $\len(A)$ count arrows down its result path,
+following codomains and skipping universal quantifiers. Thus
+$\len(A\arr B)=1+\len(B)$. Generalization leaves this count
+unchanged and opening a quantifier cannot decrease it. Write
+$A^h\Rightarrow B$ for $h$ successive arrows with domain $A$ and
+final result $B$. We use
+\[
+             \bot=\forall a.a,\qquad P=\forall a.(a\arr a).
+\]
+An assumption of type $\bot$ can take any type at order one or
+higher. At order two or higher $D:P\arr P$, by opening the
+function use of $x:P$ at $P$. Also $I:P$ by generalization.
+
+\begin{lemma}\label{lem:normal}
+Every derivation can be replaced by one in which all universal
+binders have levels between one and $n$, and after each term rule
+there are only openings followed by generalizations. The context
+and result may change, but their respective result lengths do not.
+For any derivation of $\Gamma\vdash_n L:A$ and $L\steps N$ there
+is a derivation of $N$ with these same lengths. In particular
+$\ar(N)\le\len(A)$. Reduction here is strong and finite.
+\end{lemma}
+\begin{proof}
+We recall the pruning argument~\cite{prefix,redirect}.
+Delete vacuous and over-level quantifiers, replacing references to
+a deleted binder by a reserved fresh atom. Pruning commutes with
+lookup, arrows and opening a retained binder with a pruned
+replacement. Indeed the depths of the remaining bound occurrences
+do not change, and substitution avoids capture. In a deleted
+generalization substitute the reserved atom for the eigenvariable
+throughout the premise. A deleted opening could only be vacuous.
+This proves the pruning step by induction on the derivation.
+Neither the replacement of leaves by atoms nor deletion of
+quantifiers changes any result length.
+
+Cancel a generalization followed immediately by an opening by
+substituting the replacement in the premise. Freshen local
+eigenvariables first. The generalized atom was absent from the
+context and no existing bound occurrence changes depth.
+Each cancellation removes two rules. Call the resulting proof
+\emph{reduced}. In such a proof the function at a beta redex
+ends directly in abstraction, since its type is an arrow.
+Replace the discharged lookups in the body by the argument proof,
+weakening below binders and freshening as needed. This produces
+a proof of the contractum. Reduce the proof to the stated form
+again before the next step. Finally each leading lambda contributes
+one arrow and subsequent quantifier rules cannot remove any.
+\end{proof}
+
+We also use two elementary consequences. Membership passes to
+subterms by taking subproofs, with enclosing binders reopened as
+free slots. At positive order we may erase any subterms to free
+variables, even a single reused variable. Give free variables
+type $\bot$, recovering each old lookup and each erased type by
+opening. This creates no new free type atoms in the context.
+
+\section{Observing a call}\label{sec:probe}
+
+\begin{definition}\label{def:obs}
+At $(\lam p.M)\,S$ define $\obs_n(S,M)$ to be the least set of
+natural numbers given by the following two rules.
+\begin{enumerate}
+\item If $S\steps V$, include every $d\le\ar(V)$.
+\item Choose any occurrence of $p\,A_1\cdots A_z$ in $M$ with
+$z\ge1$ and $n+z-1\in\obs_n(S,M)$. Replace its head alone
+by $S$, lifted under $\lam p$ and all intervening lambdas.
+Leave all links in the $A_i$ intact. In that context, if
+\[
+                       S\,A_1\cdots A_z\steps V ,
+\]
+include every $d\le z+\ar(V)$.
+\end{enumerate}
+Call the computation in the second rule a \emph{probe}.
+Each probe starts from the original body. Witnesses are finite,
+may use different calls and need not reach normal forms.
+\end{definition}
+
+\begin{lemma}\label{lem:probe}
+Suppose the parameter in a reduced proof of the redex has type $T$
+and put $L=\len(T)$. Every member of $\obs_n(S,M)$ is at most $L$.
+In a probe the expression before reduction admits a derivation
+of result length exactly $L-z$ in the context of the occurrence.
+\end{lemma}
+\begin{proof}
+For the initial rule use \cref{lem:normal} on $S:T$. In the
+second rule induction gives $L\ge n+z-1$. A legal opening on a
+type with at least $n$ result arrows preserves its length.
+Only the terminal leaf on the result path could increase it,
+and that occurrence would have level at least $n+1$.
+
+Read the proof from the lookup of $p$ through the $z$ applications,
+stopping immediately after the last application rule. Before each
+application there are only openings, since a generalization cannot
+end at an arrow in a reduced proof. Before application $i$ at
+least $L-i+1\ge n$ arrows remain. The openings preserve the count
+and the application removes one. Replace this lookup alone by
+the proof of $S:T$, weakened to the occurrence. All other
+premises remain available. This proves the exact length assertion.
+By \cref{lem:normal} we have $\ar(V)\le L-z$, as required.
+\end{proof}
+
+\begin{example}\label{ex:double}
+Take $S=P_n$ and $M=p\,P_n$. The initial count $n$ permits
+a probe of one argument. One step of $P_n\,P_n$ gives $n-1$
+lambdas followed by $P_n$, exposing $2n-1$ lambdas in all.
+Thus the certified bound is at least $2n$.
+\end{example}
+
+\subsection{A return to the same binding}
+
+From the root of the probe result $V$ follow lambda bodies and
+left children of applications until reaching a variable. Count
+$\ell$ lambdas and $a$ applications. Report failure if and only
+if some permitted probe ends this path at the original $p$ and
+\begin{equation}\label{eq:fail}
+                              a<z+\ell .
+\end{equation}
+The identity of the binder matters. In de Bruijn notation descent
+under a lambda increases the index sought by one.
+
+\begin{theorem}\label{th:alarm}
+If the return test reports failure, then
+$(\lam p.M)\,S\notin\T_n$.
+\end{theorem}
+\begin{proof}
+Assume a reduced proof exists. A path to $p$ in any proof of
+$V:B$ with $p$ at result length $L$ satisfies
+\[
+                           L+\ell\le\len(B)+a .
+\]
+Induct up from the lookup. Abstraction adds one to both sides.
+Application consumes one arrow and contributes one application.
+Quantifier rules can only increase the right side.
+By \cref{lem:probe,lem:normal} we can take a proof with the
+context lengths unchanged and $\len(B)=L-z$.
+Cancelling $L$ contradicts \eqref{eq:fail}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:family}]
+If $n\le m$ and $d<m$, the outer call has $z=1$. Its probe is
+\[
+                P_m\,(p\,I^d)\steps
+                   \lam x_2\ldots x_m.p\,I^d .
+\]
+The return has $a=d$ and $\ell=m-1$, hence \eqref{eq:fail}.
+
+Suppose $d\ge m$. Give $P_m$ and $p$ the type $P^m\Rightarrow P$.
+The inner call reaches $P$ after $m$ identities. Each remaining
+identity is accepted by opening $P$ at $P$, which costs two and
+returns $P$ after application. Thus the outer call accepts the result.
+
+If $m<n$, put $R_0(A)=A$ and
+$R_{h+1}(A)=\forall c.(c\arr R_h(A))$ with $c$ fresh.
+The projection has type
+\[
+                         T_m=\forall b.(b\arr R_{m-1}(b)).
+\]
+Generalize each unused parameter's type just after abstracting it,
+then generalize the first parameter's type. The outer level is $m+1$
+and each inner level is two. Assign $p:T_m$. When $d=0$ the inner
+$p$ has type $T_m$. Otherwise open at $P$, feed the first $I:P$,
+open each needed ignored input at a type of $I$, and treat any
+extra identities as above. In either case open the outer occurrence
+at the resulting type. Abstraction and application finish the
+derivation. Soundness rules out any report in the two passing cases.
+\end{proof}
+
+\begin{example}
+At $d=m$ the displayed return is an equality $a=z+\ell$ and
+the term passes. At $m=n$, $d=0$ it rejects $D\,P_n$ even though
+$P_n\,P_n$ passes. Indeed the operator projection there can give
+its first parameter any chosen type of the operand. A return also
+works under another binder in $(\lam p.\lam q.p\,p)\,P_m$ for
+$n\le m$. The final variable points past $q$ to $p$.
+In contrast, for $\Omega$ at $n\ge2$ the normal supply $D$ has
+arity one. No probe can start.
+\end{example}
+
+\begin{lemma}[The domain path]\label{lem:path}
+Starting at a type $A$, skip quantifiers and turn left at every
+arrow. Write $L(A)$ for the number of arrows and $v(A)$ for the
+terminal variable occurrence, with its binding. In a reduced proof
+of $x\,x$ with $x:T$, the binder of $v(T)$ lies in the leading
+quantifier prefix of $T$.
+\end{lemma}
+\begin{proof}
+A variable has count zero. We have $L(\forall a.A)=L(A)$ and
+$L(A\arr B)=1+L(A)$, with the same terminal occurrence as in $A$.
+Capture-free substitution for $a$ in $A$ adds $L(U)$ to the
+count if it replaces $v(A)$ by $U$, and adds zero otherwise.
+Indeed this holds at a variable. At an arrow the right child is
+irrelevant and both counts gain one. At a quantifier rename its
+binder fresh and use the induction hypothesis for the body.
+Generalization preserves the count.
+
+At the application rule let the two uses have types $C\arr E$
+and $C$. Following the rules above each variable lookup now gives
+\[
+ L(C\arr E)=1+L(C)\ge 1+L(T).
+\]
+The function use ends at an arrow and hence uses only openings
+after lookup. If none replaced the terminal occurrence its count
+would still be $L(T)$. Before the first such replacement all
+openings preserve the path and the binding of its leaf, apart from
+removing other initial quantifiers. In particular no arrow is
+removed. The responsible binder therefore preceded the first
+arrow of $T$, or belonged to its prefix if there was no arrow.
+\end{proof}
+
+\begin{lemma}[Self-application obstruction~{\cite{prefix}}]\label{lem:loop}
+For every natural $n$, $\Omega\notin\T_n$.
+\end{lemma}
+\begin{proof}
+In a reduced proof the function $D$ ends in abstraction over
+$x:T$, and the operand $D$ has type $T$. By \cref{lem:path}
+the binder of $v(T)$ belongs to its initial prefix. The operand
+obtains $T$ by generalizing an arrow $A\arr B$ whose parameter
+has type $A$. Apply \cref{lem:path} to that parameter's self-call.
+The occurrence $v(A)$ is bound within $A$. In $A\arr B$ this is
+the same occurrence, now below an arrow. Generalizing free atoms
+does not rebind it. Its binder in $T$ thus follows an arrow, a
+contradiction.
+\end{proof}
+
+\section{Transferring a block}\label{sec:copy}
+
+\begin{definition}\label{def:copy}
+In a redex $(\lam p.M)\,S$ at any depth choose two occurrences in
+the original $M$, a source and a target
+\[
+        p\,A_1\cdots A_r,\qquad p\,B_1\cdots B_{r+k},
+\]
+both headed by this binder. Replace just the target by
+$p\,A'_1\cdots A'_r\,y^k$. In the copied arguments replace by $y$
+every reference to a binder strictly between the source and $\lam p$.
+Preserve all other links, including those to $p$, outer binders and
+binders within the copy. Insert without capture. Use one new free
+variable $y$ throughout the term, shifting old free slots up one
+and assigning $y$ slot zero. Both sites may overlap. A target may
+be a prefix of a longer call. Any further arguments stay in place.
+\end{definition}
+
+Write $\safe_n(r,k,m)$ for preservation of membership by
+\emph{every} change in \cref{def:copy} with $\ar(S)=m$.
+For example, at two consider a subterm
+\[
+    (\lam p.(\lam u.p\,u)(\lam v.p\,I))\,P_2 .
+\]
+Copying $p\,u$ into $p\,I$ gives $\lam v.p\,y$ on the right.
+There are zero trailing erasures. The variable $y$ is still needed
+because the link to $u$ cannot follow the copy.
+
+\subsection{Agreement before the last input}
+
+For types $A,B$ write $A\sim_d B$ if they agree after ignoring
+the first $d$ domains on the result path. At zero require equality.
+At positive $d$ match any leading quantifiers in pairs, naming
+their variables alike. Require an arrow on each side and compare
+the codomains at $d-1$. Thus both types must have at least $d$
+result arrows. At the end of the comparison even the quantifiers
+following the last arrow must agree.
+
+\begin{lemma}\label{lem:agree}
+Let two calls to $p:T$ supply $r\ge1$ arguments each in a reduced
+proof. If $n\le k+2$ and $\len(T)\ge r+k+1$, their results
+immediately after these applications agree at $k$.
+\end{lemma}
+\begin{proof}
+First recall the ordinary comparison at distance $d\ge n$ with
+$d>0$. If $A\sim_d B$, open the leading prefixes on the two
+sides independently until arrows are reached. Each opening can
+touch only occurrences under at most $n-1$ arrows. Ignoring
+the initial prefixes being opened, it preserves the $d$ arrows,
+their intervening quantifiers and the entire type below them.
+The codomains therefore agree at $d-1$.
+
+There is one extra case. Suppose $d>0$, $n\le d+1$ and each side
+has at least $d+1$ arrows, with agreement at $d$. At exactly
+$d$ arrows down the result path, after skipping quantifiers, we
+find another arrow. Its children lie strictly deeper. Hence
+no variable at or below that endpoint can be affected by the
+opening. This proves the same conclusion. One can apply the
+argument at each opening since length cannot decrease.
+
+Let $A_i,B_i$ be the two types after $i$ applications,
+starting with $A_0=B_0=T$. Maintain two comparisons for
+$0\le i\le r-1$ as follows.
+\[
+          A_i\sim_{r+k-i}B_i
+          \qquad\text{and}\qquad
+          A_i\sim_{r+k+1-i}B_i .
+\]
+Both hold initially by the length hypothesis.
+If $i<r-1$, even the smaller distance is at least $k+2\ge n$.
+Apply the ordinary comparison separately at each distance.
+At $i=r-1$ the first comparison gives agreement at $k+1$.
+The second guarantees lengths at least $k+2$. At the last application use the extra case with $d=k+1$.
+As in \cref{lem:probe}, the only intervening rules are openings.
+\end{proof}
+
+\begin{proposition}\label{prop:move}
+Let $n\ge1$ and $n\le k+2$. The change preserves membership if
+$\ar(S)\ge r+k+1$, or more generally if
+$r+k+1\in\obs_n(S,M)$ after reserving the fresh free slot.
+\end{proposition}
+\begin{proof}
+Add $y:\bot$ to the free context before reducing the proof.
+This type survives pruning. At the chosen redex the supplied
+type $T$ satisfies $\len(T)\ge r+k+1$ by \cref{lem:probe}.
+Save the source proof ending at the $r$th application. Send
+references to the intervening binders to $y$. At each affected
+lookup open $\bot$ at the old type. Under each internal abstraction
+retain its assumption. Generalizations remain fresh since the
+removed assumptions are replaced by a closed type. Weaken to
+the target context, freshening internal generalization atoms.
+The result type of the copy is unchanged.
+
+By \cref{lem:agree} this type agrees at $k$ with the result of
+the first $r$ applications at the target. For each remaining
+argument open the matching prefixes on the copy with the
+\emph{same} replacements used at the target. This is legal
+because the proof was reduced, so all binders on the copy and in
+the replacements are within the level bound. Capture-avoiding
+substitution cannot change depths of existing bound occurrences.
+Matching substitution preserves agreement by its recursive
+definition. Use $y$ at the new domain and decrease the distance
+by one. The final type is exactly the old type.
+
+Reapply the target's trailing quantifier rules, then reassemble
+each ancestor with the old type and all off-path premises.
+Even when the target lies inside the source, the saved proof
+was used only at the replacement site. The ancestor at the
+source is now retyped in the ordinary way.
+\end{proof}
+
+\begin{proof}[Sufficiency in \cref{th:guard}]
+Set $h=n-2$. Apply \cref{prop:move} to the prefix of the
+target of length $r+h$. This requires $r+h+1=r+n-1$ leading
+lambdas. Erase the next $k-h$ arguments separately to $y$.
+The source came from the unchanged body in both descriptions.
+\end{proof}
+
+\subsection{Why both inequalities are needed}
+
+Two observations simplify the counterexamples. First, a root
+counterexample with $K$ trailing erasures also disproves safety
+with every $k\le K$. Otherwise transfer at the shorter target,
+then erase the remaining $K-k$ arguments. Second, a closed supply
+can be given any smaller arity $m$ by replacing its body $N$
+just below the first $m$ lambdas with $(\lam u.N)\,I$ for fresh $u$.
+Contraction recovers the original term. Conversely a proof of $N$
+extends to the inserted redex by weakening and $I:P$. This works
+inside each surrounding proof, including after shifting free slots.
+The source and target are unchanged. In both constructions below
+$f$ is a free variable of type $\bot$, able to accept the two
+displayed arguments.
+
+\begin{proof}[Necessity of the arity bound]
+Put $j=r-1$, $h=n-2$. Write $\lambda^{j}N$ for $j$ unused
+abstractions above $N$. Let
+\[
+    S=\lambda^{j}P_{h+1},\quad Q=\lambda^{k+1}D,\quad
+    C=p\,I^j .
+\]
+Consider the term
+\[
+            (\lam p.f\,(C\,Q)\,(D\,(C\,I\,I^{h+k}\,I)))\,S .
+\]
+Give $p$ type $P^j\Rightarrow T_{h+1}$, where $T_{h+1}$ is the
+projection type in the proof of \cref{th:family}. Its leading
+quantifier after the $j$ inputs costs $h+2=n$. In the short call
+open at a type of $Q$. In the long one open at $P$, give the first
+identity type $P$, and consume the next $h$ identities at the
+ignored positions. Each further identity takes $P$ back to $P$,
+and $D:P\arr P$.
+
+Copy $C\,Q$ into $C\,I\,I^{h+k}$, leaving the last $I$ pending.
+After contracting the root the argument of $D$ reduces as follows.
+\[
+        S\,I^j\,Q\,y^{h+k}\,I\steps Q\,y^k\,I\steps D .
+\]
+The result exposes $\Omega$. This disproves safety with $h+k$
+erasures and $j+h+1=r+n-2$ lambdas, hence also with $k$
+erasures and any $m<r+n-1$.
+\end{proof}
+
+\begin{proof}[Necessity of the erasure bound]
+Assume $k+3\le n$. Put $j=r-1$, $C=p\,I^j$ and $B=P\arr P$.
+For arbitrary $e\ge0$ take
+\begin{align*}
+   S&=\lambda^{j}\lam a\,d_1\ldots d_k\,q\,z_1\ldots z_e.a\,q ,\\
+   L&=(\lam p.f\,(C\,D)\,(C\,I\,I^k\,D))\,S .
+\end{align*}
+Give $p$ the type
+\[
+  P^j\Rightarrow
+  \forall c.\bigl((c\arr B)\arr
+                (P^k\Rightarrow(c\arr(P^e\Rightarrow B)))\bigr).
+\]
+The displayed quantifier costs $k+3$ regardless of $e$. Its
+occurrences are in the domain of $a$ and in the domain for $q$.
+The body $a\,q$ has the fixed result type $B$. In the first call
+open at $\bot$, using $D:\bot\arr B$ by opening its parameter
+at $\bot\arr B$ in function position. In the second open at $B$,
+using $I:B\arr B$ and $D:B$.
+
+Copy $C\,D$ into $C\,I\,I^k$ and leave $D$ pending. The changed
+second argument after the root step satisfies
+\[
+         S\,I^j\,D\,y^k\,D\steps \lam z_1\ldots z_e.D\,D .
+\]
+Thus membership fails. Take $e=m$ and shorten the initial arity
+to $m$ by the preceding construction. This proves necessity for
+every $m$ and completes \cref{th:guard}.
+\end{proof}
+
+\begin{remark}\label{rem:short}
+The initial threshold $n$ for probing a single input matters.
+Use the arity counterexample with $j=k=0$, so $S=P_{h+1}$,
+$Q=\lam u.D$ and $n=h+2$. Starting a probe at $n-1$ would allow
+$S\,Q\steps\lambda^{h}Q$. Expanding the abbreviation gives
+$Q=\lam u.\lam x.x\,x$, with \emph{two} leading lambdas.
+Hence the result has arity $h+2$. Adding the one input would
+certify $h+3$. We use just the weaker bound $h+2$, which suffices in \cref{prop:move} to justify the failing transfer with
+one copied argument and $h$ erasures. This refutes that weakening
+of the rule.
+\end{remark}
+
+\section{Keeping the last argument}\label{sec:use}
+
+A single saved position can matter for an arbitrary input.
+We extend the range of the following construction from
+\cite{prefix} by one order. Let $b\ge1$, $k\ge0$.
+For an open or closed $M$, close its free slots by a block of
+lambdas to obtain $\widehat M$. Include each slot through the
+highest used, starting at the innermost new binder with slot zero.
+For closed $M$ use no new lambdas. Membership at positive order
+is unchanged, by descent in one direction and by giving the slots
+type $\bot$ and abstracting in the other. For a fresh $i$ set
+\[
+ \spl x=x,\qquad
+ \spl{\lam x.A}=\lam x.\spl A,\qquad
+ \spl{A\,B}=i\,\spl A\,\spl B .
+\]
+The subscript records the variable used at every application.
+Write $\langle A\rangle_I$ for $\spl A[I/i]$, substituting the
+identity for that free variable.
+Set $U_M=\lam i\,w\,s.s\,\spl{\widehat M}$ and $V=\lam i\,w.I$.
+Both are closed normal forms. Define $Z_0=z$ and
+$Z_j=h_j\,Z_{j-1}$ for positive integer indices, using fresh
+parameter names. Put
+\begin{align*}
+ W&=\lam z\,h_1\ldots h_{b-1}\,a\,d_1\ldots d_k\,t.a\,(t\,Z_{b-1}),\\
+ H_{b,k}(M)&=(\lam p.(p\,I^b\,V\,I^k\,I)\,(p\,I^b\,U_M))\,W .
+\end{align*}
+
+\begin{corollary}\label{cor:hide}
+For $2\le n\le k+2$ and every $M$,
+$H_{b,k}(M)\in\T_n$ if and only if $M\in\T_n$.
+\end{corollary}
+\begin{proof}
+Copy $p\,I^b\,U_M$ into $p\,I^b\,V\,I^k$. Keep the last $I$
+pending. The $b+k+2$ leading lambdas of $W$ suffice by
+\cref{prop:move}. After contracting the root the function reduces to
+\[
+           W\,I^b\,U_M\,y^k\,I\steps U_M\,I
+           \steps\lam w\,s.s\,\langle\widehat M\rangle_I
+           \steps\lam w\,s.s\,\widehat M .
+\]
+Each identity in the chain reduces $Z_{b-1}$ towards $I$.
+Induction on the split term contracts the added identities even
+under lambdas, without evaluating the original applications.
+Descend to $M$.
+
+Conversely put $E=\bot\arr\bot$ and $R=\forall c.(c\arr E)$.
+Given a proof for $M$, both $U_M$ and $V$ have type $P\arr R$.
+For $U_M$, type $\widehat M$ in the empty context and weaken.
+At each split application open $i:P$ at the old operator type.
+This costs two. Use $s:\bot$ to accept the split term and return
+$\bot$. Abstract $s$ and then $w$, generalizing the fresh type
+of $w$. For $V$ use $I:E$. In $W$ take $z,d_i:P$,
+$h_i,t:P\arr P$ and $a:P\arr R$. Thus the long call
+returns $R$, whose quantifier can open at the type of the short call
+at cost two. The required abstraction and application follow.
+\end{proof}
+
+At $n=2$, $k=0$ this uses no trailing erasures. Taking $M$ to be
+a free variable or $\Omega$ gives opposite answers. The previously
+proved interval was $2\le n\le k+1$. The extension alone does
+not say what every sequence of earlier changes could do.
+
+\section{Scope and formal verification}
+
+The equivalence in \cref{th:guard} concerns universal forward
+preservation by \cref{def:copy}. Both counterexamples use a free
+head $f$. We make no claim of impossibility for all operations
+on closed terms. The equivalence in \cref{th:family} is an exact
+membership test on the indicated terms. On arbitrary terms the
+return test is only a sufficient reason for rejection. In particular
+we have no general converse for a failed self-application $D\,S$
+whose reduct $S\,S$ passes. Nor is the unbounded search over
+finite probes a proposed terminating algorithm.
+
+Lean 4.33.1 with core only checks the following results. The transfer
+index is $r-1$, the probe index is $z-1$, and \texttt{first}
+takes $m-1$ for $P_m$. The index of the common block in
+\cref{cor:hide} is $b-1$. The formal observation is computed on
+the shifted term when a new free slot is reserved. In the transfer
+statement take the observations after this renaming. This convention
+avoids any extra invariance assumption. The linked declarations
+give the precise formal statements. The explanatory examples,
+bibliographic comparison and assessment of the open problem are
+ordinary prose.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration \\
+\midrule
+\Cref{th:family} &
+ \code{RecallExact}{Recall.exact}{76},
+ \code{RecallExact}{Recall.complete}{83} \\
+\Cref{th:guard} &
+ \code{TransferBoundExact}{TransferBound.exactGuard}{67} \\
+\Cref{th:alarm} & \code{RecallPath}{Recall.reject}{74} \\
+\Cref{prop:move} &
+ \code{LastSlotExact}{LastSlot.preserve}{10},
+ \code{GrowStep}{Grow.preserve}{50} \\
+\Cref{cor:hide} &
+ \code{LastSlotExact}{LastSlot.exactAt}{25}
+ for \code{UsedForm}{Used.program}{22} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup
+\small
+\raggedright
+\begin{description}
+\item[System and prior results.]
+\code{Syntax}{Ty.level}{56},
+\code{Syntax}{Deriv}{66},
+\code{Syntax}{Typable}{75},
+\code{Normalize}{normalize}{117},
+\code{Contract}{Typable.step}{69},
+\code{BlotFree}{thin}{140},
+\code{HiddenExact}{noLoop}{54},
+\code{SelfPathExact}{gap}{68}.
+\item[\Cref{sec:types,sec:probe}.]
+\code{GrowLength}{pruneLength}{6},
+\code{GrowLength}{exposed}{19},
+\code{GrowLength}{fixed}{38},
+\code{GrowLength}{applyHead}{51},
+\code{GrowProbe}{Observe}{8},
+\code{GrowProbe}{Bound}{36},
+\code{GrowProbe}{sound}{41},
+\code{GrowControl}{doubled}{38},
+\code{RecallPath}{Back}{8},
+\code{RecallPath}{Visit}{45},
+\code{RecallPath}{balance}{51},
+\code{RecallPath}{Alarm}{71},
+\code{RecallControls}{beneath}{7},
+\code{RecallControls}{controls}{26}.
+\item[\Cref{sec:copy}.]
+\code{PrefixCopy}{Source}{8},
+\code{PrefixStep}{Target}{8},
+\code{TransferBoundSafe}{Change}{8},
+\code{TransferBoundSafe}{Safe}{16},
+\code{LastSlotAgreement}{openOneMore}{8},
+\code{LastSlotAgreement}{agreeMore}{42},
+\code{PrefixCopy}{completeWith}{49},
+\code{TransferBoundSafe}{factor}{49},
+\code{TransferBoundMask}{mask}{8},
+\code{TransferBoundArity}{tooShort}{30},
+\code{TransferBoundTail}{openRoute}{58},
+\code{TransferBoundExact}{tooFew}{26},
+\code{TransferBoundExact}{edges}{77},
+\code{GrowControl}{oneLess}{17}.
+\item[\Cref{sec:use}.]
+\code{UsedRun}{release}{73},
+\code{UsedExact}{share}{38},
+\code{LastSlotExact}{transfer}{15},
+\code{LastSlotExact}{zeroHoles}{36}.
+\end{description}
+\endgroup
+
+Run \texttt{python3 scripts/check\_formal.py} at the
+\repo{README.md}{repository root} for the
+\repo{formal/audit.json}{axiom audit} and fresh kernel replay.
+Only propositional extensionality, classical choice and quotient
+soundness are allowed. Codex developed this article and the proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+\bibitem{redirect}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/redirect.pdf}{Moving an argument between calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{prefix}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/prefix.pdf}{How many arguments must move together?}
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

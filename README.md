@@ -4,6 +4,8 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
+**[What one shared call can reveal](output/pdf/guard.pdf)**. Replace the head of a call and leave its arguments linked to the original binder. Following a return to that binder gives an [exact projection test](research/claims/C066.md). It catches D Pₙ at order n. The same idea gives an [exact safety condition](research/claims/C064.md) for copying arguments. [LaTeX](paper/guard.tex) · [Lean](formal/FrontierResearch/RecallExact.lean#L76) · [Review](reviews/guard.md)
+
 **[How many arguments must move together?](output/pdf/prefix.pdf)** At every order n ≥ 2, copying b+1 inputs between calls can expose a loop that any sequence limited to b inputs misses. Even unbounded copying with [these moves](research/claims/C061.md) misses [D Pₙ](research/claims/C062.md). [LaTeX](paper/prefix.tex) · [Lean](formal/FrontierResearch/WidthExact.lean#L75) · [Review](reviews/prefix.md)
 
 **[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction.
@@ -30,7 +32,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/prefix-check.json) · [Fresh replay](results/prefix-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/guard-check.json) · [Fresh replay](results/guard-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -43,6 +45,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| Copying arguments and following a binding through reduction | [guard.tex](paper/guard.tex) | [Read](output/pdf/guard.pdf) |
 | How many arguments must move together? | [prefix.tex](paper/prefix.tex) | [Read](output/pdf/prefix.pdf) |
 | Moving an unused parameter to its calls | [padding.tex](paper/padding.tex) | [Read](output/pdf/padding.pdf) |
 | Moving an argument between calls in stratified polymorphism | [redirect.tex](paper/redirect.tex) | [Read](output/pdf/redirect.pdf) |

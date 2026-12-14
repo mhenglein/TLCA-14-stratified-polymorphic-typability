@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-prefix-release
   - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
 
+- [A024: Copying arguments and following a binding through reduction](../research/approaches/A024.md) (completed)
+  - Owner: Codex TLCA-14-guard-release
+  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -348,6 +352,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-prefix-release
   - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
 
+- [C063: One more leading lambda can save a trailing erasure](../research/claims/C063.md) (established)
+  - Owner: Codex TLCA-14-guard-release
+  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
+
+- [C064: Exact universal preservation conditions for one transfer](../research/claims/C064.md) (established)
+  - Owner: Codex TLCA-14-guard-release
+  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
+
+- [C065: A call can certify a longer result path for other calls](../research/claims/C065.md) (established)
+  - Owner: Codex TLCA-14-guard-release
+  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
+
+- [C066: A return to the same binding and the exact shared projection test](../research/claims/C066.md) (established)
+  - Owner: Codex TLCA-14-guard-release
+  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -366,4 +386,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.
+  - Next: Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.

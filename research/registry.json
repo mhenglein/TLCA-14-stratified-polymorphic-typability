@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Find a direct test before an exit that distinguishes D S from S S for arbitrary S, including when S S passes. Then handle other receivers.",
+      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
       "depends_on": [
         "C016",
         "C017",
@@ -1416,7 +1416,11 @@
         "research/claims/C059.md",
         "research/claims/C060.md",
         "research/claims/C061.md",
-        "research/claims/C062.md"
+        "research/claims/C062.md",
+        "research/claims/C063.md",
+        "research/claims/C064.md",
+        "research/claims/C065.md",
+        "research/claims/C066.md"
       ],
       "reviews": []
     },
@@ -2301,6 +2305,137 @@
       ],
       "reviews": [
         "reviews/prefix.md"
+      ]
+    },
+    {
+      "id": "A024",
+      "title": "Copying arguments and following a binding through reduction",
+      "status": "completed",
+      "path": "research/approaches/A024.md",
+      "owner": "Codex TLCA-14-guard-release",
+      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
+      "depends_on": [
+        "Q002",
+        "C059",
+        "C060",
+        "C062"
+      ],
+      "evidence": [
+        "notes/lastslot.md",
+        "notes/transferbound.md",
+        "notes/grow.md",
+        "notes/recall.md",
+        "paper/guard.tex",
+        "output/pdf/guard.pdf",
+        "results/guard-check.json",
+        "results/guard-formal.txt"
+      ],
+      "reviews": [
+        "reviews/guard.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "One more leading lambda can save a trailing erasure",
+      "status": "established",
+      "path": "research/claims/C063.md",
+      "owner": "Codex TLCA-14-guard-release",
+      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
+      "depends_on": [
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LastSlotAgreement.lean",
+        "formal/FrontierResearch/PrefixCopy.lean",
+        "formal/FrontierResearch/PrefixStep.lean",
+        "formal/FrontierResearch/LastSlotExact.lean",
+        "notes/lastslot.md",
+        "paper/guard.tex",
+        "output/pdf/guard.pdf",
+        "results/guard-check.json",
+        "results/guard-formal.txt"
+      ],
+      "reviews": [
+        "reviews/guard.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "Exact universal preservation conditions for one transfer",
+      "status": "established",
+      "path": "research/claims/C064.md",
+      "owner": "Codex TLCA-14-guard-release",
+      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
+      "depends_on": [
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TransferBoundSafe.lean",
+        "formal/FrontierResearch/TransferBoundMask.lean",
+        "formal/FrontierResearch/TransferBoundArity.lean",
+        "formal/FrontierResearch/TransferBoundTail.lean",
+        "formal/FrontierResearch/TransferBoundExact.lean",
+        "notes/transferbound.md",
+        "paper/guard.tex",
+        "output/pdf/guard.pdf",
+        "results/guard-check.json",
+        "results/guard-formal.txt"
+      ],
+      "reviews": [
+        "reviews/guard.md"
+      ]
+    },
+    {
+      "id": "C065",
+      "title": "A call can certify a longer result path for other calls",
+      "status": "established",
+      "path": "research/claims/C065.md",
+      "owner": "Codex TLCA-14-guard-release",
+      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
+      "depends_on": [
+        "C063",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/GrowLength.lean",
+        "formal/FrontierResearch/GrowProbe.lean",
+        "formal/FrontierResearch/GrowStep.lean",
+        "formal/FrontierResearch/GrowControl.lean",
+        "notes/grow.md",
+        "paper/guard.tex",
+        "output/pdf/guard.pdf",
+        "results/guard-check.json",
+        "results/guard-formal.txt"
+      ],
+      "reviews": [
+        "reviews/guard.md"
+      ]
+    },
+    {
+      "id": "C066",
+      "title": "A return to the same binding and the exact shared projection test",
+      "status": "established",
+      "path": "research/claims/C066.md",
+      "owner": "Codex TLCA-14-guard-release",
+      "next_step": "Find a direct criterion for D S when S S passes but the return test is silent, then account for other receivers and simultaneous uses. Require both implications for all open and closed terms.",
+      "depends_on": [
+        "C065",
+        "C006",
+        "C062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RecallPath.lean",
+        "formal/FrontierResearch/RecallExact.lean",
+        "formal/FrontierResearch/RecallControls.lean",
+        "notes/recall.md",
+        "paper/guard.tex",
+        "output/pdf/guard.pdf",
+        "results/guard-check.json",
+        "results/guard-formal.txt"
+      ],
+      "reviews": [
+        "reviews/guard.md"
       ]
     }
   ]

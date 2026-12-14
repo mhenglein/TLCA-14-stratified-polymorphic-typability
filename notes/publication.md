@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Copying arguments and following a binding through reduction
+
+[Paper](../output/pdf/guard.pdf) · [LaTeX](../paper/guard.tex) · [Three readings](../reviews/guard.md) · [A024](../research/approaches/A024.md) · [Release #182](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/182)
+
+The 24th paper adds nine pages. We inspected every page of the final build. The log showed no unresolved references, missing characters or box warnings. The offline build from the extracted archive matched layout text, URL sequence and rendered pixels at 72 dpi. The other 23 source and PDF pairs retained their checked hashes. Repacking the extracted sources reproduced the archive byte for byte.
+
+There are 176 pages and 1,120 URL annotations, including 971 project links. We verified all project targets and 826 declaration lines across 405 file revisions. Split annotations affect these counts. External website availability is outside these checks.
+
 ## How many arguments must move together?
 
 [Paper](../output/pdf/prefix.pdf) · [Source](../paper/prefix.tex) · [Independent readings](../reviews/prefix.md) · [A023](../research/approaches/A023.md) · [Release #173](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/173)
