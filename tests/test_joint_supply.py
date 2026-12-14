@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import joint_supply as joint
+from scripts import joint_supply_certificate as certify
 from scripts import mixed
 
 
@@ -75,7 +76,7 @@ class JointSupplyTests(unittest.TestCase):
                 self.verify(n, slots, trial(j, j - 1, False), "ACCEPT" if a == b else "CYCLE")
                 self.verify(n, slots, trial(j, j), "ACCEPT" if a == b else "CONFLICT")
                 self.verify(n, slots, trial(j, j, False), "ACCEPT")
-                copies = [walk(hold(i, j), "Y", j) for i in ("X", "Z")]
+                copies = [["let", "x", hold(i, j), walk("x", "Y", j)] for i in ("X", "Z")]
                 self.verify(n, slots, [*copies, ["X", "Y"]], "ACCEPT")
 
     def test_path_through_local_binding(self):
@@ -144,6 +145,17 @@ class JointSupplyTests(unittest.TestCase):
         self.verify(2, slots, [["fn", "f", "z", ["z", "y"], ["f", [inner]]]], "ACCEPT")
         with self.assertRaises(ValueError):
             joint.check(2, slots, [["fn", "f", "z", ["z", "y"], ["let", "x", "y", ["f", "x"]]]])
+
+    def test_certificate_generation(self):
+        # Text and verdict regression only. Lean replay is separate.
+        for n in range(2, 6):
+            for b in (n, n+1):
+                for entries in (trial(n-1, n-1), trial(n-1, n-2, False)):
+                    slots = dict(X=n, Y=n, Z=b)
+                    proof = certify.certificate(n, slots, entries)
+                    answer = "true" if b == n else "false"
+                    self.assertIn(f"(original 3 lengths terms) = {answer}", proof)
+                    self.assertIn("Certificate.answer", proof)
 
     def test_bad_inputs(self):
         for args in [(1, {}, []), (2, {"v": 1}, []), (2, {"v": 2.0}, []),

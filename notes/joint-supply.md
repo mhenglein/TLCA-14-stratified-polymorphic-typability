@@ -100,3 +100,20 @@ supplier arrow and generalize α. Its level is n. Open at W and U. The
 shared graph with only d delays incorrectly forces v and z to agree.
 The prior stronger condition was sufficient. Its weakening by one is
 proved, and the next weakening fails at every order n≥4.
+
+## Checking concrete verdicts
+
+The Python work queue and the older synchronous algorithm agree on the
+tested graphs. A first test incorrectly expected f (f (δX)) to pass
+for f=λx.x Y at two. Returning the inner result to the common input
+loses one arrow. Test the rejection and the repair f (δ(f (δX))).
+
+To check executable answers without trusting a second implementation,
+emit a Lean proof about the actual source. First certify the source and
+graph by constructors of Compile. On acceptance, supply a finite list of
+heights, marks and required positions and verify all comparisons. On
+rejection, assume a solution and derive either incompatible height
+equations or two different marks at one required position. Use agreement
+to turn both kinds of certificate into a statement about the full
+machine. Failure to produce or check a certificate gives no verdict.
+Keep timed attempts to run the machine separately.

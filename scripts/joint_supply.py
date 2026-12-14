@@ -94,6 +94,16 @@ def _delayed(t, count):
     return True
 
 
+class _Function(tuple):
+    """Remember the actual lifting witness for optional Lean proof export."""
+
+    def __new__(cls, graph, rule, call):
+        result = super().__new__(cls, graph)
+        result.rule = rule
+        result.call = call
+        return result
+
+
 def _compile(n, env, term):
     """Enumerate certificates as needed. Every recursive call uses a proper subtree."""
     match term:
@@ -130,15 +140,15 @@ def _compile(n, env, term):
                     for h in _compile(n, env | {x: None}, b):
                         if _delayed(a, n - 3) and _acts(h, x, n - 1):
                             for z in _compile(n, env | {i: ("input", x)}, t):
-                                yield ("let", x, e, ("let", i, h, z))
+                                yield _Function(("let", x, e, ("let", i, h, z)), "shared", call)
                         head = _origin(e)
                         if head and _origin(h) and _loose(h, x):
                             for z in _compile(n, env | {i: ("head", head)}, t):
-                                yield ("let", i, ("let", x, e, h), z)
+                                yield _Function(("let", i, ("let", x, e, h), z), "fn", call)
 
 
-def comparisons(order, arities, entries):
-    """Build a forest in preorder. A link (u,i,v,j) compares u[i:] to v[j:]."""
+def elaborate(order, arities, entries):
+    """Find one syntactic certificate per entry, retaining the untyped sources."""
     if type(order) is not int or order < 2:
         raise ValueError("Expected an integer order of at least two")
     if not isinstance(arities, dict) or any(
@@ -149,6 +159,19 @@ def comparisons(order, arities, entries):
         raise ValueError("Expected a list of entries")
     names = {x: _name(x) for x in arities}
     slots = {x: i for i, x in enumerate(names.values())}
+    trees = []
+    for index, entry in enumerate(entries):
+        t = _parse(entry, names)
+        e = next(_compile(order, dict.fromkeys(slots), t), None)
+        if e is None:
+            raise ValueError(f"Entry {index} is outside the supported binding rules")
+        trees.append((t, e))
+    return slots, trees
+
+
+def comparisons(order, arities, entries):
+    """Build a forest in preorder. A link (u,i,v,j) compares u[i:] to v[j:]."""
+    slots, trees = elaborate(order, arities, entries)
     links, calls = [], {}
     count = len(slots)
 
@@ -176,11 +199,7 @@ def comparisons(order, arities, entries):
                 raise AssertionError(t)
         return root
 
-    for index, entry in enumerate(entries):
-        t = _parse(entry, names)
-        e = next(_compile(order, dict.fromkeys(slots), t), None)
-        if e is None:
-            raise ValueError(f"Entry {index} is outside the supported binding rules")
+    for _, e in trees:
         visit(e, slots)
     return count, links, calls
 
