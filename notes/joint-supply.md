@@ -34,3 +34,42 @@ local machine as a subroutine. Compare the answers afterwards using
 
 The small-projection draft in #267 and #269 is separate. General suppliers
 and [Q002](../research/questions/Q002.md) remain open pending a full proof.
+
+## Second route after the first comparison proof
+
+At local commit `34721a2` the common head rule worked, including different
+arguments at the same depth. It does not cover unrelated argument heads.
+Nor can we merely require one common input everywhere. For example, at
+order three λx.x y can return independent results on δz and δ²z.
+
+Put p = n−2. Suppose the parameter of λx.B gets at least p+1 inputs at
+one occurrence anywhere in B. Try to allow unrelated arguments δ^p A
+at all calls, including p=0. Peel the generalizations on the supplier
+before looking at the calls. If the parameter ends in a free atom, the
+observed use bounds its length below. If it ends in an internal reference,
+the length is unchanged at a call. Therefore only its first p domains can
+vary. Change those domains on each delayed argument to restore a common
+input. Read B at this very input and pass its result to all calls.
+Conversely give the supplier that one input and one result. Use an extra
+direct comparison at each call to enforce the common domain. Test a
+conflict caused by the supplier itself, and a shorter use just outside
+the guard. Keep the first comparison proof as a separate route.
+
+## Second result and boundary to check
+
+For p = n−2 the second route works. The same direct closure even decides
+a single entry without the observer. For j=p+1 take slots X, Z, Y of
+arities at least n and put S=λx.x Y … Y with j arguments. Share S in
+two calls on δ^d X and δ^d Z, keeping both calls and discarding the first
+result. At d=p, agreement of the arities of X and Z is necessary and
+sufficient. At d=j the same holds if another entry X Y is retained.
+Separate copies of S at d=j always work. With different arities and the
+extra entry, a single fixed term passes exactly from order j+2 upwards.
+Thus one fewer argument to x would not suffice for the general rule.
+
+Next, try to remove the last of the p delays, for p≥1. A change there
+would require a bare free type variable. Specialize it to the universal
+type ∀α.α. Try to derive both a mark and a short domain at a position
+that the use of x forces long. For a second deletion, test the proposed
+failure at order four where the first domain itself begins with an arrow.
+Check that it genuinely defeats the proposed graph and has a typing.

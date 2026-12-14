@@ -5,7 +5,7 @@ open MixedLower MixedClose
 
 def size : Expr m → Nat
   | .slot _ => 1
-  | .later t => 1 + size t
+  | .later t | .check _ _ t => 1 + size t
   | .join f a => 1 + size f + size a
   | .bind a t => 1 + size a + size t
 
@@ -22,6 +22,8 @@ def rules (s : Fin m → Nat) (b : Nat) : Expr m → List TailClose.Rule
       (rules s (b+1) f ++ rules s (b+1+size f) a)
   | .bind a t => ⟨b+1+size a,b,0,.plain⟩ ::
       (rules s (b+1) a ++ rules (push (b+1) s) (b+1+size a) t)
+
+  | .check i j t => ⟨b+1,s i,0,.plain⟩ :: ⟨s j,b,0,.plain⟩ :: rules s (b+1) t
 
 def forest (b : Nat) : List (Expr m) → List TailClose.Rule
   | [] => []
@@ -80,6 +82,19 @@ theorem ranges {s : Fin m → Nat} (t : Expr m) (g : ∀ i, s i < b)
         pushAll (P := fun j => j < b+1+size a) (by omega) (fun i => by have := g i; omega)
       exact y l (by omega) _ v
 
+  | check i j t ih =>
+    simp only [size] at z
+    have := positive t
+    have hi := g i
+    have hj := g j
+    intro r h
+    rw [rules] at h
+    rcases List.mem_cons.mp h with rfl | p
+    · exact ⟨by dsimp; omega,by dsimp; omega,Nat.zero_le _⟩
+    rcases List.mem_cons.mp p with rfl | q
+    · exact ⟨by dsimp; omega,by dsimp; omega,Nat.zero_le _⟩
+    exact ih (s := s) (b := b+1) (fun i => Nat.lt_succ_of_lt (g i)) (by omega) _ q
+
 theorem contained (ts : List (Expr m)) (g : m ≤ b) (z : b + count ts ≤ N) :
     TailClose.Inside 0 N (forest b ts) := by
   induction ts generalizing b with
@@ -109,5 +124,9 @@ theorem bindRule (x : Expr m) (t : Expr (m+1)) : Fits n a (rules s b (.bind x t)
     Link n (a (b+1+size x)) (a b) ∧
     Fits n a (rules s (b+1) x) ∧ Fits n a (rules (push (b+1) s) (b+1+size x) t) := by
   simp [rules,Fits.cons,Fits.append,Agree,Series.zero]
+
+theorem checkRule (i j : Fin m) (t : Expr m) : Fits n a (rules s b (.check i j t)) ↔
+    Link n (a (b+1)) (a (s i)) ∧ Link n (a (s j)) (a b) ∧ Fits n a (rules s (b+1) t) := by
+  simp [rules,Fits.cons,Agree,Series.zero]
 
 end FrontierResearch.JointSupply

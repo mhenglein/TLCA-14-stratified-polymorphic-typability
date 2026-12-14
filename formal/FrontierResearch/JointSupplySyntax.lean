@@ -3,13 +3,15 @@ import FrontierResearch.MixedCloseExact
 namespace FrontierResearch.JointSupply
 open Term Ty Span MixedLower
 
-/-- The available names include local bindings. A delay adds an unused
-lambda. A binding adds the actual argument as a new available name. -/
+/-- Intermediate syntax for the direct comparisons. A binding adds
+the actual argument as a new name. A check compares an argument with
+the input i of a shared function and returns its result j. -/
 inductive Expr : Nat → Type where
   | slot (i : Fin m) : Expr m
   | later (t : Expr m) : Expr m
   | join (f a : Expr m) : Expr m
   | bind (a : Expr m) (body : Expr (m+1)) : Expr m
+  | check (i j : Fin m) (arg : Expr m) : Expr m
   deriving Repr
 
 def push (x : α) (s : Fin m → α) : Fin (m+1) → α := Fin.cases x s
@@ -17,23 +19,6 @@ def push (x : α) (s : Fin m → α) : Fin (m+1) → α := Fin.cases x s
 @[simp] theorem pushZero (x : α) (s : Fin m → α) : push x s 0 = x := rfl
 @[simp] theorem pushSucc (x : α) (s : Fin m → α) (i : Fin m) :
     push x s i.succ = s i := by simp [push]
-
-def under (s : Fin m → Term) := push (.var 0) (fun i => (s i).shift)
-
-def Expr.term (s : Fin m → Term) : Expr m → Term
-  | .slot i => s i
-  | .later t => (term s t).discard
-  | .join f a => .app (term s f) (term s a)
-  | .bind a t => .app (.lam (term (under s) t)) (term s a)
-
-def names (m : Nat) : Fin m → Term := fun i => .var i.val
-
-def collect (s : Fin m → Term) : List (Expr m) → Term
-  | [] => .var 0
-  | t :: ts => .app (collect s ts) (t.term s).shift
-
-def program (r : Nat → Nat) (ts : List (Expr m)) :=
-  Overlap.block m (fun i => first (r i)) (.lam (collect (names m) ts))
 
 /-- The intermediate relation is used only in the proof. There is no
 independent choice of a row for a use of a locally bound value. -/
@@ -44,6 +29,8 @@ inductive Read (n : Nat) : {m : Nat} → (Fin m → Series) → Expr m → Serie
       Call n u v → Read n s (.join f t) b
   | bind : Valid n b → Read n s a u → Read n (push u s) t v → Link n v b →
       Read n s (.bind a t) b
+  | check {s : Fin m → Series} : Valid n b → Read n s t u → Link n u (s i) →
+      Link n (s j) b → Read n s (.check i j t) b
 
 theorem Read.valid (h : Read n s t b) : Valid n b := by cases h <;> assumption
 
@@ -54,6 +41,7 @@ theorem Read.change (h : Read n s t b) (l : Link n b c) (g : Valid n c) :
   | later _ a e => exact .later g a (e.trans (l.drop 1))
   | join _ f a e q => exact .join g f a (e.trans l) q
   | bind _ a t e => exact .bind g a t (e.trans l)
+  | check _ a u e => exact .check g a u (e.trans l)
 
 theorem pushAll {P : α → Prop} {s : Fin m → α} (p : P x) (h : ∀ i, P (s i)) :
     ∀ i, P (push x s i) := by
@@ -83,6 +71,10 @@ theorem Read.present (v : Read n s t b) (h : ∀ i, Present (s i)) : Present b :
       exact ⟨k+d,j,l.send _ _ z⟩
   | bind _ _ _ l iha ihb =>
     obtain ⟨d,k,w⟩ := ihb (pushAll (iha h) h)
+    exact ⟨d,k,l.send _ _ w⟩
+
+  | @check _ _ _ _ _ j _ _ _ _ l _ =>
+    obtain ⟨d,k,w⟩ := h j
     exact ⟨d,k,l.send _ _ w⟩
 
 theorem Read.tall (v : Read n s t b) (h : ∀ i, Present (s i)) : n ≤ b.height := by

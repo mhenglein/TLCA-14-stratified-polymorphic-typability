@@ -56,6 +56,16 @@ theorem fill {s : Fin m → Series} {ids : Fin m → Nat}
       (bindRule _ _).mpr ⟨?_,r.keep (ranges t m (Nat.le_refl _)) j',r'⟩⟩
     rwa [eq,i']
 
+  | @check _ u _ _ i j _ h0 arg t e ih =>
+    have tall := (Read.check h0 arg t e).tall h
+    obtain ⟨c,f,p,z⟩ := put l ⟨h0,Nat.le_trans pos tall⟩ b
+    have m := fun i => Nat.lt_succ_of_lt (g i)
+    obtain ⟨d,k,q,w0,r⟩ := ih h p m (fun i => (f _ (g i)).trans (w i))
+    have eq := (k b (by omega)).trans z
+    refine ⟨d,fun i o => (k _ (by omega)).trans (f i o),q,eq,(checkRule _ _ _).mpr ⟨?_,?_,r⟩⟩
+    · rwa [w0,k _ (m i),f _ (g i),w]
+    · rwa [eq,k _ (m j),f _ (g j),w]
+
 theorem recover {a : Table} {ids : Fin m → Nat} (t : Expr m) (l : ∀ i, Good n (a i))
     (v : Fits n a (rules ids b t)) : Read n (fun i => a (ids i)) t (a b) := by
   induction t generalizing b with
@@ -74,5 +84,9 @@ theorem recover {a : Table} {ids : Fin m → Nat} (t : Expr m) (l : ∀ i, Good 
     have y := r0 w
     rw [h] at y
     exact .bind (l _).1 (l0 u) y p
+
+  | check i j t ih =>
+    obtain ⟨p,q,u⟩ := (checkRule i j t).mp v
+    exact .check (l _).1 (ih u) p q
 
 end FrontierResearch.JointSupply

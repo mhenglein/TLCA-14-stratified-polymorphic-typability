@@ -3,26 +3,54 @@ import FrontierResearch.JointSupplyExact
 namespace FrontierResearch.JointSupply
 open MixedLower
 
+/-- The named position is never the target of a mandatory input comparison. -/
+def Loose : Expr m → Fin m → Prop
+  | .slot _, _ => True
+  | .later t, i => Loose t i
+  | .join f t, i => Loose f i ∧ Loose t i
+  | .bind a t, i => Loose a i ∧ Loose t i.succ
+  | .check j _ t, i => i ≠ j ∧ Loose t i
+
 /-- Follow the head through applications and local bindings. Stop at
 an unused lambda. The number counts applications on this path. -/
 inductive Origin : {m : Nat} → Expr m → Fin m → Nat → Prop where
   | slot : Origin (.slot i) i 0
   | join : Origin f i d → Origin (.join f t) i (d+1)
   | outer : Origin t i.succ d → Origin (.bind a t) i d
-  | inner : Origin a i d → Origin t 0 j → Origin (.bind a t) i (d+j)
+  | inner : Origin a i d → Origin t 0 j → Loose t 0 → Origin (.bind a t) i (d+j)
 
 theorem Read.pull {a b : Fin m → Series} (v : Read n b t r)
-    (l : ∀ i, Link n (a i) (b i)) : Read n a t r := by
+    (l : ∀ i, Link n (a i) (b i)) (z : ∀ i, a i ≠ b i → Loose t i) : Read n a t r := by
   induction v with
   | slot g e => exact .slot g ((l _).trans e)
-  | later g _ e ih => exact .later g (ih l) e
-  | join g _ _ e q x y => exact .join g (x l) (y l) e q
+  | later g _ e ih => exact .later g (ih l z) e
+  | join g _ _ e q x y => exact .join g (x l (fun i h => (z i h).1)) (y l (fun i h => (z i h).2)) e q
   | bind g _ _ e x y =>
-    refine .bind g (x l) (y ?_) e
-    intro i
+    refine .bind g (x l (fun i h => (z i h).1)) (y ?_ ?_) e
+    · intro i
+      cases i using Fin.cases with
+      | zero => exact Link.refl _ _
+      | succ i => simpa using l i
+    · intro i h
+      cases i using Fin.cases with
+      | zero => exact (h rfl).elim
+      | succ i => exact (z i (by simpa using h)).2
+  | @check _ _ _ _ i j s g _ e f ih =>
+    have eq : a i = s i := Classical.byContradiction fun h => (z i h).1 rfl
+    rw [← eq] at e
+    exact .check g (ih l (fun i h => (z i h).2)) e ((l j).trans f)
+
+theorem pullInput {s : Fin m → Series} (h : Link n x y) (z : Loose t 0)
+    (v : Read n (push y s) t r) : Read n (push x s) t r := by
+  apply v.pull
+  · intro i
     cases i using Fin.cases with
-    | zero => exact Link.refl _ _
-    | succ i => simpa using l i
+    | zero => exact h
+    | succ i => simp only [pushSucc]; exact Link.refl _ _
+  · intro i e
+    cases i using Fin.cases with
+    | zero => exact z
+    | succ i => simp only [pushSucc,ne_eq,not_true_eq_false] at e
 
 theorem backLate (e : Link n a b) (l : n ≤ j+1) :
     Link n (b.drop j) (a.drop j) := by
@@ -63,15 +91,11 @@ theorem Origin.principal {s : Fin m → Series} {t : Expr m}
       obtain ⟨u,e⟩ := ih p (pushAll h.valid g)
       simp only [pushSucc] at u e
       exact ⟨.bind u.valid h u (Link.refl _ _),e.trans l⟩
-  | inner _ _ x y =>
+  | inner _ _ free x y =>
     cases v with
     | bind _ h p l =>
       obtain ⟨u,e⟩ := x h g
-      have b := p.pull (a := push _ s) (by
-        intro i
-        cases i using Fin.cases with
-        | zero => exact e
-        | succ i => simp only [pushSucc]; exact Link.refl _ _)
+      have b := pullInput e free p
       obtain ⟨w,z⟩ := y b (pushAll u.valid g)
       rw [← Series.twice]
       exact ⟨.bind w.valid u w (Link.refl _ _),z.trans l⟩

@@ -1,0 +1,99 @@
+import FrontierResearch.JointSupplyEnv
+
+namespace FrontierResearch.JointSupply
+open Term Ty MixedLower
+
+def Lower (n : Nat) (s : Modes m) (t : Term) (e : Expr m) :=
+  ∀ ⦃Γ a b q⦄, Env n (From n) s Γ a → Clean (.scope 0) Γ → TrimEnv n Γ →
+    Reduced n Γ t b q → Read n a e (witness n b)
+
+/-- Use an actual occurrence, without assuming that its local context
+or its result type was that of the entire receiver. -/
+theorem firstUse (f : Overlap.Find (.app (.var 0) u.shift) t)
+    (v : Reduced n (y::Γ) t b q) :
+    ∃ x z k p, Opens n y (.arr x z) k ∧ Reduced n Γ u x p := by
+  obtain ⟨_,_,w⟩ := Overlap.seen f v
+  obtain ⟨_,_,_,_,d,_⟩ := w.decompose
+  cases d with
+  | app g a =>
+    obtain ⟨_,o⟩ := Redirect.lookupArrow g rfl
+    exact ⟨_,_,_,_,o,Overlap.remove a⟩
+
+/-- The body is read anew at each possible opening. Both the parameter
+and the result are then pulled back to the same two suffixes. -/
+theorem shareBody {s : Modes m} {a : Fin m → Series}
+    (x : Env n (From n) s Γ a) (c : Clean (.scope 0) Γ) (g : TrimEnv n Γ)
+    (ia : Lower n s u e) (oa : Origin e i d)
+    (ib : Lower n (extend s .value) b h) (ob : Origin h j k) (free : Loose h 0)
+    (f : Overlap.Find (.app (.var 0) u.shift) t)
+    (p : Reduced n Γ (.lam b) y q) (v : Reduced n (y::Γ) t z q') :
+    ∃ w, Read n a (.bind e h) w ∧ Handles n y ((a i).drop d) w := by
+  obtain ⟨_,_,_,_,o,l⟩ := firstUse f v
+  obtain ⟨r,m⟩ := oa.principal (ia x c g l) x.valid
+  let D := (a i).drop d
+  let Q := ((push D a) j).drop k
+  have ok := pushAll r.valid x.valid
+  have all : ∀ ⦃u' v' j'⦄, Opens n y (.arr u' v') j' → Link n D (witness n u') →
+      Present (witness n u') →
+      Read n (push D a) h Q ∧ Link n Q (witness n v') := by
+    intro u' v' j' op e' pr
+    obtain ⟨_,w⟩ := Tail.openAll op c p
+    obtain ⟨_,b'⟩ := Relay.bodyAt w
+    have cl := (w.forget.closed c).1
+    have tr := (w.trim g).1
+    have read := ib (x.lower tr pr) (List.forall_mem_cons.mpr ⟨cl,c⟩)
+      (List.forall_mem_cons.mpr ⟨tr,g⟩) b'
+    exact ob.principal (pullInput e' free read) ok
+  have a0 := (all o m ((ia x c g l).present x.present)).1
+  exact ⟨Q,.bind a0.valid r a0 (Link.refl _ _),fun _ _ _ u v h => (all u v h).2⟩
+
+/-- Restore a delayed argument at the original domain. Removal of the
+first p domains does not remove their intervening quantifiers. -/
+theorem restore (c : Clean (.scope 0) Γ) (g : TrimEnv n Γ) (u : delayed p t)
+    (v : Reduced n Γ t a q) (e : Redirect.Aligned p b a) (cb : Closed b) (gb : Trim n b) :
+    ∃ j, Reduced n Γ t b j := by
+  obtain ⟨_,rfl⟩ := u
+  exact Overlap.stable c g gb (Overlap.domains v c (v.trim g) e.symm cb gb)
+
+/-- Once the first actual input supplies a sufficiently long domain,
+read the supplier at its original arrow, before generalizing it.
+Every other first input can use the very same domain. -/
+theorem common {s : Modes m} {a : Fin m → Series}
+    (x : Env (p+2) (From (p+2)) s Γ a) (c : Clean (.scope 0) Γ) (g : TrimEnv (p+2) Γ)
+    (ia : Lower (p+2) s u e) (da : delayed p u)
+    (ib : Lower (p+2) (extend s .value) b h) (uses : Uses 0 (p+1) b)
+    (f : Overlap.Find (.app (.var 0) u.shift) t)
+    (d : Reduced (p+2) Γ (.lam b) y q) (v : Reduced (p+2) (y::Γ) t z q') :
+    ∃ r w, Read (p+2) a e r ∧ Read (p+2) (push r a) h w ∧ Shared p y r w := by
+  obtain ⟨u0,_,_,_,o,l⟩ := firstUse f v
+  have tall : p+2 ≤ u0.rightLen := (ia x c g l).tall x.present
+  obtain ⟨_,_,_,_,core,op,gen,_⟩ := d.decompose
+  have cl := core.reduced.forget.closed c
+  have tr := core.reduced.trim g
+  cases core with
+  | @lam r _ _ w _ cr gr bd =>
+    cases op
+    have long := domainLong uses cl bd tr gen o (by omega)
+    have align : ∀ ⦃t z k⦄, Opens (p+2) y (.arr t z) k → Redirect.Aligned p r t := by
+      intro t z k a
+      obtain ⟨σ,s,rfl,_⟩ := instances cl tr gen a
+      exact s.input.aligned long
+    obtain ⟨_,l'⟩ := restore c g da l (align o) cr gr
+    have input := ia x c g l'
+    have h0 := x.lower gr (input.present x.present)
+    have body := ib h0 (List.forall_mem_cons.mpr ⟨cr,c⟩)
+      (List.forall_mem_cons.mpr ⟨gr,g⟩) bd
+    refine ⟨_,_,input,body,r,cr,gr,rfl,?_⟩
+    intro t z k a
+    refine ⟨align a,?_⟩
+    have len : p+2 ≤ w.rightLen := body.tall h0.present
+    have len' : p+2 ≤ (Ty.arr r w).rightLen := by rw [rightLen]; omega
+    have step := after cl tr len' .nil gen
+    have cy := d.forget.closed c
+    have ty := d.trim g
+    have next := after cy ty (Nat.le_trans len' (Nat.le_of_eq step.eq)) a (Closes.nil (Γ := Γ))
+    have cmp := (step.trans next).drop 1
+    have q := a.keep cy ty
+    rwa [arrow cl tr,arrow q.1 q.2] at cmp
+
+end FrontierResearch.JointSupply

@@ -56,16 +56,4 @@ theorem pass_iff {ts : List (Expr m)} {r : Nat → Nat}
   exact ⟨MixedClose.sound (x := data n r ts) u,MixedClose.complete (x := data n r ts) u
     (Nat.le_add_right _ _) l rfl⟩
 
-/-- Exact on the full list grammar with arbitrary nested local suppliers. -/
-theorem exact {ts : List (Expr m)} {r : Nat → Nat}
-    (pos : 2 ≤ n) (l : ∀ i, i < m → n ≤ r i+1) :
-    Typable n (program r ts) ↔ test n r ts :=
-  (possible_iff pos l).trans (pass_iff (by omega) l)
-
-/-- The full decision procedure and the direct closure always agree. -/
-theorem machine {ts : List (Expr m)} {r : Nat → Nat}
-    (pos : 2 ≤ n) (l : ∀ i, i < m → n ≤ r i+1) :
-    Contact.Local.decideTerm n (program r ts) = true ↔ test n r ts :=
-  (Contact.Local.exactDecision (by omega) _).trans (exact pos l)
-
 end FrontierResearch.JointSupply

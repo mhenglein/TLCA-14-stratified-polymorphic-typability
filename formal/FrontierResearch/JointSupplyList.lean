@@ -10,13 +10,10 @@ theorem Seed.present (h : Seed n r a) (i) : Present (a i) := ⟨_,_,(h i).2⟩
 
 theorem seeds {r : Nat → Nat} (l : ∀ i, i < m → n ≤ r i+1)
     (x : Overlap.Inputs n m (fun i => first (r i)) Γ a) :
-    Seed n r (fun i : Fin m => witness n (a i.val)) ∧
-    Sources n (Word.env m a Γ) (names m) (fun i : Fin m => witness n (a i.val)) := by
-  have h : Seed n r (fun i : Fin m => witness n (a i.val)) := by
-    intro i
-    obtain ⟨_,d⟩ := x.atSlot i.val i.isLt
-    exact ⟨valid (d.trim x.trim),l _ i.isLt,TailDemand.clear (j := 0) d⟩
-  exact ⟨h,fun i _ _ d => lookup x.allClean x.allTrim (Word.lookup i.isLt) (h.present i) d⟩
+    Seed n r (fun i : Fin m => witness n (a i.val)) := by
+  intro i
+  obtain ⟨_,d⟩ := x.atSlot i.val i.isLt
+  exact ⟨valid (d.trim x.trim),l _ i.isLt,TailDemand.clear (j := 0) d⟩
 
 theorem assemble {a : Fin m → Series} (h : Seed (p+2) r a)
     (u : ∀ Γ, Clean (.scope 0) Γ → (∀ i : Fin m, Γ[i.val]? = some (model p (a i))) →
@@ -37,24 +34,5 @@ theorem assemble {a : Fin m → Series} (h : Seed (p+2) r a)
     simp [A,i.isLt]
   obtain ⟨_,d⟩ := u _ c v
   exact ⟨[],_,by simp [Clean],Word.supply (Word.abstractAll cl d) f⟩
-
-theorem possible_iff {ts : List (Expr m)} {r : Nat → Nat} (pos : 2 ≤ n)
-    (l : ∀ i, i < m → n ≤ r i+1) :
-    Typable n (program r ts) ↔ Possible n r ts := by
-  constructor
-  · intro d
-    obtain ⟨Γ,a,_,_,x,w⟩ := Overlap.unpack (m := m) (u := fun i => first (r i))
-      (b := .lam (collect (names m) ts)) d
-    obtain ⟨h,y⟩ := seeds l x
-    refine ⟨_,h,fun t e => ?_⟩
-    obtain ⟨_,_,v⟩ := Overlap.seen (listed e (names m)) w
-    exact ⟨_,extract h.present y x.allClean x.allTrim v⟩
-  · obtain ⟨p,rfl⟩ : ∃ p, n=p+2 := ⟨n-2,by omega⟩
-    rintro ⟨a,g,u⟩
-    apply assemble (a := a) g
-    intro Γ c v
-    refine ⟨_,observer (by omega) c (fun t e => ?_)⟩
-    obtain ⟨_,w⟩ := u t e
-    exact ⟨_,realize (fun i => (g i).1) (Seed.present g) w c (fun i => .var (v i))⟩
 
 end FrontierResearch.JointSupply
