@@ -6,7 +6,10 @@ python3 scripts/joint_supply.py 2 '{"X":2,"Z":3,"Y":2}' \
 
 A name denotes a variable, [t] adds an unused lambda, [f,a] applies f
 to a. ["let",x,a,b] and ["fn",f,x,b,t] mean (λx.b) a and (λf.t) (λx.b).
-They select a value or a function binding. Ordinary lexical scope applies.
+They select a value or a function binding. ["short",f,[r1,...,rj],t]
+binds f to λx.x r1 ... rj for fresh x and uses Short.listAgreement.
+It requires j+2 <= order and j unused lambdas at each first input of f.
+Ordinary lexical scope applies.
 Each slot arity includes the first argument. An unsupported input raises
 ValueError and has no verdict.
 """
@@ -33,11 +36,59 @@ def _parse(t, names):
         case ["let", x, a, b]:
             i = _name(x)
             return ("let", i, _parse(a, names), _parse(b, names | {x: i}))
+        case ["short", f, [*rs], t]:
+            i = _name(f)
+            return ("short", i, tuple(_parse(r, names) for r in rs), _parse(t, names | {f: i}))
         case ["fn", f, x, b, t]:
             i, j = _name(f), _name(x)
             return ("fn", i, j, _parse(b, names | {x: j}), _parse(t, names | {f: i}))
         case _:
             raise ValueError("Expected a variable in scope, delay, application, let or fn")
+
+
+def _children(t, visit):
+    match t:
+        case ("v", _):
+            return t
+        case ("delay", a):
+            return ("delay", visit(a))
+        case ("app", f, a):
+            return ("app", visit(f), visit(a))
+        case ("let", i, a, b):
+            return ("let", i, visit(a), visit(b))
+        case ("fn", i, x, b, a):
+            return ("fn", i, x, visit(b), visit(a))
+    raise AssertionError(t)
+
+
+def _payload(j, a):
+    for _ in range(j):
+        if a[0] != "delay":
+            raise ValueError("A short function requires one unused lambda per side term")
+        a = a[1]
+    return a
+
+
+def _erase(j, i, t):
+    if t == ("v", i):
+        raise ValueError("A short function may appear only in first calls")
+    if t[0] == "app" and t[1] == ("v", i):
+        return _erase(j, i, _payload(j, t[2]))
+    return _children(t, lambda u: _erase(j, i, u))
+
+
+def _release(n, t):
+    # The order of explicit short steps is inside out. No name is copied
+    # across a binder. The retained side terms remain in their outer scope.
+    if t[0] == "short":
+        _, i, rs, m = t
+        if len(rs) + 2 > n:
+            raise ValueError("A short parameter path requires j+2 <= order")
+        u = _erase(len(rs), i, _release(n, m))
+        for r in reversed(rs):
+            u = ("app", ("delay", u), _release(n, r))
+        return u
+    return _children(t, lambda u: _release(n, u))
 
 
 def _nodes(t):
@@ -132,8 +183,8 @@ def _compile(n, env, term):
                                 yield ("let", i, ("let", x, _spur(r, d), h), z)
 
 
-def elaborate(order, arities, entries):
-    """Find one syntactic certificate per entry, retaining the untyped sources."""
+def _sources(order, arities, entries):
+    """Assign lexical identities before processing any short bindings."""
     if type(order) is not int or order < 2:
         raise ValueError("Expected an integer order of at least two")
     if not isinstance(arities, dict) or any(
@@ -144,14 +195,23 @@ def elaborate(order, arities, entries):
         raise ValueError("Expected a list of entries")
     names = {x: _name(x) for x in arities}
     slots = {x: i for i, x in enumerate(names.values())}
+    return slots, [_parse(entry, names) for entry in entries]
+
+
+def _elaborate(order, slots, sources):
     trees = []
-    for index, entry in enumerate(entries):
-        t = _parse(entry, names)
+    for index, source in enumerate(sources):
+        t = _release(order, source)
         e = next(_compile(order, dict.fromkeys(slots), t), None)
         if e is None:
             raise ValueError(f"Entry {index} is outside the supported binding rules")
         trees.append((t, e))
     return slots, trees
+
+
+def elaborate(order, arities, entries):
+    """Find one syntactic certificate per entry after explicit short steps."""
+    return _elaborate(order, *_sources(order, arities, entries))
 
 
 def comparisons(order, arities, entries):

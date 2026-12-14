@@ -25,8 +25,63 @@ def _term(t, scope):
             return f"(.app {_term(f, scope)} {_term(a, scope)})"
         case ("let", i, a, b):
             return f"(.app (.lam {_term(b, [i] + scope)}) {_term(a, scope)})"
+        case ("short", i, rs, t):
+            args = ", ".join(_term(r, scope) for r in rs)
+            return f"(.app (.lam {_term(t, [i] + scope)}) (Short.supply [{args}]))"
         case ("fn", i, x, b, t):
             return f"(.app (.lam {_term(t, [i] + scope)}) (.lam {_term(b, [x] + scope)}))"
+    raise AssertionError(t)
+
+
+def _entries(n, rs, scope):
+    result = ".nil"
+    for t in reversed(rs):
+        result = f"(.cons {_steps(n, t, scope)} {result})"
+    return result
+
+
+def _uses(j, i, t, scope):
+    def visit(u, sc=scope):
+        return _uses(j, i, u, sc)
+    match t:
+        case ("v", k):
+            return f"(.var (k := {scope.index(k)}) (by decide))"
+        case ("delay", b):
+            return f"(.lam {visit(b, [None] + scope)})"
+        case ("app", ("v", k), a) if k is i:
+            arg = joint._payload(j, a)
+            return f"(.call (t := {_term(arg, scope)}) {visit(arg)})"
+        case ("app", f, a):
+            return f"(.app {visit(f)} {visit(a)})"
+        case ("let", k, a, b):
+            return f"(.app (.lam {visit(b, [k] + scope)}) {visit(a)})"
+        case ("fn", k, x, b, a):
+            return f"(.app (.lam {visit(a, [k] + scope)}) (.lam {visit(b, [x] + scope)}))"
+    raise AssertionError(t)
+
+
+def _steps(n, t, scope):
+    if t == joint._release(n, t):
+        return ".nil"
+
+    def visit(u, sc=scope):
+        return _steps(n, u, sc)
+    match t:
+        case ("short", i, rs, b):
+            args = ", ".join(_term(joint._release(n, r), scope) for r in rs)
+            v = joint._release(n, b)
+            u = joint._erase(len(rs), i, v)
+            return (f"(.release (ss := [{args}]) (v := {_term(v, [i] + scope)}) "
+                    f"(u := {_term(u, scope)}) {_entries(n, rs, scope)} "
+                    f"{visit(b, [i] + scope)} {_uses(len(rs), i, v, [i] + scope)} (by decide))")
+        case ("delay", b):
+            return f"(.delay {visit(b)})"
+        case ("app", f, a):
+            return f"(.app {visit(f)} {visit(a)})"
+        case ("let", i, a, b):
+            return f"(.app (.lam {visit(b, [i] + scope)}) {visit(a)})"
+        case ("fn", i, x, b, a):
+            return f"(.app (.lam {visit(a, [i] + scope)}) (.lam {visit(b, [x] + scope)}))"
     raise AssertionError(t)
 
 
@@ -127,10 +182,10 @@ def _compile(t, e, source, graph, modes, n):
     raise AssertionError(t)
 
 
-def _header(n, arities, slots, trees):
+def _header(n, arities, slots, trees, sources, changed):
     scope = list(slots)
     m = len(scope)
-    ts = ",\n    ".join(_term(t, scope) for t, _ in trees)
+    ts = ",\n    ".join(_term(t, scope) for t in sources)
     es = ",\n    ".join(_expr(e, scope) for _, e in trees)
     lengths = [k - 1 for k in arities.values()]
     out = [
@@ -142,8 +197,14 @@ def _header(n, arities, slots, trees):
         f"def lengths (i : Nat) := ({lengths} : List Nat).getD i 0",
         f"def terms : List Term :=\n  [{ts}]",
         f"def trees : List (Expr {m}) :=\n  [{es}]",
-        f"theorem compiled : Compiled {n-2} {m} terms trees := by",
     ]
+    if changed:
+        out[0] = "import FrontierResearch.JointSupplyShortCertificate"
+        us = ",\n    ".join(_term(t, scope) for t, _ in trees)
+        out.append(f"def residual : List Term :=\n  [{us}]")
+        out.append(f"theorem steps : Short.Entries {n} terms residual :=\n  {_entries(n, sources, scope)}")
+    target = "residual" if changed else "terms"
+    out.append(f"theorem compiled : Compiled {n-2} {m} {target} trees := by")
     for t, e in trees:
         out.extend(["  apply Compiled.cons", "  · exact " + _compile(t, e, scope, scope, f"(plain {m})", n)])
     return out + ["  exact .nil"]
@@ -310,17 +371,21 @@ def _derive(n, arities, count, rules):
 
 def certificate(order, arities, entries):
     verdict = joint.check(order, arities, entries)
-    slots, trees = joint.elaborate(order, arities, entries)
+    slots, sources = joint._sources(order, arities, entries)
+    slots, trees = joint._elaborate(order, slots, sources)
+    changed = any(t != u for t, (u, _) in zip(sources, trees, strict=True))
     check, proof = _derive(order, arities, *_numbered(slots, trees))
     if check != verdict:
         raise RuntimeError("Disagreement between the work queue and certificate generator")
-    out = _header(order, arities, slots, trees)
+    out = _header(order, arities, slots, trees, sources, changed)
     ans = "true" if verdict == "ACCEPT" else "false"
     out.append(f"theorem verdict : Contact.Local.decideTerm {order} "
                f"(original {len(slots)} lengths terms) = {ans} := by")
     if ans == "false":
         out.extend(["  apply Bool.eq_false_iff.mpr", "  unfold Ne"])
-    out.append(f"  rw [Certificate.answer (n := {order}) (r := lengths) compiled (by decide) "
+    theorem = "Short.answer" if changed else "Certificate.answer"
+    evidence = "steps compiled" if changed else "compiled"
+    out.append(f"  rw [{theorem} (n := {order}) (r := lengths) {evidence} (by decide) "
                "(Certificate.arities rfl)]")
     if ans == "false":
         out.append("  rintro ⟨a,h⟩")

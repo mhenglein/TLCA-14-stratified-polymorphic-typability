@@ -175,6 +175,51 @@ class JointSupplyTests(unittest.TestCase):
                     self.assertIn(f"(original 3 lengths terms) = {answer}", proof)
                     self.assertIn("Certificate.answer", proof)
 
+    def test_short_paths(self):
+        # For j=n-2 the literal common-input comparison gives a false
+        # negative. The new contextual step retains the two separate results.
+        for n in range(2, 8):
+            j = n - 2
+            slots = dict(X=n, Z=n+1, Y=n)
+            a, b = ["f", hold("X", j)], ["f", hold("Z", j)]
+            receiver = ["let", "_", a, b]
+            t = ["short", "f", ["Y"] * j, receiver]
+            self.verify(n, slots, [t, ["X", "Y"]], "ACCEPT")
+            proof = certify.certificate(n, slots, [t, ["X", "Y"]])
+            self.assertIn("Short.Entries", proof)
+            self.assertIn("Short.answer", proof)
+            t = ["short", "f", ["Y"] * (j+1),
+                 ["let", "_", ["f", hold("X", j+1)], ["f", hold("Z", j+1)]]]
+            with self.assertRaises(ValueError):
+                joint.check(n, slots, [t])
+
+    def test_short_retain(self):
+        s = dict(X=4, Z=5, Y=4, W=4)
+        side = [["X", "Y"], ["Z", "W"]]
+        t = ["short", "f", side, ["f", [["X"]]]]
+        self.verify(4, s, [t], "ACCEPT")
+        t[2][1] = ["X", "X"]
+        self.verify(4, s, [t], "CYCLE")
+        t[3] = "Y"
+        self.verify(4, s, [t], "CYCLE")
+        self.verify(4, s, [["short", "f", [], "X"]], "ACCEPT")
+        self.verify(4, s, [["short", "f", [], ["f", ["f", "X"]]]], "ACCEPT")
+        for j in (1, 2):
+            with self.assertRaises(ValueError):
+                joint.check(4, s, [["short", "f", ["X"] * j, ["f", hold("X", j-1)]]])
+
+    def test_short_scope(self):
+        s = dict(X=3, Z=4, Y=3)
+        for t in (["short", "f", ["Y"], ["let", "f", "X", "f"]],
+                  ["short", "f", ["Y"], ["short", "g", [], ["f", [["g", "X"]]]]],
+                  ["let", "Y", "Z", ["short", "f", ["Y"], ["f", ["Y"]]]]):
+            self.verify(3, s, [t], "ACCEPT")
+        for t in (["short", "f", [], "f"], ["short", "f", [], ["f", "f"]],
+                  ["short", "f", ["f"], "Y"], ["short", "f", "Y", "X"],
+                  ["short", "f", ["X"], ["short", "g", [], ["g", "f"]]]):
+            with self.assertRaises(ValueError):
+                joint.check(3, s, [t])
+
     def test_bad_inputs(self):
         for args in [(1, {}, []), (2, {"v": 1}, []), (2, {"v": 2.0}, []),
                      (2, {}, ["x"]), (2, {}, "x"), (2, {}, [[]]), (2, [], []),

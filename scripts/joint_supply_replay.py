@@ -2,7 +2,7 @@
 """Check concrete proofs and time selected direct executions of the full machine.
 
 From formal, run lake env python3 ../scripts/joint_supply_replay.py.
-Build JointSupplySharpExact and JointSupplyDerive first.
+Build JointSupplySharpExact and JointSupplyShortDelay first.
 """
 
 import argparse
@@ -93,6 +93,38 @@ def cases():
         yield f"sharp-{d}", n - 1, slots, terms, "CONFLICT"
 
 
+    for j in range(5):
+        n = j + 2
+        slots = dict(X=n, Z=n+1, Y=n)
+        a, b = ["f", hold("X", j)], ["f", hold("Z", j)]
+        short = ["short", "f", ["Y"] * j]
+        # Use a literal unused lambda for the discarded result, as in Short.remaining.
+        yield f"short-path-{j}", n, slots, [short + [[[b], a]], ["X", "Y"]], "ACCEPT"
+        t = short + [["let", "X", "Z", ["f", hold("X", j)]]]
+        yield f"short-shadow-{j}", n, slots, [t], "ACCEPT"
+        side = (["Y", "Z"] * j)[:j]
+        t = ["short", "f", side, ["f", hold(a, j)]]
+        yield f"short-nested-{j}", n, slots, [t], "ACCEPT"
+        t = short + [["r", a]]
+        yield (f"short-conflict-{j}", n, dict(slots, r=n),
+               [t, ["r", "Z"], ["X", "Y"]], "CONFLICT")
+
+    s = dict(X=3, Z=4, Y=3)
+    for key, t, ans in [
+        ("lost", ["short", "f", [["X", "X"]], "Y"], "CYCLE"),
+        ("payload", ["short", "f", ["Y"], ["f", [["X", "X"]]]], "CYCLE"),
+        ("idle", ["short", "f", [], "Y"], "ACCEPT"),
+        ("rebound", ["short", "f", ["Y"], ["let", "f", "X", "f"]], "ACCEPT"),
+        ("side", ["short", "f", [["short", "g", [], ["g", "Y"]]], ["f", ["X"]]], "ACCEPT"),
+        ("under", [["short", "f", ["Y"], ["f", ["Z"]]]], "ACCEPT"),
+        ("inner", ["short", "f", ["Y"], ["short", "g", [], ["f", [["g", "X"]]]]], "ACCEPT"),
+        ("head", ["fn", "g", "x", ["short", "f", [], ["f", "x"]], ["g", "X"]], "ACCEPT"),
+        ("body", ["short", "f", [], ["fn", "g", "x", ["f", "x"], ["g", "X"]]], "ACCEPT"),
+        ("local", ["let", "Y", "Z", ["short", "f", ["Y"], ["f", ["Y"]]]], "ACCEPT"),
+    ]:
+        yield "short-" + key, 3, s, [t], ans
+
+
 def read(*args, root=ROOT):
     return subprocess.check_output(args, cwd=root, text=True).strip()
 
@@ -104,6 +136,11 @@ def digest(s):
 def crosscheck(name, n):
     # These equations check the rendered de Bruijn terms and graphs against
     # the independent definitions in the symbolic proofs, by reduction.
+    if name.startswith("short-path-"):
+        j = n - 2
+        return (f"example : terms = [trial {j} {j} {j},probe] := rfl\n"
+                f"example : residual = [Short.rest {j},probe] := rfl\n"
+                f"example : trees = [Short.remaining {j},probeGraph] := rfl\n")
     if name.startswith("sharp-"):
         d = n - 3
         return (f"example : terms = Sharp.terms {d} := rfl\n"
@@ -122,7 +159,8 @@ def crosscheck(name, n):
 
 
 def verify_batch(path, batch):
-    path.write_text("import FrontierResearch.JointSupplySharpExact\n" + "\n".join(batch))
+    path.write_text("import FrontierResearch.JointSupplySharpExact\n"
+                    "import FrontierResearch.JointSupplyShortDelay\n" + "\n".join(batch))
     result = subprocess.run(["lean", str(path)], cwd=FORMAL, capture_output=True, text=True)
     log = result.stdout + result.stderr
     expected = "depends on axioms: [propext, Classical.choice, Quot.sound]"
