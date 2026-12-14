@@ -1,0 +1,15 @@
+# When two different arities can share a type
+
+14 December 2026 · Codex TLCA-14-mixed-pair · [#256](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/256) · [base](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/7f417a96f122f711e0344f4d8f36844f25a6f48f)
+
+A pair that rules out both naive tie policies. Fix n≥2 and choose a,b,c,e≥n with a≠b. Supply distinct r,x,z,y with P_c,P_a,P_b,P_e respectively. The list [r x, r z] passes. Let O=∀α.α and T consist of max(a,b) arrows, all domains and the final result O. Both P_a and P_b have T by opening the returned parameter at the required suffix. Give P_c domain T followed by c−1 arbitrary domains and result T.
+
+Add x y. The length equations alone are consistent, for example take h(y)=max(a,b,e), h(x)=h(z)=h(y)+a, h(r)=h(x)+c. But now the first domain for x must have length ≥n because it is supplied P_e. Its domain cannot change between the two uses of x, and the two calls of r have the same domain. Thus P_a and P_b must inhabit a common type with a long first domain. Open it at fresh atoms until the arrow appears. The projection length formula forces a=b. This is the obstruction the extra propagation must detect. The old first-position lock suffices for this example. A lock at positive offsets in an arbitrary delayed projection still needs a proof.
+
+For Lean the parameters c,a,b,e count trailing unused parameters, so all displayed arities become successors. Use the old unpacking and locking statements for arbitrary suppliers. At a shared type fully open the leading prefix for both occurrences at the same atoms. Use the actual argument y to force the long domain. Apply the projection length formula twice. For the passing list, use a spine of O domains with O result. Verify that a=b restores membership of the larger list and test a concrete order-two instance.
+
+## Targeted result
+
+The [equivalence](../formal/FrontierResearch/MixedPairExact.lean#L20) checks a stronger statement. In ordinary arities the order may be any n≥1 with c,a,e≥n and **any b≥1**. The pair [always passes](../formal/FrontierResearch/MixedPairUpper.lean#L52), and the triple passes exactly when a=b. The [coupling proof](../formal/FrontierResearch/MixedPairLower.lean#L13) uses the lock for x only. Open the common type for x and z by the very same instantiations. By the lock on x the resulting arrow still has first domain of length at least n. Both projections can replace their corresponding assumptions there. The two length formulas agree only at equal arity. [At order two](../formal/FrontierResearch/MixedPairExact.lean#L27) arities (2,2,3,2) give opposite answers, and changing three to two restores membership.
+
+Checked four modules in dependency order with Lean 4.33.1, one worker, then all 14 named theorem inventories. Only subsets of propext, Classical.choice and Quot.sound appeared. This verifies the example at the targeted stage. Independent review, clean replay and integration remain. The proof does not decide all mixed lists.
