@@ -5,7 +5,7 @@ open MixedLower
 
 /-- The named position is never the target of a mandatory input comparison. -/
 def Loose : Expr m → Fin m → Prop
-  | .slot _, _ => True
+  | .slot _, _ | .blank, _ => True
   | .later t, i => Loose t i
   | .join f t, i => Loose f i ∧ Loose t i
   | .bind a t, i => Loose a i ∧ Loose t i.succ
@@ -22,6 +22,7 @@ inductive Origin : {m : Nat} → Expr m → Fin m → Nat → Prop where
 theorem Read.pull {a b : Fin m → Series} (v : Read n b t r)
     (l : ∀ i, Link n (a i) (b i)) (z : ∀ i, a i ≠ b i → Loose t i) : Read n a t r := by
   induction v with
+  | blank g pr => exact .blank g pr
   | slot g e => exact .slot g ((l _).trans e)
   | later g _ e ih => exact .later g (ih l z) e
   | join g _ _ e q x y => exact .join g (x l (fun i h => (z i h).1)) (y l (fun i h => (z i h).2)) e q

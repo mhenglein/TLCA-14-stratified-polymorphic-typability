@@ -32,6 +32,8 @@ def _term(t, scope):
 
 def _expr(t, scope):
     match t:
+        case ("blank",):
+            return ".blank"
         case ("v", i):
             return f"(.slot {scope.index(i)})"
         case ("delay", a):
@@ -84,7 +86,7 @@ def _acts(t, x, n):
     head = joint._origin(t)
     if head and head[0] is x and head[1] >= n - 1:
         return f"(.here (k := {head[1]}) {_origin(t)} (by decide))"
-    paths = {"v": (), "delay": ((1, "later"),), "app": ((1, "left"), (2, "right")),
+    paths = {"v": (), "blank": (), "delay": ((1, "later"),), "app": ((1, "left"), (2, "right")),
              "let": ((2, "arg"), (3, "body")), "check": ((3, "check"),)}
     for i, direction in paths[t[0]]:
         if p := _acts(t[i], x, n):
@@ -124,19 +126,19 @@ def _compile(t, e, source, graph, modes, n):
             return (f"(.call {op} (r := {graph.index(r)}) (d := {d}) rfl "
                     f"{rec(a, e[2])} {_origin(e[2])})")
         case ("fn", i, x, b, t):
-            a = e.call[2]
-            find = _find(t, e.call)
             if e.rule == "shared":
                 arg, h, body = e[2], e[3][2], e[3][3]
             else:
                 arg, h, body = e[2][2], e[2][3], e[3]
-            head = f"(s := {modes}) (a := {_term(a, source)})"
-            left = rec(a, arg)
             middle = rec(b, h, [x] + source, [x] + graph, f"(extend {modes} .value)")
             if e.rule == "shared":
                 right = rec(t, body, [None, i] + source, [i, x] + graph, f"(double {modes})")
-                return (f"(.shared {head} {left} {_delay(a, source, n)} {middle} "
-                        f"{_acts(h, x, n)} {find} {right})")
+                return (f"(.shared (s := {modes}) {middle} {_acts(h, x, n)} {right} "
+                        "(by simp only [Loose]; decide))")
+            a = e.call[2]
+            find = _find(t, e.call)
+            head = f"(s := {modes}) (a := {_term(a, source)})"
+            left = rec(a, arg)
             r, d = joint._origin(arg)
             j, k = joint._origin(h)
             pos = graph.index(r)
@@ -177,6 +179,8 @@ def _numbered(slots, trees):
         nonlocal count
         root = count
         count += 1
+        if t == ("blank",):
+            return root
         k = len(rules)
         rules.append(None)
         match t:

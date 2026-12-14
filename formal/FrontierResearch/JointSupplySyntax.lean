@@ -7,6 +7,7 @@ open Term Ty Span MixedLower
 the actual argument as a new name. A check compares an argument with
 the input i of a shared function and returns its result j. -/
 inductive Expr : Nat → Type where
+  | blank : Expr m
   | slot (i : Fin m) : Expr m
   | later (t : Expr m) : Expr m
   | join (f a : Expr m) : Expr m
@@ -23,6 +24,7 @@ def push (x : α) (s : Fin m → α) : Fin (m+1) → α := Fin.cases x s
 /-- The intermediate relation is used only in the proof. There is no
 independent choice of a row for a use of a locally bound value. -/
 inductive Read (n : Nat) : {m : Nat} → (Fin m → Series) → Expr m → Series → Prop where
+  | blank : Valid n b → Present b → Read n s .blank b
   | slot {s : Fin m → Series} : Valid n b → Link n (s i) b → Read n s (.slot i) b
   | later : Valid n b → Read n s t u → Link n u (b.drop 1) → Read n s (.later t) b
   | join : Valid n b → Read n s f u → Read n s t v → Link n (u.drop 1) b →
@@ -37,6 +39,9 @@ theorem Read.valid (h : Read n s t b) : Valid n b := by cases h <;> assumption
 theorem Read.change (h : Read n s t b) (l : Link n b c) (g : Valid n c) :
     Read n s t c := by
   cases h with
+  | blank _ h =>
+    obtain ⟨d,k,z⟩ := h
+    exact .blank g ⟨d,k,l.send _ _ z⟩
   | slot _ e => exact .slot g (e.trans l)
   | later _ a e => exact .later g a (e.trans (l.drop 1))
   | join _ f a e q => exact .join g f a (e.trans l) q
@@ -52,6 +57,7 @@ theorem pushAll {P : α → Prop} {s : Fin m → α} (p : P x) (h : ∀ i, P (s 
 
 theorem Read.present (v : Read n s t b) (h : ∀ i, Present (s i)) : Present b := by
   induction v with
+  | blank _ pr => exact pr
   | @slot _ _ i _ _ l =>
     obtain ⟨d,k,w⟩ := h i
     exact ⟨d,k,l.send _ _ w⟩

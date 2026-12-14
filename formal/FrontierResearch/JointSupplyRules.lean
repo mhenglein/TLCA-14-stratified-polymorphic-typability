@@ -4,7 +4,7 @@ namespace FrontierResearch.JointSupply
 open MixedLower MixedClose
 
 def size : Expr m → Nat
-  | .slot _ => 1
+  | .blank | .slot _ => 1
   | .later t | .check _ _ t => 1 + size t
   | .join f a => 1 + size f + size a
   | .bind a t => 1 + size a + size t
@@ -16,6 +16,7 @@ def count : List (Expr m) → Nat
 /-- Number subexpressions in preorder, argument first at a local
 binding. Its body uses the argument root as the new name. -/
 def rules (s : Fin m → Nat) (b : Nat) : Expr m → List TailClose.Rule
+  | .blank => []
   | .slot i => [⟨s i,b,0,.plain⟩]
   | .later t => ⟨b+1,b,1,.plain⟩ :: rules s (b+1) t
   | .join f a => ⟨b,b+1,1,.result⟩ :: ⟨b+1+size f,b+1,1,.input⟩ ::
@@ -41,6 +42,7 @@ theorem positive (t : Expr m) : 0 < size t := by
 theorem ranges {s : Fin m → Nat} (t : Expr m) (g : ∀ i, s i < b)
     (z : b + size t ≤ N) : TailClose.Inside 0 N (rules s b t) := by
   induction t generalizing b with
+  | blank => simp [rules,TailClose.Inside]
   | slot i =>
     have := g i
     simp only [size] at z

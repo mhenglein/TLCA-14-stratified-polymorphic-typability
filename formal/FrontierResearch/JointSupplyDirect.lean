@@ -11,7 +11,7 @@ theorem Compiled.read (h : Compiled p m ts es) (v : Env (p+2) (From (p+2)) (plai
   | nil => simp
   | cons x _ ih =>
     obtain ⟨⟨_,_,d⟩,k⟩ := List.forall_mem_cons.mp w
-    exact List.forall_mem_cons.mpr ⟨⟨_,x.lower v c g d⟩,ih k⟩
+    exact List.forall_mem_cons.mpr ⟨⟨_,(x.lower v c g d).1⟩,ih k⟩
 
 theorem Compiled.build (h : Compiled p m ts es) (v : Env (p+2) (To p) (plain m) Γ a)
     (c : Clean (.scope 0) Γ) (w : ∀ e ∈ es, ∃ z, Read (p+2) a e z) :

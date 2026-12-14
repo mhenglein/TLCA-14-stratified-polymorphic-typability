@@ -53,7 +53,7 @@ theorem entry {r : Nat → Nat} (h : Compile (n-2) (plain m) t e)
         (fun i => MixedLower.witness (p+2) (a i.val)) :=
       ⟨fun i => (g i).1,g.present,fun i => ⟨_,Word.lookup i.isLt,rfl⟩⟩
     exact ⟨_,g,by simpa only [List.mem_singleton,forall_eq] using
-      (show ∃ b, Read (p+2) _ e b from ⟨_,h.lower z x.allClean x.allTrim d⟩)⟩
+      (show ∃ b, Read (p+2) _ e b from ⟨_,(h.lower z x.allClean x.allTrim d).1⟩)⟩
   · rintro ⟨a,g,r⟩
     obtain ⟨_,d⟩ := r e (by simp)
     apply assemble (a := a) g

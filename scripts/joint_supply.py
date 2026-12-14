@@ -95,7 +95,7 @@ def _delayed(t, count):
 
 
 class _Function(tuple):
-    """Remember the actual lifting witness for optional Lean proof export."""
+    """Retain the rule and any selected call for optional Lean proof export."""
 
     def __new__(cls, graph, rule, call):
         result = super().__new__(cls, graph)
@@ -129,6 +129,11 @@ def _compile(n, env, term):
                 for e in _compile(n, env, a):
                     yield ("app", u, e)
         case ("fn", i, x, b, t):
+            for h in _compile(n, env | {x: None}, b):
+                if _acts(h, x, n - 1):
+                    for z in _compile(n, env | {i: ("input", x)}, t):
+                        if not _loose(z, x):
+                            yield _Function(("let", x, ("blank",), ("let", i, h, z)), "shared", None)
             for call in _nodes(t):
                 if call[:2] != ("app", ("v", i)):
                     continue
@@ -138,9 +143,6 @@ def _compile(n, env, term):
                     continue
                 for e in _compile(n, env, a):
                     for h in _compile(n, env | {x: None}, b):
-                        if _delayed(a, n - 3) and _acts(h, x, n - 1):
-                            for z in _compile(n, env | {i: ("input", x)}, t):
-                                yield _Function(("let", x, e, ("let", i, h, z)), "shared", call)
                         head = _origin(e)
                         if head and _origin(h) and _loose(h, x):
                             for z in _compile(n, env | {i: ("head", head)}, t):
@@ -180,6 +182,8 @@ def comparisons(order, arities, entries):
         root = count
         count += 1
         match t:
+            case ("blank",):
+                pass
             case ("v", i):
                 links.append((scope[i], 0, root, 0))
             case ("delay", a):

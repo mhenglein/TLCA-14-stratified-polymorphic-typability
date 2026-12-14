@@ -23,12 +23,13 @@ theorem clash {s : Fin 4 → Series} (g : Seed n (seeds d) s)
     (pos : 1 ≤ n) (v : Read n s (mainGraph d) b) (z : (s 1).long 0) : False := by
   cases v with
   | @bind _ _ _ _ x _ _ _ a h _ =>
-    have hx : x.hit d (d+3) := (waitFacts (Seed.present g) pos a (g 0).2).2
+    have px := pushAll (a.present (Seed.present g)) (Seed.present g)
     cases h with
     | @bind _ _ _ _ y _ _ _ b r _ =>
       have q : Link n x y := returns b
       cases r with
-      | @bind _ _ _ _ w _ _ _ _ u _ =>
+      | @bind _ _ _ _ w _ _ _ t u _ =>
+        have hx : x.hit d (d+3) := (firstFacts (pushAll (b.present px) px) pos t (k := d+3) (g 0).2).2.1
         cases u with
         | @join _ _ _ _ f _ _ _ op arg _ call =>
           obtain ⟨p,k,l⟩ := routes op

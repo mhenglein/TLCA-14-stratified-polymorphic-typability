@@ -35,8 +35,8 @@ def double (s : Modes m) : Modes (m+2) :=
 def delayed (d : Nat) (a : Term) := ∃ t, a = Shell.hold d t
 
 /-- Pure syntax. The parameter p is the order minus two. At a function
-binding choose an actual first call whose argument comes from the
-surrounding scope. Every other argument stays in its original scope. -/
+binding the head rule selects an actual call in the surrounding scope.
+The demand rule allows every argument to stay in its original scope. -/
 inductive Compile (p : Nat) : {m : Nat} → Modes m → Term → Expr m → Prop where
   | slot {s : Modes m} {i : Fin m} : s i = .value → Compile p s (.var i.val) (.slot i)
   | later : Compile p s t u → Compile p s t.discard (.later u)
@@ -53,11 +53,9 @@ inductive Compile (p : Nat) : {m : Nat} → Modes m → Term → Expr m → Prop
       Compile p s (.app (.lam t) (.lam b)) (.bind (.bind x y) z)
   | use {s : Modes m} {i : Fin m} : s i = .input j → Compile p s a x →
       delayed (p-1) a → Compile p s (.app (.var i.val) a) (.check i j x)
-  | shared : Compile p s a x → delayed (p-1) a →
-      Compile p (extend s .value) b y → Acts 0 (p+1) y →
-      Overlap.Find (.app (.var 0) a.shift) t →
-      Compile p (double s) t.shift z →
-      Compile p s (.app (.lam t) (.lam b)) (.bind x (.bind y z))
+  | shared : Compile p (extend s .value) b y → Acts 0 (p+1) y →
+      Compile p (double s) t.shift z → ¬ Loose z 1 →
+      Compile p s (.app (.lam t) (.lam b)) (.bind .blank (.bind y z))
 
 theorem extendPlain (m) : extend (plain m) .value = plain (m+1) := by
   funext i

@@ -1,4 +1,5 @@
 import FrontierResearch.JointSupplyFill
+import FrontierResearch.JointSupplyPad
 import FrontierResearch.ContactLocalExact
 
 namespace FrontierResearch.JointSupply
@@ -23,12 +24,12 @@ theorem fillAll {s : Fin m → Series} {ts : List (Expr m)}
       Fits.append.mpr ⟨y.keep (ranges t lim (Nat.le_refl _)) f',y'⟩⟩
 
 theorem recoverAll {a : Table} (ts : List (Expr m)) (l : ∀ i, Good n (a i))
-    (v : Fits n a (forest b ts)) : ∀ t ∈ ts, ∃ u, Read n (MixedClose.slots m a) t u := by
+    (pr : ∀ i, Present (a i)) (v : Fits n a (forest b ts)) : ∀ t ∈ ts, ∃ u, Read n (MixedClose.slots m a) t u := by
   induction ts generalizing b with
   | nil => simp
   | cons t ts ih =>
     rw [forest,Fits.append] at v
-    exact List.forall_mem_cons.mpr ⟨⟨_,recover t l v.1⟩,ih v.2⟩
+    exact List.forall_mem_cons.mpr ⟨⟨_,recover t l pr v.1⟩,ih v.2⟩
 
 theorem matching {ts : List (Expr m)} (pos : 1 ≤ n) :
     Possible n r ts ↔ Match n m r (forest m ts) := by
@@ -46,7 +47,12 @@ theorem matching {ts : List (Expr m)} (pos : 1 ≤ n) :
     obtain ⟨c,f,p,q⟩ := fillAll pos (Seed.present h) w g (Nat.le_refl m) z
     exact ⟨c,p,fun i l => by rw [f _ l,z ⟨i,l⟩]; exact (h _).2,q⟩
   · rintro ⟨a,l,x,y⟩
-    exact ⟨MixedClose.slots m a,fun i => ⟨(l _).1,x _ i.isLt⟩,recoverAll ts l y⟩
+    have g := fun i => padGood pos (l i)
+    have f := contained ts (Nat.le_refl m) (Nat.le_refl _)
+    have u : Fits n (fun i => pad n (a i)) (forest m ts) :=
+      fun r e => padAgree l (f r e).2.2 (y r e)
+    exact ⟨MixedClose.slots m (fun i => pad n (a i)),
+      fun i => ⟨(g _).1,.inl (x _ i.isLt)⟩,recoverAll ts g (fun _ => padPresent ..) u⟩
 
 theorem pass_iff {ts : List (Expr m)} {r : Nat → Nat}
     (pos : 1 ≤ n) (l : ∀ i, i < m → n ≤ r i+1) :

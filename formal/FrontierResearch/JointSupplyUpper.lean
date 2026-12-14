@@ -87,7 +87,7 @@ theorem Compile.upper (w : Compile p s t e) : Upper p s t e := by
     | check g arg l z =>
       have d := ih x c (arg.change l (x.valid i))
       exact useLink (x.valid j) g z (.app (.var (e.trans (congrArg some y))) d)
-  | @shared _ _ _ _ _ _ t _ _ _ _ _ _ _ _ ib it =>
+  | @shared _ _ _ _ _ t _ _ _ _ ib it =>
     intro Γ a b x c v
     cases v with
     | bind vb arg rest e =>

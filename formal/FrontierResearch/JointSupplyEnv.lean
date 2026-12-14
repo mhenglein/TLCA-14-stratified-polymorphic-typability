@@ -14,10 +14,17 @@ def Shared (p : Nat) (y : Ty) (d q : Series) :=
     ∀ ⦃u v j⦄, Opens (p+2) y (.arr u v) j →
       Redirect.Aligned (p-1) a u ∧ Link (p+2) q (witness (p+2) v)
 
+/-- A call supplies a mark even after any allowed restoration. Neither
+the surrounding environment nor a particular subterm is selected. -/
+def Supports (p : Nat) (y : Ty) :=
+  ∃ u z k, Opens (p+2) y (.arr u z) k ∧ Present (witness (p+2) u) ∧
+    ∀ ⦃b⦄, Closed b → Trim (p+2) b → Redirect.Aligned (p-1) b u →
+      Present (witness (p+2) b)
+
 def From (n : Nat) (y : Ty) (q : Series) : Role Series → Prop
   | .value => q = witness n y
   | .head r d => Handles n y (r.drop d) q
-  | .input v => Shared (n-2) y q v
+  | .input v => Supports (n-2) y → Shared (n-2) y q v
   | .spare => True
 
 def To (p : Nat) (y : Ty) (q : Series) : Role Series → Prop

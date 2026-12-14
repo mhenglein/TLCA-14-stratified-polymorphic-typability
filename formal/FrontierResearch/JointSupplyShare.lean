@@ -3,9 +3,18 @@ import FrontierResearch.JointSupplyEnv
 namespace FrontierResearch.JointSupply
 open Term Ty MixedLower
 
+/-- A mandatory comparison to a name certifies that its actual type
+admits a supporting call. This implication survives scope extension. -/
+def Controlled (p : Nat) (Γ : List Ty) (e : Expr m) :=
+  ∀ i : Fin m, ∀ y, Γ[i.val]? = some y → ¬ Supports p y → Loose e i
+
+theorem Controlled.bind (a : Controlled p Γ e) (b : Controlled p (y::Γ) h) :
+    Controlled p Γ (.bind e h) :=
+  fun i t v w => ⟨a i t v w,b i.succ t v w⟩
+
 def Lower (n : Nat) (s : Modes m) (t : Term) (e : Expr m) :=
   ∀ ⦃Γ a b q⦄, Env n (From n) s Γ a → Clean (.scope 0) Γ → TrimEnv n Γ →
-    Reduced n Γ t b q → Read n a e (witness n b)
+    Reduced n Γ t b q → Read n a e (witness n b) ∧ Controlled (n-2) Γ e
 
 /-- Use an actual occurrence, without assuming that its local context
 or its result type was that of the entire receiver. -/
@@ -27,15 +36,17 @@ theorem shareBody {s : Modes m} {a : Fin m → Series}
     (ib : Lower n (extend s .value) b h) (ob : Origin h j k) (free : Loose h 0)
     (f : Overlap.Find (.app (.var 0) u.shift) t)
     (p : Reduced n Γ (.lam b) y q) (v : Reduced n (y::Γ) t z q') :
-    ∃ w, Read n a (.bind e h) w ∧ Handles n y ((a i).drop d) w := by
+    ∃ w, Read n a (.bind e h) w ∧ Handles n y ((a i).drop d) w ∧
+      Controlled (n-2) Γ (.bind e h) := by
   obtain ⟨_,_,_,_,o,l⟩ := firstUse f v
-  obtain ⟨r,m⟩ := oa.principal (ia x c g l) x.valid
+  obtain ⟨readArg,cArg⟩ := ia x c g l
+  obtain ⟨r,m⟩ := oa.principal readArg x.valid
   let D := (a i).drop d
   let Q := ((push D a) j).drop k
   have ok := pushAll r.valid x.valid
   have all : ∀ ⦃u' v' j'⦄, Opens n y (.arr u' v') j' → Link n D (witness n u') →
       Present (witness n u') →
-      Read n (push D a) h Q ∧ Link n Q (witness n v') := by
+      (Read n (push D a) h Q ∧ Link n Q (witness n v')) ∧ Controlled (n-2) (u'::Γ) h := by
     intro u' v' j' op e' pr
     obtain ⟨_,w⟩ := Tail.openAll op c p
     obtain ⟨_,b'⟩ := Relay.bodyAt w
@@ -43,9 +54,10 @@ theorem shareBody {s : Modes m} {a : Fin m → Series}
     have tr := (w.trim g).1
     have read := ib (x.lower tr pr) (List.forall_mem_cons.mpr ⟨cl,c⟩)
       (List.forall_mem_cons.mpr ⟨tr,g⟩) b'
-    exact ob.principal (pullInput e' free read) ok
-  have a0 := (all o m ((ia x c g l).present x.present)).1
-  exact ⟨Q,.bind a0.valid r a0 (Link.refl _ _),fun _ _ _ u v h => (all u v h).2⟩
+    exact ⟨ob.principal (pullInput e' free read.1) ok,read.2⟩
+  obtain ⟨⟨a0,_⟩,cBody⟩ := all o m (readArg.present x.present)
+  exact ⟨Q,.bind a0.valid r a0 (Link.refl _ _),fun _ _ _ u v h => (all u v h).1.2,
+    cArg.bind cBody⟩
 
 /-- Restore a delayed argument at the original domain. Removal of the
 first p domains does not remove their intervening quantifiers. -/
@@ -60,13 +72,12 @@ read the supplier at its original arrow, before generalizing it.
 Every other first input can use the very same domain. -/
 theorem common {s : Modes m} {a : Fin m → Series}
     (x : Env (p+2) (From (p+2)) s Γ a) (c : Clean (.scope 0) Γ) (g : TrimEnv (p+2) Γ)
-    (ia : Lower (p+2) s u e) (da : delayed (p-1) u)
     (ib : Lower (p+2) (extend s .value) b h) (uses : Acts 0 (p+1) h)
-    (f : Overlap.Find (.app (.var 0) u.shift) t)
-    (d : Reduced (p+2) Γ (.lam b) y q) (v : Reduced (p+2) (y::Γ) t z q') :
-    ∃ r w, Read (p+2) a e r ∧ Read (p+2) (push r a) h w ∧ Shared p y r w := by
-  obtain ⟨u0,_,_,_,o,l⟩ := firstUse f v
-  have tall : p+2 ≤ u0.rightLen := (ia x c g l).tall x.present
+    (d : Reduced (p+2) Γ (.lam b) y q) (sup : Supports p y) :
+    ∃ r w, Read (p+2) a .blank r ∧ Read (p+2) (push r a) h w ∧ Shared p y r w ∧
+      Controlled p Γ (.bind .blank h) := by
+  obtain ⟨u0,_,_,o,pr,reach⟩ := sup
+  have tall : p+2 ≤ u0.rightLen := tallOf (valid (o.keep (d.forget.closed c) (d.trim g)).2.1) pr
   obtain ⟨_,_,_,_,core,op,gen,_⟩ := d.decompose
   have cl := core.reduced.forget.closed c
   have tr := core.reduced.trim g
@@ -80,7 +91,7 @@ theorem common {s : Modes m} {a : Fin m → Series}
       have v' := x.lower g' pr
       have p' := ib v' (List.forall_mem_cons.mpr ⟨c',c⟩)
         (List.forall_mem_cons.mpr ⟨g',g⟩) rb
-      exact uses.demand p' v'.valid v'.present (by omega)
+      exact uses.demand p'.1 v'.valid v'.present (by omega)
     have req : Requires (p+2) (p+1) Γ r := by
       intro i a f c' t'
       have change := properAtom.put (x := i) c' t'
@@ -93,18 +104,18 @@ theorem common {s : Modes m} {a : Fin m → Series}
     obtain ⟨_,a'⟩ := Tail.openAll o c d
     obtain ⟨_,b'⟩ := Relay.bodyAt a'
     have full : p+2+(p+1) ≤ u0.rightLen :=
-      (demand (a'.forget.closed c).1 (a'.trim g).1 b' ((ia x c g l).present x.present)).1
+      (demand (a'.forget.closed c).1 (a'.trim g).1 b' pr).1
     rw [eu,← eq] at full
     have align : ∀ ⦃t z k⦄, Opens (p+2) y (.arr t z) k → Redirect.Aligned (p-1) r t := by
       intro t z k a
       obtain ⟨τ,af,s,rfl,_⟩ := instances cl tr gen a
       exact req.aligned cr gr af s.input full
-    obtain ⟨_,l'⟩ := restore c g da l (align o) cr gr
-    have input := ia x c g l'
-    have h0 := x.lower gr (input.present x.present)
-    have body := ib h0 (List.forall_mem_cons.mpr ⟨cr,c⟩)
+    have present := reach cr gr (align o)
+    have h0 := x.lower gr present
+    obtain ⟨body,control⟩ := ib h0 (List.forall_mem_cons.mpr ⟨cr,c⟩)
       (List.forall_mem_cons.mpr ⟨gr,g⟩) bd
-    refine ⟨_,_,input,body,r,cr,gr,rfl,?_⟩
+    refine ⟨_,_,.blank (valid gr) present,body,⟨r,cr,gr,rfl,?_⟩,
+      fun i t v w => ⟨True.intro,control i.succ t v w⟩⟩
     intro t z k a
     refine ⟨align a,?_⟩
     have len : p+2 ≤ w.rightLen := body.tall h0.present

@@ -37,7 +37,7 @@ def inside (d : Nat) : Expr 5 :=
     (.slot 3)) (.slot 3)) (.slot 1)
 
 def mainGraph (d : Nat) : Expr 4 :=
-  .bind (waitAt 0 d) (.bind (inside d)
+  .bind .blank (.bind (inside d)
     (.bind (.check 1 0 (waitAt 2 d))
       (.join (route (.check 2 1 (waitAt 4 (d+(d+4)))) 5 d) (.slot 6))))
 
@@ -76,13 +76,9 @@ theorem compileInside (p d) : Compile p (extend (plain 4) .value) (body d) (insi
 The parameter path is already long enough for d+4. -/
 theorem candidate (d) : Compiled (d+1) 4 (terms d) (graphs d) := by
   apply Compiled.cons
-  · apply Compile.shared (a := delay 0 d)
-    · exact compileWait (i := 0) rfl d
-    · exact delayedName (by omega) _
+  · apply Compile.shared
     · exact compileInside ..
     · exact .arg (.here (.join (.join (.join (path d)))) (by omega))
-    · rw [shift,Switch.delayMap 0 1 d _ rfl]
-      exact .arg .here
     · simp only [firstCall,secondCall,shift,ren,walkRen,
         Switch.delayMap 3 4 (d+(d+4)) (liftIndex Nat.succ) rfl,
         Switch.delayMap 1 2 d Nat.succ rfl]
@@ -96,6 +92,7 @@ theorem candidate (d) : Compiled (d+1) 4 (terms d) (graphs d) := by
         apply Compile.use (s := h) (i := 2) (j := 1) rfl
         · exact compileWait (i := 4) rfl _
         · exact delayedName (by omega) _
+    · exact fun h => h.1.1 rfl
   · exact .cons (.join (.slot (s := plain 4) (i := 1) rfl)
       (.slot (s := plain 4) (i := 2) rfl)) .nil
 

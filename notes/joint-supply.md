@@ -117,3 +117,36 @@ equations or two different marks at one required position. Use agreement
 to turn both kinds of certificate into a statement about the full
 machine. Failure to produce or check a certificate gives no verdict.
 Keep timed attempts to run the machine separately.
+
+## Fourth route after certificate checks
+
+The first generated certificates passed at local 13166b4. The selected
+argument in the demand rule still excludes calls whose inputs all
+depend on intervening binders. Try replacing the copy of that argument
+with one new unseeded vertex. Require the function to have an actual
+first call, detectable by a compulsory comparison to the new name.
+
+* Reading a typing, let a supporting call mean an opening with a marked
+  domain, and with a mark at every well formed domain agreeing past the
+  delay bound. Any actual argument gives this by domain restoration.
+  Assume provisionally that a function without a supporting call cannot
+  be used. Strengthen the induction to show that any such input name
+  has no comparison to it. Apply this once with dummy rows to prove
+  support, and then at the real common domain and result. This allows
+  the first call to be anywhere, even inside another function.
+* Reading a graph, the free vertex might have no mark. Append n places
+  to every height, with a mark of arity n at the old terminal. Old
+  heights are positive. No new operator is activated, the new marks
+  correspond across all links, and old required agreements are preserved.
+  This supplies presence for the old reconstruction.
+
+Keep the common-head rule separate while checking this route. Include a
+case with no liftable call and verify that unused functions still cannot
+silently pass. No claim of a direct test for every lambda term.
+
+The demand rule now works with no lifted argument. The two passes in
+the lower proof are inductions on proper subterms. The first uses
+arbitrary rows under the assumption that no support is possible. A
+mandatory comparison contradicts that assumption. The second passes
+the actual domain and result. The padded rows solve the reverse problem.
+The earlier bounds on the order and delays still have their examples.

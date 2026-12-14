@@ -136,15 +136,20 @@ class JointSupplyTests(unittest.TestCase):
         self.verify(2, slots, [["let", "x", "y", ["x", "x"]]], "CYCLE")
         self.verify(2, slots, [["let", "x", "y", "x"]], "ACCEPT")
         self.verify(2, slots, [["fn", "f", "f", "f", ["f", "x"]]], "ACCEPT")
-        # The first lexically visible call need not be the lifting witness.
+        # The demand rule permits every argument to depend on local values.
         receiver = ["let", "u", "x", ["let", "_", ["f", "u"], ["f", "x"]]]
         self.verify(2, slots, [["fn", "f", "z", ["z", "y"], receiver]], "ACCEPT")
         # A nested result loses one arrow. Adding a delay restores it.
         inner = ["f", ["x"]]
         self.verify(2, slots, [["fn", "f", "z", ["z", "y"], ["f", inner]]], "CYCLE")
         self.verify(2, slots, [["fn", "f", "z", ["z", "y"], ["f", [inner]]]], "ACCEPT")
+        local = ["fn", "f", "z", ["z", "y"], ["let", "u", "x", ["f", "u"]]]
+        self.verify(2, slots, [local], "ACCEPT")
+        shadow = ["fn", "f", "z", ["z", "y"], ["let", "x", "y", ["f", "x"]]]
+        self.verify(2, slots, [shadow], "CYCLE")
+        unused = ["fn", "f", "z", ["z", "y"], "x"]
         with self.assertRaises(ValueError):
-            joint.check(2, slots, [["fn", "f", "z", ["z", "y"], ["let", "x", "y", ["f", "x"]]]])
+            joint.check(2, slots, [unused])
 
     def test_certificate_generation(self):
         # Text and verdict regression only. Lean replay is separate.

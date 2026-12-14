@@ -9,6 +9,9 @@ theorem fill {s : Fin m → Series} {ids : Fin m → Nat}
     (g : ∀ i, ids i < b) (w : ∀ i, a (ids i) = s i) :
     ∃ c : Table, Before b a c ∧ (∀ i, Good n (c i)) ∧ c b = u ∧ Fits n c (rules ids b t) := by
   induction v generalizing a b with
+  | blank h0 pr =>
+    obtain ⟨c,f,p,z⟩ := put l ⟨h0,Nat.le_trans pos (tallOf h0 pr)⟩ b
+    exact ⟨c,f,p,z,by simp [Fits,rules]⟩
   | @slot _ u i _ h0 e =>
     obtain ⟨c,f,p,z⟩ := put l ⟨h0,Nat.le_trans pos (tallOf h0
       ((Read.slot h0 e).present h))⟩ b
@@ -67,8 +70,9 @@ theorem fill {s : Fin m → Series} {ids : Fin m → Nat}
     · rwa [eq,k _ (m j),f _ (g j),w]
 
 theorem recover {a : Table} {ids : Fin m → Nat} (t : Expr m) (l : ∀ i, Good n (a i))
-    (v : Fits n a (rules ids b t)) : Read n (fun i => a (ids i)) t (a b) := by
+    (pr : ∀ i, Present (a i)) (v : Fits n a (rules ids b t)) : Read n (fun i => a (ids i)) t (a b) := by
   induction t generalizing b with
+  | blank => exact .blank (l _).1 (pr _)
   | slot i => exact .slot (l _).1 ((slotRule i).mp v)
   | later t ih =>
     obtain ⟨p,q⟩ := (laterRule t).mp v

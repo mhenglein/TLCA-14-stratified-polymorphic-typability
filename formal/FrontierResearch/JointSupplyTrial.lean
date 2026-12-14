@@ -22,7 +22,7 @@ def waitAt (i : Fin m) : Nat → Expr m
   | d+1 => .later (waitAt i d)
 
 def trialGraph (j d e : Nat) : Expr 3 :=
-  .bind (waitAt 0 d) (.bind (repeatY j)
+  .bind .blank (.bind (repeatY j)
     (.bind (.check 1 0 (waitAt 2 d)) (.check 2 1 (waitAt 4 e))))
 
 theorem compileMany (p j) : Compile p (extend (plain 3) .value) (many j) (repeatY j) := by
@@ -60,13 +60,9 @@ theorem delayedName (h : p ≤ d) (i) : delayed p (delay i d) := by
 
 theorem compileTrial (p) (l : p-1 ≤ d) (r : p-1 ≤ e) :
     Compile p (plain 3) (trial (p+1) d e) (trialGraph (p+1) d e) := by
-  apply Compile.shared (a := delay 0 d)
-  · exact compileWait (i := 0) rfl d
-  · exact delayedName l 0
+  apply Compile.shared
   · exact compileMany ..
   · exact .here (headMany _) (Nat.le_refl _)
-  · rw [shift,Switch.delayMap 0 1 d _ rfl]
-    exact .arg .here
   · simp only [shift,ren,Switch.delayMap 3 4 e (liftIndex Nat.succ) rfl,
       Switch.delayMap 1 2 d Nat.succ rfl]
     apply Compile.bind
@@ -76,6 +72,7 @@ theorem compileTrial (p) (l : p-1 ≤ d) (r : p-1 ≤ e) :
     · apply Compile.use (s := extend (double (plain 3)) .value) (i := 2) (j := 1) rfl
       · exact compileWait (i := 4) rfl e
       · exact delayedName r 4
+  · exact fun h => h.1.1 rfl
 
 theorem waitFacts {s : Fin m → Series} (g : ∀ i, Present (s i)) (pos : 1 ≤ n)
     (v : Read n s (waitAt i d) b) (z : (s i).hit 0 k) :
@@ -108,6 +105,14 @@ theorem waitLong {s : Fin m → Series}
       rw [Nat.add_comm]
       exact ⟨l.send d _ e,(l.keep d _ e).mp u⟩
 
+theorem firstFacts {s : Fin m → Series} (g : ∀ i, Present (s i)) (pos : 1 ≤ n)
+    (v : Read n s (.check i j (waitAt l d)) b) (z : (s l).hit 0 k) :
+    (s i).height = (s l).height + d ∧ (s i).hit d k ∧ ((s l).long 0 → (s i).long d) := by
+  cases v with
+  | check _ t h _ =>
+    obtain ⟨e,w⟩ := waitFacts g pos t z
+    exact ⟨h.eq.symm.trans e,h.send _ _ w,fun p => (h.keep _ _ w).mp (waitLong t z p).2⟩
+
 /-- Two independent consequences of the comparison at the shared input.
 In the equal-delay case at the last call the two arities must agree. -/
 theorem trialNecessary {r : Nat → Nat}
@@ -118,12 +123,13 @@ theorem trialNecessary {r : Nat → Nat}
   | @bind _ _ _ _ x _ _ _ a h _ =>
     have gx : ∀ i, Valid (p+2) ((push x s) i) := pushAll a.valid (fun i => (g i).1)
     have px := pushAll (a.present (Seed.present g)) (Seed.present g)
-    obtain ⟨ex,hx⟩ := waitFacts (Seed.present g) (by omega) a (g 0).2
     cases h with
     | @bind _ _ _ _ y _ _ _ b t _ =>
       have py := pushAll (b.present px) px
       cases t with
       | @bind _ _ _ _ w _ _ _ f z _ =>
+        obtain ⟨ex,hx,long⟩ := firstFacts py (by omega) f (k := r 0) (g 0).2
+        change x.height = (s 0).height + d at ex
         cases z with
         | check _ t l _ =>
           have av := pushAll (f.present py) py
@@ -137,7 +143,7 @@ theorem trialNecessary {r : Nat → Nat}
           have z : x.hit d (r 1) := l.send _ _ hz
           apply a.valid.same _ _ _ hx z
           rcases demanded with h|eqp
-          · exact (waitLong a (g 0).2 h).2
+          · exact long h
           subst j
           rw [repeatY] at b
           cases b with
