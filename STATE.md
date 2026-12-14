@@ -4,7 +4,17 @@
 
 ## Publication
 
-[All 31 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 32 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Redirecting the last input
+
+[Paper](output/pdf/overlap.pdf) · [LaTeX](paper/overlap.tex) · [Proof map](formal/README.md#redirecting-the-last-input) · [Review](reviews/overlap.md) · [Receipt](results/overlap-check.json) · [Replay](results/overlap-formal.txt) · [Release #237](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/237)
+
+[A032](research/approaches/A032.md) proves a [substitution rule](research/claims/C098.md) for delayed arguments. It permits [independent reductions, copying and transfer](research/claims/C099.md) with possibly open suppliers. A [lower bound](research/claims/C100.md) on pending arguments shows that the earlier graph can [balance in five cases](research/claims/C102.md) even though only one passes below or at the arity.
+
+[Redirecting the last input](research/claims/C101.md) gives an exact answer for a list beginning with r y and r (δ^k x). When n≤k+1 check y A and x W together for each call y A U₁ … Uₖ₋₁ W. The two endpoints must be nested first calls with unused lambdas allowed. The middle arguments can be arbitrary delayed slots. Above k+1 all such lists pass. [Article](output/pdf/overlap.pdf) · [Proof](formal/FrontierResearch/LastInputExact.lean#L36)
+
+[Q002](research/questions/Q002.md) remains open. For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 ## Counting skipped arguments
 
@@ -12,7 +22,7 @@
 
 [A031](research/approaches/A031.md) counts pending arguments before substitution. With all slots supplied by a first projection of arity s, a first call on a tree with e pending arguments [has weight s+e](research/claims/C092.md). This gives an [exact test](research/claims/C093.md) for nested first calls and arbitrary delays, with a larger class subject to a condition on skips. At n≥2 it accepts exactly above s or when every closed walk weighs zero.
 
-A [copy across reducts](research/claims/C094.md) exposes [a missed loop](research/claims/C095.md). Selectively [supplying one occurrence](research/claims/C096.md) can in turn expose [a conflict missed by every literal copy](research/claims/C097.md). [Q002](research/questions/Q002.md) remains open. Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+A [copy across reducts](research/claims/C094.md) exposes [a missed loop](research/claims/C095.md). Selectively [supplying one occurrence](research/claims/C096.md) can in turn expose [a conflict missed by every literal copy](research/claims/C097.md). [Q002](research/questions/Q002.md) remains open. [C102](research/claims/C102.md) now refutes sufficiency of the last graph.
 
 ## Communication across a closed argument
 

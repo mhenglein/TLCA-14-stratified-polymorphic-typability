@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C016",
         "C017",
@@ -1452,7 +1452,13 @@
         "research/claims/C094.md",
         "research/claims/C095.md",
         "research/claims/C096.md",
-        "research/claims/C097.md"
+        "research/claims/C097.md",
+        "research/approaches/A032.md",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "research/claims/C100.md",
+        "research/claims/C101.md",
+        "research/claims/C102.md"
       ],
       "reviews": []
     },
@@ -3276,7 +3282,7 @@
       "status": "completed",
       "path": "research/approaches/A031.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "Q002",
         "C016",
@@ -3303,7 +3309,7 @@
       "status": "established",
       "path": "research/claims/C092.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C072",
         "C073"
@@ -3332,7 +3338,7 @@
       "status": "established",
       "path": "research/claims/C093.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C092"
       ],
@@ -3361,7 +3367,7 @@
       "status": "established",
       "path": "research/claims/C094.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C016",
         "C092"
@@ -3390,7 +3396,7 @@
       "status": "established",
       "path": "research/claims/C095.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C093",
         "C094"
@@ -3417,7 +3423,7 @@
       "status": "established",
       "path": "research/claims/C096.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C094"
       ],
@@ -3442,7 +3448,7 @@
       "status": "established",
       "path": "research/claims/C097.md",
       "owner": "Codex TLCA-14-span-release",
-      "next_step": "Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
       "depends_on": [
         "C093",
         "C095",
@@ -3463,6 +3469,178 @@
       ],
       "reviews": [
         "reviews/span.md"
+      ]
+    },
+    {
+      "id": "A032",
+      "title": "When the last argument of a projection matters",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "Codex TLCA-14-overlap-release",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "depends_on": [
+        "Q002",
+        "C016",
+        "C093",
+        "C096",
+        "C097"
+      ],
+      "evidence": [
+        "notes/overlap.md",
+        "notes/reserve.md",
+        "notes/last-input.md",
+        "paper/overlap.tex",
+        "output/pdf/overlap.pdf",
+        "results/overlap-check.json",
+        "results/overlap-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "A delayed common argument can recover a slot assumption",
+      "status": "established",
+      "path": "research/claims/C098.md",
+      "owner": "Codex TLCA-14-overlap-release",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "depends_on": [
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OverlapDomain.lean",
+        "formal/FrontierResearch/OverlapTransfer.lean",
+        "formal/FrontierResearch/OverlapUse.lean",
+        "formal/FrontierResearch/LastSlotAgreement.lean",
+        "formal/FrontierResearch/FixedPrefix.lean",
+        "notes/overlap.md",
+        "notes/reserve.md",
+        "notes/last-input.md",
+        "paper/overlap.tex",
+        "output/pdf/overlap.pdf",
+        "results/overlap-check.json",
+        "results/overlap-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "Observations of open supplied blocks share a fixed context",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "Codex TLCA-14-overlap-release",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "depends_on": [
+        "C098",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OverlapStable.lean",
+        "formal/FrontierResearch/OverlapRow.lean",
+        "formal/FrontierResearch/OverlapCalls.lean",
+        "formal/FrontierResearch/OverlapPool.lean",
+        "notes/overlap.md",
+        "notes/reserve.md",
+        "notes/last-input.md",
+        "paper/overlap.tex",
+        "output/pdf/overlap.pdf",
+        "results/overlap-check.json",
+        "results/overlap-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "A lower bound on pending inputs guarantees balance under all earlier interventions",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "Codex TLCA-14-overlap-release",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "depends_on": [
+        "C092",
+        "C096"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReserveCount.lean",
+        "formal/FrontierResearch/ReserveCopy.lean",
+        "formal/FrontierResearch/ReserveAction.lean",
+        "formal/FrontierResearch/ReserveShift.lean",
+        "formal/FrontierResearch/ReserveSim.lean",
+        "formal/FrontierResearch/ReserveSite.lean",
+        "formal/FrontierResearch/ReserveList.lean",
+        "notes/overlap.md",
+        "notes/reserve.md",
+        "notes/last-input.md",
+        "paper/overlap.tex",
+        "output/pdf/overlap.pdf",
+        "results/overlap-check.json",
+        "results/overlap-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "Redirecting the last skipped input gives an exact test for lists",
+      "status": "established",
+      "path": "research/claims/C101.md",
+      "owner": "Codex TLCA-14-overlap-release",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "depends_on": [
+        "C093",
+        "C099"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LastInputList.lean",
+        "formal/FrontierResearch/LastInputExpose.lean",
+        "formal/FrontierResearch/LastInputLower.lean",
+        "formal/FrontierResearch/LastInputBound.lean",
+        "formal/FrontierResearch/LastInputMiddle.lean",
+        "formal/FrontierResearch/LastInputExact.lean",
+        "notes/overlap.md",
+        "notes/reserve.md",
+        "notes/last-input.md",
+        "paper/overlap.tex",
+        "output/pdf/overlap.pdf",
+        "results/overlap-check.json",
+        "results/overlap-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "Five balanced choices can have different answers at every order",
+      "status": "established",
+      "path": "research/claims/C102.md",
+      "owner": "Codex TLCA-14-overlap-release",
+      "next_step": "For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.",
+      "depends_on": [
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LastInputControls.lean",
+        "formal/FrontierResearch/OverlapFamily.lean",
+        "formal/FrontierResearch/OverlapFail.lean",
+        "formal/FrontierResearch/OverlapControls.lean",
+        "notes/overlap.md",
+        "notes/reserve.md",
+        "notes/last-input.md",
+        "paper/overlap.tex",
+        "output/pdf/overlap.pdf",
+        "results/overlap-check.json",
+        "results/overlap-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
       ]
     }
   ]

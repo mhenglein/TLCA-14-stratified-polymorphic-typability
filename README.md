@@ -4,6 +4,8 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
+**[When does a discarded argument matter?](output/pdf/overlap.pdf)** Two calls to the same variable can force the last input of a different call to work elsewhere. For [a family of lists](research/claims/C101.md), redirecting that input gives an exact test at every n ≥ 2. Even unlimited copying, partial supply and reduction in the earlier test [miss this conflict](research/claims/C102.md). [LaTeX](paper/overlap.tex) · [Lean](formal/FrontierResearch/LastInputExact.lean#L36) · [Review](reviews/overlap.md)
+
 **[When can we count skipped arguments?](output/pdf/span.pdf)** For nested calls to first projections, a walk on the binding links decides membership at every n ≥ 2. On general applications even unlimited copying between visible calls misses some conflicts. Supplying a projection at one occurrence can expose a hidden call. [LaTeX](paper/span.tex) · [Lean](formal/FrontierResearch/SpanExact.lean#L83) · [Example](formal/FrontierResearch/RevealFail.lean#L51) · [Review](reviews/span.md)
 
 **[How much must a walk remember?](output/pdf/cut.pdf)** At every n ≥ 2, one redex can compare two arbitrary lists of binding links. Even the first partial substitution loses the distinction. A walk with one position, fixed finite control and no marks can follow every original link and still fail. [LaTeX](paper/cut.tex) · [Lean](formal/FrontierResearch/CutLimit.lean#L64) · [Review](reviews/cut.md)
@@ -38,7 +40,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/span-check.json) · [Fresh replay](results/span-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/overlap-check.json) · [Fresh replay](results/overlap-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -51,6 +53,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| When the last argument of a projection matters | [overlap.tex](paper/overlap.tex) | [Read](output/pdf/overlap.pdf) |
 | Counting skipped arguments in stratified polymorphism | [span.tex](paper/span.tex) | [Read](output/pdf/span.pdf) |
 | Communication across a closed argument in stratified polymorphism | [cut.tex](paper/cut.tex) | [Read](output/pdf/cut.pdf) |
 | A pattern obstruction to recognizing stratified polymorphism by normalization | [shell.tex](paper/shell.tex) | [Read](output/pdf/shell.pdf) |

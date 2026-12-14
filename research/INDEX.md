@@ -128,7 +128,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A031: Counting skipped arguments in stratified polymorphism](../research/approaches/A031.md) (completed)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+
+- [A032: When the last argument of a projection matters](../research/approaches/A032.md) (completed)
+  - Owner: Codex TLCA-14-overlap-release
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 ## Claims
 
@@ -498,27 +502,47 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C092: A first input forces a difference equal to arity plus pending count](../research/claims/C092.md) (established)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 - [C093: Signed walks decide nested first calls with arbitrary delays](../research/claims/C093.md) (established)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 - [C094: Copies between different body reducts preserve one set of differences](../research/claims/C094.md) (established)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 - [C095: One copy exposes a loop missed by the original walks](../research/claims/C095.md) (established)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 - [C096: Selective supply can be interleaved with first-input copying](../research/claims/C096.md) (established)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 - [C097: A computed operator defeats every literal copy](../research/claims/C097.md) (established)
   - Owner: Codex TLCA-14-span-release
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+
+- [C098: A delayed common argument can recover a slot assumption](../research/claims/C098.md) (established)
+  - Owner: Codex TLCA-14-overlap-release
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+
+- [C099: Observations of open supplied blocks share a fixed context](../research/claims/C099.md) (established)
+  - Owner: Codex TLCA-14-overlap-release
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+
+- [C100: A lower bound on pending inputs guarantees balance under all earlier interventions](../research/claims/C100.md) (established)
+  - Owner: Codex TLCA-14-overlap-release
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+
+- [C101: Redirecting the last skipped input gives an exact test for lists](../research/claims/C101.md) (established)
+  - Owner: Codex TLCA-14-overlap-release
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
+
+- [C102: Five balanced choices can have different answers at every order](../research/claims/C102.md) (established)
+  - Owner: Codex TLCA-14-overlap-release
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 ## Experiments
 
@@ -538,4 +562,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+  - Next: For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.

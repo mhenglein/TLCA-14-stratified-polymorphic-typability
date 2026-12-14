@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Redirecting the last input
+
+Run `(cd formal && lake build FrontierResearch.LastInputControls)`. [Paper](../output/pdf/overlap.pdf) · [Review](../reviews/overlap.md) · [Receipt](../results/overlap-check.json) · [Replay](../results/overlap-formal.txt)
+
+- [Change unused domains](FrontierResearch/OverlapDomain.lean#L44) · [Recover](FrontierResearch/OverlapTransfer.lean#L21) · [Stable context](FrontierResearch/OverlapStable.lean#L26) · [Observations](FrontierResearch/OverlapPool.lean#L9) · [Keep an observation](FrontierResearch/OverlapPool.lean#L61)
+- [Guaranteed count](FrontierResearch/ReserveCount.lean#L13) · [Contractions](FrontierResearch/ReserveSim.lean#L19) · [Balance](FrontierResearch/ReserveList.lean#L81) · [Three entries](FrontierResearch/OverlapFail.lean#L51) · [Boundary](FrontierResearch/OverlapControls.lean#L15)
+- [Redirect](FrontierResearch/LastInputExpose.lean#L42) · [Common heights](FrontierResearch/LastInputLower.lean#L7) · [Strict bound](FrontierResearch/LastInputBound.lean#L27) · [Clear the interval](FrontierResearch/LastInputMiddle.lean#L17) · [Equivalence](FrontierResearch/LastInputExact.lean#L36) · [Five choices](FrontierResearch/LastInputControls.lean#L64)
+
 ## Counting skipped arguments
 
 Run `(cd formal && lake build FrontierResearch.RevealFail)`. [Paper](../output/pdf/span.pdf) · [Review](../reviews/span.md) · [Receipt](../results/span-check.json) · [Replay](../results/span-formal.txt)

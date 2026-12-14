@@ -154,7 +154,15 @@ Can a direct operation use a matched body that refers to its own parameter? It m
 
 [A031](approaches/A031.md) supplies the first projection of arity s at every slot. A first call carries [weight s plus the pending count of its input](claims/C092.md). For nested first calls and unused lambdas, [signed walks decide membership](claims/C093.md) at every n≥2. Across different body reducts, [copying first inputs](claims/C094.md) can expose [a loop missed by the original graph](claims/C095.md). [Supplying selected occurrences](claims/C096.md) can reveal [a loop missed by all literal copies](claims/C097.md).
 
-[Q002](questions/Q002.md) remains open. Does balance after arbitrary interleavings of selective supply, reduction and copying suffice on every list of projection trees? For the full problem, the supplied terms must also be arbitrary.
+[Q002](questions/Q002.md) remains open. [C102](claims/C102.md) refutes sufficiency after arbitrary interleavings of selective supply, reduction and copying.
+
+## Redirecting the last input
+
+[A032](approaches/A032.md) proves a [substitution rule](claims/C098.md) for delayed arguments. It permits [independent reductions, copying and transfer](claims/C099.md) with possibly open suppliers. A [lower bound](claims/C100.md) on pending arguments shows that the earlier graph can [balance in five cases](claims/C102.md) even though only one passes below or at the arity.
+
+[Redirecting the last input](claims/C101.md) gives an exact answer for a list beginning with r y and r (δ^k x). When n≤k+1 check y A and x W together for each call y A U₁ … Uₖ₋₁ W. The two endpoints must be nested first calls with unused lambdas allowed. The middle arguments can be arbitrary delayed slots. Above k+1 all such lists pass. [Article](../output/pdf/overlap.pdf) · [Proof](../formal/FrontierResearch/LastInputExact.lean#L36)
+
+For arbitrary lists of projection trees, can the shared arguments that determine a skipped input be identified without a height assignment? Extend any such criterion to general suppliers and open terms.
 
 ## Publication standard
 

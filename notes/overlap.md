@@ -37,3 +37,7 @@ Take k≥1. In [the three-entry list](../formal/FrontierResearch/OverlapFamily.l
 [Controls](../formal/FrontierResearch/OverlapControls.lean) cover k=1 at orders two and three and a nonvacuous transfer at k=d=0 and order one. At zero delay there are no trailing copies and the changed term is x z. Both blocks pass. The displayed order guard forbids this zero-delay transfer at n≥2.
 
 Targeted Lean and forty inventories for the ten Overlap modules passed against #234. Full replay and review belong to integration. Can the change be used positively for a whole family of lists by redirecting the last skipped input to x?
+
+## Integration
+
+[Result and limits](../research/approaches/A032.md) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/e8ed81a8d58a8f17256a9095a18dce220eadc00d) · [Checks and readers](../reviews/overlap.md) · [Release #237](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/237)

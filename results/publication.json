@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "9934a524b14597398a358b887eb6e4dbfaa14e91fd8341527eeb6ea9b98372f9",
+  "archive_sha256": "721795a73e08109fd7801abf8f75eb84eef445034e4988dbb1c224d5d502142f",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -136,6 +136,15 @@
       "tex_sha256": "9e162c888b1a9a177b6948adfc8dfce7dd316c68705170c6019bf79f9168f789",
       "pdf_sha256": "612988c68fc0e4050caac2a9f40066b75ab8fc1385c59682368402f15c765819",
       "ppm_72dpi_sha256": "c50b18d180b7e336615f6714f657394ea406c5e2f92a4f0025d9e4a43307ab0e"
+    },
+    {
+      "source": "paper/overlap.tex",
+      "pdf": "output/pdf/overlap.pdf",
+      "pages": 9,
+      "urls": 52,
+      "tex_sha256": "5411c13c275e39609e9c5d7e48026660bcbd75cf98098e35b6a15dcef9b54ff2",
+      "pdf_sha256": "a34695d178ade565d29b3d5c0f32084276f4501ae1fc14dd0d7fbf828fe9d99c",
+      "ppm_72dpi_sha256": "37074b239687e769fe0a5fc52f7794a537aeb19b2386ae5006318a093ae08ce6"
     },
     {
       "source": "paper/padding.tex",

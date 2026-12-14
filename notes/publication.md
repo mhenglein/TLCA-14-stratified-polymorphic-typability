@@ -4,6 +4,12 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## When the last argument of a projection matters
+
+[Article](../output/pdf/overlap.pdf) · [LaTeX](../paper/overlap.tex) · [Reader reports](../reviews/overlap.md) · [A032](../research/approaches/A032.md) · [Release #237](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/237)
+
+We inspected the eight-page first draft and all nine pages after the proof expansions and the final clarifications about order one. The checks included the five alternatives, the hypotheses on transfer, the displayed equations, and the verification table. No box warning, missing glyph, undefined reference or citation was found. The package reproduced itself. The new article built offline from its extracted source with the same layout text, ordered URL annotations and 72 dpi pixels. The previous 31 pairs retain their checked hashes. Across 250 pages the PDFs contain 1,511 URL annotations including 1,320 project targets. We checked all 1,094 linked declarations by revision, name and line. This is an inventory of the remaining external links, without a claim of availability.
+
 ## Counting skipped arguments in stratified polymorphism
 
 [Article](../output/pdf/span.pdf) · [LaTeX](../paper/span.tex) · [Reader reports](../reviews/span.md) · [A031](../research/approaches/A031.md) · [Release #229](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/229)

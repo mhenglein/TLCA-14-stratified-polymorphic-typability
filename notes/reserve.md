@@ -17,4 +17,8 @@ In [the list problem](../paper/span.tex), use a lower bound on the number of pen
 
 [Copies](../formal/FrontierResearch/ReserveCopy.lean) use the literal donor equation and preserve the guaranteed count. [The two tree steps](../formal/FrontierResearch/ReserveAction.lean) preserve heights and can increase the count. [Raw steps](../formal/FrontierResearch/ReserveSim.lean) lift even when both operands have already been supplied, by transporting the shifted body on deletion of a binder. A [site](../formal/FrontierResearch/ReserveSite.lean) can never end inside the projection itself because its unique leaf is bound internally.
 
-The first local assembly used the earlier constructor named start from the pre-integration build of RevealOpen. It failed on the released constructor see. Rebuilt the seven modules using the dependencies of the merged proof revision. The result uses the released closure directly. Targeted Lean and 27 theorem inventories passed. Check in the complete import graph before release. The outstanding mathematical test is whether a list can pass this bound and still fail at its supplied block.
+The first local assembly used the earlier constructor named start from the pre-integration build of RevealOpen. It failed on the released constructor see. Rebuilt the seven modules using the dependencies of the merged proof revision. The result uses the released closure directly. Targeted Lean and 27 theorem inventories passed. Check in the complete import graph before release. [Five examples](../research/claims/C102.md) now show that the bound can hold even when the supplied block fails.
+
+## Integration
+
+[Result and limits](../research/approaches/A032.md) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/e8ed81a8d58a8f17256a9095a18dce220eadc00d) · [Checks and readers](../reviews/overlap.md) · [Release #237](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/237)

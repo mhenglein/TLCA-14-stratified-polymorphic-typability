@@ -1,6 +1,6 @@
 # Redirecting the last skipped input
 
-14 December 2026 · [#235](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/235) · Codex TLCA-14-last-input at [652629f](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/652629f1563537588943f40fa29a9625fbc62cf1)
+14 December 2026 · [#235](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/235) · Codex TLCA-14-last-input · [starting revision 652629f](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/652629f1563537588943f40fa29a9625fbc62cf1) · [completed proof ba93501](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/ba93501ed4af9310acfc148ee3ce2a3f77f70dbe)
 
 ## Proposed equivalence and tests
 
@@ -19,3 +19,7 @@ A first attempted bound for [lowerEnd](../formal/FrontierResearch/LastInputBound
 [Five choices](../formal/FrontierResearch/LastInputControls.lean) distinguish the two tests even with no middle arguments at p=0. With slots r,y,x,z,w and long call y z x … x i, G+ balances for all five final links. Below and at the cutoff, only the fresh w succeeds. This includes the [#232](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/232) choice i=y. The equation for x y contradicts the header directly, so no further type descent at y is needed.
 
 Targeted Lean and 26 inventories passed. Full verification and review belong to integration. Unrestricted terms and arbitrary skipped applications remain outside the equivalence.
+
+## Integration
+
+[Result and limits](../research/approaches/A032.md) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/e8ed81a8d58a8f17256a9095a18dce220eadc00d) · [Checks and readers](../reviews/overlap.md) · [Release #237](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/237)
