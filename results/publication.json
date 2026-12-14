@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "5d19d6b61110532971d26ac3698079dc4ba4d6cd220291599484b83b34a52529",
+  "archive_sha256": "a130faaa345bde95b361b5764ab88ebbba62289998bb96434105be0d0df049af",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -181,6 +181,15 @@
       "tex_sha256": "724eb97bb4f82b17e1c57460501d7f289c7260a662d1cdc180c1e9cd366f9d7c",
       "pdf_sha256": "1cad64439ceeb600662061fc18d0a683f019e8ae52327986899951e268396fbc",
       "ppm_72dpi_sha256": "f50ff9fddc8fcd6de8f9703f6a1a6af72b6703592f9e4196a07f5005ab7f2287"
+    },
+    {
+      "source": "paper/rules.tex",
+      "pdf": "output/pdf/rules.pdf",
+      "pages": 7,
+      "urls": 33,
+      "tex_sha256": "c55aeb763b132f6f2d850b552ab02cd32f02efcdf867862a860158153d18a55e",
+      "pdf_sha256": "0061dfc6b53c5900dc2d8a757cd871b2fa8c8a01e3bd6639085c986e340878cf",
+      "ppm_72dpi_sha256": "e2d0708f20ac928152dda084c4cadf8735b2202d5bdd87e3ea01b9bd229843b6"
     },
     {
       "source": "paper/sharing.tex",

@@ -134,6 +134,12 @@ What operation checks a whole family of uses under the same binder when neither 
 
 For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.
 
+## Strong normalization on untyped terms
+
+[A028](approaches/A028.md) first tested a [single redex](claims/C079.md) whose every direct substitution passes. Ordinary schemes could still rewrite its body. The [two inductions](claims/C080.md) cover all those steps. This [rules out](claims/C081.md) exact strong normalization tests with a bounded family of ordinary application schemes, even together with selective substitution. The broader [Q002](questions/Q002.md) remains open.
+
+Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

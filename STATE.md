@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 27 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 28 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Strong normalization on untyped terms
+
+[Paper](output/pdf/rules.pdf) · [LaTeX](paper/rules.tex) · [Proof map](formal/README.md#strong-normalization) · [Review](reviews/rules.md) · [Receipt](results/rules-check.json) · [Replay](results/rules-formal.txt) · [Release #207](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/207)
+
+[A028](research/approaches/A028.md) rules out a proposed test at every positive order. Add any finite list of ordinary application schemes to strong beta. Even allowing simultaneous substitution at selected occurrences, [strong normalization cannot characterize membership](research/claims/C081.md). A [closed redex](research/claims/C079.md) fails although all its direct substitutions pass. [Following the contractum](research/claims/C080.md) handles ordinary schemes that can act repeatedly inside the term.
+
+[Q002](research/questions/Q002.md) remains open. Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.
 
 ## One receiver for simultaneous use
 

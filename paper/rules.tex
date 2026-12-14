@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/8e7969ef7c112279474a4359df20335481c4bd4b/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/8e7969ef7c112279474a4359df20335481c4bd4b/#1}{#2}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\lam}{\lambda}
+\newcommand{\arr}{\mathbin{\to}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\sn}{\operatorname{SN}}
+\newcommand{\fv}{\operatorname{FV}}
+\newcommand{\proj}{P_{k+1}}
+\newcommand{\wdth}{\operatorname{width}}
+\newcommand{\uses}{\operatorname{uses}}
+\newcommand{\bind}{\operatorname{reach}}
+
+\title{A limit of normalization tests for stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can one recognize typable lambda terms by adding reduction
+rules and asking whether every reduction terminates?
+At every positive order of the displayed TLCA stratification,
+no finite set of ordinary application rules suffices. The rules
+may have nonlinear left sides, arbitrary right sides and steps
+inside normal forms. The result survives partial substitution at
+any selection of uses of a binder. The proof follows the term
+that would result from contracting one distinguished redex.
+Internal steps make progress there, even if they create more
+uses of the parameter. The obstruction extends to infinite
+rule sets with a uniform bound on certain binding distances.
+\end{abstract}
+
+\section{The question and the result}
+
+Fix $n\ge2$ and write $\T_n$ for the open or closed terms
+typable under the rule in TLCA Problem~14~\cite{tlca}.
+A terminating procedure using auxiliary data is
+available~\cite{local}. We ask whether one can instead
+recognize $\T_n$ by strong normalization directly on lambda
+terms. Write $\sn(R)$ for the terms from which every sequence
+of $R$-steps is finite. More precisely, use the least class
+containing a term whenever it contains every immediate
+successor. This is accessibility towards successors. Classically
+the two descriptions agree even for infinite branching. If a
+term is outside the least class, it has a successor outside,
+and dependent choice gives an infinite reduction.
+
+Consider an extension of strong beta reduction with ordinary
+schemes
+\[
+                         F\,A\longrightarrow B.
+\]
+Here $F,A,B$ are untyped lambda terms. The same simultaneous,
+capture-avoiding substitution for free variables acts on both
+sides. Every instance is allowed in every context. Both
+operands can be variables, possibly the same one. In particular
+schemes may rewrite beta normal forms. No ordinary scheme
+acts at the root of a variable or an abstraction.
+
+\begin{theorem}\label{th:finite}
+For every $n\ge1$ and every finite list of such schemes,
+$\T_n\ne\sn(R)$. This holds with or without the additional
+option of substituting the argument at any nonempty selection
+of the uses of a parameter while retaining the redex.
+\end{theorem}
+
+The distinction between an ordinary scheme and a binding
+operation is essential. In a pattern $\lam p.X$, a term
+substituted for $X$ cannot refer to this $p$. Beta reduction
+and the optional operation can follow a link to $p$ at any
+depth. We include them separately. We impose no bound on
+reduction lengths, on the size of a right side, or on the
+duplication or erasure of pattern variables.
+
+\subsection{The counterexample}
+
+Put $\proj=\lam x z_1\ldots z_k.x$ for $k\ge0$, and write
+\[
+ W_k=(\lam p z_1\ldots z_k.p\,p)\,\proj.
+\]
+Both operands refer to their first binder below $k$ further
+lambdas. For $n\le k+1$ this application fails. Yet after
+one beta step it passes even at order zero. A test based
+on divergence must therefore be able to avoid the first beta
+step forever. This is not ruled out just by looking at the
+initial redex. A scheme can act inside the function, rewrite
+$p\,p$, and continue from the new term. The proof must cover
+every such sequence.
+
+\begin{example}
+At order two take $k=1$. The function in $W_1$ is
+$\lam p z.p\,p$ and the input is $P_2=\lam x y.x$.
+One beta step gives $\lam z.P_2\,P_2$. If we replace only
+the function occurrence of $p$ we obtain
+$(\lam p z.P_2\,p)\,P_2$. Replacing just the other one gives
+$(\lam p z.p\,P_2)\,P_2$. All three pass with ordinary arrows
+alone. The two copies can now play different roles.
+\end{example}
+
+\subsection{Scope and previous work}
+
+Giannini and Ronchi Della Rocca reported inference at fixed
+orders~\cite[pp.~18--19]{tacs}. We follow the displayed rule
+in the problem list. Its journal citation differs in title
+and volume from the DOI record~\cite{inco}. We have not compared
+the full journal text. The question starts at two. The
+order-one extension here also uses the display. Its arrow rules
+already type $(\lam x.x)(\lam y.y)$, in conflict with a separate
+sentence about normal forms in the list.
+
+Partial substitution has a long history. Kesner and
+\'O~Conch\'uir~\cite[pp.~1, 12]{partial} cite de Bruijn
+and Nederpelt~\cite{debruijn,nederpelt} for the pure calculus
+$\lambda_{\beta p}$. We use the rules as printed in their
+Section~4.1.
+Its rules on lambda terms replace one occurrence while keeping
+the redex, or remove an unused binder and its argument.
+Our optional step permits a whole selection at once, and we
+always include beta. We return to these choices in
+\cref{sec:limits}. No normalization theorem about their explicit
+substitution calculus $\lambda_{\mathrm{sub}}$ is assumed here.
+
+\section{Rules and the quantitative obstruction}\label{sec:rules}
+
+Take finite pure lambda terms up to renaming bound variables.
+All steps may be made in either operand of an application or
+under a lambda. Write $R$ for the least relation given by this
+context closure and the following steps.
+\begin{enumerate}
+\item Contract $(\lam p.M)\,U$ to $M[U/p]$.
+\item If the option is enabled, choose any nonempty subset of
+the occurrences of $p$ bound by this lambda. Replace exactly
+those occurrences by $U$ without capture, obtaining $M'$.
+Pass to $(\lam p.M')\,U$. Rename the parameter fresh for
+$U$ first.
+\item For each scheme $F\,A\to B$ and each simultaneous
+substitution $\sigma$, pass from $(F\sigma)(A\sigma)$
+to $B\sigma$. There are no side conditions on these instances.
+\end{enumerate}
+Every step is stable under substitution for free variables.
+To see this, choose the bound names fresh for the substitutions.
+For a scheme compose its substitution with the new one. At a
+beta step use the substitution lemma. For a selection the
+selected occurrences are still present and refer to the same
+binder. No image brings a reference to that binder. The same
+selection therefore produces the substituted result. The
+context cases follow by induction.
+
+\begin{definition}
+For an operand $\lam x.T$, let $\bind(\lam x.T)$ be the
+maximum, over references to this $x$, of one plus the number
+of intervening lambda binders. Count zero if there is no such
+reference. For other operands set $\bind$ to zero. Put
+\[
+        \wdth(F\,A\to B)=\max\{\bind(F),\bind(A)\}.
+\]
+This is measured on the scheme before substitution.
+\end{definition}
+
+\begin{theorem}\label{th:distance}
+Suppose $1\le n\le k+1$ and every scheme has width at most $k$.
+Suppose further that
+\begin{enumerate}
+\item every term in $\T_n$ is strongly normalizing for $R$, and
+\item an $R$-step from a member of $\T_n$ stays in $\T_n$.
+\end{enumerate}
+Then $W_k$ is a closed term in $\sn(R)\setminus\T_n$.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{th:finite} from \cref{th:distance}]
+Exactness would give both assumptions. For the second,
+a successor of a strongly normalizing term is strongly
+normalizing, so the converse implication of exactness applies.
+Choose $k$ at least $n$ and at least every width in the list.
+\Cref{th:distance} contradicts exactness. The same proof works
+for an infinite collection of bounded width.
+\end{proof}
+
+\section{Facts about the displayed order}\label{sec:order}
+
+Write $\Gamma\vdash_n t:T$ for Curry-style System~F with
+lookup, application, abstraction and generalization at a type
+variable absent from the free type variables of $\Gamma$.
+Contexts are finite. Types consist of variables, arrows and
+universals. Use capture-avoiding opening with the sole restriction
+\[
+  \frac{\Gamma\vdash_n t:\forall a.S\qquad\dep_a(S)\le n}
+       {\Gamma\vdash_n t:S[V/a]} .
+\]
+Take the maximum of one plus the number of enclosing arrows
+over free occurrences of $a$ in $S$, zero for none. Count
+either arrow branch and ignore quantifiers except for shadowing.
+The replacement $V$ is arbitrary. Membership in $\T_n$ is
+existence of a context and a type.
+
+\begin{lemma}\label{lem:controls}
+If $n\le k+1$ then $W_k\notin\T_n$. Its beta contractum
+and all its immediate selective substitutes belong to $\T_0$.
+Also $\proj\,\proj\in\T_0$.
+\end{lemma}
+\begin{proof}
+We give the projection argument of~\cite{projections,together}.
+Rename all bound type variables distinctly and fresh for
+the context. We use two elementary facts.
+
+First, substitution for a free type variable preserves a
+derivation at the same order. Induct on the derivation.
+Lookup and the two arrow rules commute with substitution.
+Choose the generalized variable fresh for the replacement
+and for the variable being replaced. This preserves its
+freshness in the context. At elimination make the same
+choice for the quantified name. Its paths in the quantified
+body are unchanged, and substitution commutes with opening
+after substituting in the opening type as well.
+
+Second, an abstraction typed at an arrow admits inversion
+with exactly that domain and codomain. Examine the string
+of quantifier rules above its introduction. A nonempty
+string must start with generalization, since introduction
+gives an arrow. If it ends with an arrow it must contain
+an opening. Immediately below the first opening there is
+a generalization. Apply the first fact to its premise,
+substituting the opening type for the generalized name.
+The context stays fixed by freshness. This removes two
+rules with the same conclusion. Induction on the length
+of the string gives inversion.
+
+In any typing of $\proj$, its type has the form
+$\forall\vec a.(E\to G)$. The initial arrow comes from
+abstraction and survives all quantifier rules. Any prefix
+binder affecting $E$ has level at least $k+2$ in its body.
+Indeed each free atom of $E$ survives at the returned variable.
+It cannot be generalized while that variable's assumption
+remains. Opening only changes bound occurrences. After all
+$k+1$ lambdas the atom has a surviving occurrence at level
+at least $k+2$. Now induct above the abstraction. Generalizing
+such an atom transfers the bound to the new binder. An eligible
+opening misses $E$ and preserves the paths of all remaining
+occurrences. In more detail, stripping an outer quantifier
+removes no arrow from a path to a surviving name. A replaced
+leaf cannot contain such a path. Fresh renaming prevents
+capture in the replacement. Generalization adds no arrow
+either. These are the two induction steps, for both the older
+prefix names and the names still free in $E$.
+
+Consequently a variable with this assumption always has the
+same first domain $E$ after any quantifier rules. An opening
+misses $E$ and generalization cannot affect an atom of $E$
+free in the assumption. In a typing of $W_k$, inversion at
+the root application gives this assumption to $p$ inside
+the body. Invert the other $k$ abstractions
+at their introduction rules, retaining the assumption on $p$.
+At $p\,p$ the first use then takes $E$ as domain. Application therefore
+requires the second occurrence to have exactly type $E$.
+The invariant forces even this instance to have first
+domain $E$. Let $a(T)$ count arrows in the entire type, ignoring
+quantifiers. Thus for some possibly empty prefix,
+$E=\forall\vec b.(E\to H)$, so
+$a(E)=1+a(E)+a(H)$, impossible for a finite type.
+
+For the positive assertions, fix an atom $o$ and let
+$F(X)=X\to o\to\cdots\to o\to X$, with $k$ intervening
+domains $o$ and right association. The projection has type
+$F(X)$ for every $X$. Use $S=F(o)$ for the argument copy and
+$F(S)$ for the operator copy. In a selective step leaving one
+occurrence of $p$, give the parameter the type needed at that
+occurrence. If none remains give it $S$. Abstract the extra
+unused variables at $o$. For example, replacing only the left use leaves the
+parameter at $S$, and replacing only the right use leaves
+it at $F(S)$. The outer argument has either required type
+by the projection typing. The construction needs no opening.
+\end{proof}
+
+\begin{lemma}\label{lem:forget}
+For $n\ge1$ the following hold.
+\begin{enumerate}
+\item If $M[U/p]\in\T_n$ then $\lam p.M\in\T_n$.
+\item If $p$ is unused and $M,U\in\T_n$ then $(\lam p.M)\,U\in\T_n$.
+\item If $\lam p.M$ and $U$ belong to $\T_n$, so do
+$(\lam p.M)\,z$ and $z\,U$ for a fresh variable $z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First enlarge any context by unused variables. This
+preserves the derivation by induction, renaming generalized
+type names away from the added types. Next replace the
+assumptions of any chosen free term variables by
+$O=\forall a.a$. At each affected lookup use the new
+assumption, then open it at the old type at cost one.
+Rebuild every other rule on its former types. Inner term
+binders have been renamed away from these variables.
+Generalization remains legal since $O$ is closed.
+
+For the first assertion choose $p$ fresh for $U$ by
+renaming the binder, and rename inner binders away from
+the free variables of $U$. Mark the disjoint positions
+inserted by substitution. Weaken by $p:O$. At each
+marked position replace the proof of its subterm by lookup
+of $p$ and opening at that proof's result type. Formally
+descend through quantifier rules without changing position,
+through an abstraction to its body and through an application
+to the relevant premises. Stop at the first judgment for
+a marked position. Rebuild the other rules and abstract $p$.
+The markings refer only to inserted copies, even if $M$
+already contains $U$.
+
+For the second assertion take a common context of assumptions
+at $O$, using the union of the free variables. Weaken the
+body by the argument's actual type, abstract and apply.
+For the third, in the premise of the abstraction rule for
+$\lam p.M$ change $p$ to $O$ and abstract again. The
+argument $z:O$ now fits. For $z\,U$ open $z:O$ at an
+arrow from the type of $U$ to $O$.
+\end{proof}
+
+\section{How ordinary rules can match}
+
+\begin{lemma}\label{lem:reach}
+If $F\sigma$ is a lambda with $\bind(F\sigma)>\bind(F)$
+then $F$ is a variable.
+\end{lemma}
+\begin{proof}
+An application remains an application. In a lambda, the
+references to its binder survive at the same paths. No
+substitution for a free variable introduces a new reference
+to this binder. Thus the maximum is unchanged, including
+the case of an empty set.
+\end{proof}
+
+For the rest of this section assume the hypotheses of
+\cref{th:distance}. We write $U=\proj$.
+
+\begin{lemma}\label{lem:bypass}
+Let $L$ be a lambda in $\T_n$ with $\bind(L)>k$ and
+$L\,U\notin\T_n$. Every ordinary scheme step at the root
+of $L\,U$ has its target in $\T_n$.
+\end{lemma}
+\begin{proof}
+Since $\bind(U)=k+1$, \cref{lem:reach} forces both operand
+patterns to be variables. They must be different, since
+$U\,U\in\T_n$ by \cref{lem:controls}. Write the scheme as
+$x\,y\to B$.
+
+Suppose $B$ contains an application. Every term containing
+an application can then step to another such term. Match
+$x,y$ to the two operands at any application and use the
+rule there. Substitution retains the application in $B$.
+This gives an infinite reduction even from $z\,U$, a member
+by \cref{lem:forget}. This contradicts the first hypothesis.
+
+Thus $B$ consists of a string of lambdas and a single variable.
+At least one of $x,y$ is absent as a free variable. Change
+just that variable's image to a fresh $z$. All other images,
+including any for variables occurring only on the right, stay
+fixed. The target is unchanged and the new source is $z\,U$
+or $L\,z$. Both are members by \cref{lem:forget}. Apply
+the second hypothesis.
+\end{proof}
+
+This argument uses termination on members even when a
+pattern can match every application. Looking only at the
+depth of a pattern would miss the possibility of arbitrarily
+many steps in successively produced right sides.
+
+\section{Following the contractum}
+
+\begin{lemma}\label{lem:lift}
+Under the hypotheses of \cref{th:distance}, suppose $M$
+starts with at least $k$ lambdas and $V=M[U/p]\in\T_n$.
+Then $(\lam p.M)\,U\in\sn(R)$.
+\end{lemma}
+\begin{proof}
+We use induction on accessibility of $V$ under reduction.
+That is, the claim for $V$ may use the claim for each immediate
+successor of $V$, with any body satisfying the hypotheses.
+This induction is available by termination on members.
+At fixed $V$ use a second induction on the number of free
+occurrences of $p$ in $M$.
+
+Let $T=(\lam p.M)\,U$. If $T\in\T_n$ we are done.
+Otherwise $p$ occurs free in $M$. Indeed, with no uses we
+would have $M=V$ and could use \cref{lem:forget}.
+Every use is below at least $k$ lambdas, so
+$\bind(\lam p.M)>k$. Also $\lam p.M\in\T_n$
+by \cref{lem:forget}. We show that every immediate successor
+of $T$ terminates.
+
+\begin{enumerate}
+\item Beta contraction at the root gives $V$.
+\item A selection at the root gives $(\lam p.M')\,U$.
+The initial $k$ lambdas survive. Since $U$ is closed,
+\[
+         M'[U/p]=M[U/p],\qquad
+         \uses_p(M')<\uses_p(M),
+\]
+where $\uses_p$ counts free occurrences of $p$.
+The second induction applies.
+\item A step in the left operand must occur in $M$.
+Write it as $M\to M'$. Every rule acts at an application,
+so the initial $k$ lambdas survive. Substitution stability
+gives an actual step
+\[
+                  V\longrightarrow M'[U/p].
+\]
+The result still belongs to $\T_n$ by preservation.
+The first induction applies regardless of how many uses
+of $p$ were created.
+\item The right operand contains no application and has
+no step.
+\item An ordinary scheme applied at the root gives a
+member by \cref{lem:bypass}, hence a terminating term.
+\end{enumerate}
+These cases exhaust the steps. Accessibility follows,
+without any assumption on the number of successors.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:distance}]
+Take $M=\lam z_1\ldots z_k.p\,p$ in \cref{lem:lift}.
+The contractum belongs to $\T_0$ by \cref{lem:controls}.
+Increasing the order keeps every opening legal.
+Thus $W_k$ terminates. It is closed by construction and fails
+at the stated order by the same control lemma.
+\end{proof}
+
+\section{Other steps and limits}\label{sec:limits}
+
+\begin{corollary}\label{cor:pure}
+The finite-list obstruction also holds if the base reduction
+is the pure $\lambda_{\beta p}$ relation of~\cite{partial}.
+\end{corollary}
+\begin{proof}
+With the selective option on, the two relations have the same
+nonempty transitive closure, even after adding the same
+schemes. A single replacement is a selection and removal
+of an unused binder is beta. Conversely one may replace
+the selected uses one at a time. The parameter is fresh for
+the argument, and the other original uses remain available.
+Full beta replaces all uses in this way and then drops the
+vacuous binder. This last step also handles zero original
+uses. These simulations hold in all contexts and use at
+least one step each, so they preserve divergence both ways.
+Apply \cref{th:finite}.
+\end{proof}
+
+One can evade the particular witnesses with unbounded widths.
+Include the scheme $W_j\to W_j$ for every $j+1\ge n$.
+Its width is $j+1$. Each displayed failure now loops and
+the identity still terminates. This gives no converse on
+other terms. As controls, $(\lam x.x)(\lam y.y)$ terminates
+with either choice of the option and no ordinary schemes.
+For $D=\lam x.x\,x$, the term $D\,D$ always loops by beta.
+
+The proof treats equivalence on \emph{all} terms. The
+counterexample in \cref{th:distance} is closed, but we used
+the assumptions on open terms. Rules with conditions,
+holes that can refer to local binders, or root steps on
+abstractions need separate arguments. The theorem also
+leaves open other observations of the binding graph and
+other properties of reductions. It gives no general
+impossibility result for operations on untyped terms.
+
+\section{Formal verification}
+
+The Lean development uses de Bruijn indices. Its
+\code{OpaqueRules}{Step}{17} has the two base operations,
+ordinary schemes and context closure. The Boolean parameter
+enables \code{OpaquePartial}{SomeUses}{8}.
+The proof of substitution stability is
+\code{OpaqueRules}{Step.map}{53}. The conditions in
+\cref{th:distance} are
+\code{OpaqueGeneric}{Admits}{12} and
+\code{OpaqueBarrier}{Bounded}{7}.
+Here \code{OpaqueGeneric}{Stops}{7} is accessibility in the
+direction of successors.
+
+\Cref{lem:controls} uses
+\code{Return}{projectionBarrier}{145},
+\code{OpaqueWitness}{contracted}{57} and
+\code{OpaquePartial}{selective}{58}.
+The main proof goes from
+\code{OpaqueReach}{lambdaHole}{78} and
+\code{OpaqueGeneric}{generic}{75} to
+\code{OpaqueBarrier}{bypass}{17}. The decrease
+\code{OpaqueProgress}{consumes}{54} feeds
+\code{OpaqueBarrier}{liftStop}{63}.
+The conclusions are
+\code{OpaqueLimit}{falsePositive}{8},
+\code{OpaqueLimit}{impossible}{22} and
+\code{OpaqueLimit}{noFinite}{43}.
+See also the
+\repo{formal/FrontierResearch/OpaqueControls.lean}{control cases}.
+\Cref{cor:pure} is a paper argument.
+
+Run \texttt{python3 scripts/check\_formal.py} from the
+\repo{README.md}{repository root} with Lean and Lake 4.33.1.
+The proof uses only the bundled libraries. The
+\repo{formal/audit.json}{audit} checks the exact axiom sets and
+the script runs fresh kernel replay. Only propositional
+extensionality, classical choice and quotient soundness are allowed.
+Bibliographic observations and discussion of open questions are
+outside the formal results. Codex developed this paper and proofs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{partial}
+D.~Kesner and S.~\'O~Conch\'uir.
+\href{https://arxiv.org/abs/2312.13270}{Milner's lambda-calculus with partial substitutions}.
+arXiv:2312.13270, 2023.
+\href{https://arxiv.org/pdf/2312.13270\#page=12}{Section 4.1}.
+
+\bibitem{debruijn}
+N.~G. de Bruijn. Generalizing Automath by means of a lambda-typed lambda calculus.
+In \emph{Mathematical Logic and Theoretical Computer Science},
+pp.~71--92, Marcel Dekker, 1987. Cited via~\cite{partial}.
+
+\bibitem{nederpelt}
+R.~P. Nederpelt. \emph{The fine-structure of lambda calculus}.
+Computing Science Notes 92/07, Eindhoven University of Technology,
+1992. Cited via~\cite{partial}.
+
+\bibitem{projections}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/projections.pdf}{The exact order of a shared projection}.
+Companion paper, 2026.
+
+\bibitem{together}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/together.pdf}{Simultaneous calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

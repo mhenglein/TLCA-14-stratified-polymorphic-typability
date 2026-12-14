@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Strong normalization
+
+Run `(cd formal && lake build FrontierResearch.OpaqueControls)`. [Paper](../output/pdf/rules.pdf) · [Review](../reviews/rules.md) · [Receipt](../results/rules-check.json) · [Replay](../results/rules-formal.txt)
+
+- [Closed failure](FrontierResearch/OpaqueWitness.lean#L18) · [Selective steps](FrontierResearch/OpaquePartial.lean#L58) · [Rules](FrontierResearch/OpaqueRules.lean#L17) · [Hypotheses](FrontierResearch/OpaqueGeneric.lean#L12)
+- [Match](FrontierResearch/OpaqueReach.lean#L78) both operands. A [generic rule](FrontierResearch/OpaqueGeneric.lean#L75) must lose one of the slots. [Lift termination](FrontierResearch/OpaqueBarrier.lean#L63) by [projecting internal steps](FrontierResearch/OpaqueRules.lean#L53) and [counting uses](FrontierResearch/OpaqueProgress.lean#L54).
+- [Closed counterexample under two assumptions](FrontierResearch/OpaqueLimit.lean#L8) · [Bounded families](FrontierResearch/OpaqueLimit.lean#L22) · [Finite lists](FrontierResearch/OpaqueLimit.lean#L43) · [Controls](FrontierResearch/OpaqueControls.lean). The single-occurrence simulation in the paper is outside Lean.
+
 ## One fixed receiver
 
 Run `(cd formal && lake build FrontierResearch.UniversalLimit)`. [Paper](../output/pdf/fixed.pdf) · [Review](../reviews/fixed.md) · [Receipt](../results/fixed-check.json) · [Replay](../results/fixed-formal.txt)

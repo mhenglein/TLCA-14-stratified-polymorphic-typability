@@ -4,6 +4,12 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## A limit of normalization tests for stratified polymorphism
+
+[Article](../output/pdf/rules.pdf) · [LaTeX](../paper/rules.tex) · [Reader reports](../reviews/rules.md) · [A028](../research/approaches/A028.md) · [Release #207](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/207)
+
+The 28th article has seven pages after revision. We inspected every page, including the placement of the projection and weakening proofs, both inductions, the pure-calculus corollary and the references. The log contained no box warnings, missing characters, undefined citations or unresolved references. The standalone package reproduced itself. Its clean offline build matched the published layout text, ordered URLs and rendered pixels at 72 dpi. The other 27 sources and PDFs match their earlier checked hashes. Across 211 pages, 1,317 URL annotations include 1,150 project targets. We checked all 964 declaration names and lines. External annotations are an inventory and do not guarantee access.
+
 ## One receiver for simultaneous polymorphic use
 
 [Article](../output/pdf/fixed.pdf) · [LaTeX](../paper/fixed.tex) · [Reader reports](../reviews/fixed.md) · [A027](../research/approaches/A027.md) · [Release #201](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/201)

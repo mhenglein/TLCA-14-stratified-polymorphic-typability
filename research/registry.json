@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "For one closed normal input V, decide H* V directly by operations on the binding links. Both directions on this class would cover every term at every n≥2. The joint typing predicate cannot serve as the test.",
+      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
       "depends_on": [
         "C016",
         "C017",
@@ -1432,7 +1432,10 @@
         "research/claims/C075.md",
         "research/claims/C076.md",
         "research/claims/C077.md",
-        "research/claims/C078.md"
+        "research/claims/C078.md",
+        "research/claims/C079.md",
+        "research/claims/C080.md",
+        "research/claims/C081.md"
       ],
       "reviews": []
     },
@@ -2843,6 +2846,102 @@
       ],
       "reviews": [
         "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "A limit of normalization tests for stratified polymorphism",
+      "status": "completed",
+      "path": "research/approaches/A028.md",
+      "owner": "Codex TLCA-14-rules-release",
+      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "depends_on": [
+        "Q002",
+        "C006"
+      ],
+      "evidence": [
+        "notes/opaque.md",
+        "paper/rules.tex",
+        "output/pdf/rules.pdf",
+        "results/rules-check.json",
+        "results/rules-formal.txt"
+      ],
+      "reviews": [
+        "reviews/rules.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "A failing redex whose every immediate substitution passes at zero",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "Codex TLCA-14-rules-release",
+      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpaqueWitness.lean",
+        "formal/FrontierResearch/OpaquePartial.lean",
+        "formal/FrontierResearch/OpaqueControls.lean",
+        "notes/opaque.md",
+        "paper/rules.tex",
+        "output/pdf/rules.pdf",
+        "results/rules-check.json",
+        "results/rules-formal.txt"
+      ],
+      "reviews": [
+        "reviews/rules.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "Termination lifts from a contractum below enough binders",
+      "status": "established",
+      "path": "research/claims/C080.md",
+      "owner": "Codex TLCA-14-rules-release",
+      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "depends_on": [
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpaqueRules.lean",
+        "formal/FrontierResearch/OpaqueReach.lean",
+        "formal/FrontierResearch/OpaqueGeneric.lean",
+        "formal/FrontierResearch/OpaqueProgress.lean",
+        "formal/FrontierResearch/OpaqueBarrier.lean",
+        "notes/opaque.md",
+        "paper/rules.tex",
+        "output/pdf/rules.pdf",
+        "results/rules-check.json",
+        "results/rules-formal.txt"
+      ],
+      "reviews": [
+        "reviews/rules.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "Strong normalization fails as a test for all bounded application schemes",
+      "status": "established",
+      "path": "research/claims/C081.md",
+      "owner": "Codex TLCA-14-rules-release",
+      "next_step": "Can a finite family of unconditional schemes suffice when a left side may also be an abstraction? Test whether any such rule can rewrite a string of unused binders over an arbitrary free slot. A general test may instead act on the whole binding graph.",
+      "depends_on": [
+        "C079",
+        "C080"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpaqueLimit.lean",
+        "formal/FrontierResearch/OpaqueControls.lean",
+        "notes/opaque.md",
+        "paper/rules.tex",
+        "output/pdf/rules.pdf",
+        "results/rules-check.json",
+        "results/rules-formal.txt"
+      ],
+      "reviews": [
+        "reviews/rules.md"
       ]
     }
   ]
