@@ -82,7 +82,7 @@ theorem threshold {r : Nat → Nat} (p) (l : ∀ i, i < 3 → p+2 ≤ r i+1)
   exact monotone (by omega) h
 
 /-- One fewer application on the parameter path gives a false negative
-for this particular graph even with one more delay than required.
+for this particular graph with j delays, including j=0 at order two.
 Arity hypotheses are at the order where the comparison fails. -/
 theorem pathSharp {r : Nat → Nat} (j) (l : ∀ i, i < 3 → j+2 ≤ r i+1)
     (ne : r 0 ≠ r 1) :

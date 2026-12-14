@@ -52,3 +52,5 @@ import FrontierResearch.SpineBoundSharp
 import FrontierResearch.LateCallLimits
 import FrontierResearch.TailCheckExamples
 import FrontierResearch.MixedCheckExact
+import FrontierResearch.JointSupplySharpExact
+import FrontierResearch.JointSupplyDerive
