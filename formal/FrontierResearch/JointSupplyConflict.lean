@@ -42,7 +42,7 @@ theorem conflict {r : Nat → Nat} (p) (l : ∀ i, i < 3 → p+2 ≤ r i+1) :
     Contact.Local.decideTerm (p+2) (original 3 r [trial (p+1) p p]) = true ↔ r 0 = r 1 := by
   rw [Contact.Local.exactDecision (by omega)]
   refine ⟨?_,fun e => compatible e (by omega) (.inr rfl) (.inl rfl)⟩
-  have w : Compiled p 3 _ _ := .cons (compileTrial p (d := p) (e := p) (Nat.le_refl _) (Nat.le_refl _)) .nil
+  have w : Compiled p 3 _ _ := .cons (compileTrial p (d := p) (e := p) (by omega) (by omega)) .nil
   rw [direct (n := p+2) w (by omega) l,← pass_iff (by omega) l]
   rintro ⟨_,g,h⟩
   obtain ⟨_,a⟩ := (List.forall_mem_cons.mp h).1

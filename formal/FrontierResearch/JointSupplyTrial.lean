@@ -58,10 +58,8 @@ theorem delayedName (h : p ≤ d) (i) : delayed p (delay i d) := by
   | zero => rfl
   | succ p ih => rw [← Nat.add_assoc,hold,hold,ih]
 
-theorem compileTrial (p) (l : p ≤ d) (r : p ≤ e) :
+theorem compileTrial (p) (l : p-1 ≤ d) (r : p-1 ≤ e) :
     Compile p (plain 3) (trial (p+1) d e) (trialGraph (p+1) d e) := by
-  have l : p-1 ≤ d := by omega
-  have r : p-1 ≤ e := by omega
   apply Compile.shared (a := delay 0 d)
   · exact compileWait (i := 0) rfl d
   · exact delayedName l 0
@@ -114,8 +112,8 @@ theorem waitLong {s : Fin m → Series}
 In the equal-delay case at the last call the two arities must agree. -/
 theorem trialNecessary {r : Nat → Nat}
     {s : Fin 3 → Series} (g : Seed (p+2) r s)
-    (v : Read (p+2) s (trialGraph (p+1) d e) b) :
-      (s 0).height + d = (s 1).height + e ∧ (d = e → ((s 0).long 0 ∨ d = p) → r 0 = r 1) := by
+    (v : Read (p+2) s (trialGraph j d e) b) :
+      (s 0).height + d = (s 1).height + e ∧ (d = e → ((s 0).long 0 ∨ d+1 = j) → r 0 = r 1) := by
   cases v with
   | @bind _ _ _ _ x _ _ _ a h _ =>
     have gx : ∀ i, Valid (p+2) ((push x s) i) := pushAll a.valid (fun i => (g i).1)
@@ -140,13 +138,13 @@ theorem trialNecessary {r : Nat → Nat}
           apply a.valid.same _ _ _ hx z
           rcases demanded with h|eqp
           · exact (waitLong a (g 0).2 h).2
-          subst d
+          subst j
           rw [repeatY] at b
           cases b with
           | join _ head _ _ call =>
-            have cmp := ((headMany p).principal head gx).2
-            have q := backCall (MixedBuild.dropValid (gx 0) p) cmp call
-            have m : (x.drop p).hit 0 (r 0) := hx
+            have cmp := ((headMany d).principal head gx).2
+            have q := backCall (MixedBuild.dropValid (gx 0) d) cmp call
+            have m : (x.drop d).hit 0 (r 0) := hx
             exact (q _ m).1
 
 end FrontierResearch.JointSupply

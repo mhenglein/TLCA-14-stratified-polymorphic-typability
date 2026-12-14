@@ -81,4 +81,18 @@ theorem threshold {r : Nat → Nat} (p) (l : ∀ i, i < 3 → p+2 ≤ r i+1)
   rw [← conflictExtra p l,Contact.Local.exactDecision (by omega)]
   exact monotone (by omega) h
 
+/-- One fewer application on the parameter path gives a false negative
+for this particular graph even with one more delay than required.
+Arity hypotheses are at the order where the comparison fails. -/
+theorem pathSharp {r : Nat → Nat} (j) (l : ∀ i, i < 3 → j+2 ≤ r i+1)
+    (ne : r 0 ≠ r 1) :
+    Contact.Local.decideTerm (j+2) (original 3 r [trial j j j,probe]) = true ∧
+      ¬ test (j+2) r [trialGraph j j j,probeGraph] := by
+  refine ⟨(Contact.Local.exactDecision (by omega) _).mpr (succeedsAbove _ _ (by omega)),?_⟩
+  rw [← pass_iff (by omega) l]
+  rintro ⟨_,g,h⟩
+  obtain ⟨⟨_,a⟩,v⟩ := List.forall_mem_cons.mp h
+  obtain ⟨_,z⟩ := (List.forall_mem_cons.mp v).1
+  exact ne ((trialNecessary g a).2 rfl (.inl (probeLong g z)))
+
 end FrontierResearch.JointSupply
