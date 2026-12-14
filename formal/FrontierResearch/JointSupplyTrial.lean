@@ -30,11 +30,6 @@ theorem compileMany (p j) : Compile p (extend (plain 3) .value) (many j) (repeat
   | zero => exact .slot (s := extend (plain 3) .value) (i := 0) rfl
   | succ _ ih => exact .join ih (.slot (s := extend (plain 3) .value) (i := 3) rfl)
 
-theorem feedMany (j) : Feed 0 j (many j) := by
-  induction j with
-  | zero => exact .start
-  | succ _ ih => exact .push ih
-
 theorem headMany (j) : Origin (repeatY j) 0 j := by
   induction j with
   | zero => exact .slot
@@ -65,11 +60,13 @@ theorem delayedName (h : p ≤ d) (i) : delayed p (delay i d) := by
 
 theorem compileTrial (p) (l : p ≤ d) (r : p ≤ e) :
     Compile p (plain 3) (trial (p+1) d e) (trialGraph (p+1) d e) := by
+  have l : p-1 ≤ d := by omega
+  have r : p-1 ≤ e := by omega
   apply Compile.shared (a := delay 0 d)
   · exact compileWait (i := 0) rfl d
   · exact delayedName l 0
   · exact compileMany ..
-  · exact .here (feedMany _)
+  · exact .here (headMany _) (Nat.le_refl _)
   · rw [shift,Switch.delayMap 0 1 d _ rfl]
     exact .arg .here
   · simp only [shift,ren,Switch.delayMap 3 4 e (liftIndex Nat.succ) rfl,

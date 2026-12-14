@@ -60,8 +60,8 @@ read the supplier at its original arrow, before generalizing it.
 Every other first input can use the very same domain. -/
 theorem common {s : Modes m} {a : Fin m → Series}
     (x : Env (p+2) (From (p+2)) s Γ a) (c : Clean (.scope 0) Γ) (g : TrimEnv (p+2) Γ)
-    (ia : Lower (p+2) s u e) (da : delayed p u)
-    (ib : Lower (p+2) (extend s .value) b h) (uses : Uses 0 (p+1) b)
+    (ia : Lower (p+2) s u e) (da : delayed (p-1) u)
+    (ib : Lower (p+2) (extend s .value) b h) (uses : Acts 0 (p+1) h)
     (f : Overlap.Find (.app (.var 0) u.shift) t)
     (d : Reduced (p+2) Γ (.lam b) y q) (v : Reduced (p+2) (y::Γ) t z q') :
     ∃ r w, Read (p+2) a e r ∧ Read (p+2) (push r a) h w ∧ Shared p y r w := by
@@ -73,11 +73,32 @@ theorem common {s : Modes m} {a : Fin m → Series}
   cases core with
   | @lam r _ _ w _ cr gr bd =>
     cases op
-    have long := domainLong uses cl bd tr gen o (by omega)
-    have align : ∀ ⦃t z k⦄, Opens (p+2) y (.arr t z) k → Redirect.Aligned p r t := by
+    have demand : ∀ ⦃t z j⦄, Closed t → Trim (p+2) t →
+        Reduced (p+2) (t::Γ) b z j → Present (witness (p+2) t) →
+        Demand (p+2) (p+1) (witness (p+2) t) := by
+      intro a b' j c' g' rb pr
+      have v' := x.lower g' pr
+      have p' := ib v' (List.forall_mem_cons.mpr ⟨c',c⟩)
+        (List.forall_mem_cons.mpr ⟨g',g⟩) rb
+      exact uses.demand p' v'.valid v'.present (by omega)
+    have req : Requires (p+2) (p+1) Γ r := by
+      intro i a f c' t'
+      have change := properAtom.put (x := i) c' t'
+      have w' := bd.replace change
+      rw [List.map_cons,envSingle f] at w'
+      exact demand (subScope cr change) (subTrim gr change) w'
+    obtain ⟨σ,allowed,f,eu,_⟩ := instances cl tr gen o
+    have long := req.long cr gr allowed (eu ▸ tall)
+    have eq := Grow.equalLength (f.input.aligned long)
+    obtain ⟨_,a'⟩ := Tail.openAll o c d
+    obtain ⟨_,b'⟩ := Relay.bodyAt a'
+    have full : p+2+(p+1) ≤ u0.rightLen :=
+      (demand (a'.forget.closed c).1 (a'.trim g).1 b' ((ia x c g l).present x.present)).1
+    rw [eu,← eq] at full
+    have align : ∀ ⦃t z k⦄, Opens (p+2) y (.arr t z) k → Redirect.Aligned (p-1) r t := by
       intro t z k a
-      obtain ⟨σ,s,rfl,_⟩ := instances cl tr gen a
-      exact s.input.aligned long
+      obtain ⟨τ,af,s,rfl,_⟩ := instances cl tr gen a
+      exact req.aligned cr gr af s.input full
     obtain ⟨_,l'⟩ := restore c g da l (align o) cr gr
     have input := ia x c g l'
     have h0 := x.lower gr (input.present x.present)

@@ -73,3 +73,30 @@ type ∀α.α. Try to derive both a mark and a short domain at a position
 that the use of x forces long. For a second deletion, test the proposed
 failure at order four where the first domain itself begins with an arrow.
 Check that it genuinely defeats the proposed graph and has a typing.
+
+## Third result
+
+The proof no longer needs a use test on the raw body. Follow a head
+through the compiled body, including across local bindings, until at
+least p+1 arguments are consumed. This forces every earlier mark on that
+head to be long. A substitution at a type variable fresh for the context
+can test this implication even when the original domain has no marks.
+Test a short terminal by appending n bottom domains, or a bare free
+domain by replacing it with bottom. Both tests give contradictions. This
+removes one delay. The resulting rule needs max(0,n−3) delays. The trial
+and the higher-order counterexample build for symbolic n.
+
+For the failed further step, put n=d+4. Write W for a type of the slot
+w, R for n arrows from W to W, U=W→W and T=W→R. Use slots X,z,w,v with
+arities n,n+1,n,n. Share the following function, reading superscript d
+on an argument as d repetitions.
+
+    f = λx. let _ = x w^d (δ^(n+1) w) w w in x
+    let _ = f (δ^d X) in (f (δ^(d+n) z)) w^d v
+
+Keep z w as a separate entry. The generic input is d W domains, then
+α→R, then n−1 W domains, then T. Use that type on both sides of the
+supplier arrow and generalize α. Its level is n. Open at W and U. The
+shared graph with only d delays incorrectly forces v and z to agree.
+The prior stronger condition was sufficient. Its weakening by one is
+proved, and the next weakening fails at every order n≥4.

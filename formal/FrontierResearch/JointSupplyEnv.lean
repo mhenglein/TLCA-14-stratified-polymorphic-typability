@@ -7,12 +7,12 @@ def Handles (n : Nat) (y : Ty) (d q : Series) :=
   ∀ ⦃u v j⦄, Opens n y (.arr u v) j → Link n d (witness n u) →
     Present (witness n u) → Link n q (witness n v)
 
-/-- Every opening of y must keep the domain beyond p positions and
+/-- Every opening of y must keep the domain beyond p−1 positions and
 compare the common result into the result at this use. -/
 def Shared (p : Nat) (y : Ty) (d q : Series) :=
   ∃ a, Closed a ∧ Trim (p+2) a ∧ d = witness (p+2) a ∧
     ∀ ⦃u v j⦄, Opens (p+2) y (.arr u v) j →
-      Redirect.Aligned p a u ∧ Link (p+2) q (witness (p+2) v)
+      Redirect.Aligned (p-1) a u ∧ Link (p+2) q (witness (p+2) v)
 
 def From (n : Nat) (y : Ty) (q : Series) : Role Series → Prop
   | .value => q = witness n y

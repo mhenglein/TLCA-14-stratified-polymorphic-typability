@@ -1,5 +1,4 @@
-import FrontierResearch.JointSupplyOrigin
-import FrontierResearch.JointSupplyRigid
+import FrontierResearch.JointSupplyNarrow
 
 namespace FrontierResearch.JointSupply
 open Term
@@ -32,7 +31,7 @@ now at index 1. The extra index 0 is unavailable as an actual variable. -/
 def double (s : Modes m) : Modes (m+2) :=
   push .spare (push (.input 0) (fun i => (s i).map (fun j => j.succ.succ)))
 
-/-- An explicitly delayed argument, allowing zero delays at order two. -/
+/-- An explicitly delayed argument, allowing zero delays at orders two and three. -/
 def delayed (d : Nat) (a : Term) := ∃ t, a = Shell.hold d t
 
 /-- Pure syntax. The parameter p is the order minus two. At a function
@@ -53,9 +52,9 @@ inductive Compile (p : Nat) : {m : Nat} → Modes m → Term → Expr m → Prop
       Compile p (extend s (.head r d)) t z →
       Compile p s (.app (.lam t) (.lam b)) (.bind (.bind x y) z)
   | use {s : Modes m} {i : Fin m} : s i = .input j → Compile p s a x →
-      delayed p a → Compile p s (.app (.var i.val) a) (.check i j x)
-  | shared : Compile p s a x → delayed p a →
-      Compile p (extend s .value) b y → Uses 0 (p+1) b →
+      delayed (p-1) a → Compile p s (.app (.var i.val) a) (.check i j x)
+  | shared : Compile p s a x → delayed (p-1) a →
+      Compile p (extend s .value) b y → Acts 0 (p+1) y →
       Overlap.Find (.app (.var 0) a.shift) t →
       Compile p (double s) t.shift z →
       Compile p s (.app (.lam t) (.lam b)) (.bind x (.bind y z))
