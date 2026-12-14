@@ -193,6 +193,18 @@ class JointSupplyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 joint.check(n, slots, [t])
 
+    def test_all_lengths(self):
+        # Outer arities need only reach n, even for longer paths.
+        for n in range(2, 7):
+            for j in range(2*n+2):
+                for b in (n, n + 1):
+                    slots = dict(X=n, Z=b, Y=n)
+                    ts = trial(j, j)
+                    if j+2 <= n:
+                        ts[0] = ["short", "f", ["Y"] * j, ts[0][-1]]
+                    ans = "ACCEPT" if j+2 <= n or n == b else "CONFLICT"
+                    self.verify(n, slots, ts, ans)
+
     def test_short_retain(self):
         s = dict(X=4, Z=5, Y=4, W=4)
         side = [["X", "Y"], ["Z", "W"]]

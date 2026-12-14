@@ -23644,6 +23644,24 @@
       ]
     },
     {
+      "name": "FrontierResearch.JointSupply.trialAgreement",
+      "module": "FrontierResearch.JointSupplyLength",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.allLengths",
+      "module": "FrontierResearch.JointSupplyLength",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "FrontierResearch.JointSupply.Seed.present",
       "module": "FrontierResearch.JointSupplyList",
       "allowed_axioms": []
@@ -24981,6 +24999,13 @@
     },
     {
       "name": "FrontierResearch.JointSupply.delayedName",
+      "module": "FrontierResearch.JointSupplyTrial",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.JointSupply.compileLong",
       "module": "FrontierResearch.JointSupplyTrial",
       "allowed_axioms": [
         "propext"

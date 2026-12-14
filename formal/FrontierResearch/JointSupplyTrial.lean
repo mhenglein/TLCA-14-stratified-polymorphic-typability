@@ -58,11 +58,11 @@ theorem delayedName (h : p ≤ d) (i) : delayed p (delay i d) := by
   | zero => rfl
   | succ p ih => rw [← Nat.add_assoc,hold,hold,ih]
 
-theorem compileTrial (p) (l : p-1 ≤ d) (r : p-1 ≤ e) :
-    Compile p (plain 3) (trial (p+1) d e) (trialGraph (p+1) d e) := by
+theorem compileLong (p) (w : p+1 ≤ j) (l : p-1 ≤ d) (r : p-1 ≤ e) :
+    Compile p (plain 3) (trial j d e) (trialGraph j d e) := by
   apply Compile.shared
   · exact compileMany ..
-  · exact .here (headMany _) (Nat.le_refl _)
+  · exact .here (headMany _) w
   · simp only [shift,ren,Switch.delayMap 3 4 e (liftIndex Nat.succ) rfl,
       Switch.delayMap 1 2 d Nat.succ rfl]
     apply Compile.bind
@@ -73,6 +73,10 @@ theorem compileTrial (p) (l : p-1 ≤ d) (r : p-1 ≤ e) :
       · exact compileWait (i := 4) rfl e
       · exact delayedName r 4
   · exact fun h => h.1.1 rfl
+
+theorem compileTrial (p) (l : p-1 ≤ d) (r : p-1 ≤ e) :
+    Compile p (plain 3) (trial (p+1) d e) (trialGraph (p+1) d e) :=
+  compileLong p (Nat.le_refl _) l r
 
 theorem waitFacts {s : Fin m → Series} (g : ∀ i, Present (s i)) (pos : 1 ≤ n)
     (v : Read n s (waitAt i d) b) (z : (s i).hit 0 k) :

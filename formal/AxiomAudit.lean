@@ -2987,6 +2987,8 @@ import FrontierResearch
 #print axioms FrontierResearch.JointSupply.returnLeaf
 #print axioms FrontierResearch.JointSupply.leafMark
 #print axioms FrontierResearch.JointSupply.blocked
+#print axioms FrontierResearch.JointSupply.trialAgreement
+#print axioms FrontierResearch.JointSupply.allLengths
 #print axioms FrontierResearch.JointSupply.Seed.present
 #print axioms FrontierResearch.JointSupply.seeds
 #print axioms FrontierResearch.JointSupply.assemble
@@ -3162,6 +3164,7 @@ import FrontierResearch
 #print axioms FrontierResearch.JointSupply.heldName
 #print axioms FrontierResearch.JointSupply.compileWait
 #print axioms FrontierResearch.JointSupply.delayedName
+#print axioms FrontierResearch.JointSupply.compileLong
 #print axioms FrontierResearch.JointSupply.compileTrial
 #print axioms FrontierResearch.JointSupply.waitFacts
 #print axioms FrontierResearch.JointSupply.waitLong

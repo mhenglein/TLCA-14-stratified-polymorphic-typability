@@ -56,3 +56,4 @@ import FrontierResearch.JointSupplySharpExact
 import FrontierResearch.JointSupplyDerive
 import FrontierResearch.JointSupplySecond
 import FrontierResearch.JointSupplyShortDelay
+import FrontierResearch.JointSupplyLength
