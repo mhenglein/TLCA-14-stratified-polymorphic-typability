@@ -57,10 +57,10 @@ body. The reducts and paths used at different sites can differ. -/
 def Consistent (m k : Nat) (u : Term) (h : Fin m → Nat) :=
   (∀ i, k+1 ≤ h i) ∧ ∀ {j v} {t : Tree m}, Steps j u v → Site t 0 v → t.Fits k h
 
-theorem readRow (l : n ≤ k+1) (r : Row n m a vs) (c : Clean (.scope 0) Γ)
+theorem rowContext (r : Row n m a vs) (c : Clean (.scope 0) Γ)
     (d : Reduced n Γ (wrap m u) a p)
     (e : ∀ i, i < m → ∃ b, vs[i]? = some b ∧ Deriv n Γ (first k) b) :
-    ∃ h, Consistent m k u h := by
+    ∃ (h : Fin m → Nat), ∃ Δ b, Given n k 0 h Δ ∧ Clean (.scope 0) Δ ∧ Deriv n Δ u b := by
   obtain ⟨_,_,w⟩ := r.under c d
   have clean : Clean (.scope 0) vs := by
     intro b hb
@@ -76,7 +76,14 @@ theorem readRow (l : n ≤ k+1) (r : Row n m a vs) (c : Clean (.scope 0) Γ)
     have lt : i.val < vs.length := r.length.symm ▸ i.isLt
     exact ⟨b,by simp [List.getElem?_append_left lt,p],extend v c clean,by simp [h,p]⟩
   have all := List.forall_mem_append.mpr ⟨clean,c⟩
-  exact ⟨h,g.long all,fun s v => after l g all w.forget s v⟩
+  exact ⟨h,_,_,g,all,w.forget⟩
+
+theorem readRow (l : n ≤ k+1) (r : Row n m a vs) (c : Clean (.scope 0) Γ)
+    (d : Reduced n Γ (wrap m u) a p)
+    (e : ∀ i, i < m → ∃ b, vs[i]? = some b ∧ Deriv n Γ (first k) b) :
+    ∃ h, Consistent m k u h := by
+  obtain ⟨h,_,_,g,all,w⟩ := rowContext r c d e
+  exact ⟨h,g.long all,fun s v => after l g all w s v⟩
 
 def block (m k : Nat) (u : Term) := give m (wrap m u) (fun _ => first k)
 
