@@ -2,11 +2,20 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Following a binding through reduction
+
+Run `(cd formal && lake build FrontierResearch.TransferBoundExact FrontierResearch.RecallControls)`. [Paper](../output/pdf/guard.pdf) · [Review](../reviews/guard.md) · [Fresh replay](../results/guard-formal.txt)
+
+- [One spare lambda](FrontierResearch/LastSlotAgreement.lean#L42) extends [the common transfer](FrontierResearch/PrefixStep.lean#L110) and [recovers arbitrary terms](FrontierResearch/LastSlotExact.lean#L25) with one fewer erasure.
+- [Safe](FrontierResearch/TransferBoundSafe.lean#L16) quantifies over all changes at exactly m initial lambdas. With j+1 copied arguments the [criterion](FrontierResearch/TransferBoundExact.lean#L67) is n ≤ k+2 and j+n ≤ m for n ≥ 2. [Arity](FrontierResearch/TransferBoundArity.lean#L30) and [erasures](FrontierResearch/TransferBoundExact.lean#L26) have separate sharp examples.
+- [Observations](FrontierResearch/GrowProbe.lean#L36) count j+1 inputs. [Length](FrontierResearch/GrowLength.lean#L51) controls [preservation](FrontierResearch/GrowStep.lean#L50). [Boundary examples](FrontierResearch/GrowControl.lean#L17).
+- [Return paths](FrontierResearch/RecallPath.lean#L8) follow the original binding. [Rejection](FrontierResearch/RecallPath.lean#L74) is [complete for shared projections](FrontierResearch/RecallExact.lean#L83) with d identities in the inner call. The [controls](FrontierResearch/RecallControls.lean#L26) record equality, the threshold and a silent loop.
+
 ## Copying several arguments
 
 Run `(cd formal && lake build FrontierResearch.SquarePathExact)` for all 17 new modules. [Paper](../output/pdf/prefix.pdf) · [Review](../reviews/prefix.md) · [Fresh replay](../results/prefix-formal.txt)
 
-- [Transfer](FrontierResearch/PrefixStep.lean#L83) uses [agreement](FrontierResearch/PrefixAgreement.lean#L49) and [mirrored openings](FrontierResearch/PrefixCopy.lean#L49). The index j counts the arguments after the first copied argument. [Sharp counterexamples](FrontierResearch/PrefixSharp.lean#L93) cover every copied length.
+- [Transfer](FrontierResearch/PrefixStep.lean#L121) uses [agreement](FrontierResearch/PrefixAgreement.lean#L49) and [mirrored openings](FrontierResearch/PrefixCopy.lean#L49). The index j counts the arguments after the first copied argument. [Sharp counterexamples](FrontierResearch/PrefixSharp.lean#L93) cover every copied length.
 - [The shared function](FrontierResearch/UsedForm.lean#L22) uses j+1 common inputs. [Both directions](FrontierResearch/UsedExact.lean#L54) · [First contraction](FrontierResearch/UsedExact.lean#L74) · [Broken link](FrontierResearch/UsedExact.lean#L61) · [Controls](FrontierResearch/UsedExact.lean#L94).
 - [Paths](FrontierResearch/WidthPath.lean#L47) at bound j+1 [stay within erasures or pass](FrontierResearch/WidthExact.lean#L35). [Strictness](FrontierResearch/WidthExact.lean#L75) compares each positive bound with its successor.
 - [Normal inputs](FrontierResearch/SelfPathExact.lean#L51) allow all exits. For [arbitrary S](FrontierResearch/SquarePathExact.lean#L64) the last step is a [top exit](FrontierResearch/SquarePathRoot.lean#L8). [Counterexample to dropping this condition](FrontierResearch/SquarePathExact.lean#L78) · [Failure for all widths](FrontierResearch/SelfPathExact.lean#L68).
