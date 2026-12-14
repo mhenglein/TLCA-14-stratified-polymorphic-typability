@@ -92,7 +92,8 @@ a ≠ b. Tⱼ,ⱼ and E pass by the same scheme. Forcing a shared input in
 the graph still puts incompatible arities at the required position j.
 The checked theorem `pathSharp` includes j = 0. It compares with the
 specific forced graph, even when that graph has no valid compilation
-by the rule at the order in question.
+by the rule at the order in question. The [short rule](joint-supply-short.md)
+uses a different graph and handles these terms at every j.
 
 **One fewer delay.** Put n = d+4 for d ≥ 0. Give X, z, w, v arities
 n, n+1, n, n. Use the following two entries.
@@ -142,7 +143,8 @@ D(α) synchronized within a call. The general question is [open](../research/que
 Use the arities including the first argument in slot insertion order.
 Names obey lexical scope. `[t]` means δt, `[f,a]` means application,
 `["let",x,a,b]` binds a value and `["fn",f,x,b,t]` binds f to λx.b
-in t. From the repository root the following examples give
+in t. The [additional short rule](joint-supply-short.md#try-it) uses
+`["short",f,[R₁,…,Rⱼ],M]`. From the repository root the following examples give
 `REJECT CYCLE` and `REJECT CONFLICT` respectively. Changing the arity
 of Z to two gives `ACCEPT` for each.
 
@@ -158,7 +160,7 @@ To obtain a checked answer for the second example, run the following.
 
 ```sh
 mkdir -p work
-(cd formal && lake build FrontierResearch.JointSupplySharpExact FrontierResearch.JointSupplyDerive FrontierResearch.JointSupplySecond)
+(cd formal && lake build FrontierResearch.JointSupplySharpExact FrontierResearch.JointSupplyLength)
 python3 scripts/joint_supply_certificate.py 2 "$slots" "$second" > work/Example.lean
 (cd formal && lake env lean ../work/Example.lean)
 ```
@@ -185,16 +187,17 @@ python3 -m unittest discover -s tests -p 'test_joint_supply.py'
 python3 scripts/check_formal.py
 ```
 
-The [recorded replay](../results/joint-supply-check.json) gives 70
-checked machine answers, covering 39 accepts, 16 length failures and
-15 conflicts of required arities. It checks 19 emitted term and graph
-pairs against the symbolic examples by definitional equality. The
+The [recorded replay](../results/joint-supply-check.json) gives 100
+checked machine answers, covering 62 accepts, 18 length failures and
+20 conflicts of required arities. It checks 24 emitted term and graph
+pairs against the symbolic examples by definitional equality, including
+the intermediate terms of five short replacements. The
 three `sharp` rows use the licensed compilation **one order below**
 the counterexample. Additional statements in the three
 proof blocks check acceptance and graph failure at the higher
 order. The nine separate direct executions use `lean -M 512 --run`
 with a five second wall limit per case. Three returned true, six were
-`UNKNOWN` and 61 further cases had no direct run. Timing may vary.
+`UNKNOWN` and 91 further cases had no direct run. Timing may vary.
 
 Lean checks the emitted syntax and propositions. The Python parser,
 search, fast solver and translation from named inputs to de Bruijn

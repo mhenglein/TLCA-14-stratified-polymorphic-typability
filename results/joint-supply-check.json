@@ -1,27 +1,27 @@
 {
-  "revision": "5ff0748f924d426a91b86543133ee6eaaa298e62",
+  "revision": "7eb518c1b2f5b350e93aa3d1622b9d7357148f5e",
   "python": "3.13.13",
   "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-  "source_manifest_sha256": "ffa1e6c0abd70bbaf072f4b3157e5f4b9ff5e32e8e0f3e5b12bf4dd75e84bb8f",
-  "inputs_sha256": "5bcd7143f550926e3c5f44e11549fba353831632cb1d51a143389d8df64a2f56",
-  "certificates_sha256": "7d5dab7a0d9d59e4794be8bc12fb391e242ba3e6d1ae65a9f8d266aec223524a",
-  "generated_machine_proofs": 70,
+  "source_manifest_sha256": "8a1b8f91b71668ef0623b3cafde476535a54654f4aa4bf7cdc999f9f351a86b6",
+  "inputs_sha256": "a5fb2c5915becd2dbd8b3891b752dcf8ba2c0ed67bde98d9d5e9ddf8aad6580d",
+  "certificates_sha256": "88b0b8a74a92dcdb052b327676a79dcc554a788f978a5c0ca50efe7c075eab95",
+  "generated_machine_proofs": 100,
   "certificate_replay": "PASS",
   "checked_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "source_and_graph_pairs_checked_by_reduction": 19,
+  "source_and_graph_pairs_checked_by_reduction": 24,
   "comparison_counts": {
-    "ACCEPT": 39,
-    "CYCLE": 16,
-    "CONFLICT": 15
+    "ACCEPT": 62,
+    "CYCLE": 18,
+    "CONFLICT": 20
   },
   "machine_execution_counts": {
     "true": 3,
     "UNKNOWN": 6,
-    "NOT_RUN": 61
+    "NOT_RUN": 91
   },
   "machine_wall_seconds_per_case": 5,
   "machine_lean_memory_option_mib": 512,
@@ -445,6 +445,186 @@
       "sharp-2",
       5,
       "CONFLICT",
+      "NOT_RUN"
+    ],
+    [
+      "short-path-0",
+      2,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-shadow-0",
+      2,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-nested-0",
+      2,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-conflict-0",
+      2,
+      "CONFLICT",
+      "NOT_RUN"
+    ],
+    [
+      "short-path-1",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-shadow-1",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-nested-1",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-conflict-1",
+      3,
+      "CONFLICT",
+      "NOT_RUN"
+    ],
+    [
+      "short-path-2",
+      4,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-shadow-2",
+      4,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-nested-2",
+      4,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-conflict-2",
+      4,
+      "CONFLICT",
+      "NOT_RUN"
+    ],
+    [
+      "short-path-3",
+      5,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-shadow-3",
+      5,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-nested-3",
+      5,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-conflict-3",
+      5,
+      "CONFLICT",
+      "NOT_RUN"
+    ],
+    [
+      "short-path-4",
+      6,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-shadow-4",
+      6,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-nested-4",
+      6,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-conflict-4",
+      6,
+      "CONFLICT",
+      "NOT_RUN"
+    ],
+    [
+      "short-lost",
+      3,
+      "CYCLE",
+      "NOT_RUN"
+    ],
+    [
+      "short-payload",
+      3,
+      "CYCLE",
+      "NOT_RUN"
+    ],
+    [
+      "short-idle",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-rebound",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-side",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-under",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-inner",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-head",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-body",
+      3,
+      "ACCEPT",
+      "NOT_RUN"
+    ],
+    [
+      "short-local",
+      3,
+      "ACCEPT",
       "NOT_RUN"
     ]
   ]

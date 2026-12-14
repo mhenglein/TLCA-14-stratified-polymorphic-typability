@@ -648,6 +648,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-20261214
   - Next: Describe how a varying shallow domain stays correlated with the result at each call.
 
+- [C125: A short path can be removed while retaining arbitrary arguments](../research/claims/C125.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Investigate a parameter which also occurs inside the arguments of its own short path.
+
+- [C126: An exact choice between the two rules at every path length](../research/claims/C126.md) (established)
+  - Owner: Codex TLCA-14-20261214
+  - Next: Preserve both sides of the cutoff when extending to less delayed calls.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)

@@ -38,6 +38,11 @@ without λc.c t. [Proofs of both equivalences](../formal/FrontierResearch/JointS
 and [the single entry and inclusion results](../formal/FrontierResearch/JointSupplyInclude.lean)
 are checked in Lean.
 
+Before compilation, one may also remove [short paths](joint-supply-short.md)
+in any context. At j+2 ≤ n a shared λx.x R₁ … Rⱼ, with each Rᵢ in
+scope outside x, can return different types on different calls of
+the form f (δ^j A). Keep all Rᵢ at the binding. Keep each A at its call.
+
 The rules retain every [previous mixed list](../research/claims/C118.md).
 They also admit used inner binders, including λx.x Y above, which cannot
 be made by unused abstraction and application of slots. A local value

@@ -1484,7 +1484,9 @@
         "research/claims/C121.md",
         "research/claims/C122.md",
         "research/claims/C123.md",
-        "research/claims/C124.md"
+        "research/claims/C124.md",
+        "research/claims/C125.md",
+        "research/claims/C126.md"
       ],
       "reviews": []
     },
@@ -4263,7 +4265,10 @@
         "notes/joint-supply-test.md",
         "notes/joint-supply-examples.md",
         "results/joint-supply-check.json",
-        "results/joint-supply-formal.txt"
+        "results/joint-supply-formal.txt",
+        "notes/joint-supply-short.md",
+        "formal/FrontierResearch/JointSupplyShortExact.lean",
+        "formal/FrontierResearch/JointSupplyLength.lean"
       ],
       "reviews": [
         "reviews/joint-supply.md"
@@ -4407,6 +4412,66 @@
         "formal/FrontierResearch/JointSupplySharpTypes.lean",
         "formal/FrontierResearch/JointSupplySharpExact.lean",
         "notes/joint-supply-examples.md",
+        "results/joint-supply-check.json",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "A short path can be removed while retaining arbitrary arguments",
+      "status": "established",
+      "path": "research/claims/C125.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Investigate a parameter which also occurs inside the arguments of its own short path.",
+      "depends_on": [
+        "C034",
+        "C122"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyShortRun.lean",
+        "formal/FrontierResearch/JointSupplyShortKeep.lean",
+        "formal/FrontierResearch/JointSupplyShortArrow.lean",
+        "formal/FrontierResearch/JointSupplyShortExact.lean",
+        "formal/FrontierResearch/JointSupplyShortStep.lean",
+        "formal/FrontierResearch/JointSupplyShortList.lean",
+        "formal/FrontierResearch/JointSupplyShortCertificate.lean",
+        "formal/FrontierResearch/Drop.lean",
+        "scripts/joint_supply.py",
+        "scripts/joint_supply_certificate.py",
+        "scripts/joint_supply_replay.py",
+        "notes/joint-supply-short.md",
+        "results/joint-supply-check.json",
+        "results/joint-supply-formal.txt"
+      ],
+      "reviews": [
+        "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "An exact choice between the two rules at every path length",
+      "status": "established",
+      "path": "research/claims/C126.md",
+      "owner": "Codex TLCA-14-20261214",
+      "next_step": "Preserve both sides of the cutoff when extending to less delayed calls.",
+      "depends_on": [
+        "C006",
+        "C034",
+        "C122",
+        "C123",
+        "C124",
+        "C125"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/JointSupplyShortBoundary.lean",
+        "formal/FrontierResearch/JointSupplyShortDelay.lean",
+        "formal/FrontierResearch/JointSupplyTrial.lean",
+        "formal/FrontierResearch/JointSupplyLength.lean",
+        "tests/test_joint_supply.py",
+        "notes/joint-supply-short.md",
         "results/joint-supply-check.json",
         "results/joint-supply-formal.txt"
       ],

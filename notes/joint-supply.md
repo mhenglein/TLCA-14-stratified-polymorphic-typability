@@ -225,3 +225,21 @@ j+2. Insert f around each payload top down at its own result type.
 Use the preceding graph theorem after these contextual replacements.
 Test the boundary on the trial, an identity shared across different
 heads, nested calls in arbitrary scopes and a discarded failing Rᵢ.
+
+This succeeds at 9d0eefa, with a weight strictly decreasing even for
+zero uses. The delay control at 1e83b93 reduces to X X while X is
+still bound once. The new executable tests explicit short annotations
+and all 100 certificates pass at b73aa72.
+
+## Combining the two path ranges
+
+In the probed trial, use the short step up to j = n−2. For every
+j ≥ n−1 use the demand rule. The application count in its certificate
+only needs a lower bound. Check that the single formula is j+2 ≤ n or
+equal arities of X and Z, assuming only that each outer arity is at
+least n. Include a case where j exceeds all three actual arities.
+
+The combined calculation holds at 7eb518c. The precise formula and
+the two different graphs are in [the short path note](joint-supply-short.md).
+Unrestricted shared functions remain open. The next variable-domain
+test is the [four-slot example](joint-supply-examples.md#both-numerical-guards-matter).

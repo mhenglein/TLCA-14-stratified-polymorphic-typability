@@ -12,7 +12,9 @@
 
 For every n ≥ 2 keep the outer first projections of arities at least n. The [two closures](research/claims/C120.md) decide lists with local values and two classes of shared functions. All first arguments can remain in their own scopes. The common head rule reads one suffix for them. For unrelated heads a single path on the parameter consuming n−1 inputs [restricts change](research/claims/C121.md) to the first max(0,n−3) domains. That many unused abstractions on each first argument suffice. [C122](research/claims/C122.md) proves equivalence with typability and the full machine.
 
-[C123](research/claims/C123.md) isolates a joint arity conflict even when all length equations hold. [C124](research/claims/C124.md) refutes weakening either guard on the common input rule by one. [Q002](research/questions/Q002.md) remains open for arbitrary suppliers. Can the next varying domain be represented separately at each call while preserving its dependencies on the result?
+[C123](research/claims/C123.md) isolates a joint arity conflict even when all length equations hold. [C124](research/claims/C124.md) refutes weakening either guard on the common input rule by one. [C125](research/claims/C125.md) treats a short path with arbitrary side terms. For the two calls on δ^j X and δ^j Z of a shared λx.x Y … Y with j applications, retaining X Y as another entry, [C126](research/claims/C126.md) gives the exact answer for every j ≥ 0. The program passes if and only if j+2 ≤ n or X and Z have equal arity.
+
+[Q002](research/questions/Q002.md) remains open for arbitrary suppliers. Can the next varying domain be represented separately at each call while preserving its dependencies on the result?
 
 ## Different projection arities
 
