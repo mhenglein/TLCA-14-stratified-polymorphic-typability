@@ -62,3 +62,4 @@ import FrontierResearch.SmallCallsGuard
 import FrontierResearch.OverlayExamples
 import FrontierResearch.OverlayFixed
 import FrontierResearch.CrossingGraph
+import FrontierResearch.ScopePathClass
