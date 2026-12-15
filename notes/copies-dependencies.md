@@ -1,14 +1,13 @@
 # Proof dependencies of the reductions
 
-15 December 2026 · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/0430569642a0b045e03d62e23bb3af70541be244) · [Archive of the clean check](../results/copies-check.json)
+15 December 2026 · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/a44a5f23a6d1b7c707b2044ce3ebfdb9e05536c7) · [Archive of the clean check](../results/copies-check.json)
 
-After building from `formal/` with the pinned Lean 4.33.1, use the following query there. The imports include the contact and colouring theorems as positive controls for the detector. The roots cover every declaration under `FrontierResearch.Copies` in the four combined imports. The traversal reads the type and value of each reachable constant. The criterion concerns actual proof dependencies. It is stronger than searching those files for particular words, and it makes no claim that every imported module is absent from the build.
+After building from `formal/` with the pinned Lean 4.33.1, use the following query there. The imports include the contact and colouring theorems as positive controls for the detector. The roots cover every declaration under `FrontierResearch.Copies` in the three combined imports. The traversal reads the type and value of each reachable constant. The criterion concerns actual proof dependencies. It is stronger than searching those files for particular words, and it makes no claim that every imported module is absent from the build.
 
 ```sh
 LEAN_NUM_THREADS=1 lake env lean -j1 --stdin <<'LEAN'
-import FrontierResearch.CopiesChainChecks
+import FrontierResearch.CopiesSpectrumChecks
 import FrontierResearch.CopiesMaskChecks
-import FrontierResearch.CopiesShort
 import FrontierResearch.CopiesTwo
 import FrontierResearch.ContactLocalExact
 import FrontierResearch.Colouring
@@ -46,4 +45,4 @@ run_cmd do
 LEAN
 ```
 
-The targeted check returned `PASS. Both controls found. Traced 720 roots, 3871 declarations.` The roots include generated definitions, and the visited declarations include Lean library code. The exclusion covers modules whose names start with `FrontierResearch.Contact`, `FrontierResearch.Colour` or `FrontierResearch.Batch`. In particular the reductions use typing normalization, projection sharing and earlier translations, with no dependency on the auxiliary decision machine or the certificate theorem. The separate NP membership argument in the [paper](../output/pdf/copies.pdf) does use [the certificate theorem](../formal/FrontierResearch/Colouring.lean#L79).
+The targeted check returned `PASS. Both controls found. Traced 771 roots, 3930 declarations.` The roots include generated definitions, and the visited declarations include Lean library code. The exclusion covers modules whose names start with `FrontierResearch.Contact`, `FrontierResearch.Colour` or `FrontierResearch.Batch`. In particular the reductions use typing normalization, projection sharing and earlier translations, with no dependency on the auxiliary decision machine or the certificate theorem. The separate NP membership argument in the [paper](../output/pdf/copies.pdf) does use [the certificate theorem](../formal/FrontierResearch/Colouring.lean#L79).
