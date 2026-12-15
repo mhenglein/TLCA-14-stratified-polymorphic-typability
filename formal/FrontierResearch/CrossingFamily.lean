@@ -4,19 +4,19 @@ namespace FrontierResearch.Crossing
 open Term Ty Only Relay Switch Overlay
 
 /-- A nonempty finite set of demands, retaining parentheses and repetitions. -/
-inductive Family where
-  | tip (u : Term)
-  | join (s t : Family)
+inductive Family (α : Type) where
+  | tip (u : α)
+  | join (s t : Family α)
 
-def Family.fold (j : Nat) (f : Term → Term) : Family → Term
+def Family.fold (j : Nat) (f : α → Term) : Family α → Term
   | .tip u => f u
   | .join s t => gate j (s.fold j f) (t.fold j f)
 
-def Family.All (P : Term → Prop) : Family → Prop
+def Family.All (P : α → Prop) : Family α → Prop
   | .tip u => P u
   | .join s t => s.All P ∧ t.All P
 
-variable {P Q : Term → Prop} {s : Family} {f : Term → Term}
+variable {P Q : α → Prop} {s : Family α} {f : α → Term}
 
 theorem Family.All.mapAll (h : s.All P) (g : ∀ u, P u → Q u) : s.All Q := by
   induction s with
@@ -53,7 +53,7 @@ def Edge.call (k : Nat) : Edge → Term → Term
   | .arg h, u => .app h.shift (send k u)
   | .fn v, u => .app (send k u) v.shift
 
-def linked (k j : Nat) (e : Edge) (s : Family) :=
+def linked (k j : Nat) (e : Edge) (s : Family Term) :=
   Term.app (.lam (s.fold j (e.call k))) (first k)
 
 theorem Edge.swap (e : Edge) (k : Nat) (u v : Term) :

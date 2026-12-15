@@ -1,4 +1,4 @@
-import FrontierResearch.OverlayGraph
+import FrontierResearch.CrossingLeaf
 import FrontierResearch.TransferBoundMask
 
 namespace FrontierResearch.Crossing
@@ -22,12 +22,6 @@ theorem accepts (pos : 2 ≤ n) (s : Nat) :
 theorem copyTrail (s : Nat) (h : Overlap.Copy r v t u) :
     Overlap.Copy r v (trail s t) (trail s u) := by
   induction s generalizing t u with
-  | zero => exact h
-  | succ _ ih => exact ih (.fn h)
-
-theorem findTrail (s : Nat) (h : Overlap.Find v t) :
-    Overlap.Find v (trail s t) := by
-  induction s generalizing t with
   | zero => exact h
   | succ _ ih => exact ih (.fn h)
 

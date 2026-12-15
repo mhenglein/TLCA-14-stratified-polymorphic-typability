@@ -3,7 +3,7 @@ import FrontierResearch.CrossingFamily
 namespace FrontierResearch.Crossing
 open Term Ty Only Relay Switch Overlay
 
-variable {s : Family} {e : Edge}
+variable {s : Family Term} {e : Edge}
 
 /-- In a fixed environment a locked selector enforces a single input.
 Replace the argument of one surviving call by the whole family. -/

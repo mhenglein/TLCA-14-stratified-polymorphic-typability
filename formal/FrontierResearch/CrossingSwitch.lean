@@ -5,7 +5,7 @@ namespace FrontierResearch.Crossing
 open Term Ty Overlay Hide
 
 /-- Hold the receiver and family fixed while varying the shared projection. -/
-def test (n j : Nat) (t : Term) : Family :=
+def test (n j : Nat) (t : Term) : Family Term :=
   .join (.tip (input n j (left j))) (.tip (input n j (right t)))
 
 theorem threshold (pos : 2 ≤ n) (le : n ≤ j+1) :
