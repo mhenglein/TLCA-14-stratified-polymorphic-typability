@@ -510,9 +510,9 @@ and returning $b$. This simple typing works even at zero.
 Now suppose there is at least one group. First test the unchanged
 term at $j=n-1$. This order is positive. Use
 \cref{lem:slots,lem:other} to invert the row and every meet.
-In any link the argument $D_k$ has at least $k=j$ result
-arrows. At order $j$ the jump of \cref{lem:jump} would require
-exactly $j-1$ input arrows. Thus the input and output lengths
+The term keeps $k=n-1=j$, so each $D_k$ has at least $k$
+result arrows. In \cref{lem:jump} at order $j$ put $k_j=j-1$.
+A jump requires exactly $k_j<k$ input arrows. Thus the input and output lengths
 are equal at every link. The initial predecessor has length
 at least $n$, so a predecessor of fixed length at least $j$
 reaches the last test, even if the group is empty. As in
@@ -699,12 +699,12 @@ and~\cite[Corollary~4.3]{fixed}. For clarity,
 inputs needed here and verifies the cost of each map.
 
 \begin{remark}[Witnesses for rejection]\label{rem:neg}
-Suppose every rejected term has a polynomial-length witness
-checkable in deterministic polynomial time and no accepted term
-has such a witness. Then $\poly=\mathsf{coNP}$. It suffices
-that the verifier meet these conditions on either family in
-\cref{cor:short}. Given a graph, construct its promised term
-and verify rejection. This puts the complement of
+Suppose a deterministic polynomial-time verifier accepts some
+polynomial-length witness exactly when a term is rejected at $n$.
+Then $\poly=\mathsf{coNP}$. It suffices that this equivalence hold
+on the image of nonempty graphs under either map in \cref{cor:short}.
+Given a graph, add an isolated vertex, construct its term and verify
+rejection. This puts the complement of
 three-colourability in $\poly$. The reductions from arbitrary
 $\poly$ languages to three-colourability also reduce their
 complements to its complement, so
@@ -919,8 +919,9 @@ Keep $M$, $Z$ and $F\,V$ fixed at their constructed syntax for
 $n$. Let $m>0$. At $j=n-1\ge1$, any typing of $Z$ would
 still allow the first-domain replacement, by the lower-order
 argument of \cref{lem:other}. Any typing of $F\,V$ still
-reduces to a typing of $H\,\Id$. In either case recovering $M$
-by contraction needs no new opening at cost two. We would have
+reduces to a typing of $H\,\Id$. In both cases contracting the
+inserted identities and taking the subproof for $M$ works even
+at $j=1$. This uses only \cref{lem:interfaces}. It would give
 $M\in\T_j$, contrary to \cref{th:spectrum}.
 
 At $j=n+1$ we have $M\in\T_j$. The construction of $H:C$
