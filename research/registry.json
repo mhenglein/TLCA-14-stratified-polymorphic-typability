@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "What direct condition handles the place of generalization between successive applications? C137 refutes unrestricted passage of C134 through two argument edges.",
+      "next_step": "What information about the actual siblings decides a move on an unsafe path? C141 classifies guarantees based on path shape alone.",
       "depends_on": [
         "C016",
         "C017",
@@ -1498,7 +1498,10 @@
         "research/claims/C135.md",
         "research/claims/C136.md",
         "research/claims/C137.md",
-        "research/claims/C138.md"
+        "research/claims/C138.md",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md"
       ],
       "reviews": []
     },
@@ -4860,6 +4863,109 @@
       ],
       "reviews": [
         "reviews/crossing.md"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "Moving a single use along an application path",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "Codex TLCA-14-scope-path",
+      "next_step": "Universal path safety settled. Criteria using the actual siblings remain open in Q002.",
+      "depends_on": [
+        "Q002",
+        "C014",
+        "C047",
+        "C137"
+      ],
+      "evidence": [
+        "notes/scopepath.md",
+        "paper/scopepath.tex",
+        "output/pdf/scopepath.pdf",
+        "results/publication.json",
+        "notes/scopepath-dependencies.md",
+        "results/scopepath-check.json",
+        "results/scopepath-formal.txt"
+      ],
+      "reviews": [
+        "reviews/scopepath.md"
+      ]
+    },
+    {
+      "id": "C139",
+      "title": "Specializing the supplied function preserves freshness in the first domain",
+      "status": "established",
+      "path": "research/claims/C139.md",
+      "owner": "Codex TLCA-14-scope-path",
+      "next_step": "Keep the short-branch alternative before invoking the protected tail.",
+      "depends_on": [
+        "A040",
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ScopePathTail.lean",
+        "formal/FrontierResearch/ScopePathFresh.lean",
+        "formal/FrontierResearch/ScopePathMark.lean",
+        "paper/scopepath.tex",
+        "results/scopepath-check.json",
+        "results/scopepath-formal.txt"
+      ],
+      "reviews": [
+        "reviews/scopepath.md"
+      ]
+    },
+    {
+      "id": "C140",
+      "title": "Every path with a nonfinal argument edge carries arbitrary typability",
+      "status": "established",
+      "path": "research/claims/C140.md",
+      "owner": "Codex TLCA-14-scope-path",
+      "next_step": "One closed pair covers a prescribed finite interval. No simultaneous claim for unbounded orders.",
+      "depends_on": [
+        "A040",
+        "C047",
+        "C139"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ScopePathWord.lean",
+        "formal/FrontierResearch/ScopePathTail.lean",
+        "formal/FrontierResearch/ScopePathFresh.lean",
+        "formal/FrontierResearch/ScopePathMark.lean",
+        "formal/FrontierResearch/ScopePathRun.lean",
+        "formal/FrontierResearch/ScopePathSupply.lean",
+        "formal/FrontierResearch/ScopePathPad.lean",
+        "formal/FrontierResearch/ScopePathBuild.lean",
+        "formal/FrontierResearch/ScopePathClass.lean",
+        "paper/scopepath.tex",
+        "results/scopepath-check.json",
+        "results/scopepath-formal.txt"
+      ],
+      "reviews": [
+        "reviews/scopepath.md"
+      ]
+    },
+    {
+      "id": "C141",
+      "title": "The universally safe paths are exactly `F*` and `F*A`",
+      "status": "established",
+      "path": "research/claims/C141.md",
+      "owner": "Codex TLCA-14-scope-path",
+      "next_step": "Distinguish universal path safety from success of one instance.",
+      "depends_on": [
+        "A040",
+        "C014",
+        "C140"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ScopePathWord.lean",
+        "formal/FrontierResearch/ScopePathBuild.lean",
+        "formal/FrontierResearch/ScopePathClass.lean",
+        "paper/scopepath.tex",
+        "results/scopepath-check.json",
+        "results/scopepath-formal.txt"
+      ],
+      "reviews": [
+        "reviews/scopepath.md"
       ]
     }
   ]

@@ -162,6 +162,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-crossing
   - Next: Bounded test complete. General coverage is open in Q002.
 
+- [A040: Moving a single use along an application path](../research/approaches/A040.md) (completed)
+  - Owner: Codex TLCA-14-scope-path
+  - Next: Universal path safety settled. Criteria using the actual siblings remain open in Q002.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -716,6 +720,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-crossing
   - Next: Require a finite path to the earlier graph domain. No total search is established.
 
+- [C139: Specializing the supplied function preserves freshness in the first domain](../research/claims/C139.md) (established)
+  - Owner: Codex TLCA-14-scope-path
+  - Next: Keep the short-branch alternative before invoking the protected tail.
+
+- [C140: Every path with a nonfinal argument edge carries arbitrary typability](../research/claims/C140.md) (established)
+  - Owner: Codex TLCA-14-scope-path
+  - Next: One closed pair covers a prescribed finite interval. No simultaneous claim for unbounded orders.
+
+- [C141: The universally safe paths are exactly `F*` and `F*A`](../research/claims/C141.md) (established)
+  - Owner: Codex TLCA-14-scope-path
+  - Next: Distinguish universal path safety from success of one instance.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -734,4 +750,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: What direct condition handles the place of generalization between successive applications? C137 refutes unrestricted passage of C134 through two argument edges.
+  - Next: What information about the actual siblings decides a move on an unsafe path? C141 classifies guarantees based on path shape alone.

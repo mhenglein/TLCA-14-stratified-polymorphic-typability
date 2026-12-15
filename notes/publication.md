@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## When can one move a subterm out of an application?
+
+15 December 2026 · [Paper](../output/pdf/scopepath.pdf) · [Source](../paper/scopepath.tex) · [Review](../reviews/scopepath.md) · [A040](../research/approaches/A040.md) · [#273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273)
+
+First edition. The [proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4490713ae64e9ea410d666d9e481234004419b5a/formal/FrontierResearch) classifies universal moves on paths of applications. The PDF separates order-by-order necessity, the finite-interval transfer and the open general question. We inspected all eight pages, including both last edges, the short-domain argument, the reduction with the marked input and the declaration table. No glyph, citation, reference or box warnings remained.
+
+Tectonic 0.17.0 rebuilt 39 articles offline from the extracted [source ZIP](../output/tlca14-latex.zip) one at a time. After paper review we repeated the build of the revised article from a new extraction, retaining the other 38 builds after verifying identical sources, PDFs, builder and epochs. The archive reproduced itself. PDF bytes, page counts, layout text, URL sequences and 72 dpi renders matched. The 38 earlier source and PDF pairs are unchanged. [Checksums](../results/publication.json) cover 302 pages. Of 1,883 URL annotations, 1,660 target this repository. We checked these against Git objects, including 1,348 line anchors and all 28 new declaration names. External references were compared as URLs without rechecking every publisher page.
+
 ## Sharing both sides of an application
 
 15 December 2026 · [Paper](../output/pdf/crossing.pdf) · [LaTeX](../paper/crossing.tex) · [Independent readings](../reviews/crossing.md) · [A039](../research/approaches/A039.md) · [#272](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/272)

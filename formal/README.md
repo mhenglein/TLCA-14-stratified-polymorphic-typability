@@ -2,6 +2,16 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Application paths
+
+[Paper](../output/pdf/scopepath.pdf) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4490713ae64e9ea410d666d9e481234004419b5a) · [Review](../reviews/scopepath.md) · [Dependencies](../notes/scopepath-dependencies.md)
+
+Read F for a function and A for an argument. [ScopePathWord](FrontierResearch/ScopePathWord.lean#L13) defines the path, proves substitution and one use, and lifts [C014](../research/claims/C014.md) through any surrounding context. The path itself stays within applications.
+
+- [ScopePathTail](FrontierResearch/ScopePathTail.lean#L105) locates free atoms after s+1 arrows. [ScopePathFresh](FrontierResearch/ScopePathFresh.lean#L97) proves the needed freshness condition even when G moves.
+- [ScopePathMark](FrontierResearch/ScopePathMark.lean#L56) preserves generalizations when marking the projection. [ScopePathRun](FrontierResearch/ScopePathRun.lean#L82) recovers the test. [ScopePathSupply](FrontierResearch/ScopePathSupply.lean#L44) types both kinds of receiver.
+- [ScopePathPad](FrontierResearch/ScopePathPad.lean#L8) adds a chosen prefix. [ScopePathBuild](FrontierResearch/ScopePathBuild.lean#L57) proves both directions for the explicit terms. [ScopePathClass](FrontierResearch/ScopePathClass.lean#L50) gives the uniform transfer, all three exact classifications and order-two controls.
+
 ## Sharing both sides
 
 [Article](../output/pdf/crossing.pdf) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/00c54ad9b72167fd8082034072d9eaf104b8bab3) · [Dependencies](../notes/crossing-dependencies.md) · [Review](../reviews/crossing.md)

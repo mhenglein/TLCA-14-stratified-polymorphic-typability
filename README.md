@@ -8,6 +8,8 @@
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
+**[When can one move a subterm out of an application?](output/pdf/scopepath.pdf)** Follow the path to a subterm. You can always pull it out into its own binding if you go only through function positions, with at most one argument step at the end. Every other path can encode any typability question, even in a closed example. This settles [#273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273) for paths crossing no lambda. [LaTeX](paper/scopepath.tex) · [Lean](formal/FrontierResearch/ScopePathClass.lean#L70) · [Review](reviews/scopepath.md)
+
 **[Sharing both sides of an application](output/pdf/crossing.pdf)** When two shared projections each take at least n arguments, only the sets of functions and arguments matter in the new graph rule. With shorter projections, swapping two pairs can change the answer. Moving a shared choice out across two calls can fail at every order. [LaTeX](paper/crossing.tex) · [Lean](formal/FrontierResearch/CrossingPair.lean#L169) · [Counterexample](formal/FrontierResearch/CrossingBoundary.lean#L11) · [Review](reviews/crossing.md)
 
 **[When can two calls share an input?](output/pdf/overlay.pdf)** We can combine demands under binders and split calls along paths of shared projections. This gives one graph test for whole trees of calls. The unrestricted split fails even for one fixed function. Both calls always work separately with the same answer, yet sharing one input can encode any instance of the original problem. [LaTeX](paper/overlay.tex) · [Graph proof](formal/FrontierResearch/OverlayGraph.lean#L75) · [Limit](formal/FrontierResearch/OverlayFixed.lean#L49) · [Review](reviews/overlay.md)
@@ -50,7 +52,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/crossing-check.json) · [Fresh replay](results/crossing-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/scopepath-check.json) · [Fresh replay](results/scopepath-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -63,6 +65,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| When can one move a subterm out of an application? | [scopepath.tex](paper/scopepath.tex) | [Read](output/pdf/scopepath.pdf) |
 | Sharing both sides of an application in stratified polymorphism | [crossing.tex](paper/crossing.tex) | [Read](output/pdf/crossing.pdf) |
 | When can two calls share an input? A graph test and its limit | [overlay.tex](paper/overlay.tex) | [Read](output/pdf/overlay.pdf) |
 | When can a shared projection be inlined? | [inline.tex](paper/inline.tex) | [Read](output/pdf/inline.pdf) |

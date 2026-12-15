@@ -14,6 +14,14 @@ python3 scripts/standalone.py
 - The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
 - The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
 
+## Application paths
+
+[Paper](../output/pdf/scopepath.pdf) · [Source](../paper/scopepath.tex) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4490713ae64e9ea410d666d9e481234004419b5a) · [Review](../reviews/scopepath.md)
+
+Run `LEAN_NUM_THREADS=1 python3 scripts/check_formal.py` from the root with Lean 4.33.1. For just the path proof use `(cd formal && LEAN_NUM_THREADS=1 lake build FrontierResearch.ScopePathClass)`. The latter omits the axiom comparison and kernel replay. [Dependency check](../notes/scopepath-dependencies.md) · [Order-two controls](../formal/FrontierResearch/ScopePathClass.lean#L76)
+
+The [clean receipt](../results/scopepath-check.json) and [formal log](../results/scopepath-formal.txt) refer to the pinned proof before publication edits. Reproduce with `LEAN_NUM_THREADS=1 python3 scripts/reproduce.py --formal --output ../TLCA-14-path-replay` from a clean checkout, using a fresh output path. [Paper build](#paper) · [Standalone ZIP](../output/tlca14-latex.zip)
+
 ## Sharing both sides
 
 [Paper](../output/pdf/crossing.pdf) · [Source](../paper/crossing.tex) · [Proof map](../formal/README.md#sharing-both-sides) · [Review](../reviews/crossing.md) · [Receipt](../results/crossing-check.json) · [Replay](../results/crossing-formal.txt) · [Dependency test](../notes/crossing-dependencies.md)

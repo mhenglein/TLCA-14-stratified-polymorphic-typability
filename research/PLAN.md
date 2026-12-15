@@ -203,3 +203,9 @@ For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typabilit
 15 December 2026 · [A039](approaches/A039.md) · [#272](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/272)
 
 Repair the one-edge split using a common projection. Vary both endpoint sets and the binder location, then check [rewiring](claims/C135.md), [erasure](claims/C136.md) and [two consecutive edges](claims/C137.md). This bounded attempt stops at the two-edge counterexample. [C138](claims/C138.md) requires a supplied finite path. [Q002](questions/Q002.md) retains the general question.
+
+## Application paths
+
+15 December 2026 · [A040](approaches/A040.md) · [#273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273) · [Outline](../notes/scopepath.md)
+
+Complete the converse to [C014](claims/C014.md) on lambda-free paths. Track [freshness](claims/C139.md), build the two final-edge witnesses and add [any prefix](claims/C140.md) without crossing a lambda. The [classification](claims/C141.md) decides universal safety. Criteria depending on the actual siblings remain outside this theorem.

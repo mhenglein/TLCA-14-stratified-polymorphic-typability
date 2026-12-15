@@ -4,7 +4,13 @@
 
 ## Publication
 
-[All 38 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 39 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Application paths
+
+[A040](research/approaches/A040.md) · [Paper](output/pdf/scopepath.pdf) · [LaTeX](paper/scopepath.tex) · [Lean](formal/README.md#application-paths) · [Review](reviews/scopepath.md) · [Verification](docs/reproduction.md#application-paths) · [#273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273)
+
+For every n ≥ 2, the universally safe single-use paths are exactly `F*` and `F*A`, read from the root without crossing a lambda. [C139](research/claims/C139.md) handles the function side. [C140](research/claims/C140.md) transfers an arbitrary test to each other path. [C141](research/claims/C141.md) gives the classification, including closed pairs and arbitrary outer contexts. This settles path shape alone. [#111](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/111) remains open for direct tests using the rest of the term.
 
 ## Sharing both sides
 
