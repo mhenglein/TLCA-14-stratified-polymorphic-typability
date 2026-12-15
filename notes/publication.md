@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## When can two calls share an input?
+
+15 December 2026 · [Paper](../output/pdf/overlay.pdf) · [LaTeX](../paper/overlay.tex) · [Independent readings](../reviews/overlay.md) · [A038](../research/approaches/A038.md) · [#271](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/271)
+
+The first edition treats a single bounded attempt on [Q002](../research/questions/Q002.md). The positive result has two separate graph endpoints. The obstruction uses the earlier normal payload and the simultaneous-use theorem. We compared statements, guards, free variables, opening and closing of types, and the receiver translation with the [formal proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/aa4e95192b47fb68c18833cfbc3ae1b1242cfa25/formal/FrontierResearch). All earlier manuscripts and PDFs retain their bytes.
+
+The seven pages were rendered and inspected, including the scope of each quantifier, inference rules, path lists, receiver notation, verification table and bibliography. Tectonic 0.17.0 rebuilt all 37 articles serially and offline from an extracted [source package](../output/tlca14-latex.zip). After the reader corrections we built the new article again from a fresh extraction, reusing the unchanged standalone builds of the other 36 papers after hash comparisons. The archive rebuild was byte-identical. [Checksums](../results/publication.json) cover the sources, PDFs and 72 dpi page renders. Page counts, layout text, URL sequences, pixels and PDF bytes agreed. We checked 1,585 repository targets among 1,800 URL annotations over 288 pages, including 1,293 line anchors. All 1,291 declaration links matched by name. External targets were compared as URLs, without a new survey of their availability.
+
 ## When can a shared projection be inlined?
 
 15 December 2026 · [Article](../output/pdf/inline.pdf) · [LaTeX](../paper/inline.tex) · [Reader reports](../reviews/inline.md) · [A037](../research/approaches/A037.md) · [Handoff #269](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/269)

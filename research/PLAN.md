@@ -191,3 +191,9 @@ Two missing arguments would leave a possible generalization between lambda intro
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).
+
+## Passing a common demand through the graph
+
+15 December 2026 · [A038](approaches/A038.md) · [#271](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/271) · [Paper](../output/pdf/overlay.pdf)
+
+[Realize a meet](claims/C130.md) at fixed trimmed interfaces, [flatten trees](claims/C131.md), then [split paths](claims/C132.md) only through slots whose first input cannot vary. The graph endpoint uses [C073](claims/C073.md) or [C122](claims/C122.md). Preparation includes [C125](claims/C125.md) and [C128](claims/C128.md). [C133](claims/C133.md) refutes the unrestricted application step and reaches the stopping condition of this attack. [Q002](questions/Q002.md) remains open.

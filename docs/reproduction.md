@@ -14,6 +14,18 @@ python3 scripts/standalone.py
 - The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
 - The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
 
+## Sharing an input
+
+[Paper](../output/pdf/overlay.pdf) · [Source](../paper/overlay.tex) · [Proof map](../formal/README.md#sharing-an-input) · [Review](../reviews/overlay.md) · [Receipt](../results/overlay-check.json) · [Kernel replay](../results/overlay-formal.txt)
+
+With Python 3.11 or later and Lean and Lake 4.33.1 use a clean checkout of the [audited proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/aa4e95192b47fb68c18833cfbc3ae1b1242cfa25). Pick a fresh output directory.
+
+```sh
+LEAN_NUM_THREADS=1 python3 scripts/reproduce.py --formal --output ../TLCA-14-overlay-report
+```
+
+The two roots for the additional nine modules are `FrontierResearch.OverlayExamples` and `FrontierResearch.OverlayFixed`. Building these roots alone skips the audit and replay. The combined run includes 81 tests, four E001 cases, 3,287 audited declarations and 538 modules. The formal controls are theorems for all parameters in range. E002 timing is separate. Use the [paper build](#paper) on the publication revision to reproduce the PDF and source archive.
+
 ## Inlining a shared projection
 
 [Paper](../output/pdf/inline.pdf) · [LaTeX](../paper/inline.tex) · [Lean statements](../formal/README.md#inlining-a-shared-projection) · [Review](../reviews/inline.md) · [Receipt](../results/inline-check.json) · [Replay](../results/inline-formal.txt)

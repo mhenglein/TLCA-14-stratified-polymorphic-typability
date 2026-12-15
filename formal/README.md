@@ -2,6 +2,15 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Sharing an input
+
+Use [the paper](../output/pdf/overlay.pdf) with [the scoped review](../reviews/overlay.md). At n ≥ 2, `first k` takes k+1 inputs. Environments are finite lists. `Ready` requires clean, trimmed types.
+
+- [OverlayProfile](FrontierResearch/OverlayProfile.lean#L34) lifts equality at all trimmed interfaces to every term context. [OverlayGate](FrontierResearch/OverlayGate.lean#L74) gives the exact meet and the rule above its threshold. [OverlayLaws](FrontierResearch/OverlayLaws.lean#L53) handles lambda and one direction at application.
+- [Tree.flatten](FrontierResearch/OverlayTree.lean#L96) works with arbitrary suppliers. [Paths.calls](FrontierResearch/OverlayPaths.lean#L64) and [exchange](FrontierResearch/OverlayGraph.lean#L41) split only at locked slots. The latter assumes reductions to long first projections.
+- For literal projections, [graph](FrontierResearch/OverlayGraph.lean#L75) uses the existing compilation at n−2. For a common arity and slot edges, [walk](FrontierResearch/OverlayExamples.lean#L17) uses signed walks. [examplePair](FrontierResearch/OverlayExamples.lean#L43) and [delayLimit](FrontierResearch/OverlayExamples.lean#L60) check the boundaries.
+- [OverlayPair](FrontierResearch/OverlayPair.lean#L67) encodes an arbitrary term with two separately successful calls. [OverlayFixed](FrontierResearch/OverlayFixed.lean#L49) uses the [earlier translation](FrontierResearch/UniversalExact.lean) and a one-entry row. Read `form`, `inputForm`, `fixed`, `fixedApart` and `controls` together. No claim about a general decision method follows.
+
 ## Inlining a shared projection
 
 Run `(cd formal && LEAN_NUM_THREADS=1 lake build FrontierResearch.SmallCallsGuard FrontierResearch.SmallBoundaryFull)`. The new roots cover nine modules. [Paper](../output/pdf/inline.pdf) · [Review](../reviews/inline.md) · [Clean replay](../results/inline-formal.txt)

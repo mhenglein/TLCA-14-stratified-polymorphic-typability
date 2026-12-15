@@ -8,6 +8,8 @@
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
+**[When can two calls share an input?](output/pdf/overlay.pdf)** We can combine demands under binders and split calls along paths of shared projections. This gives one graph test for whole trees of calls. The unrestricted split fails even for one fixed function. Both calls always work separately with the same answer, yet sharing one input can encode any instance of the original problem. [LaTeX](paper/overlay.tex) · [Graph proof](formal/FrontierResearch/OverlayGraph.lean#L75) · [Limit](formal/FrontierResearch/OverlayFixed.lean#L49) · [Review](reviews/overlay.md)
+
 **[When can a shared projection be inlined?](output/pdf/inline.pdf)** Suppose p returns its first input after s arguments, with 1 ≤ s < n. Each use must have a first input and can lack at most one argument. Replace each `p U` by U under s−1 fresh unused binders. Keep later arguments in place. This works under arbitrary binders. At s=n even two full calls can lose a sharing constraint. [LaTeX](paper/inline.tex) · [Lean](formal/FrontierResearch/SmallCallsGuard.lean#L131) · [Review](reviews/inline.md)
 
 **[A direct test for local bindings](notes/joint-supply-test.md)** extends the projection lists below. A local binding can share any expression in the fragment. It compares first calls together when they have a common head or the parameter is used far enough. A [short path](notes/joint-supply-short.md) can return a different type at each call. At order two, let X and Y be binary first projections and Z a ternary one. Each call of λx.x Y on X or Z works separately. Sharing that function across both calls fails. [Exact rules](notes/joint-supply-test.md#compiling-an-entry) · [Try it](notes/joint-supply-examples.md#run-and-verify) · [Lean](formal/FrontierResearch/JointSupplyDirect.lean#L62) · [Review](reviews/joint-supply.md)
@@ -46,7 +48,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/inline-check.json) · [Fresh replay](results/inline-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/overlay-check.json) · [Fresh replay](results/overlay-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -59,6 +61,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| When can two calls share an input? A graph test and its limit | [overlay.tex](paper/overlay.tex) | [Read](output/pdf/overlay.pdf) |
 | When can a shared projection be inlined? | [inline.tex](paper/inline.tex) | [Read](output/pdf/inline.pdf) |
 | When shared projections take different numbers of arguments | [mixed.tex](paper/mixed.tex) | [Read](output/pdf/mixed.pdf) |
 | Following the inputs of shared projections | [positions.tex](paper/positions.tex) | [Read](output/pdf/positions.pdf) |

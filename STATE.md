@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 36 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 37 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Sharing an input
+
+[A038](research/approaches/A038.md) · [Paper](output/pdf/overlay.pdf) · [LaTeX](paper/overlay.tex) · [Lean](formal/README.md#sharing-an-input) · [Review](reviews/overlay.md) · [Checks](docs/reproduction.md#sharing-an-input) · [Issue #271](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/271)
+
+At n ≥ 2 a first projection of arity k+1 ≥ n can force two open terms to give [one common result](research/claims/C130.md). This requirement passes through lambdas. [Flattening a tree](research/claims/C131.md) works even for arbitrary supplied terms. For calls through slots known to have a fixed input, [split the paths](research/claims/C132.md) and apply the existing signed walk or local binding test under its stated hypotheses.
+
+[The unrestricted split fails](research/claims/C133.md). For one fixed closed normal receiver, each of two calls succeeds with the same result. Requiring one input type for both still carries arbitrary typability at the same n. [Q002](research/questions/Q002.md) remains open. The missing step is a direct way to keep the input and output choices linked across uses of an arbitrary function.
 
 ## Inlining a shared projection
 

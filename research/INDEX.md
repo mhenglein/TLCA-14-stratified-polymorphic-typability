@@ -154,6 +154,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-inline-integration
   - Next: Study the intervening generalization when two parameters remain. Preserve the separation from C125.
 
+- [A038: Propagating a shared input along the binding graph](../research/approaches/A038.md) (completed)
+  - Owner: Codex TLCA-14-joint-graph
+  - Next: Stop at the unrestricted application obstruction. The full binding question remains Q002.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -672,6 +676,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-inline-integration
   - Next: Keep both examples as tests for any rule that weakens the strict order bound.
 
+- [C130: Two uses of a projection implement a common result under binders](../research/claims/C130.md) (established)
+  - Owner: Codex TLCA-14-joint-graph
+  - Next: Use equality of trimmed interfaces only for proofs of syntax-directed rules.
+
+- [C131: Flattening joint trees with arbitrary shared suppliers](../research/claims/C131.md) (established)
+  - Owner: Codex TLCA-14-joint-graph
+  - Next: Keep arbitrary supplier flattening distinct from the graph endpoints.
+
+- [C132: Exact graph tests after splitting calls through fixed domains](../research/claims/C132.md) (established)
+  - Owner: Codex TLCA-14-joint-graph
+  - Next: Check the supplied slot conditions before splitting an entry into paths.
+
+- [C133: The joint input of two successful calls carries arbitrary typability](../research/claims/C133.md) (established)
+  - Owner: Codex TLCA-14-joint-graph
+  - Next: Require a future application rule to retain dependencies even when both independent calls have an identical answer.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -690,4 +710,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can the next input domain vary by call as in C124? For short projections C128 leaves two missing inputs unresolved. Arbitrary suppliers remain open.
+  - Next: Can binding links retain the dependency between a function input and its result at every opening? C133 rules out splitting on separate successes even with one common answer.

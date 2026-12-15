@@ -1,0 +1,540 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/aa4e95192b47fb68c18833cfbc3ae1b1242cfa25/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/aa4e95192b47fb68c18833cfbc3ae1b1242cfa25/#1}{#2}}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\ck}[2]{[#1\mid #2]}
+\newcommand{\meet}[1]{\mathbin{\wedge_{#1}}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\supplyAll}{\operatorname{put}}
+\newcommand{\boty}{\bot}
+
+\title{When can two calls share an input?\\A graph test and its limit}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a partial result on direct tests for TLCA problem~14.
+Two uses of a first projection can force arbitrary lambda terms to
+have the same type. We give a calculus for moving this requirement
+through binders and along paths of calls. It turns finite trees of
+such requirements into one list of ordinary calls. For calls between
+projection variables of equal arity, the test counts forward and
+backward steps on closed walks. Unrestricted distribution across a
+function call fails in a precise sense. Even for a fixed closed
+normal function and two closed normal arguments, the separated calls
+can always give the same answer while the joint call encodes any
+instance of the original typability problem at the same order.
+\end{abstract}
+
+\section{Two ways to share}
+
+Write $\T_n$ for the terms typable in some finite environment at
+order $n$ in the system displayed in TLCA problem~14~\cite{tlca}.
+Fix $n\ge2$. Let $P_s=\lambda x_1\ldots x_s.x_1$, $I=P_1$,
+and write $F\,I^k$ for $F$ applied to $k$ copies of $I$.
+With fresh binders put
+\begin{equation}\label{eq:meet}
+ \ck{U}{V}=(\lambda z.U)V,\qquad
+ U\meet{k}V=(\lambda p.\ck{p\,U\,I^k}{p\,V})P_{k+1}.
+\end{equation}
+These are ordinary terms. The brackets return $U$ while requiring a
+typing of $V$. When $n\le k+1$, the two uses of $p$ must accept the
+same first input type. We call $\meet{k}$ a meet in this range.
+
+\begin{theorem}\label{th:main}
+Let $n\le k+1$. Meets commute with abstraction in every context.
+For trees of meets and calls through shared projections of arity at
+least $n$, the expansion in \cref{sec:graph} is exact.
+For arbitrary terms $H,U,V$, possibly open, we have
+\[
+ H\,(U\meet{k}V)\in\T_n
+ \quad\Longrightarrow\quad (H\,U)\meet{k}(H\,V)\in\T_n .
+\]
+There is a single closed beta normal form $R$ with the following
+property. From $n,k$ and any term $T$, possibly open, construct
+closed beta normal forms $U,V$ such that
+\begin{align*}
+ &\varnothing\vdash_n (R\,U)\meet{k}(R\,V):\boty\to\boty,
+       \qquad \boty=\forall a.a,\\
+ &R\,(U\meet{k}V)\in\T_n \quad\Longleftrightarrow\quad T\in\T_n .
+\end{align*}
+\end{theorem}
+
+Thus even perfect information about the success of the two calls
+at this common answer can leave the whole question open. The
+counterexample concerns this way of splitting a call. It gives no
+impossibility theorem for algorithms retaining more binding information.
+
+\begin{example}\label{ex:three}
+Take three variables $x_2,x_1,x_0$ and supply each with $P_{k+1}$.
+Join two functions of these three variables by $\meet{k}$ before
+supplying them. The first returns $\lambda c.c\,(x_0(x_1\meet{k}x_2))$
+and the second returns $\lambda c.c\,(x_i\,x_2)$. The graph has edges
+\[
+                 0\to1,\qquad 0\to2,\qquad i\to2 .
+\]
+Give the tail of each edge height one more than its head. For $i=0$
+the heights $(1,0,0)$ work. For $i=1$ the same height difference
+would have to be both one and two. This difference between the answers
+persists for every $2\le n\le k+1$.
+\end{example}
+
+\section{What a meet preserves}\label{sec:inversion}
+
+Use Curry-style System~F with types built from variables by arrows
+and universal quantification. A type variable generalized in a judgement
+must be absent from the free variables of the environment. In
+$\forall a.A$ we can instantiate $a$ by any type just when its level
+in $A$ is at most $n$. Take the maximum of one plus the number of
+arrows above each free occurrence in the body. Count either branch,
+ignore quantifiers and give the empty set maximum zero. All
+substitutions avoid capture. Fixed-order inference is prior
+work~\cite[pp.~18--19]{tacs}. We use the displayed restriction
+throughout. The full journal text~\cite{inco} was unavailable for
+comparison. The simple redex $I\,I$ is typable already at zero under
+the display. Its typing at one conflicts with the literal normal-form
+assertion in \cite{tlca}. We leave the intended convention open.
+
+Call a type \emph{trimmed} if each of its quantifiers has positive
+level at most $n$. We recall three facts used below.
+\begin{enumerate}
+\item For membership we can trim every judgement and require the rules
+above each term constructor to be eliminations followed by
+generalizations~\cite{walks}. Delete vacuous and over-level binders
+throughout, replacing their bound occurrences with one fresh atom.
+An eliminated deleted binder was vacuous. At a deleted introduction
+substitute the atom in the premise. Substituting directly for a
+generalized variable cancels an introduction followed by elimination.
+These operations preserve surviving bound levels by freshness.
+Already trimmed environments and results are unchanged up to restoration
+of atom names. At such a fixed interface we can also follow any finite
+beta reduction, reapplying this normalization after each step.
+\item A trimmed result can be opened at fresh atoms and closed back
+in the same environment. In particular two abstractions with that
+result can be inverted at the very same arrow $A\to B$. The
+constructor for an abstraction already gives an arrow, so after
+opening there are no outer quantifier rules left at its conclusion.
+Likewise one can expose a typed application and replay its outer
+rules after rebuilding the same result.
+\item If the argument is $P_s$, $s\ge n$, its assigned type has a
+fixed first domain. Every arrow obtained from the corresponding
+variable starts with that same domain~\cite{guard}. To see why, follow the first bound variable through the
+$s-1$ ignored parameters. Each atom free in its assumption
+persists in the result. Freshness prevents its generalization while
+the assumption is in scope, and instantiation cannot erase a free
+occurrence. Thus after the first abstraction each such atom has an
+occurrence below at least $s$ arrows. Generalizing it would require
+level at least $s+1$ to reopen it. An allowed outer opening can
+therefore change nothing in the domain. Precisely, at every
+leading $\forall a.A$ whose opening is permitted, $a$ is absent
+from the first domain inside $A$ after skipping the remaining
+leading quantifiers. Apply this condition recursively along the
+prefix. The proof for arbitrary prefixes is the fixed-domain lemma
+of \cite{guard}. Reduction at a trimmed interface transfers it to
+any supplier reducing to $P_s$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:meet}
+At any fixed trimmed environment $\Gamma$ and trimmed result $A$,
+if $n\le k+1$ then
+\[
+ \Gamma\vdash_n U\meet{k}V:A\quad\Longleftrightarrow\quad
+ \Gamma\vdash_n U:A\ \text{ and }\ \Gamma\vdash_n V:A .
+\]
+If $k+2\le n$, the meet expression has exactly the judgements of
+$\ck{U}{V}$ at such interfaces.
+\end{lemma}
+\begin{proof}
+Inversion of the unused abstraction in $\ck{U}{V}$ gives $U$ at
+the specified result and $V$ at some type. Remove the unused
+assumption from the body and replay the outer rules. Conversely
+weaken the proof for $U$ by the type of $V$.
+
+In \eqref{eq:meet} expose the two calls. Substitution of the supplied
+projection and reduction give $U$ at the result and the discarded
+call requires a proof of $V$. When the first domain is fixed,
+replace the first argument of the returning call by $V$ using the
+other call's argument proof. Substitution and the same $k+1$
+contractions inside that call now give $V$ at the very same result.
+Replay any outer rules. Conversely use $P_{k+1}$ at
+$A\to W_k(A)$ where $W_0(A)=A$ and
+$W_{j+1}(A)=\forall b.(b\to W_j(A))$ with $b$ fresh. Open each
+waiting argument at a type of $I$. For $k+2\le n$ use instead
+$\forall a.(a\to W_k(a))$. The level of $a$ is $k+2$.
+The two calls can now choose their domains independently.
+\end{proof}
+
+Equality of judgements at all trimmed interfaces implies agreement
+in every one-hole context. Normalize a typing of the whole, replace
+the subproof at the hole, then rebuild the enclosing rules. This also
+allows capture of free indices at a specified binder.
+
+By \cref{lem:meet}, meets in range are associative, commutative and
+idempotent in this sense. To move one through an abstraction, open
+the common result as above. Under $x:A$ the two bodies have type
+$B$ precisely when their meet has type $B$. Abstract and close back.
+To distribute through $H$ in the forward direction, expose the
+application, use either proof at its domain, replay the outer rules
+and join the two outputs. The converse would have to synchronize
+the two domains.
+
+\section{One graph for a tree of calls}\label{sec:graph}
+
+Work with slots $x_{m-1},\ldots,x_0$, innermost last. Write
+$\supplyAll(F,S)=F\,S_{m-1}\cdots S_0$ for supplying them once.
+A row is $\row[t_1,\ldots,t_j]=\lambda c.c\,t_j\cdots t_1$
+with $c$ fresh. A tree with $m$ pending binders gives a list $L$
+in the final common scope. The following rules define the entire
+relation. Here $+$ denotes concatenation.
+\[
+\begin{gathered}
+ \row[L]\Downarrow_0 L
+ \qquad
+ \frac{F\Downarrow_0 L}{\ck{F}{U}\Downarrow_0 [U]+L}
+ \qquad
+ \frac{F\Downarrow_m L}{\lambda x_m.F\Downarrow_{m+1} L}
+ \\[4pt]
+ \frac{F\Downarrow_m L\qquad G\Downarrow_m M\qquad n\le k+1}
+      {F\meet{k}G\Downarrow_m L+M}
+\end{gathered}
+\]
+For example $\row[a,b]=\lambda c.c\,b\,a$. Prepending an entry
+appends its argument to the collector. Identify
+corresponding bound names at each join, retaining all other binding
+links. Branches can have different numbers of entries.
+
+\begin{lemma}\label{lem:tree}
+If $F\Downarrow_m L$, then for arbitrary suppliers $S_i$,
+\[
+ \supplyAll(F,S)\in\T_n\quad\Longleftrightarrow\quad
+ \supplyAll(\lambda x_{m-1}\ldots x_0.\row[L],S)\in\T_n .
+\]
+\end{lemma}
+\begin{proof}
+Move each joining meet through the pending binders using \cref{lem:meet}
+and the abstraction law. This gives a single prefix and a body
+built from rows, checks and meets. Under any fixed trimmed assignment
+for the slots and remaining free variables, a typing of this body
+forces each entry to have some type there. Indeed, extract subproofs
+from the row and remove its fresh assumption. Apply the bracket and
+meet laws at each internal node. Conversely, if all entries have
+proofs, give $c$ type $\boty$. After each argument instantiate the
+current $\boty$ at the arrow from the next argument's type to
+$\boty$. Every row thus has type $\boty\to\boty$, even the empty
+one. Brackets preserve this answer and meets combine it.
+
+To justify using these two implications at the supplied term,
+invert each application and abstraction after trimming. This gives
+one proof of each actual $S_i$ in a common environment and a body
+proof under their assigned types. More explicitly, opening a
+generalized prefix of a lambda proof specializes its body proof
+by the same substitution, fixing the environment by freshness.
+Following the application spine chooses the slot types successively.
+Conversely abstract the slots over the rebuilt body and apply to
+the same supplier proofs. This proves both directions and does not
+require the suppliers to be closed or independent.
+\end{proof}
+
+\subsection{Expanding a fork}
+
+Now require each $S_i$ to reduce in finitely many beta steps to
+some $P_{s_i}$ with $s_i\ge n$. Form a nonempty path list $D(T)$
+using any of the following choices.
+\[
+ \begin{aligned}
+ D(T)&=[T] &&\text{(stop)},\\
+ D(U\meet{k}V)&=D(U)+D(V) &&(n\le k+1),\\
+ D(x_i U)&=[x_i W:W\in D(U)] &&(i<m).
+ \end{aligned}
+\]
+In the row list, keep an entry, split $\ck{U}{V}$ into $U,V$
+and continue on each, or replace $x_i T$ by
+$[x_i W: W\in D(T)]$. A meet by itself cannot be split into
+entries with unrelated results.
+
+\begin{lemma}\label{lem:paths}
+Suppose each $S_i$ reduces to a first projection of arity at
+least $n$. For any finite expansion just defined, the supplied
+row belongs to $\T_n$ if and only if the expanded row does.
+No compilation assumption is needed for this equivalence.
+\end{lemma}
+\begin{proof}
+Fix the common trimmed assignment obtained from the suppliers.
+For each slot $i$ let $A_i$ be its fixed first domain. In any
+typing of $x_i U$ we can extract a proof of $U:A_i$, then replace
+$U$ by any other term of that type while retaining the whole result.
+Induction on the expansion proves that $T$ has a specified trimmed
+type exactly when every element of $D(T)$ has that same type.
+The meet step uses \cref{lem:meet}. For $x_i U$ use the induction
+hypothesis at $A_i$. In reverse, take any one of the nonempty list
+of calls for its function proof and put back the reconstructed input.
+
+At the outer call the results may now differ. Each call still
+supplies an argument proof at $A_i$, so the same reconstruction
+works. The bracket step follows by inversion. All assignments stay
+fixed. Apply the row argument of \cref{lem:tree}.
+\end{proof}
+
+\subsection{Reading the graph}
+
+\begin{theorem}\label{th:graph}
+Suppose that the resulting entries are calls $x_i x_j$ on slots
+and all actual suppliers are $P_s$ for one $s\ge n$. Draw $i\to j$
+for each entry. The original supplied tree belongs to $\T_n$ exactly
+when every closed walk, allowing either direction on an edge, has as
+many forward as backward steps.
+\end{theorem}
+\begin{proof}
+By \cref{lem:tree,lem:paths} it suffices to test the single row.
+Recall the height argument of \cite{together}. Count arrows reached
+by following domains and skipping leading quantifiers. At a supplied
+slot this number is positive and fixed under use, since its first
+domain is fixed. Thus $x_i x_j$ requires $h_i=h_j+1$.
+Summing around a closed walk gives the test. Conversely integrate
+the signed differences from a base vertex in each component. They
+are independent of the chosen path. Shift each component to give
+nonnegative integer heights. Put $L(A)=A\to W_{s-1}(A)$.
+Give slot $i$ type $L^{h_i+1}(\boty)$. Its supplier admits this type
+and all edge equations now give literal domain matches. Build the row.
+This proves the verdicts in \cref{ex:three}.
+\end{proof}
+
+\begin{corollary}[Conditional on the local binding rules]\label{cor:compile}
+Let the suppliers
+be literal $P_{s_i}$ of possibly different arities $s_i\ge n$.
+If the expanded entries have a compilation by the
+\repo{notes/joint-supply-test.md}{local binding rules} at parameter
+$n-2$, apply their graph test once to the concatenated list.
+Its length and arity checks are necessary and sufficient for
+membership of the original supplied tree.
+\end{corollary}
+\begin{proof}
+Use \cref{lem:tree,lem:paths} first. This gives the exact supplied
+row of the \repo{research/claims/C122.md}{earlier compilation theorem}.
+Apply that theorem in both directions at the given arities.
+\end{proof}
+All compilation guards remain in force. In particular
+the \repo{research/claims/C124.md}{one-delay counterexample} at
+$n=d+4$ survives joining its entire row to an empty row by
+$\meet{d+3}$. Flattening leaves the old list unchanged. Allowing
+$d$ delays in the shared rule still rejects a typable term.
+
+Both endpoints may follow any given finite sequence of the following
+contextual equivalences, applied from left to right.
+\begin{itemize}
+\item For $k+2\le n$ replace $U\meet{k}V$ by $\ck{U}{V}$.
+\item For the \repo{notes/joint-supply-short.md}{short path rule},
+bind $f$ to $\lambda x.x\,R_1\cdots R_j$, with $x$ fresh for the
+$R_i$ and $j+2\le n$. If every use begins with $f\,(\delta^j A)$,
+where $\delta$ adds an unused abstraction, replace those first calls
+recursively by $A$. Drop the binding and retain each $R_i$ once in
+an unused binding there.
+\item For a binding to $P_s$ with $s<n$, if every use has at least
+$\max(1,s-1)$ immediate arguments, contract the first argument at
+each use and keep the remaining applications~\cite{inline}.
+\end{itemize}
+Composition uses contextual equivalence, including at occurrences
+under binders. No completeness of the choice of rewrites is assumed.
+
+\section{What one unrestricted call can hide}\label{sec:limit}
+
+We prove the remaining assertion of \cref{th:main}. The first
+construction uses a receiver depending on $k$. A final translation
+removes that dependence.
+
+\subsection{Two separately successful calls}
+
+Set $B=\boty\to\boty$, $J=\forall a.(a\to a)$ and
+$C=J\to W_1(B)$. Use the encoding of \cite{short}. Close the free
+indices of $T$ by a prefix of lambdas. In the closed term, replace
+each application $F\,A$ recursively by $z\,F'\,A'$ with $z$ fresh,
+leaving variables and abstractions in place. Call the result $T^z$.
+Put
+\[
+               E_T=\lambda z b c.c\,T^z,\qquad D=\lambda a b.I .
+\]
+Both terms are closed normal forms. The following three facts
+explain the encoding.
+\begin{enumerate}
+\item $E_T$ has some type already at order one. In the transformed
+term every application has a variable at its head. Give bound names
+type $\boty$ when needed and open it on demand, as in the row proof.
+\item If $T\in\T_n$, then $E_T:C$. Abstract over the free indices,
+open $z:J$ at each old function type (level two) and assign $c$
+type $\boty$. Generalize the ignored argument to obtain $W_1(B)$.
+Also $D:C$, since $I:B$.
+\item If $E_T\,I\in\T_n$, contract the head redex and the inserted
+identities. Extract the closed term under the two remaining binders
+and remove its closing prefix. This gives $T\in\T_n$.
+\end{enumerate}
+
+Define
+\begin{align*}
+ L_k &=\lambda p.\row[(p\,D\,I^k)\,I],&
+ M_T &=\lambda p.\row[p\,E_T],&
+ H_k &=\lambda r.r\,P_{k+1}.
+\end{align*}
+They are closed normal forms. Both calls $H_k L_k$ and $H_k M_T$
+always have type $B$ in the empty environment. For the first use
+$P_{k+1}:C\to W_k(C)$. For the second replace $C$ by any available
+type of $E_T$. The row supplies $B$ regardless of its entry's type.
+
+If $T\in\T_n$, use $C$ for both choices. The two functions then
+have the same type $(C\to W_k(C))\to B$, so their meet works as
+the argument of $H_k$. Conversely reduce the joint application once
+and use \cref{lem:tree}. Under one assignment to $p$ supplied by
+$P_{k+1}$ we have proofs of both entries. Since $n\le k+1$,
+replace $D$ in the first call by $E_T$ from the second.
+Substitute the projection and reduce. We obtain $E_T\,I$, hence $T$.
+This proves the reduction for $H_k$.
+
+\subsection{Fixing the receiver once}
+
+Write $K=\lambda x y.y$, $Q(r)=r\,P_3\,P_2\,(r\,P_3\,K)$ and
+$R_0=\lambda r.Q(r)$. Use the simultaneous-use theorem of
+\cite{fixed}. For any nonempty list, a function $H$ admits all
+members at one domain of one arrow in a common environment if and
+only if $R_0$ does so for their individual translations
+\[
+  e(H,A)=
+  \begin{cases}
+   \lambda p q c.q\,H\,H\,(p\,A\,I\,I), & 2\le n\le3,\\
+   \lambda p q.q\,H\,A, & n\ge4 .
+  \end{cases}
+\]
+This result keeps closed normal forms closed and normal. For a pair
+the common-domain condition is exactly membership of the application
+to its meet. Expose the application and use \cref{lem:meet} in one
+direction. In the other build the meet at the given domain.
+
+Take $U=e(H_k,L_k)$, $V=e(H_k,M_T)$ and
+$R=\lambda r.\row[Q(r)]$. For any argument $A$, typing $R\,A$ is
+equivalent to typing $R_0\,A$. Expose the supplied slot and extract
+the row entry, or build that row. For closed $A$ the latter construction
+gives the result $B$ in the empty environment by dropping unused
+assumptions. Apply the simultaneous-use theorem first to the pair
+and then to each singleton. This gives both assertions of
+\cref{th:main}. Taking $T=I$ and $T=(\lambda x.x\,x)(\lambda x.x\,x)$
+gives opposite joint answers, by the elementary rejection in
+\cite{inline}.
+
+The graph result uses no search over types. Its two limitations are
+distinct. Flattening alone works for arbitrary suppliers, but the
+path expansion uses fixed domains. Also, the final test requires
+a specified graph fragment. A general rule would have to preserve
+the correlation between an input choice and its uses within the
+function, even when the separate calls have the same result.
+
+\section{Formal verification}
+
+The following links point to Lean declarations. Indices start at
+zero. The projection argument in the formalization is the number
+of trailing parameters, so $P_s$ is written with index $s-1$.
+The signed walk and the more general graph test are separate
+conclusions. Neither conclusion invokes the contact decision
+procedure. The fixed receiver uses the earlier simultaneous-use
+theorem as a lemma. In \cref{sec:limit}, $e(H,A)$ is
+\code{UniversalExact}{item}{8} in the namespace \texttt{Universal}.
+The specialization to $H_k$ and a one-entry argument is
+\code{OverlayFixed}{input}{8} in \texttt{Overlay}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Formal declarations\\
+\midrule
+System and inversion & \code{Syntax}{level}{56} \code{Syntax}{Deriv}{66} \code{Normalize}{normalize}{117} \code{FixedPrefix}{restore}{40}\\
+First domain & \code{Return}{firstLocked}{126} \code{Exchange}{sameInput}{34}\\
+\Cref{lem:meet} & \code{OverlayGate}{gateIff}{74} \code{OverlayGate}{release}{82} \code{OverlayProfile}{Equal.same}{70}\\
+Abstraction and application & \code{OverlayLaws}{lambda}{53} \code{OverlayLaws}{distribute}{73} \code{OverlayLaws}{two}{84}\\
+\Cref{lem:tree} & \code{OverlayTree}{Tree.fuse}{55} \code{OverlayTree}{Tree.flatten}{96}\\
+\Cref{lem:paths} & \code{OverlayPaths}{Paths.atSlot}{46} \code{OverlayPaths}{Paths.calls}{64} \code{OverlayGraph}{exchange}{41}\\
+\Cref{th:graph} and extensions & \code{OverlayGraph}{Prep.sound}{68} \code{OverlayExamples}{walk}{17} \code{OverlayGraph}{graph}{75}\\
+Examples & \code{OverlayExamples}{examplePair}{43} \code{OverlayExamples}{delayLimit}{60}\\
+Encoding & \code{HiddenSplit}{payloadForm}{98} \code{HiddenSplit}{payloadType}{110} \code{HiddenSplit}{unpack}{104}\\
+Two calls & \code{OverlayPair}{apart}{50} \code{OverlayPair}{together}{67} \code{OverlayFixed}{transport}{42}\\
+\Cref{th:main}, fixed $R$ & \code{OverlayFixed}{form}{10} \code{OverlayFixed}{inputForm}{14} \code{OverlayFixed}{fixed}{49} \code{OverlayFixed}{fixedApart}{55} \code{OverlayFixed}{controls}{67}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With Lean and Lake 4.33.1 run \texttt{python3 scripts/check\_formal.py}
+at the \repo{README.md}{repository root}. The check compares
+\repo{formal/audit.json}{exact axiom sets} and replays the project
+in a fresh kernel. The permitted axioms are propositional extensionality,
+classical choice and quotient soundness. Codex developed this article
+and the formalization.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{walks}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/walks.pdf}{Bounded colours and forbidden walks for stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{guard}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/guard.pdf}{Copying arguments and following a binding through reduction}.
+Companion paper, 2026.
+
+\bibitem{together}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/together.pdf}{Simultaneous calls in stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{inline}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/inline.pdf}{When can a shared projection be inlined?}
+Companion paper, 2026.
+
+\bibitem{short}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/short.pdf}{One redex suffices for stratified typability}.
+Companion paper, 2026.
+
+\bibitem{fixed}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/fixed.pdf}{One receiver for simultaneous polymorphic use}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

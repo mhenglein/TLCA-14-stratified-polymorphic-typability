@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can the next input domain vary by call as in C124? For short projections C128 leaves two missing inputs unresolved. Arbitrary suppliers remain open.",
+      "next_step": "Can binding links retain the dependency between a function input and its result at every opening? C133 rules out splitting on separate successes even with one common answer.",
       "depends_on": [
         "C016",
         "C017",
@@ -1489,7 +1489,11 @@
         "research/claims/C126.md",
         "research/claims/C127.md",
         "research/claims/C128.md",
-        "research/claims/C129.md"
+        "research/claims/C129.md",
+        "research/claims/C130.md",
+        "research/claims/C131.md",
+        "research/claims/C132.md",
+        "research/claims/C133.md"
       ],
       "reviews": []
     },
@@ -4581,6 +4585,128 @@
       ],
       "reviews": [
         "reviews/inline.md"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "Propagating a shared input along the binding graph",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "Codex TLCA-14-joint-graph",
+      "next_step": "Stop at the unrestricted application obstruction. The full binding question remains Q002.",
+      "depends_on": [
+        "Q002",
+        "C019",
+        "C075",
+        "C077"
+      ],
+      "evidence": [
+        "paper/overlay.tex",
+        "output/pdf/overlay.pdf",
+        "results/publication.json",
+        "notes/overlay-dependencies.md",
+        "results/overlay-check.json",
+        "results/overlay-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlay.md"
+      ]
+    },
+    {
+      "id": "C130",
+      "title": "Two uses of a projection implement a common result under binders",
+      "status": "established",
+      "path": "research/claims/C130.md",
+      "owner": "Codex TLCA-14-joint-graph",
+      "next_step": "Use equality of trimmed interfaces only for proofs of syntax-directed rules.",
+      "depends_on": [
+        "A038",
+        "C006",
+        "C014",
+        "C016",
+        "C066"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OverlayProfile.lean",
+        "formal/FrontierResearch/OverlayGate.lean",
+        "formal/FrontierResearch/OverlayLaws.lean",
+        "paper/overlay.tex",
+        "results/overlay-check.json",
+        "results/overlay-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlay.md"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "Flattening joint trees with arbitrary shared suppliers",
+      "status": "established",
+      "path": "research/claims/C131.md",
+      "owner": "Codex TLCA-14-joint-graph",
+      "next_step": "Keep arbitrary supplier flattening distinct from the graph endpoints.",
+      "depends_on": [
+        "C130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OverlayTree.lean",
+        "paper/overlay.tex",
+        "results/overlay-check.json",
+        "results/overlay-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlay.md"
+      ]
+    },
+    {
+      "id": "C132",
+      "title": "Exact graph tests after splitting calls through fixed domains",
+      "status": "established",
+      "path": "research/claims/C132.md",
+      "owner": "Codex TLCA-14-joint-graph",
+      "next_step": "Check the supplied slot conditions before splitting an entry into paths.",
+      "depends_on": [
+        "C131",
+        "C073",
+        "C122",
+        "C124",
+        "C125",
+        "C128"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OverlayPaths.lean",
+        "formal/FrontierResearch/OverlayGraph.lean",
+        "formal/FrontierResearch/OverlayExamples.lean",
+        "paper/overlay.tex",
+        "results/overlay-check.json",
+        "results/overlay-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlay.md"
+      ]
+    },
+    {
+      "id": "C133",
+      "title": "The joint input of two successful calls carries arbitrary typability",
+      "status": "established",
+      "path": "research/claims/C133.md",
+      "owner": "Codex TLCA-14-joint-graph",
+      "next_step": "Require a future application rule to retain dependencies even when both independent calls have an identical answer.",
+      "depends_on": [
+        "C130",
+        "C131",
+        "C047",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OverlayPair.lean",
+        "formal/FrontierResearch/OverlayFixed.lean",
+        "paper/overlay.tex",
+        "results/overlay-check.json",
+        "results/overlay-formal.txt"
+      ],
+      "reviews": [
+        "reviews/overlay.md"
       ]
     }
   ]
