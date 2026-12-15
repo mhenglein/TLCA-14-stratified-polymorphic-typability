@@ -1,13 +1,9 @@
-# Preserve the projection-depth test for sharing
+# Application paths classified on main
 
-15 December 2026 · [Issue 273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273) · [Source](formal/FrontierResearch/ScopePathTail.lean)
+15 December 2026 · [Issue 273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273) · [Verified main b5a6ca3](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/b5a6ca331b42b0b8f5727960a71862eddccc4621) · [Previous checkpoint](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/55915ce7d7a4620c68e1ea17e29543df0201bd35)
 
-Main reference [66ac969](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/66ac969df6395019935b1a20266a73b9673fc5c8) at `66ac969df6395019935b1a20266a73b9673fc5c8`. Research tracked through `f54a1c303c233790087edc073b6bc1db61218b17`.
+The [projection-depth file](formal/FrontierResearch/ScopePathTail.lean) in this draft matches the one on main byte for byte. Main supersedes the stopped checkpoint. See [C141](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/b5a6ca331b42b0b8f5727960a71862eddccc4621/research/claims/C141.md) for the complete classification and [the article](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/b5a6ca331b42b0b8f5727960a71862eddccc4621/output/pdf/scopepath.pdf) for the proof. Formal and research checks passed. Lean audited 3,400 declarations across 556 modules with fresh kernel replay.
 
-The original [research branch](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/commit/f54a1c303c233790087edc073b6bc1db61218b17) adds one file on projection domains and tracked arrow depth. Its SHA-256 matches the targeted nine-result handoff. The worker reported a targeted Lean check only. No full audit, review or integration. The separate two-edge obstruction is on main.
+At every order n ≥ 2, a path through applications always permits moving a subterm into a fresh binding exactly when every step is a function step except for a possible final argument step. The result concerns universal safety over all siblings. It does not give a direct test for arbitrary terms or cover paths through abstractions.
 
-## Next test
-
-At path AF, test whether specialization introduces a new free atom in the first domain when a short result branch grows on opening. The path classification remains open. The investigation has stopped.
-
-Keep this resumption note off main. Use the current main revision when reviewing any further result.
+The previous next test is settled. Use main for any separate investigation of [the general question](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/b5a6ca331b42b0b8f5727960a71862eddccc4621/research/questions/Q002.md). No continuation is pending on this draft. Keep this note off main.
