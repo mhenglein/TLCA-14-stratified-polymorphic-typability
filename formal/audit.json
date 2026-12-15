@@ -27347,6 +27347,22 @@
       ]
     },
     {
+      "name": "FrontierResearch.Copies.rowAtAny",
+      "module": "FrontierResearch.CopiesChainExact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.assemble",
+      "module": "FrontierResearch.CopiesChainExact",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "FrontierResearch.Copies.buildHit",
       "module": "FrontierResearch.CopiesChainExact",
       "allowed_axioms": [
@@ -27398,6 +27414,15 @@
     },
     {
       "name": "FrontierResearch.Copies.conflictFree",
+      "module": "FrontierResearch.CopiesChainRead",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.readAt",
       "module": "FrontierResearch.CopiesChainRead",
       "allowed_axioms": [
         "propext",
@@ -28169,6 +28194,56 @@
       ]
     },
     {
+      "name": "FrontierResearch.Copies.noGroups",
+      "module": "FrontierResearch.CopiesOrder",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.freeChain",
+      "module": "FrontierResearch.CopiesOrder",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.freeGroup",
+      "module": "FrontierResearch.CopiesOrder",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.hitAbove",
+      "module": "FrontierResearch.CopiesOrder",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.hitBelow",
+      "module": "FrontierResearch.CopiesOrder",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.hitSpectrum",
+      "module": "FrontierResearch.CopiesOrder",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
       "name": "FrontierResearch.Copies.application",
       "module": "FrontierResearch.CopiesRead",
       "allowed_axioms": [
@@ -28431,6 +28506,113 @@
       "module": "FrontierResearch.CopiesSize",
       "allowed_axioms": [
         "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.threeSpectrum",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.graphBelow",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.graphAbove",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.adjacent",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.shortSpectrum",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.codeBelow",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.codeAbove",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.receiverSpectrum",
+      "module": "FrontierResearch.CopiesSpectrum",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.adjacentTwo",
+      "module": "FrontierResearch.CopiesSpectrumChecks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.crossingFour",
+      "module": "FrontierResearch.CopiesSpectrumChecks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.groupOrders",
+      "module": "FrontierResearch.CopiesSpectrumChecks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Copies.emptyVsIsolated",
+      "module": "FrontierResearch.CopiesSpectrumChecks",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
         "Quot.sound"
       ]
     },

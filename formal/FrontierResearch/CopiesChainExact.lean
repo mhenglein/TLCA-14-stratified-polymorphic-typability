@@ -29,12 +29,30 @@ theorem buildConflict {S : Fin m → Prop} {e : Fin m × Fin m}
     · exact .app (useChange (env _) inner) small
     · exact .app (useSame pos (env _) inner (longClosed k)) (extendShort small)
 
-/-- A single assignment for the entire row, including repeated slots. -/
-theorem buildHit {cs : List (List (Fin m))} {es : List (Fin m × Fin m)}
-    (pos : 2 ≤ k+1) (h : IndependentHit cs es) : Typable (k+1) (hitTerm k cs es) := by
-  obtain ⟨S,hits,free⟩ := h
-  let p (i : Nat) := atSlot k (∃ j : Fin m, j.val = i ∧ S j)
-  have cp : ∀ i, i < m → Closed (p i) := fun _ _ => slotClosed _ _
+/-- A row with no prescribed result works even at order zero. Give the
+fresh head an ordinary arrow chain accepting the entries in row order. -/
+theorem rowAtAny (c : Clean (.scope 0) Γ) (w : Wants n Γ ts) :
+    ∃ b, Deriv n Γ (row ts) b := by
+  have go (z : Ty) (cz : Closed z) :
+      ∃ a, Closed a ∧ Deriv n (a::Γ)
+        (ts.foldr (fun t f => Term.app f t.shift) (.var 0)) z := by
+    induction ts generalizing z with
+    | nil => exact ⟨z,cz,.var rfl⟩
+    | cons t ts ih =>
+      obtain ⟨⟨b,x⟩,h⟩ := List.forall_mem_cons.mp w
+      obtain ⟨a,ca,y⟩ := ih h (.arr b z) ⟨x.closed c,cz⟩
+      exact ⟨a,ca,.app y (x.shift c)⟩
+  obtain ⟨a,ca,y⟩ := go (.atom 0) True.intro
+  exact ⟨_,.lam ca y⟩
+
+/-- The same block assembly at every test order, independent of k. -/
+theorem assemble {cs : List (List (Fin m))} {es : List (Fin m × Fin m)}
+    (p : Nat → Ty) (supply : ∀ i Γ, Deriv n Γ ident (p i))
+    (entries : ∀ Γ, Clean (.scope 0) Γ → Γ[m]? = some bottom →
+      (∀ i : Fin m, Γ[i.val]? = some (p i.val)) → Wants n Γ (requests k cs es)) :
+    Typable n (hitTerm k cs es) := by
+  have cp : ∀ i, i < m → Closed (p i) := fun i _ =>
+    (supply i []).closed (by simp [Clean])
   have c : Clean (.scope 0) (Word.env m p [bottom]) := by
     intro a w
     rcases List.mem_append.mp w with u | u
@@ -45,17 +63,23 @@ theorem buildHit {cs : List (List (Fin m))} {es : List (Fin m × Fin m)}
   have o : (Word.env m p [bottom])[m]? = some bottom := by
     rw [Word.env,List.getElem?_append_right (by simp)]
     simp
-  have env : ∀ i : Fin m, (Word.env m p [bottom])[i.val]? = some (atSlot k (S i)) := by
+  obtain ⟨_,rowProof⟩ := rowAtAny c (entries _ c o (fun i => Word.lookup i.isLt))
+  refine ⟨[],_,by simp [Clean],.lam clBottom (Word.supply (Word.abstractAll cp rowProof) ?_)⟩
+  exact fun i _ => supply i _
+
+/-- A single assignment for the entire row, including repeated slots. -/
+theorem buildHit {cs : List (List (Fin m))} {es : List (Fin m × Fin m)}
+    (pos : 2 ≤ k+1) (h : IndependentHit cs es) : Typable (k+1) (hitTerm k cs es) := by
+  obtain ⟨S,hits,free⟩ := h
+  let p (i : Nat) := atSlot k (∃ j : Fin m, j.val = i ∧ S j)
+  apply assemble p (fun _ _ => slotType _ _ _)
+  intro Γ c o get
+  have env : ∀ i : Fin m, Γ[i.val]? = some (atSlot k (S i)) := by
     intro i
-    rw [Word.lookup i.isLt]
-    simp [p,Fin.val_inj]
-  have want : Wants (k+1) (Word.env m p [bottom]) (requests k cs es) := by
-    rw [Wants,requests,List.forall_mem_append,List.forall_mem_map,List.forall_mem_map]
-    exact ⟨fun s hs => buildGroup pos c o env (hits s hs),
-      fun e he => buildConflict pos o env (free e he)⟩
-  have whole := Word.abstractAll cp (buildRow pos c want)
-  refine ⟨[],_,by simp [Clean],.lam clBottom (Word.supply whole ?_)⟩
-  exact fun _ _ => slotType _ _ _
+    simpa [p,Fin.val_inj] using get i
+  rw [Wants,requests,List.forall_mem_append,List.forall_mem_map,List.forall_mem_map]
+  exact ⟨fun s hs => buildGroup pos c o env (hits s hs),
+    fun e he => buildConflict pos o env (free e he)⟩
 
 theorem hitExact (pos : 2 ≤ k+1) (cs : List (List (Fin m))) (es : List (Fin m × Fin m)) :
     Typable (k+1) (hitTerm k cs es) ↔ IndependentHit cs es :=
