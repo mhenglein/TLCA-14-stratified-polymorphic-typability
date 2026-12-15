@@ -14,6 +14,18 @@ python3 scripts/standalone.py
 - The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
 - The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
 
+## Sharing both sides
+
+[Paper](../output/pdf/crossing.pdf) · [Source](../paper/crossing.tex) · [Proof map](../formal/README.md#sharing-both-sides) · [Review](../reviews/crossing.md) · [Receipt](../results/crossing-check.json) · [Replay](../results/crossing-formal.txt) · [Dependency test](../notes/crossing-dependencies.md)
+
+For the exact [proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/00c54ad9b72167fd8082034072d9eaf104b8bab3) use Lean and Lake 4.33.1, Python 3.11 or later and a fresh output directory.
+
+```sh
+LEAN_NUM_THREADS=1 python3 scripts/reproduce.py --formal --output ../TLCA-14-crossing-report
+```
+
+The clean check includes E001, the project axiom audit and fresh kernel replay. E002 timing is unscheduled. For the nine new modules and their dependencies alone run `(cd formal && LEAN_NUM_THREADS=1 lake build FrontierResearch.CrossingGraph)`. This shorter command omits the audit and replay.
+
 ## Sharing an input
 
 [Paper](../output/pdf/overlay.pdf) · [Source](../paper/overlay.tex) · [Proof map](../formal/README.md#sharing-an-input) · [Review](../reviews/overlay.md) · [Receipt](../results/overlay-check.json) · [Kernel replay](../results/overlay-formal.txt)

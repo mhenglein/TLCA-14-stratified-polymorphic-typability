@@ -197,3 +197,9 @@ For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typabilit
 15 December 2026 · [A038](approaches/A038.md) · [#271](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/271) · [Paper](../output/pdf/overlay.pdf)
 
 [Realize a meet](claims/C130.md) at fixed trimmed interfaces, [flatten trees](claims/C131.md), then [split paths](claims/C132.md) only through slots whose first input cannot vary. The graph endpoint uses [C073](claims/C073.md) or [C122](claims/C122.md). Preparation includes [C125](claims/C125.md) and [C128](claims/C128.md). [C133](claims/C133.md) refutes the unrestricted application step and reaches the stopping condition of this attack. [Q002](questions/Q002.md) remains open.
+
+## Sharing both sides
+
+15 December 2026 · [A039](approaches/A039.md) · [#272](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/272)
+
+Repair the one-edge split using a common projection. Vary both endpoint sets and the binder location, then check [rewiring](claims/C135.md), [erasure](claims/C136.md) and [two consecutive edges](claims/C137.md). This bounded attempt stops at the two-edge counterexample. [C138](claims/C138.md) requires a supplied finite path. [Q002](questions/Q002.md) retains the general question.

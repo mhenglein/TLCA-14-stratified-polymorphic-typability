@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can binding links retain the dependency between a function input and its result at every opening? C133 rules out splitting on separate successes even with one common answer.",
+      "next_step": "What direct condition handles the place of generalization between successive applications? C137 refutes unrestricted passage of C134 through two argument edges.",
       "depends_on": [
         "C016",
         "C017",
@@ -1493,7 +1493,12 @@
         "research/claims/C130.md",
         "research/claims/C131.md",
         "research/claims/C132.md",
-        "research/claims/C133.md"
+        "research/claims/C133.md",
+        "research/claims/C134.md",
+        "research/claims/C135.md",
+        "research/claims/C136.md",
+        "research/claims/C137.md",
+        "research/claims/C138.md"
       ],
       "reviews": []
     },
@@ -4707,6 +4712,154 @@
       ],
       "reviews": [
         "reviews/overlay.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Passing a shared choice through application",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "Codex TLCA-14-crossing",
+      "next_step": "Bounded test complete. General coverage is open in Q002.",
+      "depends_on": [
+        "Q002",
+        "C130",
+        "C132",
+        "C133"
+      ],
+      "evidence": [
+        "paper/crossing.tex",
+        "output/pdf/crossing.pdf",
+        "results/publication.json",
+        "notes/crossing-dependencies.md",
+        "results/crossing-check.json",
+        "results/crossing-formal.txt"
+      ],
+      "reviews": [
+        "reviews/crossing.md"
+      ]
+    },
+    {
+      "id": "C134",
+      "title": "Moving a meet across one application edge",
+      "status": "established",
+      "path": "research/claims/C134.md",
+      "owner": "Codex TLCA-14-crossing",
+      "next_step": "Keep the fixed sibling at the exposed application.",
+      "depends_on": [
+        "A039",
+        "C016",
+        "C130",
+        "C133"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CrossingFamily.lean",
+        "formal/FrontierResearch/CrossingEdge.lean",
+        "formal/FrontierResearch/CrossingSwitch.lean",
+        "paper/crossing.tex",
+        "results/crossing-check.json",
+        "results/crossing-formal.txt"
+      ],
+      "reviews": [
+        "reviews/crossing.md"
+      ]
+    },
+    {
+      "id": "C135",
+      "title": "A graph with two fixed domains depends only on its endpoints",
+      "status": "established",
+      "path": "research/claims/C135.md",
+      "owner": "Codex TLCA-14-crossing",
+      "next_step": "Keep both endpoint sets at the two long projections. No mixed threshold rule is assumed.",
+      "depends_on": [
+        "A039",
+        "C016",
+        "C130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CrossingFamily.lean",
+        "formal/FrontierResearch/CrossingLeaf.lean",
+        "formal/FrontierResearch/CrossingScope.lean",
+        "formal/FrontierResearch/CrossingDelay.lean",
+        "formal/FrontierResearch/CrossingPair.lean",
+        "formal/FrontierResearch/CrossingBoundary.lean",
+        "paper/crossing.tex",
+        "results/crossing-check.json",
+        "results/crossing-formal.txt"
+      ],
+      "reviews": [
+        "reviews/crossing.md"
+      ]
+    },
+    {
+      "id": "C136",
+      "title": "The exact scope of a shared choice across arbitrary bodies",
+      "status": "established",
+      "path": "research/claims/C136.md",
+      "owner": "Codex TLCA-14-crossing",
+      "next_step": "Retain the binder at the low threshold and the check at every missing use.",
+      "depends_on": [
+        "A039",
+        "C020",
+        "C130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CrossingFamily.lean",
+        "formal/FrontierResearch/CrossingLeaf.lean",
+        "formal/FrontierResearch/CrossingScope.lean",
+        "formal/FrontierResearch/CrossingBoundary.lean",
+        "paper/crossing.tex",
+        "results/crossing-check.json",
+        "results/crossing-formal.txt"
+      ],
+      "reviews": [
+        "reviews/crossing.md"
+      ]
+    },
+    {
+      "id": "C137",
+      "title": "Two successive argument edges can block outward sharing",
+      "status": "established",
+      "path": "research/claims/C137.md",
+      "owner": "Codex TLCA-14-crossing",
+      "next_step": "An intervening generalization must remain possible. Two successive argument edges already matter.",
+      "depends_on": [
+        "C134",
+        "C136",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CrossingDelay.lean",
+        "formal/FrontierResearch/CrossingBoundary.lean",
+        "paper/crossing.tex",
+        "results/crossing-check.json",
+        "results/crossing-formal.txt"
+      ],
+      "reviews": [
+        "reviews/crossing.md"
+      ]
+    },
+    {
+      "id": "C138",
+      "title": "Graph verdicts after finite application transformations",
+      "status": "established",
+      "path": "research/claims/C138.md",
+      "owner": "Codex TLCA-14-crossing",
+      "next_step": "Require a finite path to the earlier graph domain. No total search is established.",
+      "depends_on": [
+        "C132",
+        "C134",
+        "C135",
+        "C136"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CrossingGraph.lean",
+        "paper/crossing.tex",
+        "results/crossing-check.json",
+        "results/crossing-formal.txt"
+      ],
+      "reviews": [
+        "reviews/crossing.md"
       ]
     }
   ]

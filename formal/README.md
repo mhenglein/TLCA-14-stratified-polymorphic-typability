@@ -2,6 +2,17 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Sharing both sides
+
+[Article](../output/pdf/crossing.pdf) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/00c54ad9b72167fd8082034072d9eaf104b8bab3) · [Dependencies](../notes/crossing-dependencies.md) · [Review](../reviews/crossing.md)
+
+All results concern the displayed system. At n ≥ 2, a meet at j requires j+1 ≥ n. The projection `first k` takes k+1 inputs. `Overlay.Equal` compares results at fixed trimmed interfaces and lifts to all term contexts.
+
+- [CrossingFamily](FrontierResearch/CrossingFamily.lean) folds a nonempty finite tree. [CrossingEdge](FrontierResearch/CrossingEdge.lean#L57) treats either child and [CrossingSwitch](FrontierResearch/CrossingSwitch.lean#L11) tests C133.
+- [CrossingLeaf](FrontierResearch/CrossingLeaf.lean#L68) recovers a whole open body. [CrossingScope](FrontierResearch/CrossingScope.lean#L22) keeps the common binder or substitutes locally.
+- [CrossingPair](FrontierResearch/CrossingPair.lean#L73) proves both two-sided equations and endpoint invariance. [CrossingDelay](FrontierResearch/CrossingDelay.lean#L43) rules out unbounded delays at one type. [CrossingBoundary](FrontierResearch/CrossingBoundary.lean#L11) includes the two-edge obstruction, erasure and a swap.
+- [CrossingGraph](FrontierResearch/CrossingGraph.lean#L42) requires a finite path and all of C132's remaining hypotheses. `Cut` and `Path` contain only source rules. No theorem produces such paths on all terms.
+
 ## Sharing an input
 
 Use [the paper](../output/pdf/overlay.pdf) with [the scoped review](../reviews/overlay.md). At n ≥ 2, `first k` takes k+1 inputs. Environments are finite lists. `Ready` requires clean, trimmed types.

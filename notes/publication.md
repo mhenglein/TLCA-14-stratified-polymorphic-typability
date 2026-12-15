@@ -4,6 +4,14 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## Sharing both sides of an application
+
+15 December 2026 · [Paper](../output/pdf/crossing.pdf) · [LaTeX](../paper/crossing.tex) · [Independent readings](../reviews/crossing.md) · [A039](../research/approaches/A039.md) · [#272](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/272)
+
+First edition. The paper separates the one-edge and two-sided rules from the arbitrary-body equation, the counterexample on two successive argument edges and the finite path hypothesis. We checked against the [proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/00c54ad9b72167fd8082034072d9eaf104b8bab3/formal/FrontierResearch). All 37 earlier source and PDF pairs retain their bytes.
+
+All six new pages were rendered and inspected, including the two bounds on the first page, scope of substitution and generalization, growth argument, graph example, verification links and references. Tectonic 0.17.0 rebuilt all 38 papers serially offline from the [standalone archive](../output/tlca14-latex.zip). Archive rebuilding, PDF bytes, page counts, text, URL sequences and 72 dpi renders matched. [Manifest](../results/publication.json) · 294 pages, 1,835 URL annotations including 1,616 project targets, 1,315 line anchors and 1,313 matched declaration names. External references were compared as URLs. This was not a fresh survey of publisher access.
+
 ## When can two calls share an input?
 
 15 December 2026 · [Paper](../output/pdf/overlay.pdf) · [LaTeX](../paper/overlay.tex) · [Independent readings](../reviews/overlay.md) · [A038](../research/approaches/A038.md) · [#271](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/271)

@@ -158,6 +158,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-joint-graph
   - Next: Stop at the unrestricted application obstruction. The full binding question remains Q002.
 
+- [A039: Passing a shared choice through application](../research/approaches/A039.md) (completed)
+  - Owner: Codex TLCA-14-crossing
+  - Next: Bounded test complete. General coverage is open in Q002.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -692,6 +696,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-joint-graph
   - Next: Require a future application rule to retain dependencies even when both independent calls have an identical answer.
 
+- [C134: Moving a meet across one application edge](../research/claims/C134.md) (established)
+  - Owner: Codex TLCA-14-crossing
+  - Next: Keep the fixed sibling at the exposed application.
+
+- [C135: A graph with two fixed domains depends only on its endpoints](../research/claims/C135.md) (established)
+  - Owner: Codex TLCA-14-crossing
+  - Next: Keep both endpoint sets at the two long projections. No mixed threshold rule is assumed.
+
+- [C136: The exact scope of a shared choice across arbitrary bodies](../research/claims/C136.md) (established)
+  - Owner: Codex TLCA-14-crossing
+  - Next: Retain the binder at the low threshold and the check at every missing use.
+
+- [C137: Two successive argument edges can block outward sharing](../research/claims/C137.md) (established)
+  - Owner: Codex TLCA-14-crossing
+  - Next: An intervening generalization must remain possible. Two successive argument edges already matter.
+
+- [C138: Graph verdicts after finite application transformations](../research/claims/C138.md) (established)
+  - Owner: Codex TLCA-14-crossing
+  - Next: Require a finite path to the earlier graph domain. No total search is established.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -710,4 +734,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can binding links retain the dependency between a function input and its result at every opening? C133 rules out splitting on separate successes even with one common answer.
+  - Next: What direct condition handles the place of generalization between successive applications? C137 refutes unrestricted passage of C134 through two argument edges.

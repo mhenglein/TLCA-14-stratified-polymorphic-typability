@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 37 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 38 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Sharing both sides
+
+[A039](research/approaches/A039.md) · [Paper](output/pdf/crossing.pdf) · [LaTeX](paper/crossing.tex) · [Lean](formal/README.md#sharing-both-sides) · [Review](reviews/crossing.md) · [Checks](docs/reproduction.md#sharing-both-sides) · [Issue #272](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/272)
+
+For n ≥ 2 a common choice can cross [one application edge](research/claims/C134.md). With a long projection on each side [the two endpoint sets suffice](research/claims/C135.md). Across arbitrary bodies [the scope rule](research/claims/C136.md) preserves the outer binder when needed. [Two argument edges](research/claims/C137.md) already refute unrestricted movement. [Finite paths](research/claims/C138.md) compose with the earlier graph test.
+
+[Q002](research/questions/Q002.md) stays open. No rule here guarantees a decisive path for every input. The [dependency check](notes/crossing-dependencies.md) distinguishes this partial result from the complete machine criterion.
 
 ## Sharing an input
 

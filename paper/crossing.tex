@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/00c54ad9b72167fd8082034072d9eaf104b8bab3/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/00c54ad9b72167fd8082034072d9eaf104b8bab3/#1}{#2}}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\ck}[2]{[#1\mid #2]}
+\newcommand{\meet}[1]{\mathbin{\wedge_{#1}}}
+\newcommand{\M}{\mathop{\bigwedge}\nolimits}
+\newcommand{\pass}[3]{#1\,#3\,I^{#2}}
+\newcommand{\letin}[3]{\mathop{\mathrm{let}} #1=#2\mathrel{\mathrm{in}}#3}
+\newcommand{\eqn}{\simeq_n}
+
+\title{Sharing both sides of an application\\in stratified polymorphism}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In a family of applications, which function calls which argument
+can determine typability. We give a condition under which the two
+sets of endpoints alone suffice. The condition is expressed by two
+shared first projections in the untyped term. With sufficiently
+many parameters they enforce one common function and one common
+argument choice. With fewer parameters even a swap of two edges can
+change the answer. A separate law treats arbitrary bodies, including
+erasure. A closed counterexample shows why the scope of a shared
+choice matters already along two consecutive argument edges.
+These results extend a graph criterion for a fragment of TLCA
+problem~14.
+\end{abstract}
+
+\section{When do the endpoints suffice?}
+
+Fix $n\ge2$ in the system displayed in TLCA problem~14~\cite{tlca}.
+Write $\T_n$ for membership at some type in some finite environment.
+All terms may be open. Let $P_s=\lambda x_1\ldots x_s.x_1$,
+$I=P_1$ and $D=\lambda x.x\,x$. Juxtaposition associates to the left.
+Write $V\,I^k$ for $V$ applied to $k$ copies of $I$.
+Use fresh names and the abbreviations
+\begin{align*}
+ \letin{x}{U}{B}&=(\lambda x.B)U,&
+ \ck{T}{U}&=(\lambda z.T)U,\\
+ T\meet{j} U&=\letin{p}{P_{j+1}}{\ck{\pass{p}{j}{T}}{p\,U}} .
+\end{align*}
+The brackets check $U$ and return $T$. Fix $j+1\ge n$.
+Write $\M_i T_i$ for a nonempty finite binary tree of these meets.
+It requires a single result type for all leaves~\cite{overlay}.
+All simultaneous folds use the same tree unless stated otherwise.
+
+For each edge $i$ of a finite bipartite graph let $H_i$ and $U_i$
+be the terms at its two endpoints. Take all terms in one outer
+scope, preserving shared free variables. Choose $p,q$ fresh for
+that scope. Repeated endpoints and parallel edges are allowed. Consider the ordinary lambda term
+\begin{equation}\label{eq:two}
+ X_{k,l}=\letin{p}{P_{k+1}}{
+  \letin{q}{P_{l+1}}{
+    \M_i\bigl((\pass{p}{k}{H_i})(\pass{q}{l}{U_i})\bigr)}} .
+\end{equation}
+Each call through a projection reduces to its first input. The
+crucial fact is that before reduction the uses of a shared variable
+can constrain one another.
+
+\begin{theorem}\label{th:pair}
+The following equalities preserve and reflect membership in $\T_n$
+in every surrounding term context, including under binders.
+\begin{align}
+ X_{k,l}&\eqn (\M_i H_i)(\M_i U_i)
+       &&\text{if } n\le\min(k+1,l+1),\label{eq:long}\\
+ X_{k,l}&\eqn \M_i(H_i\,U_i)
+       &&\text{if } \max(k+2,l+2)\le n.\label{eq:short}
+\end{align}
+In \eqref{eq:long} one may rewire the graph arbitrarily provided
+the set of terms occurring on each side stays unchanged.
+\end{theorem}
+
+\begin{example}\label{ex:swap}
+Take $I,D$ on each side. In \eqref{eq:short} the edges $(D,I),(I,D)$
+succeed, while the matching $(D,D),(I,I)$ fails. Indeed, put
+$S=\forall a.a\to a$. We have $I:S$ and $D:S\to S$ by opening
+the function occurrence of its parameter at $S$ (level two).
+Then $D\,I:S$ opens to $S\to S$, and $I\,D$ has this same type.
+The second matching requires $D\,D$, excluded by the self-application
+lemma of \cite{guard}. In \eqref{eq:long}
+both matchings fail by rewiring and reduction.
+\end{example}
+
+\section{The shared domain}\label{sec:domain}
+
+Use Curry-style System~F with variable, abstraction, application and
+generalization rules, generalizing only variables absent from the
+free variables of the environment. Elimination of $\forall a.A$
+allows any capture-free replacement of $a$ if its level in $A$ is at
+most $n$. Take the maximum of one plus the number of enclosing
+arrows at each free occurrence, counting both branches and ignoring
+quantifiers. The empty maximum is zero. Fixed-order inference is
+prior work~\cite[pp.~18--19]{tacs}. The full journal text~\cite{inco}
+was unavailable for comparison. We retain the displayed rule even
+though it admits the redex $I\,I$ at zero and one, in tension with
+the normal-form statement at one in \cite{tlca}.
+
+Call types \emph{trimmed} when all their quantifiers have level
+between one and $n$. Write $T\eqn U$ for equivalence at each fixed
+trimmed environment and trimmed result. We summarize the background
+lemmas of \cite{walks,guard,overlay} to specify exactly how we use them.
+
+\begin{lemma}\label{lem:basic}
+At such an interface one can expose a term constructor with trimmed
+premises, retaining any final openings followed by generalizations
+for replay. Equivalence lifts to all term contexts. Finite beta
+reduction preserves the judgement. A fold has a given result if and
+only if each leaf has it in that environment.
+\end{lemma}
+\begin{proof}
+Normalize a derivation by cancelling introduction followed by
+elimination using type substitution. Trim vacuous and over-level
+binders throughout, replacing discarded bound occurrences by a
+spare atom. An eliminated discarded binder was vacuous. At a
+discarded introduction substitute the spare atom in the premise.
+Restore the original names at the trimmed interface. These are the
+normalization and stability lemmas of \cite{walks,overlay}.
+Induction on the resulting proof lifts replacements through a
+context. Term substitution followed by normalization gives reduction.
+For membership with arbitrary end types, trim the whole proof first.
+For a fold, use the binary meet lemma of \cite{overlay} inductively.
+We recall its argument below.
+\end{proof}
+
+Write $W_0(A)=A$ and $W_{r+1}(A)=\forall b.b\to W_r(A)$ with
+$b$ fresh. The projection $P_{k+1}$ admits $A\to W_k(A)$.
+For $p$ at this type, $\pass{p}{k}{U}$ has type $A$ if $U:A$.
+The remaining openings cost two. When $k+2\le n$, instead use
+$\forall a.a\to W_k(a)$. Its outer opening costs $k+2$ and permits
+a separate $A$ at each occurrence, even within another abstraction.
+
+\begin{lemma}\label{lem:lock}
+Expose $(\lambda p.M)P_{k+1}$ in a normalized proof, with
+$n\le k+1$. If $p$ receives the type assigned to $P_{k+1}$,
+every use of $p$ as a function takes the same first domain $A$.
+At any chosen call, a term at $A$ can replace the first input.
+\end{lemma}
+\begin{proof}
+The fixed-domain lemma of \cite{guard} follows the first bound
+variable through the $k$ ignored parameters. Every atom free in
+its assumption persists in the return type. Freshness prevents
+generalizing it while that assumption remains in scope. After
+abstraction it occurs below at least $k+1$ arrows, so reopening a
+generalization of it costs at least $k+2$. Induction along the
+leading quantifiers leaves the first domain unchanged under every
+permitted opening. Replace the argument proof at that application
+and replay all subsequent rules. Under an intervening binder weaken
+the replacement proof first.
+\end{proof}
+
+For the binary meet defined in the introduction,
+both calls therefore require the same input type. Substitute the
+projection and reduce the first call to recover the first term.
+Replacing its input by the second before substitution recovers the
+second term at that same result. Conversely use $A\to W_j(A)$ for
+their common type $A$. This construction works even before trimming
+the result. It is important to expose the application of a
+$\mathrm{let}$ first and to replay outer rules only after its
+binder has been discharged.
+
+\section{Splitting an application}
+
+\begin{proof}[Proof of \Cref{th:pair}]
+Expose both outer applications in \eqref{eq:two} and invert their
+abstractions. When an abstraction has an arrow judgement the
+normalized proof gives its body at the indicated codomain.
+Keep both lists of outer rules. By \Cref{lem:basic} every edge
+now has the same result in a common environment containing $p,q$.
+
+In the long case \Cref{lem:lock} gives domains $A,B$ for $p,q$.
+Each occurrence supplies $H_i:A$ and $U_i:B$. Substitute the
+projections to remove the extra assumptions, then build each meet
+at its respective type. Write $H=\M_i H_i$ and $U=\M_i U_i$.
+Pick one edge $r$ with result $R$. In its derivation make just
+the two replacements
+\[
+ (H_r:A)\;\leadsto\;(H:A)\ \text{ at the input to }p,
+ \qquad
+ (U_r:B)\;\leadsto\;(U:B)\ \text{ at the input to }q,
+\]
+where each replacement proof comes from the corresponding meet,
+weakened across both binders. All openings and generalizations
+above the two inputs stay exactly as on edge $r$. Thus we have
+$(\pass{p}{k}{H})(\pass{q}{l}{U}):R$. Substitute the projections
+and reduce the two calls to get $H\,U:R$. In particular we never
+need a common sequence of openings for different edge proofs.
+Replay the saved outer rules from inside out. For the inner replay one may weaken back across $p$,
+replay and substitute its projection again. The term is unchanged.
+This avoids any change to the freshness requirements.
+
+Conversely expose the application on the right of \eqref{eq:long}.
+This direction starts with an actual application rule with
+premises $H:C\to E$ and $U:C$. Apply \Cref{lem:basic} separately
+to these premises to obtain every $H_i:C\to E$ and every $U_i:C$.
+Use projections with domains $C\to E$ and $C$ respectively.
+Every edge then gives $E$. Form the meet, discharge both binders
+and replay the outer rules. The set of terms on each side determines
+the corresponding meet by \Cref{lem:basic}. This proves rewiring.
+
+For \eqref{eq:short} substitute the two projections and reduce on
+each edge separately. Replay as above on each result. In reverse,
+start from each given application proof. Use the two universally
+quantified projection types from \Cref{sec:domain}, which have no
+free atoms. At the application rule each endpoint can therefore
+pass through its projection at its own type. Replay the rules for
+that leaf, form the meet and discharge both binders.
+\end{proof}
+
+With a single varying side let $E[-]$ be $H\,[-]$ or $[-]\,V$.
+The same argument with one call gives
+\begin{equation}\label{eq:edge}
+ \letin{p}{P_{k+1}}{\M_i E[\pass{p}{k}{U_i}]}
+ \eqn
+ \begin{cases}
+ E[\M_i U_i] & n\le k+1,\\
+ \M_i E[U_i] & k+2\le n.
+ \end{cases}
+\end{equation}
+In the first case replace one input by the meet. Conversely keep
+the unchanged sibling proof at the exposed application. In the second
+case use separate openings. The thresholds matter even for one fixed
+closed normal $H$. The pair construction in \cite{overlay} gives
+two closed normal inputs depending on $n,j,T$ whose separate
+applications always share a result, while the application to their
+meet succeeds exactly when $T\in\T_n$. Thus the left side of
+\eqref{eq:edge} for these inputs succeeds exactly when
+$T\in\T_n$ or $k+2\le n$.
+
+\section{Moving the binder}\label{sec:body}
+
+Consider arbitrary bodies $B_i$ in the same scope extended by $x$,
+and arguments $U_i$ from the original scope. Choose $p$ fresh. Write
+\[
+ L_i(V)=
+ \begin{cases}
+ B_i[V/x] & x\text{ occurs free in }B_i,\\
+ \ck{B_i}{V} & \text{otherwise}.
+ \end{cases}
+\]
+For the shared construction put $R_i(p)=B_i[\pass{p}{k}{U_i}/x]$
+when $x$ occurs, and $R_i(p)=\ck{B_i}{p\,U_i}$ otherwise.
+All substitutions avoid capture.
+
+\begin{theorem}\label{th:scope}
+For $N=\letin{p}{P_{k+1}}{\M_i R_i(p)}$ one has
+\[
+ N\eqn
+ \begin{cases}
+  (\lambda x.\M_i B_i)(\M_i U_i)& n\le k+1,\\
+  \M_i L_i(U_i)& k+2\le n.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Expose the outer application and let $p$ have type $Q$.
+If $x$ occurs, choose one such position and follow it through
+substitution to a call $p\,U_i$, possibly under several binders.
+Otherwise the discarded argument of the check is precisely this
+call. Its typing follows from the application rule even though
+reduction discards it. The variables of the call come from the outer scope, so remove
+intervening assumptions from the extracted call proof. In the first
+case \Cref{lem:lock} gives a common domain $A$ of $Q$. Substitute
+the projection to obtain all $U_i:A$ in the original environment.
+
+Recover each $B_i$ under $x:A$ as follows. Drop any erasure check
+by reduction. In the derivation replace the assumption $p:Q$ by
+$x:A$, every function occurrence of $p$ by $P_{k+1}$ at $Q$, and
+the corresponding first argument by $x$. This preserves the call
+by \Cref{lem:lock}. Induct under binders using weakening.
+Every free atom of $A$ occurs in $Q$, so each generalization remains
+legal. Reduce $P_{k+1}\,x\,I^k$ to $x$ at the trimmed interface.
+Assemble the two meets, abstract and apply, then replay the outer
+rules. Conversely expose that application and invert the abstraction.
+For the common argument type $A$ use $p:A\to W_k(A)$. Substitute
+$\pass{p}{k}{U_i}$ for $x$ in each body proof, adding $p\,U_i$
+as a check when needed. This substitution is legal since the free
+atoms of the new assumption already occur in $A$.
+
+In the second case substitute the projection and reduce each
+selected call. When $x$ is absent recover $U_i$ from the extra
+call and reinstate the check with $U_i$. Conversely take the
+universally quantified projection type. Replace exactly the copies
+introduced by substitution, lifting across intervening binders.
+At each copy use the type from that occurrence. In the absent case
+use the proof supplied by the check to type $p\,U_i$.
+Reassemble the meet and discharge $p$. For instance, with
+$B_i=I$ and $U_i=D\,D$ the one-leaf network fails at every $k$.
+Dropping the check would accept it.
+\end{proof}
+
+The first answer retains a whole application. Replacing it freely
+by its contractum would lose information. This matters even for a
+single occurrence on a path crossing no binders.
+
+\begin{theorem}\label{th:deep}
+Let $s+1\ge n$ and put $G_s=\lambda f.\lambda x.f\,x\,I^s$,
+$C_s[-]=D(G_s\,[-])$. Then
+\begin{align*}
+ C_s[P_{s+1}] &\in\T_n,\\
+ \bigl(\letin{p}{P_{k+1}}{C_s[\pass{p}{k}{P_{s+1}}]}\bigr)
+   &\in\T_n \quad\Longleftrightarrow\quad k+2\le n .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Use $P_{s+1}:a\to W_s(a)$ to get $G_s\,P_{s+1}:a\to a$.
+Generalize $a$ after the application, and use $D:S\to S$ as in
+\Cref{ex:swap}. By \Cref{th:scope} it remains to rule out
+$(\lambda f.C_s[f])P_{s+1}$.
+
+Suppose this redex has a typing. Expose its application so that
+$f$ receives the type of $P_{s+1}$. Since $s+1\ge n$,
+\Cref{lem:lock} fixes its first domain $A$. Under $f$ write
+$Z=\lambda x.f\,x\,I^s$. Reduce $D(G_s\,f)$ first to $D\,Z$,
+then to $Z\,Z$ and finally to $f\,Z\,I^s$. Thus $Z:A$.
+Substituting $P_{s+1}$ for $f$ gives an initial term at $A$ in
+the outer environment.
+
+For \emph{any} outer $w:A$, weaken it into the proof of $Z:A$
+and replace the first input $x$ of $f$ by $w$. Substitution for
+$f$ and reduction now give $\lambda x.w:A$, with $x$ fresh for $w$.
+The fixed domain $A$ is a trimmed subexpression of the
+trimmed assumption of $f$. Each reduction is therefore at the very
+same interface by \Cref{lem:basic}. Iteration produces arbitrarily
+many initial abstractions at $A$. This is impossible. Their number is bounded by
+the number of arrows along the result branch of $A$, skipping
+quantifiers. Indeed abstraction adds one, generalization preserves
+this count and opening can only increase it. Induction on the
+normalized typing gives the bound.
+\end{proof}
+
+Thus the one-edge equation \eqref{eq:edge} cannot extend to
+arbitrary paths even with full knowledge of the variable links.
+In the example, fixing the argument type outside $D$ interferes
+with generalization between the two applications. The obstruction
+concerns that move alone.
+
+\section{A graph test and its scope}
+
+Use \eqref{eq:long}, \eqref{eq:short}, \eqref{eq:edge} and
+\Cref{th:scope} from left to right in any context. Also allow
+$T\meet{j}T\mapsto T$. Each finite sequence preserves and reflects
+membership by \Cref{lem:basic}. Consequently, whenever the last
+term meets the hypotheses of the graph criterion of \cite{overlay},
+that same test decides the original term. This includes its
+restrictions on supplied projections and on the entries compiled
+into paths. The two-sided rules here leave mixed thresholds untreated.
+
+For a worked case take $i\in\{0,1,2\}$ and put
+\begin{align*}
+ F_i={}&\bigl(\lambda x_2 x_1 x_0.\lambda c.c\,(x_0(x_1\meet{j}x_2))\bigr)\\
+       &\meet{j}\bigl(\lambda x_2 x_1 x_0.\lambda c.c\,(x_i\,x_2)\bigr).
+\end{align*}
+Put $P=P_{j+1}$. Take two equal edges $(F_i\,P\,P,P)$ in
+\eqref{eq:two} with $k=l=j$. Apply \eqref{eq:long} and collapse
+the two repeated meets. The resulting $F_i\,P\,P\,P$ has the
+graph of \cite[Example~1.2]{overlay}, with edges $0\to1$, $0\to2$
+and $i\to2$. Each tail must have height one above its head.
+For $i=0$ the heights $(1,0,0)$ work. For $i=1$ the direct path
+forces a difference of one and the longer path a difference of two.
+The two answers differ already at $n=2$, $j=1$.
+
+The general question remains open. The transformations certify a
+given finite path. We have no proof that every term reaches a
+decidable endpoint, or that no other direct test can succeed.
+
+\section{Formal verification}
+
+The following links lead to Lean declarations at the checked proof
+revision. The graph theorem takes a finite path and the previous
+compilation witnesses as hypotheses.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+System and interface & \code{Syntax}{Deriv}{66}\quad \code{OverlayProfile}{Equal}{34}\quad \code{OverlayGate}{gateIff}{74}\\
+Fixed domain & \code{Return}{firstLocked}{126}\quad \code{Exchange}{sameInput}{34}\\
+\Cref{th:pair} & \code{CrossingPair}{pairLocked}{73}\quad \code{CrossingPair}{pairFree}{115}\quad \code{CrossingPair}{rewire}{169}\\
+\Cref{ex:swap} & \code{CrossingBoundary}{edgeMatters}{47}\quad \code{HiddenExact}{noLoop}{54}\\
+Equation~\eqref{eq:edge} & \code{CrossingEdge}{locked}{57}\quad \code{CrossingEdge}{free}{73}\quad \code{CrossingSwitch}{threshold}{11}\\
+\Cref{th:scope} & \code{CrossingScope}{commonScope}{22}\quad \code{CrossingScope}{localScope}{56}\quad \code{CrossingBoundary}{omitted}{35}\\
+\Cref{th:deep} & \code{CrossingDelay}{grow}{29}\quad \code{CrossingDelay}{reject}{65}\quad \code{CrossingBoundary}{deep}{11}\\
+Graph test & \code{CrossingGraph}{criterion}{42}\quad \code{CrossingGraph}{instanceIff}{61}\quad \code{CrossingGraph}{controls}{65}\\
+\bottomrule
+\end{tabular}
+\end{center}
+With Lean and Lake 4.33.1 run \texttt{python3 scripts/check\_formal.py}
+at the \repo{README.md}{repository root}. The check compares
+\repo{formal/audit.json}{exact axiom sets} and replays the project
+in a fresh kernel. The permitted axioms are propositional extensionality,
+classical choice and quotient soundness. Codex developed this article
+and the formalization.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{walks}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/walks.pdf}{Bounded colours and forbidden walks for stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{guard}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/guard.pdf}{Copying arguments and following a binding through reduction}.
+Companion paper, 2026.
+
+\bibitem{overlay}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/overlay.pdf}{When can two calls share an input? A graph test and its limit}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

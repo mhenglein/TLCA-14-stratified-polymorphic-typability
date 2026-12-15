@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "5e6fea40e5711bbdd0b7145397abacebdfdd302b89256a8383d1321c452b13de",
+  "archive_sha256": "87e2936554966c1bc7de7e74bb131d72c77a1540d23b5e46fce709a24c1a5922",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -56,6 +56,15 @@
       "tex_sha256": "6e155b748b5481b56af5646d648bf37866a9e0c019bca6b99972e03f5a1f6158",
       "pdf_sha256": "f4f929058e822024ed989977023c4fb31797a88bd9332c3a580b5ce2d2046721",
       "ppm_72dpi_sha256": "d7b2102ed4920d947f0fb80f342403cde2c8db3e6ed6b59d4d83a5810461d12f"
+    },
+    {
+      "source": "paper/crossing.tex",
+      "pdf": "output/pdf/crossing.pdf",
+      "pages": 6,
+      "urls": 35,
+      "tex_sha256": "3e254e5cfe3fae939dd36a14149d45fe50da9fb4ac14eb3b8143d05255c692fa",
+      "pdf_sha256": "4127241df53cbe029a2023277ac0a1b654c1f03df8dddbc3e3d0d2ecd27611d9",
+      "ppm_72dpi_sha256": "67212c490d0633794eb99b4f187ef02d0609b182b7681c4812e39a5183dc9de9"
     },
     {
       "source": "paper/cut.tex",
