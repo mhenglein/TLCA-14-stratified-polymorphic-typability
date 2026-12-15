@@ -117,14 +117,16 @@ the normal-form statement at one in \cite{tlca}.
 
 Call types \emph{trimmed} when all their quantifiers have level
 between one and $n$. Write $T\eqn U$ for equivalence at each fixed
-trimmed environment and trimmed result. We summarize the background
+trimmed environment and trimmed result. We use the following previously proved
 lemmas of \cite{walks,guard,overlay} to specify exactly how we use them.
 
-\begin{lemma}\label{lem:basic}
+\begin{lemma}[Imported interface facts]\label{lem:basic}
 At such an interface one can expose a term constructor with trimmed
 premises, retaining any final openings followed by generalizations
-for replay. Equivalence lifts to all term contexts. Finite beta
-reduction preserves the judgement. A fold has a given result if and
+for replay. Equivalence lifts to all term contexts. Term substitution takes
+$\Gamma,x:A\vdash B:E$ and $\Gamma\vdash V:A$ to
+$\Gamma\vdash B[V/x]:E$. Finite beta reduction preserves the
+judgement. A fold has a given result if and
 only if each leaf has it in that environment.
 \end{lemma}
 \begin{proof}
@@ -136,7 +138,12 @@ discarded introduction substitute the spare atom in the premise.
 Restore the original names at the trimmed interface. These are the
 normalization and stability lemmas of \cite{walks,overlay}.
 Induction on the resulting proof lifts replacements through a
-context. Term substitution followed by normalization gives reduction.
+context. For term substitution, induct on the body proof. At a
+lookup for $x$ insert the argument proof, weakened under any new
+binders. Generalizations remain legal since removing the assumption
+for $x$ only weakens the freshness requirement. No type is changed
+at an elimination. Substitution followed by normalization at the
+fixed interface gives reduction.
 For membership with arbitrary end types, trim the whole proof first.
 For a fold, use the binary meet lemma of \cite{overlay} inductively.
 We recall its argument below.
@@ -335,17 +342,34 @@ then to $Z\,Z$ and finally to $f\,Z\,I^s$. Thus $Z:A$.
 Substituting $P_{s+1}$ for $f$ gives an initial term at $A$ in
 the outer environment.
 
-For \emph{any} outer $w:A$, weaken it into the proof of $Z:A$
-and replace the first input $x$ of $f$ by $w$. Substitution for
-$f$ and reduction now give $\lambda x.w:A$, with $x$ fresh for $w$.
-The fixed domain $A$ is a trimmed subexpression of the
-trimmed assumption of $f$. Each reduction is therefore at the very
-same interface by \Cref{lem:basic}. Iteration produces arbitrarily
-many initial abstractions at $A$. This is impossible. Their number is bounded by
-the number of arrows along the result branch of $A$, skipping
-quantifiers. Indeed abstraction adds one, generalization preserves
-this count and opening can only increase it. Induction on the
-normalized typing gives the bound.
+More explicitly, let $Q$ be the trimmed type of the supplied
+projection and $\Gamma$ the outer environment. The domain $A$ is
+a trimmed subexpression of $Q$. Given $\Gamma\vdash w:A$,
+weaken its proof under $f$ and the fresh $x$.
+In the proof of $\Gamma,f:Q\vdash Z:A$ replace the first input
+$x$ of $f$ by $w$ using \Cref{lem:lock}. Then
+\begin{align*}
+ \Gamma,f:Q &\vdash \lambda x.f\,w\,I^s : A,\\
+ \Gamma &\vdash \lambda x.P_{s+1}\,w\,I^s : A,\\
+ \Gamma &\vdash \lambda x.w : A .
+\end{align*}
+The second line substitutes the original proof
+$\Gamma\vdash P_{s+1}:Q$. The third uses reduction at the same
+trimmed interface by \Cref{lem:basic}. Thus the operation can be
+iterated without changing either $\Gamma$ or $A$.
+
+For a type $T$ define the number of arrows along its result branch by
+\[
+ r(a)=0,\quad r(B\to E)=1+r(E),\quad r(\forall a.B)=r(B).
+\]
+Induction on $B$ gives $r(B[T/a])\ge r(B)$, since substitution
+can add arrows at a variable and leaves each existing arrow in
+place. Now induct on a normalized proof. A variable or application
+has zero initial abstractions. Abstraction adds one to both counts,
+generalization preserves them and opening can only increase the
+type count. Thus a term of type $A$ has at most $r(A)$ initial
+abstractions. Applying the operation $r(A)+1$ times contradicts
+this bound.
 \end{proof}
 
 Thus the one-edge equation \eqref{eq:edge} cannot extend to
@@ -395,6 +419,8 @@ compilation witnesses as hypotheses.
 Result & Lean declarations\\
 \midrule
 System and interface & \code{Syntax}{Deriv}{66}\quad \code{OverlayProfile}{Equal}{34}\quad \code{OverlayGate}{gateIff}{74}\\
+Substitution and context & \code{Contract}{plug}{35}\quad \code{OverlayProfile}{run}{26}\quad \code{OverlayProfile}{frame}{60}\\
+Arrow count & \code{Spine}{rightLen}{8}\quad \code{TailEta}{arityLE}{7}\\
 Fixed domain & \code{Return}{firstLocked}{126}\quad \code{Exchange}{sameInput}{34}\\
 \Cref{th:pair} & \code{CrossingPair}{pairLocked}{73}\quad \code{CrossingPair}{pairFree}{115}\quad \code{CrossingPair}{rewire}{169}\\
 \Cref{ex:swap} & \code{CrossingBoundary}{edgeMatters}{47}\quad \code{HiddenExact}{noLoop}{54}\\
