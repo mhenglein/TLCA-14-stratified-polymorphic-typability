@@ -6,17 +6,21 @@ open Ty Term Overlay
 def triangle : List (Fin 3 × Fin 3) := [(0,1),(1,2),(0,2)]
 def tetrahedron : List (Fin 4 × Fin 4) := [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
 
-theorem triangleYes (high : 3 ≤ n) : Typable n (graphTerm n triangle) := by
-  apply (graphExact n high triangle).mpr
-  exact ⟨id,by simp [triangle]⟩
+theorem triangleColourable : ThreeColourable triangle :=
+  ⟨id,by simp [triangle]⟩
 
-theorem tetrahedronNo (high : 3 ≤ n) : ¬ Typable n (graphTerm n tetrahedron) := by
-  rw [graphExact n high]
+theorem tetrahedronImpossible : ¬ ThreeColourable tetrahedron := by
   rintro ⟨c,h⟩
   simp [tetrahedron] at h
   have clash : ∀ a b c d : Fin 3,
       ¬ (a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d) := by decide
   exact clash _ _ _ _ h
+
+theorem triangleYes (high : 3 ≤ n) : Typable n (graphTerm n triangle) :=
+  (graphExact n high _).mpr triangleColourable
+
+theorem tetrahedronNo (high : 3 ≤ n) : ¬ Typable n (graphTerm n tetrahedron) :=
+  mt (graphExact n high _).mp tetrahedronImpossible
 
 theorem loopNo (high : 3 ≤ n) :
     ¬ Typable n (graphTerm (m := 1) n [(0,0)]) := by
