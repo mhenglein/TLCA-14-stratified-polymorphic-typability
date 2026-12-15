@@ -209,3 +209,9 @@ Repair the one-edge split using a common projection. Vary both endpoint sets and
 15 December 2026 · [A040](approaches/A040.md) · [#273](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/273) · [Outline](../notes/scopepath.md)
 
 Complete the converse to [C014](claims/C014.md) on lambda-free paths. Track [freshness](claims/C139.md), build the two final-edge witnesses and add [any prefix](claims/C140.md) without crossing a lambda. The [classification](claims/C141.md) decides universal safety. Criteria depending on the actual siblings remain outside this theorem.
+
+## Joint choices and complexity
+
+15 December 2026 · [A041](approaches/A041.md) · [#274](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/274) · [Original outline](../notes/copies.md) · [Revised route](../notes/copies-chain.md)
+
+Independent copies and identical uses fail in opposite directions. Study the choices that a direct test must respect. [#275](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/275) gives a [scope choice](claims/C142.md) which fails at two. [#277](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/277) realizes [independent hitting sets](claims/C143.md) with shared identities. This gives [NP-completeness](claims/C144.md) for every fixed n ≥ 2 and [two restricted hardness results](claims/C145.md). [#278](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/278) excludes polynomial-size [monotone conflict tests](claims/C146.md). [#279](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/279) fixes the syntax and [determines the least order](claims/C147.md), including the empty cases. The proofs and their scope are in the [paper](../output/pdf/copies.pdf). [Q002](questions/Q002.md) still needs a direct treatment of compatible choices for arbitrary bindings.

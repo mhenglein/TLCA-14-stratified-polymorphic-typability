@@ -166,6 +166,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-scope-path
   - Next: Universal path safety settled. Criteria using the actual siblings remain open in Q002.
 
+- [A041: Joint choices and the complexity of typability](../research/approaches/A041.md) (completed)
+  - Owner: Codex TLCA-14-copies
+  - Next: The copy comparison lacks a converse. Test any direct proposal against C144, C146 and the adjacent levels in C147.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -732,6 +736,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-scope-path
   - Next: Distinguish universal path safety from success of one instance.
 
+- [C142: Two choices of scope encode three clause forms from order three](../research/claims/C142.md) (established)
+  - Owner: Codex TLCA-14-copies
+  - Next: Keep the cost-three choice distinct from the identity construction at two.
+
+- [C143: Shared identities realize independent hitting sets at every order from two](../research/claims/C143.md) (established)
+  - Owner: Codex TLCA-14-copies
+  - Next: The predicate describes the translated terms. No extraction from arbitrary terms follows.
+
+- [C144: Membership is NP-complete for every fixed order at least two](../research/claims/C144.md) (established)
+  - Owner: Codex TLCA-14-copies
+  - Next: Separate the fixed-order bounds from a uniform complexity claim with n in the input.
+
+- [C145: Fixed-order hardness survives short reductions or a single receiver](../research/claims/C145.md) (established)
+  - Owner: Codex TLCA-14-copies
+  - Next: Keep the two promises separate. Neither requires an arbitrary long computation.
+
+- [C146: Positive conflict propagation needs superpolynomial size](../research/claims/C146.md) (established)
+  - Owner: Codex TLCA-14-copies
+  - Next: The interface gives one bit per possible conflict. A rule using the compacted syntax can see more.
+
+- [C147: Distinguishing two adjacent least orders is NP-hard on promised inputs](../research/claims/C147.md) (established)
+  - Owner: Codex TLCA-14-copies
+  - Next: Keep the input fixed when testing different orders. The hardness result concerns promised instances.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -750,4 +778,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: What information about the actual siblings decides a move on an unsafe path? C141 classifies guarantees based on path shape alone.
+  - Next: Can original binding links support joint choices without guessing quantifier patterns? Respect C141 on paths and C144–C147 on complexity.

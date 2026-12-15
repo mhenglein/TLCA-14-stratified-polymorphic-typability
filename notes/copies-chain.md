@@ -1,5 +1,7 @@
 # Three shared identities
 
+**Outcome, 15 December 2026.** The [final construction](../formal/FrontierResearch/CopiesChain.lean#L24) binds the initial predecessor once to cover even an empty group. [C143](../research/claims/C143.md) and [C144](../research/claims/C144.md) give the results for all n ≥ 2. [C147](../research/claims/C147.md) gives the least order for each fixed term. The proposal below predates those changes.
+
 15 December 2026 · #277 · A041, continuation of #274 at 0b440fb. Proposed argument before formalization. Keep #275 separate.
 
 The two scopes of #275 cost three arrows. Use the change in the

@@ -1,5 +1,7 @@
 # Whole-term copies
 
+**Outcome, 15 December 2026.** The whole-term proposal still lacks a converse. The [first graph map](../research/claims/C142.md) works from order three. The [identity construction](../research/claims/C143.md) handles order two as well. See the [final paper](../output/pdf/copies.pdf) and [limits](../research/approaches/A041.md). The original route and its repair follow.
+
 15 December 2026 · A041 · #274 · exploratory route at b5a6ca331b42b0b8f5727960a71862eddccc4621
 
 Take each original subterm, its operator and operand if it is an

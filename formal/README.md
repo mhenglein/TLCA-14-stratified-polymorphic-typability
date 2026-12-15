@@ -2,6 +2,21 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Complexity at fixed order
+
+[Paper](../output/pdf/copies.pdf) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/a44a5f23a6d1b7c707b2044ce3ebfdb9e05536c7) · [Review](../reviews/copies.md) · [Commands](../docs/reproduction.md#complexity-at-fixed-order) · [Dependencies](../notes/copies-dependencies.md)
+
+All names below are in `FrontierResearch.Copies`. The paper uses n ≥ 2. The chain and clause definitions take k = n−1. Both graph functions take n itself. A graph has m explicitly listed vertices numbered from 0 to m−1. Its edge list may contain repetitions or loops.
+
+- [C142](../research/claims/C142.md). [Clause equivalence](FrontierResearch/CopiesExact.lean#L39) and [first graph](FrontierResearch/CopiesGraph.lean#L98) from order three. At two [even one isolated vertex fails](FrontierResearch/CopiesTwo.lean#L68) for this map.
+- [C143](../research/claims/C143.md). The [identity lemma](FrontierResearch/CopiesJump.lean#L26) gives a common length restriction on all calls. [Read choices](FrontierResearch/CopiesChainRead.lean#L102) and [build one context](FrontierResearch/CopiesChainExact.lean#L71) prove [hitExact](FrontierResearch/CopiesChainExact.lean#L84).
+- [C144](../research/claims/C144.md). [Three-colourability](FrontierResearch/CopiesThree.lean#L66) for every n ≥ 2 with [closure](FrontierResearch/CopiesChainClosed.lean#L39), [size](FrontierResearch/CopiesChainSize.lean#L63) and [both answers at two](FrontierResearch/CopiesChainChecks.lean#L14).
+- [C145](../research/claims/C145.md). [Short computations](FrontierResearch/CopiesShort.lean#L46) and [fixed receiver](FrontierResearch/CopiesShort.lean#L56) with separate linear bounds.
+- [C146](../research/claims/C146.md). [Clique instances](FrontierResearch/CopiesMasks.lean#L117), [closedness, size and monotonicity](FrontierResearch/CopiesMaskSize.lean#L41), [equal gate count](FrontierResearch/CopiesCircuit.lean#L103) and [a nonconstant example](FrontierResearch/CopiesMaskChecks.lean#L29).
+- [C147](../research/claims/C147.md). The [group term](FrontierResearch/CopiesOrder.lean#L71), [graph term](FrontierResearch/CopiesSpectrum.lean#L8) and [two restricted terms](FrontierResearch/CopiesSpectrum.lean#L49) tested at every order without changing the syntax. [Boundary cases](FrontierResearch/CopiesSpectrumChecks.lean) include empty groups and testing the original receiver argument across order four.
+
+The 34 modules include two definition-only files. The other 32 add 242 exact entries to the [audit](audit.json). The reductions do not depend on the certificate theorem. The NP upper bound uses [that theorem](FrontierResearch/Colouring.lean#L79) separately. Lean does not formalize the time bounds, the simulation of positive implications or the [external lower bounds](../sources/copies.md).
+
 ## Application paths
 
 [Paper](../output/pdf/scopepath.pdf) · [Proof revision](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4490713ae64e9ea410d666d9e481234004419b5a) · [Review](../reviews/scopepath.md) · [Dependencies](../notes/scopepath-dependencies.md)

@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "What information about the actual siblings decides a move on an unsafe path? C141 classifies guarantees based on path shape alone.",
+      "next_step": "Can original binding links support joint choices without guessing quantifier patterns? Respect C141 on paths and C144–C147 on complexity.",
       "depends_on": [
         "C016",
         "C017",
@@ -1501,7 +1501,14 @@
         "research/claims/C138.md",
         "research/claims/C139.md",
         "research/claims/C140.md",
-        "research/claims/C141.md"
+        "research/claims/C141.md",
+        "research/approaches/A041.md",
+        "research/claims/C142.md",
+        "research/claims/C143.md",
+        "research/claims/C144.md",
+        "research/claims/C145.md",
+        "research/claims/C146.md",
+        "research/claims/C147.md"
       ],
       "reviews": []
     },
@@ -4966,6 +4973,219 @@
       ],
       "reviews": [
         "reviews/scopepath.md"
+      ]
+    },
+    {
+      "id": "A041",
+      "title": "Joint choices and the complexity of typability",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "The copy comparison lacks a converse. Test any direct proposal against C144, C146 and the adjacent levels in C147.",
+      "depends_on": [
+        "Q002",
+        "C130",
+        "C131"
+      ],
+      "evidence": [
+        "notes/copies.md",
+        "notes/copies-chain.md",
+        "output/pdf/copies.pdf",
+        "results/publication.json",
+        "paper/copies.tex",
+        "sources/copies.md",
+        "notes/copies-dependencies.md",
+        "notes/copies-syntax.md",
+        "results/copies-check.json",
+        "results/copies-formal.txt"
+      ],
+      "reviews": [
+        "reviews/copies.md"
+      ]
+    },
+    {
+      "id": "C142",
+      "title": "Two choices of scope encode three clause forms from order three",
+      "status": "established",
+      "path": "research/claims/C142.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "Keep the cost-three choice distinct from the identity construction at two.",
+      "depends_on": [
+        "A041",
+        "C006",
+        "C130",
+        "C131"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CopiesInput.lean",
+        "formal/FrontierResearch/CopiesTip.lean",
+        "formal/FrontierResearch/CopiesChoice.lean",
+        "formal/FrontierResearch/CopiesCalibrate.lean",
+        "formal/FrontierResearch/CopiesRead.lean",
+        "formal/FrontierResearch/CopiesForbid.lean",
+        "formal/FrontierResearch/CopiesLower.lean",
+        "formal/FrontierResearch/CopiesBuild.lean",
+        "formal/FrontierResearch/CopiesRealize.lean",
+        "formal/FrontierResearch/CopiesExact.lean",
+        "formal/FrontierResearch/CopiesGraph.lean",
+        "formal/FrontierResearch/CopiesSize.lean",
+        "formal/FrontierResearch/CopiesClosed.lean",
+        "formal/FrontierResearch/CopiesControls.lean",
+        "formal/FrontierResearch/CopiesTwo.lean",
+        "paper/copies.tex",
+        "sources/copies.md",
+        "notes/copies-dependencies.md",
+        "notes/copies-syntax.md",
+        "results/copies-check.json",
+        "results/copies-formal.txt"
+      ],
+      "reviews": [
+        "reviews/copies.md"
+      ]
+    },
+    {
+      "id": "C143",
+      "title": "Shared identities realize independent hitting sets at every order from two",
+      "status": "established",
+      "path": "research/claims/C143.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "The predicate describes the translated terms. No extraction from arbitrary terms follows.",
+      "depends_on": [
+        "A041",
+        "C130",
+        "C131"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CopiesBalance.lean",
+        "formal/FrontierResearch/CopiesJump.lean",
+        "formal/FrontierResearch/CopiesChain.lean",
+        "formal/FrontierResearch/CopiesChainTypes.lean",
+        "formal/FrontierResearch/CopiesChainRead.lean",
+        "formal/FrontierResearch/CopiesChainBuild.lean",
+        "formal/FrontierResearch/CopiesChainExact.lean",
+        "formal/FrontierResearch/CopiesChainClosed.lean",
+        "formal/FrontierResearch/CopiesChainSize.lean",
+        "formal/FrontierResearch/CopiesChainChecks.lean",
+        "paper/copies.tex",
+        "sources/copies.md",
+        "notes/copies-dependencies.md",
+        "notes/copies-syntax.md",
+        "results/copies-check.json",
+        "results/copies-formal.txt"
+      ],
+      "reviews": [
+        "reviews/copies.md"
+      ]
+    },
+    {
+      "id": "C144",
+      "title": "Membership is NP-complete for every fixed order at least two",
+      "status": "established",
+      "path": "research/claims/C144.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "Separate the fixed-order bounds from a uniform complexity claim with n in the input.",
+      "depends_on": [
+        "A041",
+        "C143",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CopiesThree.lean",
+        "formal/FrontierResearch/CopiesChainChecks.lean",
+        "formal/FrontierResearch/CopiesChainClosed.lean",
+        "formal/FrontierResearch/CopiesChainSize.lean",
+        "formal/FrontierResearch/CopiesControls.lean",
+        "paper/copies.tex",
+        "sources/copies.md",
+        "notes/copies-dependencies.md",
+        "notes/copies-syntax.md",
+        "results/copies-check.json",
+        "results/copies-formal.txt"
+      ],
+      "reviews": [
+        "reviews/copies.md"
+      ]
+    },
+    {
+      "id": "C145",
+      "title": "Fixed-order hardness survives short reductions or a single receiver",
+      "status": "established",
+      "path": "research/claims/C145.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "Keep the two promises separate. Neither requires an arbitrary long computation.",
+      "depends_on": [
+        "A041",
+        "C144",
+        "C047",
+        "C078"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CopiesShort.lean",
+        "paper/copies.tex",
+        "sources/copies.md",
+        "notes/copies-dependencies.md",
+        "notes/copies-syntax.md",
+        "results/copies-check.json",
+        "results/copies-formal.txt"
+      ],
+      "reviews": [
+        "reviews/copies.md"
+      ]
+    },
+    {
+      "id": "C146",
+      "title": "Positive conflict propagation needs superpolynomial size",
+      "status": "established",
+      "path": "research/claims/C146.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "The interface gives one bit per possible conflict. A rule using the compacted syntax can see more.",
+      "depends_on": [
+        "A041",
+        "C143"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CopiesMasks.lean",
+        "formal/FrontierResearch/CopiesMaskSize.lean",
+        "formal/FrontierResearch/CopiesCircuit.lean",
+        "formal/FrontierResearch/CopiesMaskChecks.lean",
+        "paper/copies.tex",
+        "sources/copies.md",
+        "notes/copies-dependencies.md",
+        "notes/copies-syntax.md",
+        "results/copies-check.json",
+        "results/copies-formal.txt"
+      ],
+      "reviews": [
+        "reviews/copies.md"
+      ]
+    },
+    {
+      "id": "C147",
+      "title": "Distinguishing two adjacent least orders is NP-hard on promised inputs",
+      "status": "established",
+      "path": "research/claims/C147.md",
+      "owner": "Codex TLCA-14-copies",
+      "next_step": "Keep the input fixed when testing different orders. The hardness result concerns promised instances.",
+      "depends_on": [
+        "A041",
+        "C143",
+        "C144",
+        "C145"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CopiesChainRead.lean",
+        "formal/FrontierResearch/CopiesChainExact.lean",
+        "formal/FrontierResearch/CopiesOrder.lean",
+        "formal/FrontierResearch/CopiesSpectrum.lean",
+        "formal/FrontierResearch/CopiesSpectrumChecks.lean",
+        "paper/copies.tex",
+        "results/copies-check.json",
+        "results/copies-formal.txt",
+        "notes/copies-syntax.md",
+        "notes/copies-dependencies.md"
+      ],
+      "reviews": [
+        "reviews/copies.md"
       ]
     }
   ]

@@ -4,7 +4,15 @@
 
 ## Publication
 
-[All 39 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 40 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Complexity at fixed order
+
+[A041](research/approaches/A041.md) · [Paper](output/pdf/copies.pdf) · [LaTeX](paper/copies.tex) · [Lean](formal/FrontierResearch/CopiesThree.lean#L66) · [Review](reviews/copies.md) · [Reproduce](docs/reproduction.md#complexity-at-fixed-order)
+
+For each fixed n ≥ 2, membership under the displayed rule is [NP-complete](research/claims/C144.md), even for closed terms. A [choice of scope](research/claims/C142.md) costs three levels. A shared identity can change the number of result arrows already at two. [C143](research/claims/C143.md) characterizes all terms of the latter construction by independent hitting sets. Hardness persists for [short computations or a single receiver](research/claims/C145.md). For all three graph translations with at least one vertex, [the least order](research/claims/C147.md) is n if three colours suffice and n+1 otherwise. [C146](research/claims/C146.md) unconditionally excludes polynomial-size monotone circuits that propagate conflicts from presence bits.
+
+Lean checks the reductions, sizes, promises and circuit transformation. The complexity arguments are on paper. The [NP upper bound](research/claims/C007.md) uses the earlier certificate. The reductions [do not](notes/copies-dependencies.md). [Q002](research/questions/Q002.md) stays open. Tests that use the full syntax may do more than propagate present conflicts.
 
 ## Application paths
 

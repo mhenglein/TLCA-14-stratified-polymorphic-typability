@@ -14,6 +14,20 @@ python3 scripts/standalone.py
 - The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
 - The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
 
+## Complexity at fixed order
+
+[Paper](../output/pdf/copies.pdf) · [LaTeX](../paper/copies.tex) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/a44a5f23a6d1b7c707b2044ce3ebfdb9e05536c7) · [Proof map](../formal/README.md#complexity-at-fixed-order) · [Review](../reviews/copies.md)
+
+Use the pinned Lean 4.33.1. For the new reductions and controls alone, run the following at the root.
+
+```sh
+(cd formal && LEAN_NUM_THREADS=1 lake build FrontierResearch.CopiesSpectrumChecks FrontierResearch.CopiesMaskChecks FrontierResearch.CopiesTwo)
+```
+
+This targeted build omits the audit and replay. Use `LEAN_NUM_THREADS=1 python3 scripts/check_formal.py` for the full check. To reproduce the [receipt](../results/copies-check.json) at the proof snapshot, use a clean checkout and run `LEAN_NUM_THREADS=1 python3 scripts/reproduce.py --formal --output ../TLCA-14-copies-replay` with a fresh output path. The clean check passed 81 tests, E001, 3,642 exact axiom inventories and [fresh kernel replay](../results/copies-formal.txt) of 590 modules. E002 was not scheduled. Publication changes come after that snapshot.
+
+[Dependency check](../notes/copies-dependencies.md) · [Named-variable test](../notes/copies-syntax.md) · [Build the papers](#paper) · [Standalone ZIP](../output/tlca14-latex.zip). The [external complexity results](../sources/copies.md) and time bounds are ordinary mathematics.
+
 ## Application paths
 
 [Paper](../output/pdf/scopepath.pdf) · [Source](../paper/scopepath.tex) · [Proof snapshot](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/4490713ae64e9ea410d666d9e481234004419b5a) · [Review](../reviews/scopepath.md)

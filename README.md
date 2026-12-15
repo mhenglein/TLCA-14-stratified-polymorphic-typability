@@ -4,7 +4,9 @@
 
 **Answer under the [displayed rule](research/problem.md).** For every n ≥ 2, a finite lambda term is typable exactly when one run of the [contact machine](research/claims/C034.md) reaches a safe stop. The test terminates on every open or closed input. It also works at order one under this rule. It can take a long time.
 
-**[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction.
+**[How hard is the test?](output/pdf/copies.pdf)** At every fixed n ≥ 2, typability is **NP-complete**, even for closed terms. Our [translation](formal/FrontierResearch/CopiesSpectrum.lean#L8) turns each graph with at least one vertex into a term whose least order is n if three colours suffice and n+1 otherwise. Distinguishing those two answers [remains NP-hard](research/claims/C147.md) even when every maximal beta reduction reaches the identity in n+3 or n+4 steps. Lean checks both directions of the translations. The paper proves the time bounds using the [earlier certificate](research/claims/C007.md) and [external results](sources/copies.md). [LaTeX](paper/copies.tex) · [Lean](formal/FrontierResearch/CopiesThree.lean#L66) · [Review](reviews/copies.md)
+
+**[Remaining question](research/questions/Q002.md).** Can we decide typability directly from all binding links without the machine? The full problem already survives [two identical operands](output/pdf/square.pdf), [one fixed right operand per order](output/pdf/padding.pdf) or [short reductions](output/pdf/short.pdf). A new test must handle sharing before the first contraction. On the [new conflict lists](research/claims/C146.md), polynomial-size rules using only the presence of calls and positive implications cannot always detect failure.
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
@@ -52,7 +54,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/scopepath-check.json) · [Fresh replay](results/scopepath-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/copies-check.json) · [Fresh replay](results/copies-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -65,6 +67,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| The complexity of stratified polymorphic typability | [copies.tex](paper/copies.tex) | [Read](output/pdf/copies.pdf) |
 | When can one move a subterm out of an application? | [scopepath.tex](paper/scopepath.tex) | [Read](output/pdf/scopepath.pdf) |
 | Sharing both sides of an application in stratified polymorphism | [crossing.tex](paper/crossing.tex) | [Read](output/pdf/crossing.pdf) |
 | When can two calls share an input? A graph test and its limit | [overlay.tex](paper/overlay.tex) | [Read](output/pdf/overlay.pdf) |
