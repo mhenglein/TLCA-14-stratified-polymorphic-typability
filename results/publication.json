@@ -1,6 +1,6 @@
 {
   "archive": "output/tlca14-latex.zip",
-  "archive_sha256": "46e1066002cfefb69212e7603c1429a047bedb4582ed10e44af47fc5f19f40a4",
+  "archive_sha256": "1af0bdc22959b44e742005c3ce7cdbb9686b17772df3abd91ba86258b75c5c6c",
   "checks": [
     "standalone_package",
     "archive_reproduction",
@@ -35,8 +35,8 @@
       "pdf": "output/pdf/chain.pdf",
       "pages": 11,
       "urls": 75,
-      "tex_sha256": "1d0fc2ff9fb17f0d35c5e82ba8e272a5a749d94e6013735a8e90348669eb5fdc",
-      "pdf_sha256": "71770f0e2b0d418530c1f4e48db015aa902fa743f0886feb1ec3bd0bfae8bbca",
+      "tex_sha256": "14a94c6db8fbf85ce3f07a3b6255e50f13fdbda65305444d8a3e61ca76bd519d",
+      "pdf_sha256": "e49ba3bd1d734d85e3d1b2e399ff5c15004ebe1f792828f051ac644a04b53e60",
       "ppm_72dpi_sha256": "e5e47c059a92766ef59d6a68cd7dbed6da966621e6096f0b12932e75306792a1"
     },
     {
@@ -53,8 +53,8 @@
       "pdf": "output/pdf/contact.pdf",
       "pages": 11,
       "urls": 64,
-      "tex_sha256": "6e155b748b5481b56af5646d648bf37866a9e0c019bca6b99972e03f5a1f6158",
-      "pdf_sha256": "f4f929058e822024ed989977023c4fb31797a88bd9332c3a580b5ce2d2046721",
+      "tex_sha256": "8f283cb64b022e0141289b25dd856ec565eff88ba85b851f3cdc56560e5ba52b",
+      "pdf_sha256": "af68aac6122e652095fd2bc936b70db6097ba686117e100baf0f69c51ec00ea4",
       "ppm_72dpi_sha256": "d7b2102ed4920d947f0fb80f342403cde2c8db3e6ed6b59d4d83a5810461d12f"
     },
     {
@@ -143,8 +143,8 @@
       "pdf": "output/pdf/local.pdf",
       "pages": 13,
       "urls": 78,
-      "tex_sha256": "10bcdfb64043809cc2bac8b42a5d333f1c0c5044d80d32876bec98d8e2c84826",
-      "pdf_sha256": "758bfbcf4f008186ba65aea9ced1a70bef0c3b1578279157bfcb9da6570ab586",
+      "tex_sha256": "6556d03f7507a7b5f6e2e395355c5eb9fc502b56c17c56842c5516dcb456dda8",
+      "pdf_sha256": "9da1fb18a522e631af326e27917ab24305aa6987f05012a3e959892b46b8eee5",
       "ppm_72dpi_sha256": "a7ef16bffdf8b7ca6f228615903713615b4e69e3f5638cbcd4bf368ab5edeebe"
     },
     {
@@ -215,8 +215,8 @@
       "pdf": "output/pdf/paths.pdf",
       "pages": 5,
       "urls": 25,
-      "tex_sha256": "597c50a1165df5872c9779327fd803c549254bb64b9f83963dde3aa264cad3ff",
-      "pdf_sha256": "431232490cb7bcb8c12876c8f93be60362866e7f98b3e4faa9e90bd42d783674",
+      "tex_sha256": "9d6bd1ca1e28572bd03a9e8e16c7acf85100c6183692008a1fd8e031d570533d",
+      "pdf_sha256": "a895df20c6ec4d6a13ae66972a3e6231ed31f6229947c761b2ab6a8621e8cad6",
       "ppm_72dpi_sha256": "e427216e1be0c6213b90796f3ed22ccca176894a67921bf293de6ba96d0a03e0"
     },
     {
@@ -242,8 +242,8 @@
       "pdf": "output/pdf/projections.pdf",
       "pages": 4,
       "urls": 19,
-      "tex_sha256": "33f44d9f2e31523a37ed3c1ed1b6806dab7ba02d6b7b1bb2891fd7606e15abbb",
-      "pdf_sha256": "59a7656fcb0cda5277794e7d8e3e218a6f15683d8581291f3257e1a35ca58eb6",
+      "tex_sha256": "52841335f15b8357ff6c5b6da9b944f7a41c964d351518e5f8470105d03997c5",
+      "pdf_sha256": "f6d7a8c80e775c7d3eaf8a54d470af4affced8fc612909933e3e1533d46e235d",
       "ppm_72dpi_sha256": "c99f336e6367f5025d0452b7bb9bd36503ea91a01dcda8934d9061d19bfcb04c"
     },
     {
@@ -332,8 +332,8 @@
       "pdf": "output/pdf/tables.pdf",
       "pages": 5,
       "urls": 25,
-      "tex_sha256": "5c608866efa6ee04685bad10957b7028192230afca2342e0b7cc07413fafb5cb",
-      "pdf_sha256": "845401d8f65708d96532c1f8e2be7b98e2977db349eb5d63420f363b6b54468c",
+      "tex_sha256": "7d04e60e608b180bf79d4299bf9e5cb367885ac40e3b64d103e245de8446943e",
+      "pdf_sha256": "e50fa8b2a28f0e33667d1d3e8902fba268ffc37585c53ba85c96a3643afdb17b",
       "ppm_72dpi_sha256": "07ae446a56ef41e0447b1b8e9a9bb048fd8d9e97e738447d06c0a521250ff383"
     },
     {
@@ -359,8 +359,8 @@
       "pdf": "output/pdf/walks.pdf",
       "pages": 9,
       "urls": 50,
-      "tex_sha256": "a17fe56544ccd5020a6db02a5a7c72f475d0327ed9cc6ecc6aae048614558228",
-      "pdf_sha256": "1d2ab49b89d13e61b967c61f32b70b8c1267ee3ac7d95f92aecbef85b0258e0b",
+      "tex_sha256": "40bfb2322ba9249167403d54e770a202a83074d033647d4d069efdfe592cd3fc",
+      "pdf_sha256": "6bb0c68dda290427710f2bf348e9fbfd19f5cf75ef1d454fb5b7a5f12f2da6e6",
       "ppm_72dpi_sha256": "7f2aa608d6a9566a4a365010595184ec33354a8284f0cee21097a9a3df7d0cb9"
     }
   ]

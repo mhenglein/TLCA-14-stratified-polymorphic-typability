@@ -52,7 +52,7 @@ In a self-call the first copy must accept the second. A rigid first domain is to
 
 We use the rule displayed in \href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{TLCA 14}, due to Giannini and Ronchi Della Rocca. Use Curry-style System F with ordinary variables, abstraction, application and generalization of a type variable absent from the context. From $\forall a.B$ take $B[U/a]$ for any type $U$ if $\lv_a(B)\le n$. The level is the largest number of arrows above a free occurrence of $a$ in $B$, plus one. If absent it is zero. Both arrow branches count. Quantifiers cost nothing and bind normally. Rename to avoid capture.
 
-Typability permits any finite context and any result. The rule makes the systems increasing. This paper answers a restricted membership question. Arbitrary terms remain open here. See the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/main/sources/README.md}{source notes} for the order-one wording and the limits of the journal comparison.
+Typability permits any finite context and any result. The rule makes the systems increasing. This paper answers a restricted membership question. Arbitrary terms remain open here. See the \href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/b5a6ca331b42b0b8f5727960a71862eddccc4621/sources/README.md}{source notes} for the order-one wording and the limits of the journal comparison.
 
 \paragraph{Formal correspondence.}
 The formalization counts ignored arguments. The parameter $k$ corresponds to $P_{k+1}$.
