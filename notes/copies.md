@@ -80,7 +80,7 @@ For a Boolean assignment c let true mean outer. The three tests are
 
     ¬c_i ∨ ¬c_j         Outer(i,x, Outer(j,z, x o ∧ z o))
      c_i ∨  c_j         Inner(i,y, Inner(j,w, y ∧ w))
-    ¬c_i ∨ c_j ∨ c_k    Inner(j,y, Inner(k,w, b_i ∧ L(x ↦ [x y | x w]))).
+    ¬c_i ∨ c_j ∨ c_k    Inner(j,y, Inner(k,w, (b_i ∧ L(x ↦ [x y | x w])) I)).
 
 For each vertex give it three flags and a helper h. Require at least
 one flag by h ∨ a and ¬h ∨ b ∨ c. Forbid pairs of flags at a vertex
@@ -130,7 +130,8 @@ parts of the types contain arbitrarily many arrows and quantifiers.
 Two outer tests now give x o and z o with distinct terminal free
 names, so the first meet fails. Two inner tests give y and w with
 distinct terminal free names, so the second meet fails. In the third
-test with i outer, the two uses of x have the same terminal behaviour
+test (now applied to I, to expose a common bare arrow exactly as in
+the two calibrations) with i outer, the two uses of x have the same terminal behaviour
 in their first domain, since that domain cannot change its terminal
 by opening. They cannot accept y and w ending at two distinct fresh
 names. A fixed final name survives further openings and cannot be
@@ -152,7 +153,7 @@ non-outer occurrence lets x o return either requested type. In an
 inner test on an outer slot open at O so that y can be used at any type.
 In a true ternary clause with i outer, at least one of y and w has
 type O and both can be used at the other's type. Open b_i at that
-common choice. With i inner the two uses of x are independent.
+common choice. With i inner the two uses of x are independent. In both cases the common arrow takes I. The version at 301e163 used the meet without this final application. The extra input makes the inversion uniform with the calibration terms.
 
 ### Verification obligations
 
