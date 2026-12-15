@@ -2,6 +2,14 @@
 
 The [displayed rule](../research/problem.md) is implemented in [Syntax](FrontierResearch/Syntax.lean#L66). The [main equivalence](FrontierResearch/ContactLocalExact.lean#L46) assumes only a positive order. Every term [launches](FrontierResearch/ContactLocalTotal.lean#L66). The [loss theorem](FrontierResearch/ContactLocalTotal.lean#L70) and [depth certificate](FrontierResearch/ContactLocalTotal.lean#L79) also need only a positive order.
 
+## Inlining a shared projection
+
+Run `(cd formal && LEAN_NUM_THREADS=1 lake build FrontierResearch.SmallCallsGuard FrontierResearch.SmallBoundaryFull)`. The new roots cover nine modules. [Paper](../output/pdf/inline.pdf) · [Review](../reviews/inline.md) · [Clean replay](../results/inline-formal.txt)
+
+- [Argument count](FrontierResearch/SmallCallsGuard.lean#L8) · [Inductive domain](FrontierResearch/SmallCallsStep.lean#L14) · [Equivalence](FrontierResearch/SmallCallsGuard.lean#L95) · [Unique output](FrontierResearch/SmallCallsGuard.lean#L119) · [Scan controls](FrontierResearch/SmallCallsGuard.lean#L137)
+- [Reduction](FrontierResearch/SmallCallsStep.lean#L54) · [Skipped arguments](FrontierResearch/SmallCallsRead.lean#L41) · [Selector](FrontierResearch/SmallCallsSupply.lean#L49) · [Reconstruction](FrontierResearch/SmallCallsRestore.lean#L30) · [Both directions](FrontierResearch/SmallCallsExact.lean#L19) · [Deterministic version](FrontierResearch/SmallCallsGuard.lean#L131)
+- [Open and erased arguments](FrontierResearch/SmallCallsTests.lean#L42) · [One missing input](FrontierResearch/SmallBoundaryEdge.lean#L51) · [Full calls](FrontierResearch/SmallBoundaryFull.lean#L61)
+
 ## Local bindings
 
 Run `(cd formal && lake build FrontierResearch.JointSupplySharpExact FrontierResearch.JointSupplyLength)`. [Proof](../notes/joint-supply-test.md) · [Examples and commands](../notes/joint-supply-examples.md) · [Review](../reviews/joint-supply.md) · [Certificates](../results/joint-supply-check.json) · [Replay](../results/joint-supply-formal.txt)

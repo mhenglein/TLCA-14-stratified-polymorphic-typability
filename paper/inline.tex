@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/6ef01eb338a848f54a35ec3885fa7646dcd9e5da/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/6ef01eb338a848f54a35ec3885fa7646dcd9e5da/#1}{#2}}
+
+\newcommand{\In}{\mathcal I}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\len}{\ell}
+
+\title{When can a shared projection be inlined?}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a variable bound to the function that returns the first of
+$s$ arguments. Suppose that each use supplies a first argument and
+leaves at most one parameter unsupplied. In the stratification of
+polymorphic typing displayed in TLCA problem 14, we can inline this
+function at every order $n>s$. Contract just the first argument of
+each call and keep the others in place. The transformation preserves
+and reflects typability in every context, including under binders
+used in the arguments. The strict inequality is sharp even for two
+fully applied calls. We give a syntactic test, a proof of the inverse
+transformation and two families witnessing the boundary.
+\end{abstract}
+
+\section{The rule}
+
+Write $\delta U=\lambda z.U$ with $z$ fresh, and put
+$P_s=\lambda a.\delta^{s-1}a$ for $s\ge1$. Applications associate
+to the left. For instance, consider
+\[
+  (\lambda p.\lambda z.(p\,z)(p\,y))\,P_2
+       \quad\longmapsto\quad
+  \lambda z.(\delta z)(\delta y).
+\]
+Here $y$ is free and the first argument of the left call is bound
+locally. Inlining introduces a new redex. We leave it intact. This
+preserves the obligation to type the argument on the right in the
+same environment as the one on the left.
+
+\begin{definition}\label{def:guard}
+In $(\lambda p.M)P_s$ distinguish the binding of $p$. For each of
+its occurrences in $M$, count consecutive steps up from a left
+child to its application parent. Stop at the root of $M$, a lambda,
+or a right-child edge. Call $M$ \emph{guarded} if each count is at
+least $\max(1,s-1)$. This includes the case of no occurrences.
+\end{definition}
+
+Rename intervening binders away from $p$. Put $k=s-1$. Write
+$\In(M)$ for the recursive transformation that replaces each
+$p\,U$ by $\delta^k\In(U)$ and otherwise commutes with application
+and abstraction, leaving other variables unchanged. Inspect the
+original syntax once. In particular the arguments after $U$ remain
+as applications and undergo the same transformation internally.
+Every distinguished occurrence has a first argument.
+
+Let $\Ty_n$ be the terms admitting some type in some finite
+environment at order $n$. Write $T\simeq_n U$ if for every one-hole
+term context $C$, including those binding free variables at the hole,
+$C[T]\in\Ty_n$ if and only if $C[U]\in\Ty_n$.
+
+\begin{theorem}\label{th:main}
+For every $1\le s<n$ and guarded $M$, open or closed,
+\[
+              (\lambda p.M)P_s \simeq_n \In(M).
+\]
+For each $s\ge2$ the order bound is sharp both when each use takes
+$s-1$ arguments and when each takes $s$.
+\end{theorem}
+
+The forward implication is reduction. For the converse, all uses
+must share one type for $p$. A single polymorphic selector allows
+each use to choose its first input independently. The critical case
+is a partial application. We recover its missing domain by inspecting
+the last unused abstraction in a proof of the transformed term.
+
+\begin{example}\label{ex:erase}
+Let $I=P_1$, $D=\lambda x.x\,x$ and $\Omega=D\,D$.
+For $n\ge3$ the rule takes $(\lambda p.p\,I\,\Omega)P_2$ to
+$(\delta I)\,\Omega$. Discarding $\Omega$ would give the typable
+answer $I$. In fact both preceding terms fail, since a typing
+requires a typing of $\Omega$. To see the latter impossibility,
+interpret a type variable by a truth value, $A\to B$ by the
+negation of the value of $A$, and $\forall$ by quantifying over
+both values. Substitution respects this interpretation by structural
+induction. A variable with true assumption can only receive true
+types if that assumption stays true under generalization, as
+freshness ensures. Thus an assumption for $x$ in $x\,x$ must be
+false, since both an input and its negation would otherwise be true.
+Every type of $D$ is consequently true under every valuation, also
+after generalization and instantiation. Applying $D$ to itself gives
+a contradiction. This argument concerns these two term shapes only.
+\end{example}
+
+\section{Typing and inversion}\label{sec:typing}
+
+We use the rule displayed in the problem of Giannini and Ronchi
+Della Rocca~\cite{tlca}. Types are variables, arrows and universal
+quantifications. Use the ordinary Curry-style lookup, abstraction
+and application rules and generalize a type variable only when it is
+absent from the free variables of the environment. Elimination is
+\[
+ \frac{\Gamma\vdash_n T:\forall\alpha.A\qquad
+       \operatorname{lev}_\alpha(A)\le n}
+      {\Gamma\vdash_n T:A[B/\alpha]} .
+\]
+The replacement $B$ is arbitrary and substitution avoids capture.
+The level is the maximum of one plus the number of enclosing arrows
+over free occurrences of $\alpha$ in $A$, with empty maximum zero.
+Count either branch of an arrow. A quantifier adds no depth.
+
+Fixed-order inference was already discussed in
+\cite[pp.~18--19]{tacs}. We use the displayed system throughout.
+The full journal text~\cite{inco} was unavailable for comparison.
+The assertion in \cite{tlca} restricting order one to normal forms
+conflicts with the display. The redex $I\,I$ has a simple typing
+already at zero, taking the input of the outer identity to have
+type $\alpha\to\alpha$. The requested range begins at two.
+
+\begin{lemma}\label{lem:trim}
+For membership in $\Ty_n$ one may use proofs in which every
+quantifier binds at least one occurrence at level at most $n$, and
+no generalization is followed immediately by elimination. Above
+each syntax rule there is then a block of eliminations followed by
+a block of generalizations, either possibly empty.
+\end{lemma}
+\begin{proof}
+Here are the details of the proof transformation used in
+\cite{walks}. Reserve a fresh type variable $b$. Throughout the
+judgements, delete every vacuous or over-level quantifier and
+replace the occurrences it bound by $b$. This leaves the positions
+and arrow depths of occurrences of every retained binder unchanged.
+Pruning commutes with opening a retained binder using the pruned
+replacement. Indeed, after renaming bound names apart, the free
+occurrences being replaced are precisely the surviving ones, and
+the inserted type adds no occurrences bound by surrounding binders.
+
+Induct up the proof. Lookup, abstraction and application commute
+with pruning. A deleted generalization amounts to substituting $b$
+for the generalized variable in its transformed premise, leaving the
+environment fixed. A deleted binder that was opened must have been
+vacuous, so the transformed premise already suffices. Retain the
+other generalizations and openings. If an opening now follows a
+generalization, substitute its pruned argument directly in the
+premise of that generalization. Such substitution preserves the
+remaining rule sequence by induction, renaming fresh variables
+first. In particular it changes no bound level at an elimination.
+It introduces no new detour in that sequence. This proves the claim.
+\end{proof}
+
+Call such proofs reduced. An abstraction at an arrow type in a
+reduced proof has the indicated domain and body type immediately
+below its abstraction rule. Its initial arrow cannot be opened and
+any final generalization would leave a quantifier on top. We also
+use preservation of membership under beta reduction in any
+position. Reduce the proof as above, invert the function of the
+redex at its arrow and substitute the argument proof for the bound
+variable. This substitution follows by induction on the body proof,
+renaming generalized variables apart. Replay the rules above the
+redex. Repeat the transformation before each further contraction.
+
+\section{Recovering the shared function}\label{sec:recover}
+
+\begin{lemma}\label{lem:peel}
+Suppose $j\le k$ and there is a reduced proof of
+$\Gamma\vdash_n(\delta^k U)V_1\cdots V_j:R$.
+In the same environment there are reduced proofs of
+$\delta^{k-j}U:R$ and of each $V_i$ at some type.
+\end{lemma}
+\begin{proof}
+First consider $(\delta W)V$. Invert the application below its
+final quantifier rules. The function has an arrow type, so inversion
+of the abstraction gives a proof of its body. Remove the unused
+assumption by induction on that proof. All remaining lookups still
+hold and freshness is preserved. Replay the final quantifier rules
+on $W$. If this brings an elimination next to a generalization,
+cancel the pair as in \cref{lem:trim}. This preserves the specified
+environment and result. Keep the separate argument proof.
+
+Now induct on $j$. The case $j=0$ is immediate. For the last
+application apply the induction hypothesis to its function premise.
+This exposes the next unused abstraction at the required arrow
+type. Reattach the last argument and final quantifier rules and
+apply the preceding one-step argument.
+\end{proof}
+
+For a type $A$ put
+\[
+  W_0(A)=A,\qquad
+  W_{r+1}(A)=\forall b.(b\to W_r(A)),\qquad
+  S_k=\forall a.(a\to W_k(a)),
+\]
+choosing each $b$ fresh. In any environment $P_s$ has type $S_k$.
+Start with the first parameter of type $a$, abstract each ignored
+parameter at a fresh type variable and generalize that variable
+immediately. Abstract the first parameter and generalize $a$.
+The variable $a$ has level $k+2=s+1$ in the quantified body, and
+each $b$ has level two in its own body. Hence at $n>s$ each use
+of $p:S_k$ can independently choose $A$ and then the types of any
+$j\le k$ further inputs, giving
+\begin{equation}\label{eq:selector}
+  \frac{\Gamma,p:S_k\vdash_n U:A\qquad
+        (\Gamma,p:S_k\vdash_n V_i:B_i)_{1\le i\le j}}
+       {\Gamma,p:S_k\vdash_n p\,U\,V_1\cdots V_j:W_{k-j}(A)} .
+\end{equation}
+
+\begin{proof}[Proof of the equivalence in \cref{th:main}]
+Contract the outer redex. Working from the inner calls outwards,
+contract just the first application of each substituted $P_s$.
+This yields $\In(M)$ under the same surrounding binders. Membership
+therefore passes to the transformed term.
+
+Conversely, given a reduced proof of $\Gamma\vdash_n\In(M):R$,
+we recover a proof of $\Gamma,p:S_k\vdash_n M:R$. Here the
+distinguished assumption can be inserted before any intervening
+binders. It has no free type variables. Every freshness condition
+in the given proof survives insertion.
+
+Induct on the guarded syntax. At a variable other than $p$, an
+ordinary application or an abstraction, invert below the final
+quantifier block, restore the premises and replay that block.
+For an abstraction extend both environments by the same assumption.
+At a spine headed by $p$, group a first argument $U$ and $j$
+further arguments $V_i$ so that
+\[
+                    j\le k\le j+1 .
+\]
+One can take $j=\max(0,k-1)$ and handle extra inputs by ordinary
+application. All the grouped arguments satisfy the guard on their
+own. By \cref{lem:peel} we have proofs of the transformed $V_i$
+and of $\delta^{k-j}\In(U)$ at the required result type $R$.
+Restore the $V_i$ recursively, including any calls nested in them.
+
+If $j=k$, restore $U$ at $R$ and use \eqref{eq:selector} with
+$A=R$. Otherwise $k-j=1$. Below the final generalizations the
+remaining abstraction has type $B\to A$. Remove its unused
+assumption, restore $U$ at $A$, and apply \eqref{eq:selector}.
+This yields $W_1(A)$, which opens at $B$ to give $B\to A$.
+Reapply the same generalizations to recover $R$.
+
+Finally abstract $p$ and apply to $P_s:S_k$. To perform the
+replacement inside any context, first reduce a proof of the entire
+transformed term by \cref{lem:trim}. At the hole the construction
+retains its environment and result type. All surrounding rules
+therefore remain valid.
+\end{proof}
+
+The argument explains why a second missing parameter would require
+more work. With two abstractions left, a generalization may occur
+between their introductions. Opening $W_2(A)$ at the first domain
+need not reproduce that inner quantifier block. This is a limit of
+the proof. We do not assert optimality of the occurrence count.
+
+\section{The order boundary}\label{sec:boundary}
+
+Count arrows on the right branch by
+$\len(a)=0$, $\len(A\to B)=1+\len(B)$ and
+$\len(\forall a.A)=\len(A)$. Opening cannot decrease this count.
+Generalization leaves it unchanged.
+
+\begin{lemma}\label{lem:fixed}
+Suppose $n\le s$. In a reduced proof of $(\lambda p.M)P_s$, all
+calls of this $p$ require the same first domain $A$. A use with
+$d$ arguments has result length at least $\len(A)+s-d$.
+\end{lemma}
+\begin{proof}
+Invert the outer application and the abstraction over $p$. Their
+common input type $T$ is a type of $P_s$. Below the final
+generalizations on $P_s$ the type is $A\to B$. Starting from the
+lookup of its first parameter at $A$, the $s-1$ unused abstractions
+give $\len(B)\ge\len(A)+s-1$. Any intervening quantifier rules
+preserve this lower bound.
+
+Every free type variable of $A$ persists along this return path.
+While the first parameter is in scope such a variable cannot be
+generalized, and opening other quantifiers preserves its occurrences.
+Thus in $A\to B$ it occurs below at least $s$ arrows and has level
+at least $s+1$. The reduced proof can generalize none of these
+variables at the outside. Hence the leading quantifiers of $T$
+miss $A$. At a lookup of $p$, opening them leaves $A$ intact,
+and freshness for $p:T$ prevents any new generalization over its
+free variables. This proves the domain assertion. Each application
+consumes one right arrow and the intervening rules cannot shorten
+the rest.
+\end{proof}
+
+Write $U\,I^{[r]}$ for $U$ followed by $r$ separate copies of $I$.
+
+\begin{proposition}\label{prop:edge}
+For $s\ge2$ and every $n\ge0$, the term
+\[
+ E_s=(\lambda p.p\,(p\,I^{[s-1]})\,I^{[s-2]})P_s
+\]
+belongs to $\Ty_n$ exactly when $n>s$. Its inlined form belongs
+to every $\Ty_n$.
+\end{proposition}
+\begin{proof}
+Each occurrence receives $s-1$ arguments. When $n\le s$, the
+inner call must have the outer first domain $A$ as its result.
+By \cref{lem:fixed} its length is at least $\len(A)+1$, impossible.
+Put $H(U)=(\delta^{s-1}U)\,I^{[s-2]}$. The transformed term
+$H(H(I))$ has a simple typing. Give each ignored parameter the
+type of the identity supplied there and choose the remaining
+domain freely. The equivalence already proved gives the upper bound.
+\end{proof}
+
+\begin{proposition}\label{prop:full}
+For $s\ge1$ and $n\ge2$, set $F_p(U)=p\,U\,I^{[s-1]}$.
+With $f$ free, the term
+\[
+     L_s=(\lambda p.f\, (F_p(P_s))\, (D\,(F_p(I))))P_s
+\]
+belongs to $\Ty_n$ exactly when $n>s$. Its inlined form belongs
+to every $\Ty_n$ with $n\ge2$.
+\end{proposition}
+\begin{proof}
+When $n\le s$, \cref{lem:fixed} gives the same first domain in
+both calls. Their first arguments are in identical environments.
+Exchange the two argument proofs, preserving all other rules.
+Contracting the outer application and the second call then exhibits
+$D\,P_s$ as a subterm. A typing of this redex would give its bound
+variable both as operator and as its own first input. By
+\cref{lem:fixed} the input would have length at least
+$\len(A)+s$ while its required length is $\len(A)$.
+
+After inlining, each $F_p(U)$ becomes
+$(\delta^{s-1}U)\,I^{[s-1]}$, which accepts every result type
+already available for $U$ by matching the ignored domains to the
+identities. In particular take $I:S_0$. For $D$ give the bound
+variable type $S_0$ and open its operator use at $S_0$, costing
+two. Thus the second branch has type $S_0$. Give $f$ an arrow
+type accepting $P_s$ at $S_{s-1}$ and then $S_0$, with arbitrary
+result. Apply the equivalence for $n>s$.
+\end{proof}
+
+These two propositions prove the sharpness assertion of
+\cref{th:main}. At $s=n=2$ the first example is
+$(\lambda p.p\,(p\,I))P_2$. Its replacement $\delta(\delta I)$
+passes already at zero. The second example shows why waiting for
+the last input alone cannot justify inlining.
+
+\section{Scope and formal verification}
+
+The comparison test in \cite{local} concerns compilable lists with
+outer projections of arity at least $n$. Its short-path rule treats
+a different supplier $\lambda x.x\,R_1\cdots R_j$ on inputs with
+$j$ unused abstractions. Here the unused abstractions are in the
+supplier and the inputs can be arbitrary. The two forms coincide
+at the identity when $j=0$ and $s=1$. No compilation hypothesis is
+needed here. The result permits a local simplification. It leaves
+open a direct criterion on binding links for unrestricted suppliers.
+
+In the Lean formalization \texttt{first k} denotes $P_{k+1}$. The
+scan carries the index of the distinguished binder and an argument
+count initially zero. It increments the count on a left edge,
+resets it on a right edge or under a lambda, and adjusts the index
+under that lambda. A distinguished leaf requires both a positive
+count and a count at least $k$. Thus the scan implements
+\cref{def:guard}. Conversely one can gather the pending arguments
+on descent, use the grouped rule at the distinguished leaf and
+reattach any surplus. The development proves equivalence with the
+inductive relation and equality of every output with the recursive
+rewrite. In particular, for $s=1$ the rule still requires a first
+input.
+
+The general length bound in \cref{lem:fixed} is a paper argument.
+Its table entry covers the fixed domain. Lean proves both sharp
+bounds. For \cref{prop:edge} it strips the outer $s-2$ inputs in
+the body proof and applies the return test of \cite{guard}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declarations\\
+\midrule
+Displayed rule & \code{Syntax}{level}{56}, \code{Syntax}{Deriv}{66}\\
+\Cref{def:guard} & \code{SmallCallsGuard}{guarded}{8}, \code{SmallCallsStep}{Inline}{14}, \code{SmallCallsGuard}{guardIff}{95}, \code{SmallCallsGuard}{output}{119}\\
+\Cref{th:main} & \code{SmallCallsStep}{forward}{54}, \code{SmallCallsExact}{backward}{11}, \code{SmallCallsExact}{exact}{19}, \code{SmallCallsGuard}{guardedExact}{131}\\
+\Cref{ex:erase} & \code{SmallCallsTests}{ignored}{56}, \code{BatchOmega}{cannotType}{104}\\
+\Cref{lem:trim} & \code{Normalize}{normalize}{117}, \code{Blocks}{decompose}{70}, \code{Contract}{steps}{74}\\
+\Cref{lem:peel} & \code{OverlapDomain}{remove}{39}, \code{SmallCallsRead}{drop}{26}, \code{SmallCallsRead}{peel}{41}\\
+\Cref{eq:selector} & \code{Trees}{projectionType}{46}, \code{Trees}{startCall}{62}, \code{Trees}{skipCall}{72}, \code{SmallCallsSupply}{supply}{49}\\
+Restoration & \code{SmallCallsRestore}{result}{8}, \code{SmallCallsRestore}{restore}{30}, \code{Drop}{use}{77}\\
+\Cref{lem:fixed} (domain) & \code{Return}{firstLocked}{126}, \code{Exchange}{sameInput}{34}\\
+\Cref{prop:edge} & \code{SmallBoundaryEdge}{matched}{25}, \code{SmallBoundaryEdge}{fail}{29}, \code{RecallExact}{fail}{42}, \code{SmallBoundaryEdge}{sharp}{51}\\
+\Cref{prop:full} & \code{SmallBoundaryFull}{full}{21}, \code{SmallBoundaryFull}{swap}{25}, \code{Trees}{projectionOrder}{142}, \code{SmallBoundaryFull}{sharpFull}{61}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With Lean and Lake 4.33.1 run \texttt{python3 scripts/check\_formal.py}
+at the \repo{README.md}{repository root}. This checks the
+\repo{formal/audit.json}{exact axiom sets} and replays the proofs
+in a fresh kernel. The permitted axioms are propositional
+extensionality, classical choice and quotient soundness.
+Codex developed this article and the formalization.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{local}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/local.pdf}{Local bounds for stratified polymorphic typability}.
+Companion paper, 2026.
+
+\bibitem{walks}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/walks.pdf}{Bounded colours and forbidden walks for stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{guard}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/guard.pdf}{Copying arguments and following a binding through reduction}.
+Companion paper, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -182,6 +182,12 @@ At every n≥2, [two finite closures](claims/C118.md) on the original positions 
 
 [Q002](questions/Q002.md) remains open. Can the test decide lists with smaller arities too? The triple already constrains a short supplier. Explain when a short operator may vary across uses, then address arbitrary suppliers and used inner binders.
 
+## Inlining a shared projection
+
+[A037](approaches/A037.md) uses a [count on binding links](claims/C127.md) to decide when the proposed rewrite applies. [C128](claims/C128.md) reconstructs one shared selector under arbitrary intervening binders. [C129](claims/C129.md) retains two examples showing why the order restriction matters. The [paper](../paper/inline.tex), [PDF](../output/pdf/inline.pdf), archive and replay accompany the proof.
+
+Two missing arguments would leave a possible generalization between lambda introductions. Determine whether those constraints can be recovered together. Keep [C125](claims/C125.md) and [the general problem](questions/Q002.md) separate.
+
 ## Publication standard
 
 For [#129](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/129) and future updates, use the [journal article standard](../AGENTS.md#publication-standard-for-every-current-and-future-paper) throughout. Preserve earlier results and review history at their exact revisions. Distribute a [complete source package](../output/tlca14-latex.zip) alongside all PDFs. Verify the extracted package against the published copies and read back the default branch. See the [publication record](../notes/publication.md).

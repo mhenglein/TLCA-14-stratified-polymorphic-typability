@@ -14,6 +14,20 @@ python3 scripts/standalone.py
 - The second decides D I at two. After the order use one prefix term. A number denotes a de Bruijn index starting at zero. Use `l t` for a lambda and `a f x` for an application. Substitute [these arguments](../results/local-cli.txt) for more controls.
 - The third is the optional [E002 benchmark](../experiments/records/E002.md) on macOS or Linux. It checks all deterministic columns. Remove `--check` to print fresh CSV. Timings and peak resident bytes vary. The registered acceptance suite runs E001 separately.
 
+## Inlining a shared projection
+
+[Paper](../output/pdf/inline.pdf) · [LaTeX](../paper/inline.tex) · [Lean statements](../formal/README.md#inlining-a-shared-projection) · [Review](../reviews/inline.md) · [Receipt](../results/inline-check.json) · [Replay](../results/inline-formal.txt)
+
+With Python 3.11 or later and Lean and Lake 4.33.1, run from a clean checkout of the [combined proof](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/6ef01eb338a848f54a35ec3885fa7646dcd9e5da). Choose a new output directory outside the checkout.
+
+```sh
+LEAN_NUM_THREADS=1 python3 scripts/reproduce.py --formal --output ../TLCA-14-inline-report
+```
+
+The clean run passed 81 tests, four E001 controls, 3,221 exact axiom checks and kernel replay across 529 modules, including a fresh replay. E002 timing was unscheduled. For just the nine new modules and their imports run `(cd formal && LEAN_NUM_THREADS=1 lake build FrontierResearch.SmallCallsGuard FrontierResearch.SmallBoundaryFull)`. This shorter command skips the audit and replay.
+
+For the article, use the [paper build](#paper) in the checkout containing the publication. With the TeX resources cached, `python3 scripts/build_papers.py --offline --check` compares all PDFs and the archive byte for byte.
+
 ## Different projection arities
 
 For the lists of [C118](../research/claims/C118.md), supply each name with its actual arity, at least the order. Use a name for a slot, `[t]` for an unused abstraction and `[f,t]` for an application. These two examples give `ACCEPT` and `REJECT CONFLICT`, respectively.

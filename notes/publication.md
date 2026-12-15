@@ -4,6 +4,16 @@
 
 The [first sixteen articles](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/tree/3ee9a141ae3969ebd442df989d0536824f3009d8/paper) are independent LaTeX manuscripts. Each includes its own macros and bibliography. We preserved all public paths, including the [main paper](../output/pdf/local.pdf), and the existing author credit and Codex disclosure. The [publication instructions](../AGENTS.md#publication-standard-for-every-current-and-future-paper) apply to future changes. The approved question, Lean modules, toolchain, axiom inventory and earlier [kernel replay](../results/partners-formal.txt) are unchanged. The original typesetting release added no research claim.
 
+## When can a shared projection be inlined?
+
+15 December 2026 · [Article](../output/pdf/inline.pdf) · [LaTeX](../paper/inline.tex) · [Reader reports](../reviews/inline.md) · [A037](../research/approaches/A037.md) · [Handoff #269](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/269)
+
+This first edition joins the two projection drafts and the exact argument count. We checked the displayed rule, reconstruction, binder scopes, skipped inputs and both families against the [formal proofs](../formal/README.md#inlining-a-shared-projection). We corrected a declaration link and clarified the scope of the length argument. We inspected all six pages, including the inference rules, examples, cross-references, verification table and bibliography. We rechecked changed pages after revision. The final build reported no missing glyph, box, reference or citation warning.
+
+Tectonic 0.17.0 rebuilt all 36 articles serially from an extracted [standalone archive](../output/tlca14-latex.zip) offline. For the revised paper we used a new extraction and retained the clean builds of the other 35 after checking identical source, builder and epochs. The ZIP reproduced itself. Every PDF matched in bytes, page count, layout text, ordered links and 72 dpi pixels. The [manifest](../results/publication.json) now reflects the local and walks editions already on the base branch. No earlier manuscript or PDF changed.
+
+The 281 pages contain 1,740 URL annotations. We checked 1,529 repository targets against the Git history, including 1,258 line anchors. We checked 1,256 declaration links by name and line across 672 source snapshots. We inventoried the remaining 211 external URLs without checking every site's availability.
+
 ## When shared projections take different numbers of arguments
 
 [Article](../output/pdf/mixed.pdf) · [LaTeX](../paper/mixed.tex) · [Reader reports](../reviews/mixed.md) · [A035](../research/approaches/A035.md) · [Release #264](https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/issues/264)

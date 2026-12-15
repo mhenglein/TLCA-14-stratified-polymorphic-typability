@@ -1,10 +1,16 @@
 # Research state
 
-14 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
+15 December 2026 · [Current paper](output/pdf/local.pdf) · [LaTeX](paper/local.tex) · [Question](research/problem.md) · [Lean proof](formal/FrontierResearch/ContactLocalExact.lean#L46) · [Review](reviews/local.md) · [Reproduce](docs/reproduction.md)
 
 ## Publication
 
-[All 35 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+[All 36 articles](README.md#papers) have editable LaTeX sources and matching PDFs. [Standalone ZIP](output/tlca14-latex.zip) · [Build](docs/reproduction.md#paper) · [Checks](notes/publication.md) · [Publication standard](AGENTS.md#publication-standard-for-every-current-and-future-paper)
+
+## Inlining a shared projection
+
+[A037](research/approaches/A037.md) · [Paper](output/pdf/inline.pdf) · [LaTeX](paper/inline.tex) · [Lean](formal/README.md#inlining-a-shared-projection) · [Review](reviews/inline.md) · [Checks](docs/reproduction.md#inlining-a-shared-projection)
+
+At 1≤s<n, [count immediate arguments](research/claims/C127.md) at each occurrence of a shared first projection. With at least max(1,s−1) at each use, [inline the first input](research/claims/C128.md) and keep later ones in place. This preserves membership in every context. [Both boundary families](research/claims/C129.md) require the strict order bound. The case of two missing inputs and [arbitrary suppliers](research/questions/Q002.md) remain open.
 
 ## Local bindings
 

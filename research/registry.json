@@ -1384,7 +1384,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "unassigned",
-      "next_step": "Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.",
+      "next_step": "Can the next input domain vary by call as in C124? For short projections C128 leaves two missing inputs unresolved. Arbitrary suppliers remain open.",
       "depends_on": [
         "C016",
         "C017",
@@ -1486,7 +1486,10 @@
         "research/claims/C123.md",
         "research/claims/C124.md",
         "research/claims/C125.md",
-        "research/claims/C126.md"
+        "research/claims/C126.md",
+        "research/claims/C127.md",
+        "research/claims/C128.md",
+        "research/claims/C129.md"
       ],
       "reviews": []
     },
@@ -4477,6 +4480,107 @@
       ],
       "reviews": [
         "reviews/joint-supply.md"
+      ]
+    },
+    {
+      "id": "A037",
+      "title": "Inlining a shared first projection",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "Codex TLCA-14-inline-integration",
+      "next_step": "Study the intervening generalization when two parameters remain. Preserve the separation from C125.",
+      "depends_on": [
+        "Q002",
+        "C006",
+        "C014",
+        "C016",
+        "C066"
+      ],
+      "evidence": [
+        "notes/small-calls.md",
+        "notes/small-boundary.md",
+        "paper/inline.tex",
+        "output/pdf/inline.pdf",
+        "results/publication.json",
+        "results/inline-check.json",
+        "results/inline-formal.txt"
+      ],
+      "reviews": [
+        "reviews/inline.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "An exact occurrence test and a unique inlining result",
+      "status": "established",
+      "path": "research/claims/C127.md",
+      "owner": "Codex TLCA-14-inline-integration",
+      "next_step": "Use the scan as the exact domain of this grouped rewrite only.",
+      "depends_on": [
+        "A037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SmallCallsStep.lean",
+        "formal/FrontierResearch/SmallCallsGuard.lean",
+        "notes/small-calls.md",
+        "results/inline-check.json",
+        "results/inline-formal.txt"
+      ],
+      "reviews": [
+        "reviews/inline.md"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "Inlining a short projection in every term context",
+      "status": "established",
+      "path": "research/claims/C128.md",
+      "owner": "Codex TLCA-14-inline-integration",
+      "next_step": "Determine when a second unfilled parameter allows the same reconstruction.",
+      "depends_on": [
+        "C127",
+        "C006",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SmallCallsRead.lean",
+        "formal/FrontierResearch/SmallCallsSupply.lean",
+        "formal/FrontierResearch/SmallCallsRestore.lean",
+        "formal/FrontierResearch/SmallCallsExact.lean",
+        "formal/FrontierResearch/SmallCallsGuard.lean",
+        "formal/FrontierResearch/SmallCallsTests.lean",
+        "notes/small-calls.md",
+        "paper/inline.tex",
+        "results/inline-check.json",
+        "results/inline-formal.txt"
+      ],
+      "reviews": [
+        "reviews/inline.md"
+      ]
+    },
+    {
+      "id": "C129",
+      "title": "The strict order threshold holds even for full calls",
+      "status": "established",
+      "path": "research/claims/C129.md",
+      "owner": "Codex TLCA-14-inline-integration",
+      "next_step": "Keep both examples as tests for any rule that weakens the strict order bound.",
+      "depends_on": [
+        "C128",
+        "C066",
+        "C016",
+        "C006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SmallBoundaryEdge.lean",
+        "formal/FrontierResearch/SmallBoundaryFull.lean",
+        "notes/small-boundary.md",
+        "paper/inline.tex",
+        "results/inline-check.json",
+        "results/inline-formal.txt"
+      ],
+      "reviews": [
+        "reviews/inline.md"
       ]
     }
   ]

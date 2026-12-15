@@ -8,6 +8,8 @@
 
 Giannini and Ronchi Della Rocca already reported inference at each fixed order. The [source notes](sources/README.md) explain the order-one discrepancy and the unverified journal comparison. We make no priority claim.
 
+**[When can a shared projection be inlined?](output/pdf/inline.pdf)** Suppose p returns its first input after s arguments, with 1 ≤ s < n. Each use must have a first input and can lack at most one argument. Replace each `p U` by U under s−1 fresh unused binders. Keep later arguments in place. This works under arbitrary binders. At s=n even two full calls can lose a sharing constraint. [LaTeX](paper/inline.tex) · [Lean](formal/FrontierResearch/SmallCallsGuard.lean#L131) · [Review](reviews/inline.md)
+
 **[A direct test for local bindings](notes/joint-supply-test.md)** extends the projection lists below. A local binding can share any expression in the fragment. It compares first calls together when they have a common head or the parameter is used far enough. A [short path](notes/joint-supply-short.md) can return a different type at each call. At order two, let X and Y be binary first projections and Z a ternary one. Each call of λx.x Y on X or Z works separately. Sharing that function across both calls fails. [Exact rules](notes/joint-supply-test.md#compiling-an-entry) · [Try it](notes/joint-supply-examples.md#run-and-verify) · [Lean](formal/FrontierResearch/JointSupplyDirect.lean#L62) · [Review](reviews/joint-supply.md)
 
 **[A direct test for different projections](output/pdf/mixed.pdf)** covers lists built from shared slots by application and unused abstraction. Each slot receives a first projection taking at least n arguments. First propagate the arities along binding links and check length equations. Then check where the arities must agree. At order two, supplying r, x, z, y with arities 2, 2, 3, 2 makes [r x, r z] pass. Adding x y makes it fail, although all lengths still agree. [LaTeX](paper/mixed.tex) · [Lean](formal/FrontierResearch/MixedCloseExact.lean#L55) · [Try the example](docs/reproduction.md#different-projection-arities) · [Review](reviews/mixed.md)
@@ -44,7 +46,7 @@ With Lean 4.33.1, Lake and Python 3.11 or later, run from the repository root.
 
 This checks D I at two. Replace the last `l 0` with `l l 1` for D P. Use `a f x` for application, `l t` for abstraction and `0` for the nearest binder. [More examples](results/local-cli.txt)
 
-Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/mixed-check.json) · [Fresh replay](results/mixed-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
+Run `python3 scripts/standalone.py` to check the decision proof with Lean core. Run `python3 scripts/check_formal.py` for [all modules](formal/README.md), including the [two-call proof](formal/README.md#two-shared-calls). [Clean proof receipt](results/inline-check.json) · [Fresh replay](results/inline-formal.txt) · [Measurements](experiments/records/E002.md) · [Research status](STATE.md)
 
 ## What the bound means
 
@@ -57,6 +59,7 @@ At order two, a contact has at most three replies. The [upper bound on search po
 | Paper | Editable source | PDF |
 | --- | --- | --- |
 | Local bounds for stratified polymorphic typability | [local.tex](paper/local.tex) | [Read](output/pdf/local.pdf) |
+| When can a shared projection be inlined? | [inline.tex](paper/inline.tex) | [Read](output/pdf/inline.pdf) |
 | When shared projections take different numbers of arguments | [mixed.tex](paper/mixed.tex) | [Read](output/pdf/mixed.pdf) |
 | Following the inputs of shared projections | [positions.tex](paper/positions.tex) | [Read](output/pdf/positions.pdf) |
 | How many arguments of a projection must be compared? | [calls.tex](paper/calls.tex) | [Read](output/pdf/calls.pdf) |

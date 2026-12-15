@@ -150,6 +150,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-20261214
   - Next: Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.
 
+- [A037: Inlining a shared first projection](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-14-inline-integration
+  - Next: Study the intervening generalization when two parameters remain. Preserve the separation from C125.
+
 ## Claims
 
 - [C001: A closed redex at order zero](../research/claims/C001.md) (established)
@@ -656,6 +660,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-14-20261214
   - Next: Preserve both sides of the cutoff when extending to less delayed calls.
 
+- [C127: An exact occurrence test and a unique inlining result](../research/claims/C127.md) (established)
+  - Owner: Codex TLCA-14-inline-integration
+  - Next: Use the scan as the exact domain of this grouped rewrite only.
+
+- [C128: Inlining a short projection in every term context](../research/claims/C128.md) (established)
+  - Owner: Codex TLCA-14-inline-integration
+  - Next: Determine when a second unfilled parameter allows the same reconstruction.
+
+- [C129: The strict order threshold holds even for full calls](../research/claims/C129.md) (established)
+  - Owner: Codex TLCA-14-inline-integration
+  - Next: Keep both examples as tests for any rule that weakens the strict order bound.
+
 ## Experiments
 
 - [E001: Order-two walk check on four terms](../experiments/records/E001.md) (completed)
@@ -674,4 +690,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can a direct test use full binding links without the auxiliary machine?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Can one more input domain vary separately at each call while preserving its dependencies on the result? See C124. Smaller outer arities remain a separate question.
+  - Next: Can the next input domain vary by call as in C124? For short projections C128 leaves two missing inputs unresolved. Arbitrary suppliers remain open.
