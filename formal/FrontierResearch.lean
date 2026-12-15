@@ -63,3 +63,7 @@ import FrontierResearch.OverlayExamples
 import FrontierResearch.OverlayFixed
 import FrontierResearch.CrossingGraph
 import FrontierResearch.ScopePathClass
+import FrontierResearch.CopiesChainChecks
+import FrontierResearch.CopiesMaskChecks
+import FrontierResearch.CopiesShort
+import FrontierResearch.CopiesTwo
