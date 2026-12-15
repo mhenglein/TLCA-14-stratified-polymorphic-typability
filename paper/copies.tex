@@ -15,8 +15,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0430569642a0b045e03d62e23bb3af70541be244/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
-\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0430569642a0b045e03d62e23bb3af70541be244/#1}{#2}}
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/a44a5f23a6d1b7c707b2044ce3ebfdb9e05536c7/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/a44a5f23a6d1b7c707b2044ce3ebfdb9e05536c7/#1}{#2}}
 
 \newcommand{\T}{\mathcal T}
 \newcommand{\len}[1]{\ell(#1)}
@@ -38,7 +38,9 @@
 \begin{abstract}
 For every fixed order $n\ge 2$, membership in the stratification
 displayed in TLCA problem 14 is $\poly$-complete, even for closed
-terms. The reduction uses one shared identity function per Boolean
+terms. The least order of the closed term constructed from a
+nonempty graph is $n$ if the graph is three-colourable, and
+$n+1$ otherwise. The reduction uses one shared identity per Boolean
 choice. Comparing the lengths of its input and output forces a choice
 that is visible at every call. A chain requires a choice somewhere,
 and ordinary composition forbids a pair of choices. This gives a
@@ -83,7 +85,8 @@ and $e$ edges we construct a closed term of exactly
                   3+(61+20n)m+18e
 \]
 syntax nodes which belongs to $\T_n$ precisely when the graph is
-three-colourable.
+three-colourable. If $m>0$ its least order is $n$ in the positive
+case and $n+1$ in the negative case.
 \end{theorem}
 
 The lower bound uses a property of the identity $\Id=\lambda x.x$.
@@ -94,8 +97,9 @@ This is how one term can represent a choice. The proof must allow
 a short type to grow when it is used. Excluding such growth at the
 outset would lose the polymorphic identity itself.
 
-The reduction and the two promise results are independent of the
-upper bound. For membership in $\poly$ we invoke the finite
+This distinguishes two adjacent levels even when some typing is
+guaranteed. The reduction and the restricted hardness results are
+independent of the upper bound. For membership in $\poly$ we invoke the finite
 certificate theorem of~\cite[Theorem~1.1]{walks}. We state the
 needed version and prove the running time bound in
 \cref{sec:graphs}. Lean checks the term translations and their
@@ -134,8 +138,8 @@ has no quantifier before its outermost arrow.
 Call a type \emph{trimmed} if each of its quantifiers binds at
 level between $1$ and $n$, inclusive, measured in its own body.
 A context is trimmed if each assumption is. We use the following
-form of the normalization argument of~\cite[Lemma~B.1]{walks}
-and~\cite[Section~2]{overlay}.
+form of the normalization argument in~\cite[Lemma~B.1]{walks},
+\cite[Lemma~2.1]{guard} and~\cite[Section~2]{overlay}.
 
 \begin{lemma}[Fixed judgements]\label{lem:interfaces}
 For membership one may require every type in a proof, including
@@ -226,7 +230,8 @@ sequence reaching a bare arrow $A\to B$ gives
 $\len{A}=k$ and $\len{B}\ge k+1$.
 
 \begin{lemma}[Shared identity]\label{lem:jump}
-Suppose $\Gamma\vdash_n \Id:Q$ in trimmed form. If $Q$ opens to
+Let $n\ge1$ and suppose $\Gamma\vdash_n \Id:Q$ in trimmed form.
+If $Q$ opens to
 $A\to B$ with $\len{A}\ge k$, then either $\len{A}=\len{B}$ or
 $Q$ has a jump. In the second case the conclusion covers even calls
 on which no lower bound on the input was imposed.
@@ -327,6 +332,24 @@ the $k$ arguments. The other call $p\,V$ has type $W_k(C)$.
 Use the bracket, abstract $p$, and apply to the projection.
 \end{proof}
 
+\begin{lemma}[The same meet at other orders]\label{lem:other}
+Keep $k=n-1$ and the term in \eqref{eq:meet} fixed.
+At any tested order $j$ with $1\le j\le n$, the forward
+implication of \cref{lem:meet} still holds at a context and result
+trimmed for $j$. At $j=n+1$, if $U:C$ and $V:D$ in a common
+context, then $U\meet V:C$ there, without requiring $C=D$.
+\end{lemma}
+\begin{proof}
+For the first part the projection argument uses only that the
+prospective level $n+1$ exceeds $j$. Neither replacement nor
+contraction needs $j\ge2$. For the second, $P_n$ has type
+$\forall a.(a\to W_k(a))$. In the result the last occurrence
+of $a$ has $k+1$ arrows above it, so its level is $n+1$.
+Use this one assumption for $p$ and open it separately at $C$
+and $D$. The first call returns $C$ after the $k$ ignored
+inputs. The bracket needs only a typing of the second call.
+\end{proof}
+
 \subsection{Groups and conflicts}
 
 Let $L$ be a list of groups, each a list of positions in a finite
@@ -360,8 +383,9 @@ After enumerating $F$ from $0$ to $r-1$, put
 Juxtaposition associates to the left. Every variable is bound.
 
 \begin{lemma}[Shared assumptions]\label{lem:slots}
-The block under $\lambda o$ is typable in some context including
-$o$ if and only if there exist a trimmed such context $\Gamma$
+At any positive order the block under $\lambda o$ is typable
+in some context including $o$ if and only if there exist a
+trimmed such context $\Gamma$
 and trimmed types $Q_i$ with the following properties.
 Each supplier has type $Q_i$ in $\Gamma$. In the common extension
 by all $f_i:Q_i$, each entry has some type. This also holds for
@@ -460,6 +484,57 @@ $B\to B$ and the inner slot at $A\to B$ or $B\to B$ as indicated
 by $S$. All the entries now work together.
 \end{proof}
 
+\subsection{The least order of the same term}
+
+\begin{theorem}\label{th:spectrum}
+Let $n\ge2$ and $H=H_n(F,L,E)$. The set of orders $j\ge0$
+for which $H\in\T_j$ is the interval starting at
+\[
+ \begin{cases}
+ 0 & L\text{ is empty},\\
+ n & L\text{ is nonempty and has an independent hitting set for }E,\\
+ n+1 & L\text{ is nonempty and has no such set}.
+ \end{cases}
+\]
+An empty list of groups is distinct from a list containing an empty
+group.
+\end{theorem}
+
+\begin{proof}
+The rule is monotone in the order since only the upper bound on
+openings changes. If there are no groups, use one atom $b$,
+assign $o:b$ and $f_i:b\to b$, and type all conflict calls
+at $b$. Give the row head the arrow chain taking these results
+and returning $b$. This simple typing works even at zero.
+
+Now suppose there is at least one group. First test the unchanged
+term at $j=n-1$. This order is positive. Use
+\cref{lem:slots,lem:other} to invert the row and every meet.
+In any link the argument $D_k$ has at least $k=j$ result
+arrows. At order $j$ the jump of \cref{lem:jump} would require
+exactly $j-1$ input arrows. Thus the input and output lengths
+are equal at every link. The initial predecessor has length
+at least $n$, so a predecessor of fixed length at least $j$
+reaches the last test, even if the group is empty. As in
+\cref{th:hit}, this test compares lengths $h$ and $h+1$.
+It cannot succeed. The argument includes $n=2$, where the
+tested order is one and a jump would require length zero.
+
+At $n+1$ give $o$ type $O$ and every slot type
+$J=\forall a.(a\to a)$. Each conflict works by opening both uses
+at $O\to O$. Start a group at $D_n:T_n(O)$.
+In fact $R_x(c)$ is typable for any type $X$ of the predecessor
+$x$. Induct on $c$. For the empty list take $x:X$ and
+$\lambda u.x:O\to X$ in \cref{lem:other}. At a link open
+$f_i$ at $T_k(O)\to T_k(O)$ and supply $D_k:T_k(O)$.
+For the other side of the meet take $y:O$. By induction
+$R_y(c)$ has some type, so $\lambda y.[x\mid R_y(c)]$ has
+type $O\to X$. No common domain is required at this order.
+Thus every group and conflict fits under the same assumptions.
+Use \cref{lem:slots} and abstract $o$. Now \cref{th:hit}
+settles the one remaining order $n$.
+\end{proof}
+
 \section{From graphs to closed terms}\label{sec:graphs}
 
 \subsection{Hardness}
@@ -473,7 +548,11 @@ conflicts in \cref{th:hit}, denoting the resulting term by $M_n(G)$.
 A proper colouring selects one position per group. Conversely
 choose any selected position in each group. No colour can be
 selected at both endpoints of an edge. This includes repeated
-edges, loops and isolated vertices.
+edges, loops and isolated vertices. The list of groups is nonempty
+exactly when $m>0$, so \cref{th:spectrum} gives the stated
+least orders. The empty graph instead gives a term of order
+zero. Adding one isolated vertex preserves three-colourability,
+so the reduction can always ensure $m>0$.
 
 Count one node per variable, application or abstraction. Shifting
 indices does not change this count. The meet adds $10+4k$ nodes to
@@ -595,9 +674,10 @@ The three arrows in its group test are
 The final variable can supply both $O\to O$ and $B$. If an adjacent
 vertex selects the same position, the inner call in their conflict
 returns two arrows while the outer one demands one. For a triangle
-choose different positions at its three vertices. Its term has
-$360$ nodes and succeeds. For the complete graph on four vertices
-two vertices must share a colour. Its $515$-node term fails.
+choose different positions at its three vertices. Its $360$-node term has
+least order two. In the complete graph on four vertices two
+vertices must share a colour. Its $515$-node term has least order
+three.
 \end{example}
 
 \subsection{Short reductions and a fixed function}
@@ -609,11 +689,28 @@ at the root. All maximal beta reductions end at $\Id$ in $n+3$ or
 $n+4$ steps, both lengths occur, and every strict reduct belongs to
 $\T_1$. Separately, hardness holds for applications $F\,V$ of two
 closed normal forms with the same $F$ for every $n$ and every graph.
+In either case it is NP-hard to distinguish least order $n$
+from least order $n+1$ under the promise that these are the
+only two possibilities.
 \end{corollary}
 We use the translations of~\cite[Theorem~1.1]{short}
 and~\cite[Corollary~4.3]{fixed}. For clarity,
 \cref{sec:promises} proves both claims directly on the closed
 inputs needed here and verifies the cost of each map.
+
+\begin{remark}[Witnesses for rejection]\label{rem:neg}
+Suppose every rejected term has a polynomial-length witness
+checkable in deterministic polynomial time and no accepted term
+has such a witness. Then $\poly=\mathsf{coNP}$. It suffices
+that the verifier meet these conditions on either family in
+\cref{cor:short}. Given a graph, construct its promised term
+and verify rejection. This puts the complement of
+three-colourability in $\poly$. The reductions from arbitrary
+$\poly$ languages to three-colourability also reduce their
+complements to its complement, so
+$\mathsf{coNP}\subseteq\poly$. Taking complements gives equality.
+This does not preclude quick rejections on individual inputs.
+\end{remark}
 
 \section{A limit on propagating conflicts}\label{sec:positive}
 
@@ -712,8 +809,9 @@ Under $a:J$ the marked term has the same type $X$. Induct on
 the proof, opening $a$ at the old operator type $A\to B$ at
 each application. Its occurrence thus has type
 $(A\to B)\to(A\to B)$ at cost two. No generalization is lost,
-since $J$ has no free atoms. Under $c:O$ use $c$ at $X\to O$.
-Abstract $c$, then the unused $b$ of fresh type $z$, generalize
+since $J$ has no free atoms. Under $c:O$ use $c$ at $X\to O$. Thus $c\,M^a:O$ and
+$\lambda c.c\,M^a:O\to O=E$.
+Abstract the unused $b$ of fresh type $z$, generalize
 $z$ and abstract $a$. For $D$ use $\Id:E$ in place of the
 abstraction over $c$.
 
@@ -814,6 +912,28 @@ respectively. Thus $|F\,V|\le6|M|+50$. Both translations
 are direct traversals with indices bounded by the output size.
 Combining them separately with the graph map proves the two
 polynomial-time reductions.
+
+\subsection{The adjacent orders}
+
+Keep $M$, $Z$ and $F\,V$ fixed at their constructed syntax for
+$n$. Let $m>0$. At $j=n-1\ge1$, any typing of $Z$ would
+still allow the first-domain replacement, by the lower-order
+argument of \cref{lem:other}. Any typing of $F\,V$ still
+reduces to a typing of $H\,\Id$. In either case recovering $M$
+by contraction needs no new opening at cost two. We would have
+$M\in\T_j$, contrary to \cref{th:spectrum}.
+
+At $j=n+1$ we have $M\in\T_j$. The construction of $H:C$
+and the forward typing of $Z$ work at this order with the
+original $k$, since all newly required openings cost at most
+two. For $F\,V$ keep the original $V$ as well. The first
+typing of $V$ works at every order at least two, including
+four when $n=3$. The second typing, when used, was already
+permitted at $n\ge4$. Thus both translations work at $n+1$.
+Together with their equivalences at $n$, this gives the
+two claimed least orders. The promise result does not assert
+that recognizing exact least order on unrestricted terms is
+in $\poly$.
 
 \section{A different choice of scope}\label{sec:scope}
 
@@ -1051,10 +1171,13 @@ Order and membership &
 \code{CopiesChoice}{longVar}{8}, \code{CopiesJump}{endsTogether}{17}, \code{CopiesJump}{identityJump}{26}\\
 \Cref{lem:meet,lem:slots} &
 \code{Return}{firstLocked}{126}, \code{OverlayGate}{gateIff}{74}, \code{OverlapRow}{unpack}{42}\\
+\Cref{lem:other} & \code{OverlayGate}{readGate}{36}, \code{OverlayGate}{split}{66}\\
 Group and conflict &
-\code{CopiesChain}{chain}{16}, \code{CopiesChainRead}{readChain}{15}, \code{CopiesChainRead}{conflictFree}{65}\\
+\code{CopiesChain}{chain}{16}, \code{CopiesChainRead}{readChain}{17}, \code{CopiesChainRead}{conflictFree}{70}\\
 \Cref{th:hit} &
-\code{CopiesChainRead}{readHit}{78}, \code{CopiesChainExact}{buildHit}{33}, \code{CopiesChainExact}{hitExact}{60}\\
+\code{CopiesChainRead}{readHit}{102}, \code{CopiesChainExact}{buildHit}{71}, \code{CopiesChainExact}{hitExact}{84}\\
+\Cref{th:spectrum} &
+\code{CopiesChainRead}{readAt}{85}, \code{CopiesOrder}{hitAbove}{50}, \code{CopiesOrder}{hitSpectrum}{71}\\
 Graph map &
 \code{CopiesThree}{threeTerm}{16}, \code{CopiesThree}{graphHit}{46}, \code{CopiesThree}{threeExact}{66}\\
 Size and controls &
@@ -1062,6 +1185,10 @@ Size and controls &
 \Cref{prop:cert}, equivalence & \code{Colouring}{Colourable}{69}, \code{Colouring}{colouring}{79}\\
 \Cref{cor:short} &
 \code{CopiesShort}{shortGraph}{46}, \code{CopiesShort}{receiverGraph}{56}\\
+Adjacent orders &
+\code{CopiesSpectrum}{threeSpectrum}{8}, \code{CopiesSpectrum}{shortSpectrum}{49}, \code{CopiesSpectrum}{receiverSpectrum}{81}\\
+Boundary cases &
+\code{CopiesSpectrumChecks}{adjacentTwo}{8}, \code{CopiesSpectrumChecks}{crossingFour}{20}, \code{CopiesSpectrumChecks}{emptyVsIsolated}{45}\\
 Conflict template &
 \code{CopiesMaskSize}{maskBound}{41}, \code{CopiesMaskSize}{maskOrder}{48}, \code{CopiesMasks}{maskedExact}{117}\\
 Circuit projection &
@@ -1078,7 +1205,11 @@ Second graph map &
 
 Lean checks both graph reductions, the independent hitting set and
 clause equivalences, closure, syntax sizes, the two promises and
-the circuit transformation with shared gates. Its certificate theorem
+the circuit transformation with shared gates. It proves the exact
+sets of orders for all three graph constructions used in the main
+text by varying the test order on a fixed term. Identifying the
+named notation with de Bruijn terms is a manual step.
+The Lean certificate theorem
 proves equivalence to the finite colouring condition. The reduction
 proofs do not call that theorem or the auxiliary decision machine. The circuit result holds for arbitrary ordered Boolean
 matrices, requiring distinct vertices and both directions in a clique.
