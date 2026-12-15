@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[3]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0430569642a0b045e03d62e23bb3af70541be244/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#2}}}
+\newcommand{\repo}[2]{\href{https://github.com/mhenglein/TLCA-14-stratified-polymorphic-typability/blob/0430569642a0b045e03d62e23bb3af70541be244/#1}{#2}}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\len}[1]{\ell(#1)}
+\newcommand{\ck}[2]{[#1\mid #2]}
+\newcommand{\meet}{\mathbin{\wedge_k}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\Id}{I}
+\newcommand{\poly}{\mathsf{NP}}
+\newcommand{\ptime}{\mathsf P}
+\newcommand{\clq}{\mathsf{CLIQUE}}
+
+\title{The complexity of stratified polymorphic typability}
+\author{TLCA-14-stratified-polymorphic-typability contributors}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed order $n\ge 2$, membership in the stratification
+displayed in TLCA problem 14 is $\poly$-complete, even for closed
+terms. The reduction uses one shared identity function per Boolean
+choice. Comparing the lengths of its input and output forces a choice
+that is visible at every call. A chain requires a choice somewhere,
+and ordinary composition forbids a pair of choices. This gives a
+direct characterization of a family of terms by independent hitting
+sets. Hardness persists for terms with a single redex whose maximal
+reductions all take $n+3$ or $n+4$ steps. Independently of any
+complexity assumption, polynomially many positive implications
+cannot decide rejection from the set of present conflict calls.
+\end{abstract}
+
+\section{The question and the result}\label{sec:intro}
+
+A term can share a function and use it differently each time. How
+much of that freedom can a decision procedure leave implicit?
+Giannini and Ronchi Della Rocca studied inference at fixed orders
+and distinguished it from finding a characterization of the
+typable terms~\cite[pp.~18--19]{tacs}. We study the cost of answering
+the latter question in its displayed form~\cite{tlca}.
+
+Let $\T_n$ be the finite pure lambda terms admitting a type in some
+context at order $n$. The input contains only variables, abstractions
+and applications. Use the usual Curry rules of System~F. In particular
+a type variable may be generalized when it is absent from the free
+type variables of the context. The restricted rule is
+\[
+ \frac{\Gamma\vdash_n M:\forall a.U \qquad
+       \operatorname{level}_a(U)\le n}
+      {\Gamma\vdash_n M:U[V/a]} .
+\]
+For each free occurrence of $a$ in $U$ count one plus the number of
+arrows above it, on either branch. Take the maximum, zero for absence.
+Quantifiers contribute nothing. The replacement $V$ is arbitrary.
+All substitutions avoid capture. We identify bound names up to
+renaming.
+
+\begin{theorem}\label{th:main}
+For each fixed integer $n\ge2$, membership in $\T_n$ is
+$\poly$-complete under polynomial-time many-one reductions.
+The same holds on closed terms. From a graph with $m$ listed vertices
+and $e$ edges we construct a closed term of exactly
+\[
+                  3+(61+20n)m+18e
+\]
+syntax nodes which belongs to $\T_n$ precisely when the graph is
+three-colourable.
+\end{theorem}
+
+The lower bound uses a property of the identity $\Id=\lambda x.x$.
+Count arrows down the result branch of a type. If an identity
+accepts an input of length at least $n-1$ and changes that length,
+every call through the same assumption must cross the same threshold.
+This is how one term can represent a choice. The proof must allow
+a short type to grow when it is used. Excluding such growth at the
+outset would lose the polymorphic identity itself.
+
+The upper bound uses a separate finite certificate theorem
+from~\cite{walks}. The two arguments have different consequences.
+Any polynomial-time characterization would imply $\ptime=\poly$.
+For one precise class of procedures that propagate conflicts we
+can exclude polynomial size unconditionally (\cref{sec:positive}).
+Both results leave open a direct operational characterization of
+\emph{all} terms using their full binding information.
+
+\paragraph{Source convention.}
+We use the same $n$ on both judgements, as in the
+\href{https://tlca.di.unito.it/opltlca/problem14.pdf}{printed display}.
+Under that rule $\Id\,\Id$ is typable even at zero by simple typing.
+This conflicts with a literal reading of the normal-form assertion
+at one in~\cite{tlca}. We have not checked the full journal
+text~\cite{inco} against this convention. We make no claim of
+priority.
+
+\section{A change of length at the identity}\label{sec:identity}
+
+For a type $A$, write $\len{A}$ for the number of arrows on its
+right spine, ignoring every quantifier. Thus
+\[
+ \len{a}=0,\qquad \len{A\to B}=1+\len{B},\qquad
+ \len{\forall a.A}=\len{A}.
+\]
+The spine ends at a single leaf. An \emph{opening} instantiates
+one leading quantifier by the displayed rule. A \emph{bare arrow}
+has no quantifier before its outermost arrow.
+
+\subsection{Inverting a judgement}
+
+We use the following normalization facts from~\cite{walks,overlay}.
+One can test membership with all types \emph{trimmed}, meaning
+that each quantifier binds at level between $1$ and $n$, inclusive.
+Immediately after each term constructor the quantifier rules can be
+taken to be openings followed by generalizations. If the context and
+requested result are already trimmed, one may retain them.
+
+Here are the points of the argument needed below. Delete vacuous and
+over-level binders and replace the occurrences bound by a deleted
+binder by one spare atom. First move the old atoms away from this
+atom. Surviving binders retain their levels. At a deleted introduction
+substitute the spare atom in its premise, using freshness in the
+context. A deleted binder which was actually opened had to be vacuous.
+An introduction immediately followed by elimination can be removed
+by type substitution in the premise. This substitution can be made
+under fresh names and leaves the levels of other bound variables
+unchanged. Restore the original atom names at a fixed trimmed
+interface. The same substitution argument for \emph{term} variables,
+after exposing the arrow of an applied abstraction, permits beta
+reduction at such an interface.
+
+Consequently a variable supplied at $Q$ and used at a bare arrow
+gets that arrow by openings of $Q$ alone. An abstraction typed at a
+bare arrow $A\to B$ has a body at $B$ under its new assumption $A$.
+An abstraction typed at a general $Q$ first produces such an arrow,
+then generalizes. These assertions concern the proof after
+normalization.
+
+\begin{lemma}\label{lem:length}
+A sequence of quantifier rules never decreases length. From length
+at least $n$ it preserves length. If a variable starts at a type
+ending at a free atom, every use has that same length and free
+endpoint.
+\end{lemma}
+\begin{proof}
+Only an opening at the terminal leaf can add length. Reaching the
+leaf of a spine of length $h$ costs $h+1$. A free terminal of the
+assumption cannot be generalized while that assumption remains in
+the context, and opening any other name leaves it in place.
+\end{proof}
+
+Put $k=n-1$. Say that a type $Q$ \emph{has a jump} if every opening
+sequence reaching a bare arrow $A\to B$ gives
+$\len{A}=k$ and $\len{B}\ge k+1$.
+
+\begin{lemma}[Shared identity]\label{lem:jump}
+Suppose $\Gamma\vdash_n \Id:Q$ in trimmed form. If $Q$ opens to
+$A\to B$ with $\len{A}\ge k$, then either $\len{A}=\len{B}$ or
+$Q$ has a jump. In the second case the conclusion covers even calls
+on which no lower bound on the input was imposed.
+\end{lemma}
+\begin{proof}
+Before the final generalizations we have $X\to Y$, with
+$\Gamma,x:X\vdash_n x:Y$. In particular $\len{Y}\ge\len{X}$.
+
+If the spine of $X$ ends at a free atom $a$, the spine of $Y$ has
+the same length and ends at the same $a$ by \cref{lem:length}.
+Generalizing over the arrow either leaves both leaves free or binds
+both to the same quantifier. This uses binder identity even when the
+numbers of intervening quantifiers differ. Opening a different binder
+changes neither spine. Opening the common binder appends the very
+same spine at both leaves. Its internal binders cannot be captured by
+later openings. Thus the two lengths agree at every bare arrow.
+
+Otherwise the leaf is bound inside $X$. Generalizing over the arrow
+and then opening it cannot reach that leaf. Hence
+$\len{X}=\len{A}\ge k$. Now the result leaf of $Y$ lies below at
+least $k+1$ arrows of $X\to Y$, including the outer arrow. An
+opening from outside that arrow cannot reach it either. Thus the
+two lengths are fixed in all instances. If $\len{X}\ge n$, the
+use of $x$ at $Y$ preserves length by \cref{lem:length}. A change
+therefore forces $\len{X}=k$ and $\len{Y}\ge k+1$.
+\end{proof}
+
+\section{A term for a family of choices}\label{sec:terms}
+
+\subsection{Two pure lambda expressions}
+
+Use fresh names for all auxiliary binders. Let
+$P_n=\lambda x_1\ldots x_n.x_1$ and set
+\begin{align}
+ \ck{U}{V} &=(\lambda z.U)\,V, \nonumber\\
+ U\meet V &=
+   (\lambda p.\ck{p\,U\,\underbrace{\Id\cdots\Id}_{k}}{p\,V})\,P_n .
+ \label{eq:meet}
+\end{align}
+The first expression returns $U$ and checks $V$. At a fixed trimmed
+context and result it is typable precisely when $U$ has that result
+and $V$ has some type. Invert the unused abstraction, remove its
+unused assumption and replay the quantifier rules above the
+application. Conversely weaken the typing of $U$ by the type of $V$.
+
+\begin{lemma}[Common type, {\cite{overlay}}]\label{lem:meet}
+At a fixed trimmed context and trimmed result $C$, the term
+$U\meet V$ has type $C$ precisely when both $U$ and $V$ have type $C$.
+\end{lemma}
+\begin{proof}
+The first domain of the shared projection is fixed at order $n$.
+Indeed, follow the first variable of $P_n$ through the $n-1$
+ignored inputs. Each free atom of its assumption persists in the
+result. It cannot be generalized while that assumption is in scope,
+and opening other binders preserves its occurrences. After the first
+abstraction, one copy is below at least $n$ arrows. A quantifier
+binding it there would cost at least $n+1$. Thus no leading opening
+of the projection's trimmed type changes the first domain.
+This is the projection argument of~\cite{guard}.
+
+Invert the two calls of $p$ in \eqref{eq:meet}. Because the domains
+agree, the proof for $V$ can replace that for $U$ in the returning
+call, keeping its entire continuation. Substitute the supplied
+projection into the original call and the changed one. Reduction
+gives $U$ and $V$ at the same result. Replay the same outer
+quantifier rules to obtain $C$ in each case.
+
+Conversely give $P_n$ type $C\to W_k(C)$ where $W_0(C)=C$ and
+$W_{r+1}(C)=\forall b.(b\to W_r(C))$ with fresh $b$. Open each
+waiting input at a type of $\Id$. These openings cost two.
+\end{proof}
+
+\subsection{Groups and conflicts}
+
+Let $L$ be a list of groups, each a list of positions in a finite
+set $F$. Let $E$ be a list of ordered pairs from $F$. An
+\emph{independent hitting set} is a subset $S$ of $F$ meeting every
+group and containing no pair from $E$. A loop forbids its position.
+An empty group cannot be met.
+
+Bind one variable $o$ around the whole construction. Write
+$D_j=\lambda u_1\ldots u_j.o$. For each $i\in F$ bind a separate
+$f_i$, supplied with $\Id$. With $x$ the current predecessor define
+\begin{align}
+ R_x([])&= x\meet(\lambda u.x),\label{eq:last}\\
+ R_x(i::c)&=\bigl(f_i\meet(\lambda y.\ck{x}{R_y(c)})\bigr)D_k,
+ \label{eq:link}\\
+ G(c)&=(\lambda x.R_x(c))D_n,\qquad
+ J(i,j)=f_j\,(f_i\,o).\label{eq:tests}
+\end{align}
+Here $i::c$ prefixes $i$ to a list. Each occurrence of $y$ in the
+recursion is fresh. In particular \eqref{eq:last} compares two uses
+of \emph{one variable}, even for an empty group.
+
+Collect the $G(c)$, then the $J(i,j)$, in a list $t_1,\ldots,t_q$.
+Write $\row=\lambda h.h\,t_q\cdots t_1$ with $h$ fresh.
+After enumerating $F$ from $0$ to $r-1$, put
+\[
+ H_n(F,L,E)=
+ \lambda o.(\lambda f_{r-1}\ldots f_0.\row)
+               \underbrace{\Id\cdots\Id}_{r}.
+\]
+Juxtaposition associates to the left. Every variable is bound.
+
+A typing of this block gives one common collection of assumptions
+$Q_i$ for the $f_i$, with each $\Id$ typable at its $Q_i$.
+To see this, invert the applications from the outside in. Record
+the actual argument types and the openings after each application.
+An intermediate result used as a function cannot end with
+generalization. Invert the corresponding abstractions in order,
+performing the recorded openings on their bodies under the new
+assumptions. This yields the row in one environment. Inverting its
+applications gives each entry there after dropping the unused $h$.
+This argument also works with other suppliers~\cite{overlay}.
+
+Conversely if the entries have types in that same environment, give
+$h$ type $O=\forall a.a$. Open it at the function type accepting
+those entries in order and returning $O$. Then abstract the slots,
+supply the identities and abstract $o$. The closed term never needs
+a closed inhabitant of $O$.
+
+\begin{theorem}\label{th:hit}
+For every $n\ge2$ and every finite input $(F,L,E)$,
+\[
+       H_n(F,L,E)\in\T_n
+       \quad\Longleftrightarrow\quad
+       (F,L,E)\text{ has an independent hitting set}.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that the term has a typing. Choose the common $Q_i$
+just described and take $S$ to be the positions where $Q_i$ has a
+jump.
+
+The initial predecessor in each group has length at least $n$,
+because $D_n$ begins with $n$ abstractions. At \eqref{eq:link} both
+sides of the meet have one actual arrow $A\to B$, by
+\cref{lem:meet}. The argument $D_k$ forces $\len{A}\ge k$.
+In the right abstraction, $y$ has type $A$, $x$ can be used at $B$,
+and the rest of the chain must be typable there. If $x$ has length
+at least $n$ and $i\notin S$, \cref{lem:length,lem:jump} give
+$\len{A}=\len{B}\ge n$. Thus a group missing $S$ would end with
+a long predecessor, say of length $h\ge n$. Every use of it has
+length $h$, while $\lambda u.x$ always has length $h+1$.
+This contradicts \eqref{eq:last} and \cref{lem:meet}.
+
+If $i,j\in S$, every bare use of $f_i$ returns at least $n$ arrows.
+Further quantifier rules cannot shorten that result. Every bare use
+of $f_j$ accepts exactly $k$ arrows. Hence $J(i,j)$ could not be
+typed, proving independence.
+
+For the converse take an independent hitting set $S$. Define
+\[
+  T_0(U)=U,\quad T_{j+1}(U)=O\to T_j(U),\qquad
+  A=\forall a.T_k(a),\qquad B=T_n(O).
+\]
+Assign $o:O$ and give each $f_i$ the type
+\[
+ Q_i=\begin{cases}
+      A\to B & i\in S,\\
+      \forall a.(a\to a) & i\notin S .
+     \end{cases}
+\]
+Both are types of $\Id$. For the first, open the parameter of
+type $A$ at $O\to O$. This costs $k+1=n$ and gives exactly $B$.
+For the second, an opening costs two. Also $D_n:B$ and $D_k:A$.
+For the latter type, use $o$ at a fresh atom under the ignored
+inputs of type $O$ and generalize. Thus $D_k$ can also have type $B$.
+
+Start each chain at $B$. Before the first selected position use
+$B\to B$ at a link, at each selected position use $A\to B$, and at
+all other subsequent positions use $A\to A$. In each case the new
+parameter gets the domain, the predecessor can take the codomain
+and $D_k$ supplies the domain. A predecessor at $A$ can always give
+$B$, so several selected positions cause no difficulty. At the end
+the predecessor has type $A$. Use it at $B$ on the left of
+\eqref{eq:last} and at $T_k(O)$ under the extra abstraction on the
+right, giving the same $B$ there.
+
+For a conflict call with $j\in S$, the inner slot is unselected.
+Use it at $A\to A$ on $o:A$. Otherwise use the outer slot at
+$B\to B$ and the inner slot at $A\to B$ or $B\to B$ as indicated
+by $S$. All the entries now work together.
+\end{proof}
+
+\section{From graphs to closed terms}\label{sec:graphs}
+
+\begin{proof}[Proof of \cref{th:main}]
+Give every vertex $v$ of $G$ the group
+$((v,0),(v,1),(v,2))$.
+For an edge $(v,w)$ include the three
+conflicts $((v,j),(w,j))$, $0\le j<3$. Use these groups and
+conflicts in \cref{th:hit}, denoting the resulting term by $M_n(G)$.
+A proper colouring selects one position per group. Conversely
+choose any selected position in each group. No colour can be
+selected at both endpoints of an edge. This includes repeated
+edges, loops and isolated vertices.
+
+Count one node per variable, application or abstraction. Shifting
+indices does not change this count. The meet adds $10+4k$ nodes to
+the combined size of its operands. The last test has size $13+4k$
+and every link adds $17+5k$. Binding the initial predecessor adds
+$k+4$, so a group of length $j$ costs $(17+5k)(j+1)$. A conflict
+costs five. The row adds one application per entry and two nodes
+for its head and binder. Each supplied slot adds four, and binding
+$o$ adds one. Thus for $m$ vertices and $e$ edges the size is
+\[
+  3+4(3m)+\bigl(4(17+5k)+1\bigr)m+6(3e)
+       =3+(61+20n)m+18e .
+\]
+At fixed $n$ one pass over explicit vertex and edge lists suffices
+to emit the blocks, up to indexing and writing the output.
+All variable indices are bounded by its size, since the term is
+closed. Binary indices therefore cost $O_n(\log(m+e+2))$ bits each.
+This proves polynomial-time hardness by graph three-colourability
+\cite[Theorem~2.1, pp.~248--249]{gjs}.
+
+For membership in $\poly$ we use the certificate theorem
+of~\cite{walks}. At fixed $n$ it supplies a finite alphabet and
+one letter per syntax node. The letter specifies bounded paths of
+positions at which sharing changes. The test builds a graph of
+$O_n(N)$ sites and $O_n(N^2)$ tests for a term of $N$ nodes.
+In the open case keep only free slots actually used, comparing
+their binary indices before assigning consecutive numbers. Unused
+slots can be filled by one fresh atom. Close equalities under
+transitivity and matching children of equal parents. At most
+quadratically many new pairs can appear, and a pass over triples
+and edge pairs takes polynomial time. Reject incompatible labels
+or a downward cycle. On the resulting acyclic graph propagate sets
+of forbidden names and minimum binder depths in topological order.
+These are the remaining two checks of~\cite{walks}. All four are
+polynomial in the input length for a supplied certificate.
+\end{proof}
+
+\begin{example}\label{ex:two}
+At order two take $O=\forall a.a$, $A=\forall a.(O\to a)$ and
+$B=O\to O\to O$. Select the middle position of one vertex.
+The three arrows in its group test are
+\[
+                     B\to B,\quad A\to B,\quad A\to A.
+\]
+The final variable can supply both $O\to O$ and $B$. If an adjacent
+vertex selects the same position, the inner call in their conflict
+returns two arrows while the outer one demands one. For a triangle
+choose different positions at its three vertices. Its term has
+$360$ nodes and succeeds. For the complete graph on four vertices
+two vertices must share a colour. Its $515$-node term fails.
+\end{example}
+
+\subsection{Short reductions and a fixed function}
+
+\begin{corollary}\label{cor:short}
+For each fixed $n\ge2$, membership remains $\poly$-hard even under
+the following promise. The input is closed and has just one redex,
+at the root. All maximal beta reductions end at $\Id$ in $n+3$ or
+$n+4$ steps, both lengths occur, and every strict reduct belongs to
+$\T_1$. Separately, hardness holds for applications $F\,V$ of two
+closed normal forms with the same $F$ for every $n$ and every graph.
+\end{corollary}
+\begin{proof}
+Apply the construction of~\cite{short} at $k=n-1$ to $M=M_n(G)$.
+It has the stated reduction behaviour and is in $\T_n$ precisely
+when $M$ is in $\T_n$ or $k+2\le n$. The latter inequality is
+false. To check the cost of this use of the construction, mark each
+application $U\,V$ recursively as $a\,U'\,V'$ with a fresh variable
+$a$. This adds two nodes per application. Closing free variables
+costs nothing here. The payload
+$\lambda a b c.c\,M'$ thus has at most $3|M|+5$ nodes. The wrapper
+of~\cite{short} adds $16+4k$ nodes, independently of $M$.
+
+For the second statement use the one-entry case of~\cite{fixed}
+with the same payload and $\Id$. Its receiver is the fixed term
+\[
+  F=\lambda r.r\,P_3\,P_2\,(r\,P_3\,(\lambda x y.y)).
+\]
+The payload applied to $\Id$ preserves and reflects membership
+at $n$ by~\cite{short}. The normal argument $V$ of~\cite{fixed}
+contains at most two copies of the payload. The entire application
+has at most $6|M|+50$ nodes. Both maps are direct traversals of
+finite syntax with fresh indices, hence polynomial time.
+\end{proof}
+
+\section{A limit on propagating conflicts}\label{sec:positive}
+
+Consider a fixed family of groups and a fixed list of possible
+conflicts. A Boolean input for each possible conflict says whether
+that call occurs in the row. The task is to decide \emph{rejection}.
+Adding more calls can only turn acceptance into rejection. Can
+one compute rejection efficiently by combining only positive
+information about the calls present?
+
+\begin{theorem}\label{th:mono}
+For every fixed $n\ge2$ there is no polynomial-size family of
+monotone Boolean circuits computing rejection for all such templates
+of $H_n$. Size may be measured against the full template including
+all possible calls. Wiring may be chosen separately for each
+template. The gates are binary AND and OR, with constants permitted.
+\end{theorem}
+\begin{proof}
+Use $s$ groups with $m$ positions each. A position $(i,v)$ chooses
+a vertex $v$ of a graph on $m$ vertices for group $i$. Allow all
+$(sm)^2$ ordered pairs of positions as potential conflicts. Given
+an adjacency matrix $g$, supply the bit
+\[
+ b_{iv,jw}=
+ \begin{cases}
+  0 & i=j,\\
+  1 & i\ne j,\ v=w,\\
+  1-g_{vw} & i\ne j,\ v\ne w.
+ \end{cases}
+\]
+Selecting one position per group now chooses $s$ distinct, mutually
+adjacent vertices. Conversely such vertices meet all groups without
+a conflict. By \cref{th:hit}, acceptance is exactly
+$\clq(m,s)$ on simple undirected graphs.
+
+Dualize a proposed rejection circuit. Interchange AND and OR,
+complement the constants, and replace each conflict input by its
+complement in the display above. Each replacement is a constant or a
+positive graph bit. By induction over the gates this computes
+acceptance with exactly the same gate count. Identify opposite
+matrix entries and fix the diagonal to zero. The resulting monotone
+circuit computes ordinary $\clq(m,s)$.
+
+The full template has $sm$ slots, $s$ groups of length $m$ and
+$(sm)^2$ calls, so its size is polynomial in $m$ for $s\le m$,
+also with binary indices. For sufficiently large $m$ take
+\[
+           s=\left\lfloor\frac14(m/\log m)^{2/3}\right\rfloor .
+\]
+Alon and Boppana~\cite[Theorem~3.9, p.~12]{ab}, building on
+Razborov's method, give a lower bound
+$\exp(\Omega((m/\log m)^{1/3}))$ for these monotone circuits.
+This contradicts any polynomial bound.
+\end{proof}
+
+In particular, suppose a fixed template supplies a list of facts
+and ground implications with positive premises. Start from fixed
+facts and the present calls. Derive new facts until none can be
+added, accepting a designated fact as evidence of rejection.
+With $q$ possible facts, $q$ simultaneous rounds suffice. Each
+round takes one conjunction per implication and one disjunction
+per conclusion, including the old value. Splitting these into
+binary gates costs polynomial size if the full list of premises
+and facts has polynomial size. \Cref{th:mono} excludes this procedure.
+
+The restriction concerns the available information. In particular
+a rule that sees the absence of a call, uses its position in a
+compacted list, or makes a nonmonotone choice on the original term
+is outside the argument. Monotonicity of the \emph{answer} does
+not force a monotone implementation.
+
+\appendix
+\section{A different choice of scope}\label{sec:scope}
+
+There is a second way to encode a Boolean choice. It illustrates a
+boundary that the identity argument avoids. A variable can change
+when its enclosing function is used, or later when an argument of
+that function is used. The following terms separate these two
+possibilities at order three and above.
+
+\subsection{A clause language}
+
+Again bind $o$ and collect entries in one row. This time supply
+$P_n$ independently to each slot $p_i$. Put
+\[
+ b_i=p_i\,o\,\underbrace{\Id\cdots\Id}_{k},
+ \qquad L_x(t)=\lambda x.\ck{\Id}{t},
+ \qquad K_i(x,t)=(b_i\meet L_x(t))\,\Id .
+\]
+For each position include the three entries
+\begin{equation}\label{eq:cal}
+ p_i\,L_x(x\,o),\qquad K_i(x,x\,p_i),\qquad
+ K_i(x,x\,(\lambda u.p_i)).
+\end{equation}
+Write $U_i(x,t)=p_i\,L_x(t)$ and
+$V_i(y,t)=b_i\,(\lambda y.\ck{y}{t})$.
+Each Boolean clause on flags $c_i$ adds one entry as follows.
+\begin{align*}
+ \neg c_i\lor\neg c_j &\quad U_i(x,U_j(z,x\,o\meet z\,o)),\\
+ c_i\lor c_j &\quad V_i(y,V_j(w,y\meet w)),\\
+ \neg c_i\lor c_j\lor c_r
+   &\quad V_j(y,V_r(w,K_i(x,\ck{x\,y}{x\,w}))).
+\end{align*}
+All local binders are fresh, also at repeated indices.
+
+\begin{proposition}\label{prop:clauses}
+For every $n\ge3$ this term belongs to $\T_n$ exactly when the
+given clauses have a common satisfying assignment. At $n=2$,
+typability implies that the all-false assignment satisfies them.
+\end{proposition}
+
+\begin{proof}
+Write $B_i$ for the fixed first domain of $p_i$ as in the proof of
+\cref{lem:meet}. In particular every $p_i\,t$ requires $t:B_i$.
+Any use of $b_i$ at a bare arrow must open $B_i$ to that arrow.
+Indeed, replace $o$ at that one input by a fresh variable of type
+$B_i$. This type is the actual domain in the typing of the slot,
+so a name fresh for the slot is fresh for $B_i$ as well. Use the
+supplied projection at the selected head occurrence, keeping the
+other assumptions. Reduction returns the new variable at the
+demanded arrow, proving the assertion by inversion.
+
+Call an arrow type with possible leading quantifiers \emph{marked}
+if the right spine of its first domain ends at a leaf bound by one
+of those leading quantifiers. If unmarked, opening the leading
+quantifiers preserves the length of that domain and cannot change
+its endpoint. If marked, inversion of a lambda at this type gives
+a parameter ending at a fresh atom before the final generalizations.
+The atom is absent from the surrounding context by the introduction
+rule. Moreover opening a binder outside a nested arrow cannot
+change whether that arrow is marked. An internal reference remains
+bound there, and an outside replacement cannot be captured.
+
+Fix a position and write $B=B_i$. Invert the first entry of
+\eqref{eq:cal} to obtain the generic arrow for $B$ with domain $X$.
+The parameter at $X$ can act on $o$. In fact $X$ has an arrow after
+its prefix. Otherwise a free endpoint could not act as a function,
+and a locally bound endpoint would stay arrowless under the outer
+openings. The latter case contradicts either of the other two entries,
+since the final $\Id$ must have that opened domain. Those two tests
+give bare instances $A\to R$ of $B$ with $\Id:A$, where the
+parameter of type $A$ accepts inputs of lengths $h$ and $h+1$,
+respectively. Here $h\ge n$ is the length of the shared type of
+$p_i$, by the $n$ initial abstractions of $P_n$ and
+\cref{lem:length}.
+
+Set $c_i$ true if $X$ is unmarked. In this case both opened $A$'s
+are unmarked. Their first domains have lengths $h$ and $h+1$,
+respectively. Since $\Id:A$, its parameter at either of these long
+lengths must be returned at the very same length. Consequently the
+two $A$'s have lengths $h+1$ and $h+2$. The first domain of $B$
+has changed length, so $B$ is marked. This requires a leading
+binder reaching through the arrow of $B$ and at least one arrow
+of $X$, hence level at least three. At two every flag is false.
+
+For a true flag, $x$ in $U_i$ ends at a fresh atom, hence so does
+$x\,o$. For a false flag, the opened parameter type in $V_i$ is
+marked, so $y$ ends at a fresh atom. In each of the first two
+clause tests, a falsifying assignment would require the same type
+at two distinct fresh endpoints. In the last test a true $c_i$
+leaves the parameter of $K_i$ unmarked. The two inputs of $x$
+cannot then end at different free atoms. If both $c_j$ and $c_r$
+were false their nested binders would require just that.
+This proves necessity.
+
+Conversely put $o:O$, let $C=O\to O$, and assign the projection
+in slot $i$ the type $B_i\to W_k(B_i)$ with
+\[
+ B_i=
+ \begin{cases}
+   \forall a.((a\to a)\to C) & c_i\text{ true},\\
+   (\forall a.(a\to a))\to C & c_i\text{ false}.
+ \end{cases}
+\]
+The outer choice costs three. The inner one costs two.
+Use $o:B_i$ to read $b_i$ at $B_i$. For $U_i$ the parameter
+is a generic $a\to a$ in the true case, and a polymorphic identity
+in the false case. For $V_i$ give $y$ type $O$ in the true case,
+and a fresh generic atom in the false case. In the latter case
+generalize the resulting identity. For the first two clause tests,
+one flexible side suffices to give the other side's result type.
+At $K_i$ use the actual type of its test argument for $a$ in
+the true case. For the ternary test choose a common type for $y,w$,
+possible because at least one of them has type $O$ when $c_i$ is
+true. In the false case the two occurrences of $x$ open independently.
+In either case the final $\Id$ has the required domain. The same
+choices give \eqref{eq:cal}, using $o$ at the requested type.
+\end{proof}
+
+For a vertex with three colour flags $a,b,c$, add a helper $h$ and
+the clauses $h\lor a$ and $\neg h\lor b\lor c$. Forbid pairs of
+colours at a vertex and equal colours across an edge. One may take
+$h=\neg a$. This gives another graph reduction at $n\ge3$ with
+$3+(432+95k)m+(93+12k)e$ nodes. At order two it rejects even a
+single isolated vertex because $h\lor a$ cannot hold with every
+flag false. The construction in \cref{sec:terms} removes this
+obstruction.
+
+\section{Formal verification}\label{sec:verify}
+
+The Lean formalization uses de Bruijn indices for variables in the
+term and for bound type variables. Free type atoms have names.
+The translated terms contain no types. The following links point
+to definitions and proofs in a fixed revision. The subscript of
+$H_n$ is represented by the argument $k=n-1$ of
+\code{CopiesChain}{hitTerm}{34}. The graph translation takes $n$
+itself.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Selected declarations\\
+\midrule
+Order and membership &
+\code{Syntax}{level}{56}, \code{Syntax}{Typable}{75}, \code{Normalize}{normalize}{117}\\
+\Cref{lem:length,lem:jump} &
+\code{CopiesChoice}{longVar}{8}, \code{CopiesJump}{endsTogether}{17}, \code{CopiesJump}{identityJump}{26}\\
+\Cref{lem:meet} and slots &
+\code{Return}{firstLocked}{126}, \code{OverlayGate}{gateIff}{74}, \code{OverlapRow}{unpack}{42}\\
+Group and conflict &
+\code{CopiesChain}{chain}{16}, \code{CopiesChainRead}{readChain}{15}, \code{CopiesChainRead}{conflictFree}{65}\\
+\Cref{th:hit} &
+\code{CopiesChainRead}{readHit}{78}, \code{CopiesChainExact}{buildHit}{33}, \code{CopiesChainExact}{hitExact}{60}\\
+Graph map &
+\code{CopiesThree}{threeTerm}{16}, \code{CopiesThree}{graphHit}{46}, \code{CopiesThree}{threeExact}{66}\\
+Size and controls &
+\code{CopiesChainSize}{threeSize}{63}, \code{CopiesChainClosed}{threeClosed}{39}, \code{CopiesChainChecks}{atTwo}{14}\\
+Certificate criterion & \code{Colouring}{colouring}{79}\\
+\Cref{cor:short} &
+\code{CopiesShort}{shortGraph}{46}, \code{CopiesShort}{receiverGraph}{56}\\
+Conflict template &
+\code{CopiesMaskSize}{maskBound}{41}, \code{CopiesMaskSize}{maskOrder}{48}, \code{CopiesMasks}{maskedExact}{117}\\
+Circuit projection &
+\code{CopiesCircuit}{dualGates}{52}, \code{CopiesCircuit}{projectClique}{103}, \code{CopiesMaskChecks}{circuitWorks}{29}\\
+\Cref{prop:clauses} &
+\code{CopiesChoice}{dichotomy}{69}, \code{CopiesExact}{exactClauses}{39}, \code{CopiesTwo}{allInner}{44}\\
+Second graph map &
+\code{CopiesGraph}{graphExact}{98}, \code{CopiesSize}{graphSize}{75}, \code{CopiesTwo}{graphTwo}{61}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean checks the equivalences, closure, constructor counts and bounds,
+the reduction promises, and the circuit transformation with shared
+gates. The circuit result holds for arbitrary ordered Boolean
+matrices, requiring distinct vertices and both directions in a clique.
+Restriction to simple graphs, binary encoding costs, the running
+time of the verifier, the simulation of positive rules and the
+external complexity theorems are ordinary mathematics.
+
+Use Lean and Lake 4.33.1 and run \texttt{python3 scripts/check\_formal.py}
+at the \repo{README.md}{repository root}. The check compares
+\repo{formal/audit.json}{individual axiom inventories} and replays
+the proofs in a fresh kernel. The permitted axioms are propositional
+extensionality, classical choice and quotient soundness. Codex
+developed the article and formalization.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{tlca}
+\href{https://tlca.di.unito.it/opltlca/opltlcasu21.html}{Problem 14}.
+\emph{TLCA List of Open Problems}, 2014 snapshot.
+Submitted by S.~Ronchi Della Rocca in 1994.
+
+\bibitem{tacs}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1007/3-540-54415-1_39}{Type inference in polymorphic type discipline}.
+In \emph{TACS 1991}, pp.~18--37, 1991.
+
+\bibitem{inco}
+P.~Giannini and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1006/inco.1994.1015}{A type inference algorithm for a stratified polymorphic type discipline}.
+\emph{Information and Computation} 109(1--2), 115--173, 1994.
+
+
+\bibitem{walks}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/walks.pdf}{Bounded colours and forbidden walks for stratified polymorphism}.
+Companion paper, 2026.
+
+\bibitem{guard}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/guard.pdf}{Copying arguments and following a binding through reduction}.
+Companion paper, 2026.
+
+\bibitem{short}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/short.pdf}{One redex suffices for stratified typability}.
+Companion paper, 2026.
+
+\bibitem{overlay}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/overlay.pdf}{When can two calls share an input? A graph test and its limit}.
+Companion paper, 2026.
+
+\bibitem{fixed}
+TLCA-14-stratified-polymorphic-typability contributors.
+\repo{output/pdf/fixed.pdf}{One receiver for simultaneous polymorphic use}.
+Companion paper, 2026.
+
+\bibitem{gjs}
+M.~R. Garey, D.~S. Johnson and L.~Stockmeyer.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{Some simplified NP-complete graph problems}.
+\emph{Theoretical Computer Science} 1(3), 237--267, 1976.
+
+\bibitem{ab}
+N.~Alon and R.~B. Boppana.
+\href{https://doi.org/10.1007/BF02579196}{The monotone circuit complexity of Boolean functions}.
+\emph{Combinatorica} 7(1), 1--22, 1987.
+\end{thebibliography}
+\endgroup
+\end{document}
