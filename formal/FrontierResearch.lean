@@ -61,3 +61,4 @@ import FrontierResearch.SmallBoundaryFull
 import FrontierResearch.SmallCallsGuard
 import FrontierResearch.OverlayExamples
 import FrontierResearch.OverlayFixed
+import FrontierResearch.CrossingGraph

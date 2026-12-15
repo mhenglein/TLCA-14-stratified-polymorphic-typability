@@ -70,18 +70,19 @@ theorem Edge.finish (e : Edge) (c : Ready n Γ) (m : Trim n a)
   · exact run c m d (deliver k u).arg
   · exact run c m d (deliver k u).fn
 
+theorem unchanged (k i : Nat) (t : Term) : Relay.Insert k i t t := by
+  induction t generalizing i with
+  | var => exact .var
+  | app _ _ x y => exact .app (x _) (y _)
+  | lam _ ih => exact .lam (ih _)
+
 theorem Edge.insert (e : Edge) (c : Clean (.scope 0) Γ) (hi : k+2 ≤ n)
     (h : Deriv n Γ (e.plug u) a) :
     Deriv n (selector k::Γ) (e.call k u) a := by
   have cp := List.forall_mem_cons.mpr ⟨selectorClosed k,c⟩
   apply Insert.replay _ (h.shift c) cp (i := 0) rfl hi
-  have same (t : Term) (i : Nat) : Relay.Insert k i t t := by
-    induction t generalizing i with
-    | var => exact .var
-    | app _ _ x y => exact .app (x i) (y i)
-    | lam _ ih => exact .lam (ih _)
   cases e with
-  | arg => exact .app (same _ _) .copy
-  | fn => exact .app .copy (same _ _)
+  | arg => exact .app (unchanged _ _ _) .copy
+  | fn => exact .app .copy (unchanged _ _ _)
 
 end FrontierResearch.Crossing

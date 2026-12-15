@@ -26008,6 +26008,442 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.Family.All.mapAll",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.Family.All.pick",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.build",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.read",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.Edge.swap",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.Edge.finish",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.unchanged",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.Edge.insert",
+      "module": "FrontierResearch.CrossingFamily",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.combine",
+      "module": "FrontierResearch.CrossingEdge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.bind",
+      "module": "FrontierResearch.CrossingEdge",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.distribute",
+      "module": "FrontierResearch.CrossingEdge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.locked",
+      "module": "FrontierResearch.CrossingEdge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.free",
+      "module": "FrontierResearch.CrossingEdge",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.threshold",
+      "module": "FrontierResearch.CrossingSwitch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.sharp",
+      "module": "FrontierResearch.CrossingSwitch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.ensureKeeps",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.traceUse",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.ensureReads",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.findTrail",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.inside",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.localIff",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.recover",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.sendBody",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.discharge",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.sendLocal",
+      "module": "FrontierResearch.CrossingLeaf",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.Family.All.zip",
+      "module": "FrontierResearch.CrossingScope",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.commonScope",
+      "module": "FrontierResearch.CrossingScope",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.localScope",
+      "module": "FrontierResearch.CrossingScope",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.accepts",
+      "module": "FrontierResearch.CrossingDelay",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.copyTrail",
+      "module": "FrontierResearch.CrossingDelay",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.grow",
+      "module": "FrontierResearch.CrossingDelay",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.impossible",
+      "module": "FrontierResearch.CrossingDelay",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.expose",
+      "module": "FrontierResearch.CrossingDelay",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.reject",
+      "module": "FrontierResearch.CrossingDelay",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.unshift",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.finishPair",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.gather",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.scatter",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.pairLocked",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.insertPair",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.pairFree",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.atEndpoints",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.sameFold",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.rewire",
+      "module": "FrontierResearch.CrossingPair",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.live",
+      "module": "FrontierResearch.CrossingBoundary",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.deep",
+      "module": "FrontierResearch.CrossingBoundary",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.omitted",
+      "module": "FrontierResearch.CrossingBoundary",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.edgeMatters",
+      "module": "FrontierResearch.CrossingBoundary",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.Cut.exact",
+      "module": "FrontierResearch.CrossingGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.Path.exact",
+      "module": "FrontierResearch.CrossingGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.criterion",
+      "module": "FrontierResearch.CrossingGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.examplePath",
+      "module": "FrontierResearch.CrossingGraph",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Crossing.instanceIff",
+      "module": "FrontierResearch.CrossingGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Crossing.controls",
+      "module": "FrontierResearch.CrossingGraph",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
