@@ -70,9 +70,9 @@ type variables of the context. The restricted rule is
 \]
 For each free occurrence of $a$ in $U$ count one plus the number of
 arrows above it, on either branch. Take the maximum, zero for absence.
-Quantifiers contribute nothing. The replacement $V$ is arbitrary.
-All substitutions avoid capture. We identify bound names up to
-renaming.
+Quantifiers contribute nothing. The replacement $V$ may be any
+well-formed type, including one with free type variables. Substitution
+avoids capture. We identify bound names up to renaming.
 
 \begin{theorem}\label{th:main}
 For each fixed integer $n\ge2$, membership in $\T_n$ is
@@ -94,9 +94,15 @@ This is how one term can represent a choice. The proof must allow
 a short type to grow when it is used. Excluding such growth at the
 outset would lose the polymorphic identity itself.
 
-The upper bound uses a separate finite certificate theorem
-from~\cite{walks}. The two arguments have different consequences.
-Any polynomial-time characterization would imply $\ptime=\poly$.
+The reduction and the two promise results are independent of the
+upper bound. For membership in $\poly$ we invoke the finite
+certificate theorem of~\cite[Theorem~1.1]{walks}. We state the
+needed version and prove the running time bound in
+\cref{sec:graphs}. Lean checks the term translations and their
+equivalences. The complexity deductions are mathematical arguments
+using the graph and circuit results of~\cite{gjs,ab}.
+
+A polynomial-time test for all terms would imply $\ptime=\poly$.
 For one precise class of procedures that propagate conflicts we
 can exclude polynomial size unconditionally (\cref{sec:positive}).
 Both results leave open a direct operational characterization of
@@ -125,33 +131,82 @@ has no quantifier before its outermost arrow.
 
 \subsection{Inverting a judgement}
 
-We use the following normalization facts from~\cite{walks,overlay}.
-One can test membership with all types \emph{trimmed}, meaning
-that each quantifier binds at level between $1$ and $n$, inclusive.
-Immediately after each term constructor the quantifier rules can be
-taken to be openings followed by generalizations. If the context and
-requested result are already trimmed, one may retain them.
+Call a type \emph{trimmed} if each of its quantifiers binds at
+level between $1$ and $n$, inclusive, measured in its own body.
+A context is trimmed if each assumption is. We use the following
+form of the normalization argument of~\cite[Lemma~B.1]{walks}
+and~\cite[Section~2]{overlay}.
 
-Here are the points of the argument needed below. Delete vacuous and
-over-level binders and replace the occurrences bound by a deleted
-binder by one spare atom. First move the old atoms away from this
-atom. Surviving binders retain their levels. At a deleted introduction
-substitute the spare atom in its premise, using freshness in the
-context. A deleted binder which was actually opened had to be vacuous.
-An introduction immediately followed by elimination can be removed
-by type substitution in the premise. This substitution can be made
-under fresh names and leaves the levels of other bound variables
-unchanged. Restore the original atom names at a fixed trimmed
-interface. The same substitution argument for \emph{term} variables,
-after exposing the arrow of an applied abstraction, permits beta
-reduction at such an interface.
+\begin{lemma}[Fixed judgements]\label{lem:interfaces}
+For membership one may require every type in a proof, including
+every replacement, to be trimmed. Above each term rule the
+quantifier rules may be taken to be openings followed by
+generalizations. If the original context and conclusion type are
+trimmed, both can be retained exactly. At such a fixed context
+and type, every finite sequence of beta reductions, including
+reductions under binders, preserves the judgement.
+\end{lemma}
 
-Consequently a variable supplied at $Q$ and used at a bare arrow
-gets that arrow by openings of $Q$ alone. An abstraction typed at a
-bare arrow $A\to B$ has a body at $B$ under its new assumption $A$.
-An abstraction typed at a general $Q$ first produces such an arrow,
-then generalizes. These assertions concern the proof after
-normalization.
+\begin{proof}
+First note that substituting a well-formed type for a free atom
+throughout a proof preserves the rules. Rename each generalized atom
+away from the images before substitution. No inserted occurrence
+becomes bound by an existing quantifier. Thus all the old bound
+occurrences keep their levels. At an opening, substitution commutes
+with opening provided it acts also on the replacement. At a
+generalization the newly chosen name is still absent from the
+context. If all types and images are trimmed the result is trimmed.
+
+Choose an atom $d$ unused in the finite proof, and write $P$ for
+deleting vacuous and over-level quantifiers and replacing the leaves
+they bound by $d$. This does not affect the levels of any surviving
+binder. For an original atom $a$ and capture-free substitution,
+\[
+                  P(U[V/a])=P(U)[P(V)/a].
+\]
+Indeed no quantifier of $U$ binds a leaf of $V$, so at each
+quantifier the deletion decision is the same on both sides.
+The variable and arrow cases commute directly.
+
+Induct over the proof. Variable and arrow rules use the transformed
+types throughout. At a retained introduction the same atom remains
+fresh for the transformed context. At a deleted introduction replace
+that atom by $d$ in the transformed premise. This fixes its context
+by freshness. A deleted binder that was opened had to be vacuous.
+A retained opening uses the displayed identity. This gives trimmed
+judgements at every node, with trimmed replacements. Already
+trimmed context and result types are unchanged.
+
+If a generalization is immediately opened, substitute the opening
+type into the premise of the generalization. This fixes the context
+and removes two rules. Repeating gives the asserted order. Thus at
+an application we have actual premises
+\[
+             \Gamma\vdash_n U:A\to B,\qquad
+             \Gamma\vdash_n V:A
+\]
+for trimmed $\Gamma,A,B$, followed above the application by a
+possibly empty suffix of quantifier rules. Its conclusion type can
+differ from $B$. When a premise or conclusion is replaced at the
+same type in the same context the suffix remains valid.
+
+An abstraction initially produces an arrow, so only
+generalizations can follow it. In particular at a bare arrow its
+body proof has exactly the indicated domain assumption and result.
+At a redex substitute the argument proof at every lookup of that
+assumption, weakening below binders and freshening generalized names.
+This gives the contractum at $B$. Restore the suffix and normalize
+again before the next contraction. Replacement of a subproof with
+unchanged judgement also permits contraction inside another term.
+\end{proof}
+
+We use this lemma throughout. In particular, a variable supplied
+at $Q$ and used at a bare arrow reaches it by openings of $Q$ alone.
+All subproofs extracted from a normalized proof have trimmed
+interfaces. After rebuilding a subproof there we may normalize it
+again without changing the interface. Dropping an unused assumption
+preserves a judgement by induction on its derivation. Weakening is
+valid after freshening local generalizations.
 
 \begin{lemma}\label{lem:length}
 A sequence of quantifier rules never decreases length. From length
@@ -203,8 +258,9 @@ therefore forces $\len{X}=k$ and $\len{Y}\ge k+1$.
 
 \subsection{Two pure lambda expressions}
 
-Use fresh names for all auxiliary binders. Let
-$P_n=\lambda x_1\ldots x_n.x_1$ and set
+Use fresh names for all auxiliary binders. Write $O=\forall a.a$.
+A variable of type $O$ can be used at any well-formed type by
+one opening. Let $P_n=\lambda x_1\ldots x_n.x_1$ and set
 \begin{align}
  \ck{U}{V} &=(\lambda z.U)\,V, \nonumber\\
  U\meet V &=
@@ -217,31 +273,58 @@ and $V$ has some type. Invert the unused abstraction, remove its
 unused assumption and replay the quantifier rules above the
 application. Conversely weaken the typing of $U$ by the type of $V$.
 
-\begin{lemma}[Common type, {\cite{overlay}}]\label{lem:meet}
-At a fixed trimmed context and trimmed result $C$, the term
-$U\meet V$ has type $C$ precisely when both $U$ and $V$ have type $C$.
+\begin{lemma}[Common type, {\cite[Lemma~2.1]{overlay}}]\label{lem:meet}
+For $n=k+1\ge2$, a trimmed context $\Gamma$ and a trimmed type $C$,
+\[
+  \Gamma\vdash_n U\meet V:C
+  \quad\Longleftrightarrow\quad
+  \Gamma\vdash_n U:C\ \text{and}\ \Gamma\vdash_n V:C .
+\]
 \end{lemma}
-\begin{proof}
-The first domain of the shared projection is fixed at order $n$.
-Indeed, follow the first variable of $P_n$ through the $n-1$
-ignored inputs. Each free atom of its assumption persists in the
-result. It cannot be generalized while that assumption is in scope,
-and opening other binders preserves its occurrences. After the first
-abstraction, one copy is below at least $n$ arrows. A quantifier
-binding it there would cost at least $n+1$. Thus no leading opening
-of the projection's trimmed type changes the first domain.
-This is the projection argument of~\cite{guard}.
 
-Invert the two calls of $p$ in \eqref{eq:meet}. Because the domains
-agree, the proof for $V$ can replace that for $U$ in the returning
-call, keeping its entire continuation. Substitute the supplied
-projection into the original call and the changed one. Reduction
-gives $U$ and $V$ at the same result. Replay the same outer
-quantifier rules to obtain $C$ in each case.
+\begin{proof}
+First suppose $\Gamma\vdash_n P_n:Q$ in normalized form. Before
+its final generalizations $P_n$ has type $D\to E$.
+Every atom free in $D$ occurs in $E$ below at least $n-1$ arrows.
+Indeed the proof starts at the lookup of $x_1:D$ and abstracts
+the ignored variables one by one. While $x_1$ is in scope, such
+an atom cannot be generalized. Opening some other name preserves
+its occurrences and each abstraction adds an arrow above them.
+In $D\to E$ its level would therefore be at least $n+1$.
+Trimmed generalizations cannot bind it. No leading quantifier
+of $Q$ binds in $D$, and every bare arrow obtained by opening
+$Q$ has exactly the first domain $D$. This is the projection
+argument of~\cite[Lemma~2.2]{short}.
+
+Now normalize the indicated typing of the meet. At the outer
+application, before its quantifier suffix, write the result as
+$C_0$ and the supplied projection type as $Q$. Inverting the
+abstraction and the bracket at this trimmed judgement gives
+\[
+ \Gamma,p:Q\vdash_n p\,U\,\Id^k:C_0,\qquad
+ \Gamma,p:Q\vdash_n p\,V:C_1
+\]
+for some trimmed $C_1$. Here and below a superscript on $\Id$
+in an argument list means repeated arguments. Normalize the two
+proofs there. At the first application of $p$ in each, the domain
+is $D$ by the preceding paragraph. Replace just the $U:D$ premise
+of the first proof by the $V:D$ premise of the second. This
+preserves every subsequent opening, argument and generalization,
+giving $p\,V\,\Id^k:C_0$ in the same context.
+
+In both the original and modified returning proof substitute the
+supplied $P_n:Q$ for $p$. Contract the $n$ applications of the
+projection by \cref{lem:interfaces}. Since $p$ was fresh we obtain
+$U$ and $V$ at $C_0$ in $\Gamma$. Replay the outer suffix from
+$C_0$ to $C$ separately in these two proofs.
 
 Conversely give $P_n$ type $C\to W_k(C)$ where $W_0(C)=C$ and
-$W_{r+1}(C)=\forall b.(b\to W_r(C))$ with fresh $b$. Open each
-waiting input at a type of $\Id$. These openings cost two.
+$W_{r+1}(C)=\forall b.(b\to W_r(C))$ with fresh $b$.
+Abstract each ignored argument and immediately generalize its
+fresh domain. Under $p:C\to W_k(C)$ open each waiting input of
+$p\,U$ at a type of $\Id$. This costs two and yields $C$ after
+the $k$ arguments. The other call $p\,V$ has type $W_k(C)$.
+Use the bracket, abstract $p$, and apply to the projection.
 \end{proof}
 
 \subsection{Groups and conflicts}
@@ -276,22 +359,41 @@ After enumerating $F$ from $0$ to $r-1$, put
 \]
 Juxtaposition associates to the left. Every variable is bound.
 
-A typing of this block gives one common collection of assumptions
-$Q_i$ for the $f_i$, with each $\Id$ typable at its $Q_i$.
-To see this, invert the applications from the outside in. Record
-the actual argument types and the openings after each application.
-An intermediate result used as a function cannot end with
-generalization. Invert the corresponding abstractions in order,
-performing the recorded openings on their bodies under the new
-assumptions. This yields the row in one environment. Inverting its
-applications gives each entry there after dropping the unused $h$.
-This argument also works with other suppliers~\cite{overlay}.
+\begin{lemma}[Shared assumptions]\label{lem:slots}
+The block under $\lambda o$ is typable in some context including
+$o$ if and only if there exist a trimmed such context $\Gamma$
+and trimmed types $Q_i$ with the following properties.
+Each supplier has type $Q_i$ in $\Gamma$. In the common extension
+by all $f_i:Q_i$, each entry has some type. This also holds for
+other suppliers that have no free occurrences of the slots or $h$.
+\end{lemma}
 
-Conversely if the entries have types in that same environment, give
-$h$ type $O=\forall a.a$. Open it at the function type accepting
-those entries in order and returning $O$. Then abstract the slots,
-supply the identities and abstract $o$. The closed term never needs
-a closed inhabitant of $O$.
+\begin{proof}
+Normalize and invert the applications from the outside in, as
+in~\cite[Lemma~3.1]{overlay}. Record the supplier proofs at their
+actual domains $Q_i$ in $\Gamma$. Ignore the final quantifier
+suffix since no particular result is required. Between successive
+applications record the openings. No generalization can end such
+an interval since the next function type is a bare arrow.
+
+Starting at the innermost application, invert its function
+abstraction at the exposed arrow. This gives the remaining
+abstractions under the first slot assumption. Replay exactly the
+recorded openings of this result under that assumption. Openings
+have no freshness premise. We now have the next required arrow
+at its actual domain, and can normalize there without changing it.
+Repeating gives the entire row under the same slot assumptions.
+Invert its abstraction and take the argument subproofs for its
+entries, removing the unused $h$. The case of zero slots starts
+with the row itself.
+
+Conversely, give $h$ type $O$. Open it at the arrow
+chain accepting the entries in row order and returning $O$.
+This costs one regardless of the length of the chain. For an empty
+row just use $h:O$. Abstract $h$ and the slots, then supply the
+given proofs in order. There is no need for a closed inhabitant
+of $O$.
+\end{proof}
 
 \begin{theorem}\label{th:hit}
 For every $n\ge2$ and every finite input $(F,L,E)$,
@@ -360,7 +462,9 @@ by $S$. All the entries now work together.
 
 \section{From graphs to closed terms}\label{sec:graphs}
 
-\begin{proof}[Proof of \cref{th:main}]
+\subsection{Hardness}
+
+\begin{proof}[Reduction for \cref{th:main}]
 Give every vertex $v$ of $G$ the group
 $((v,0),(v,1),(v,2))$.
 For an edge $(v,w)$ include the three
@@ -389,22 +493,96 @@ All variable indices are bounded by its size, since the term is
 closed. Binary indices therefore cost $O_n(\log(m+e+2))$ bits each.
 This proves polynomial-time hardness by graph three-colourability
 \cite[Theorem~2.1, pp.~248--249]{gjs}.
+\end{proof}
 
-For membership in $\poly$ we use the certificate theorem
-of~\cite{walks}. At fixed $n$ it supplies a finite alphabet and
-one letter per syntax node. The letter specifies bounded paths of
-positions at which sharing changes. The test builds a graph of
-$O_n(N)$ sites and $O_n(N^2)$ tests for a term of $N$ nodes.
-In the open case keep only free slots actually used, comparing
-their binary indices before assigning consecutive numbers. Unused
-slots can be filled by one fresh atom. Close equalities under
-transitivity and matching children of equal parents. At most
-quadratically many new pairs can appear, and a pass over triples
-and edge pairs takes polynomial time. Reject incompatible labels
-or a downward cycle. On the resulting acyclic graph propagate sets
-of forbidden names and minimum binder depths in topological order.
-These are the remaining two checks of~\cite{walks}. All four are
-polynomial in the input length for a supplied certificate.
+\subsection{Membership in NP}
+
+Here is the precise input from the certificate paper. Its proof of
+soundness and completeness is separate from the reduction above.
+An active slot is a free variable that occurs in the term.
+
+\begin{proposition}[Certificate theorem of {\cite[Theorem~1.1, Sections~3--5 and 7]{walks}}]\label{prop:cert}
+Fix $n\ge2$. Put $B_j=2^{j-1}$ for $j\ge1$,
+$B=B_n$ and $H=(n-1)(1+B_{n-1})$. For a term of $N$ nodes
+and $f$ active slots there is a certificate test with the following
+properties.
+\begin{enumerate}
+\item Each certificate gives one letter at each node in syntax order.
+A letter consists of two lists, each of at most $B$ entries. An
+entry is a nonempty prefix-free set of words of length at most $H$
+on $L,R,U$ with fewer than $n$ occurrences of $L,R$ combined
+per word. At a strict prefix, $U$ cannot be an alternative to
+$L$ or $R$.
+\item The term and letters determine a graph with at most
+\[
+          1+f+N\bigl(6+2B(3+4(2^{H+1}-1))\bigr)
+\]
+vertices. The test accepts exactly when none of the four
+obstructions described below occurs.
+\item Every accepted certificate yields membership in $\T_n$.
+Every term in $\T_n$ has an accepted certificate.
+\end{enumerate}
+\end{proposition}
+
+We recall the graph construction to specify the computational
+content of the imported result. A vertex may have a fork with
+edges $L,R$, a unary edge $U$, a named dot, or a reference $[i]$.
+A tie demands equality. There are also two tests at vertices,
+a forbidden dot name and a scope depth. Put a vertex with a depth
+test of zero at each free slot and each lambda binder. Each syntax
+node has an inside and an outside. A variable begins at its
+binding vertex. A lambda begins at a fork to its binder and the
+outside of its body. An application forks from the outside of the
+operator to the outside of the argument and the application's
+inside.
+
+Connect inside to outside by the first list in order, then the
+second in reverse order. Empty segments are ties. Each entry
+has two ends $v,b$, taking $v$ nearer the inside for the first
+list and nearer the outside for the second. Add a unary edge
+from $v$ to a new $c$ and a single common vertex $u$. For the
+first list test depth zero at $u$. For the second list mark $u$
+by a dot named by the number of second-list entries down to this
+entry on its syntax path, counting from outside. Ban this dot at
+each free slot and each strictly enclosing binder.
+
+Traverse the prefix tree of the entry from $(c,b)$ with counter
+zero. At an internal prefix use the same fork or unary constructor
+on both sides, creating fresh children. Increment the counter
+only at a unary step. At a listed word put the current counter as
+a reference on the first side and tie the second side to $u$.
+At an omitted child tie the sides. Test the current depth there
+for the first list or ban this entry's dot for the second.
+
+\begin{proof}[Verification bound and conclusion of \cref{th:main}]
+Compare the binary free indices before assigning consecutive slot
+numbers. Omitting an unused slot changes no tie or constructor,
+and its scope and ban tests can all be met by a spare atom.
+This avoids any dependence on the largest index as a number.
+There are at most $N$ active slots. At fixed $n$ each letter is
+from a fixed finite alphabet, so the certificate uses $O_n(N)$
+bits. Each entry has bounded size. Building the indicated vertices
+and edges therefore costs $O_n(N)$ elementary insertions and
+the tests cost $O_n(N^2)$ insertions, counting all enclosing
+binders. All generated indices use $O_n(\log(N+1))$ bits.
+
+Close ties under equivalence and identify corresponding children
+of equal parents. At most quadratically many distinct pairs can
+be added. A pass over triples and pairs of edges takes polynomial
+time. On the quotient reject either of the first two obstructions,
+incompatible constructors or terminal labels in one class, or a
+directed cycle. On the remaining acyclic graph process the classes
+in topological order. Carry forward the union of the incoming
+bans and the minimum of all available depth tests, including
+local tests. Increment depth only along a unary edge. Reject a
+forbidden dot or a reference $[i]$ with $i$ at least the
+available minimum depth. If no depth test reaches it, this last
+condition is absent. These are the other two obstructions.
+A smaller depth is more restrictive, so retaining the minimum
+loses no failure. Each class stores only linearly many names and
+one depth. This is a polynomial verifier. By both directions of
+\cref{prop:cert} it establishes the upper bound, on open as well
+as closed terms.
 \end{proof}
 
 \begin{example}\label{ex:two}
@@ -432,28 +610,10 @@ $n+4$ steps, both lengths occur, and every strict reduct belongs to
 $\T_1$. Separately, hardness holds for applications $F\,V$ of two
 closed normal forms with the same $F$ for every $n$ and every graph.
 \end{corollary}
-\begin{proof}
-Apply the construction of~\cite{short} at $k=n-1$ to $M=M_n(G)$.
-It has the stated reduction behaviour and is in $\T_n$ precisely
-when $M$ is in $\T_n$ or $k+2\le n$. The latter inequality is
-false. To check the cost of this use of the construction, mark each
-application $U\,V$ recursively as $a\,U'\,V'$ with a fresh variable
-$a$. This adds two nodes per application. Closing free variables
-costs nothing here. The payload
-$\lambda a b c.c\,M'$ thus has at most $3|M|+5$ nodes. The wrapper
-of~\cite{short} adds $16+4k$ nodes, independently of $M$.
-
-For the second statement use the one-entry case of~\cite{fixed}
-with the same payload and $\Id$. Its receiver is the fixed term
-\[
-  F=\lambda r.r\,P_3\,P_2\,(r\,P_3\,(\lambda x y.y)).
-\]
-The payload applied to $\Id$ preserves and reflects membership
-at $n$ by~\cite{short}. The normal argument $V$ of~\cite{fixed}
-contains at most two copies of the payload. The entire application
-has at most $6|M|+50$ nodes. Both maps are direct traversals of
-finite syntax with fresh indices, hence polynomial time.
-\end{proof}
+We use the translations of~\cite[Theorem~1.1]{short}
+and~\cite[Corollary~4.3]{fixed}. For clarity,
+\cref{sec:promises} proves both claims directly on the closed
+inputs needed here and verifies the cost of each map.
 
 \section{A limit on propagating conflicts}\label{sec:positive}
 
@@ -499,7 +659,7 @@ circuit computes ordinary $\clq(m,s)$.
 
 The full template has $sm$ slots, $s$ groups of length $m$ and
 $(sm)^2$ calls, so its size is polynomial in $m$ for $s\le m$,
-also with binary indices. For sufficiently large $m$ take
+also with binary indices. With logarithms to base two, for sufficiently large $m$ take
 \[
            s=\left\lfloor\frac14(m/\log m)^{2/3}\right\rfloor .
 \]
@@ -526,6 +686,135 @@ is outside the argument. Monotonicity of the \emph{answer} does
 not force a monotone implementation.
 
 \appendix
+\section{Proof of the two promises}\label{sec:promises}
+
+We prove \cref{cor:short}. Write $M=M_n(G)$ and let $|M|$
+count syntax nodes. This term is already closed. Choose \emph{one}
+variable $a$ absent from $M$, renaming old binders first. Define
+\[
+ x^a=x,\qquad (\lambda x.U)^a=\lambda x.U^a,\qquad
+ (U\,V)^a=a\,U^a\,V^a.
+\]
+Every inserted occurrence refers to the same $a$. With fresh
+$b,c$ put $H=\lambda a b c.c\,M^a$ and $D=\lambda a b.\Id$.
+Both are closed normal forms. Each application has gained one
+variable and one application, so $|H|\le 3|M|+5$. There is just
+one new binder for all the markers.
+
+\subsection{Recovering the original term}
+
+For $n\ge2$ write $J=\forall z.(z\to z)$,
+$E=O\to O$ and $C=J\to W_1(E)$, with $O=\forall z.z$
+and $W_j$ as in the proof of \cref{lem:meet}. If $M\in\T_n$,
+both $H$ and $D$ have type $C$ in the empty context.
+Indeed, drop the unused assumptions in a proof of $M:X$.
+Under $a:J$ the marked term has the same type $X$. Induct on
+the proof, opening $a$ at the old operator type $A\to B$ at
+each application. Its occurrence thus has type
+$(A\to B)\to(A\to B)$ at cost two. No generalization is lost,
+since $J$ has no free atoms. Under $c:O$ use $c$ at $X\to O$.
+Abstract $c$, then the unused $b$ of fresh type $z$, generalize
+$z$ and abstract $a$. For $D$ use $\Id:E$ in place of the
+abstraction over $c$.
+
+In particular $H\,\Id\in\T_n$. Conversely, from a typing of
+$H\,\Id$, substitute $\Id$ for the common marker. Inside the
+result contract just the inserted identity applications. Induction
+on $M$ gives $M$ itself as a subterm without reducing any of its
+original redexes. By \cref{lem:interfaces} and taking its subproof,
+$M\in\T_n$. This proves
+\begin{equation}\label{eq:recover}
+                     H\,\Id\in\T_n\iff M\in\T_n .
+\end{equation}
+
+\subsection{One redex with short computations}
+
+Set $k=n-1$ and form the term of~\cite{short}
+\[
+              Z=(\lambda p.(p\,D\,\Id^k\,\Id)\,(p\,H))\,P_n .
+\]
+Its size is $|H|+16+4k$. If $M\in\T_n$, take $p:C\to W_k(C)$.
+The left call after $k$ ignored inputs returns $C$. Applying it
+to $\Id:J$ gives $W_1(E)$, which accepts the right call at
+$W_k(C)$ by an opening of cost two. Abstract $p$ and supply
+the projection.
+
+Conversely normalize a proof of $Z$. In its body the two first
+domains of $p$ are identical by the projection argument of
+\cref{lem:meet}. Both premises are in the same context. Replace
+the first $D$ by $H$ using the other argument proof, then
+contract the root and the left projection. The altered term
+now contains $H\,\Id$. Apply \eqref{eq:recover}.
+This argument changes the term \emph{before} reduction.
+
+For the original $Z$, the only initial redex is at the root.
+After that step the left projection needs $k+1$ contractions
+to deliver $D$. The next two contractions, first with $\Id$
+and then with the right call, yield $\Id$. The only other
+redex is $P_n\,H$, which may be erased or contracted once to
+a normal form before erasure. There are no redexes inside
+$D,H,P_n$ or $\Id$. Hence the two possible maximal lengths
+are exactly $k+4$ and $k+5$, and both occur even when reduction
+under lambdas is allowed.
+
+The first reduct always belongs to $\T_1$. A closed normal
+form such as $H$ has a type at one. Give its bound variables
+type $O$ and open each variable head at the arrow chain taking
+the already typed arguments and returning $O$, then abstract.
+Thus the right call $P_n\,H$ has some type $Y$. Take any
+simple type $L$ of $\Id$ and give $D$ type $L\to Y\to L$.
+In this reduct the left copy of $P_n$ can independently return
+$D$ at that type after $k$ ignored inputs of type $L$.
+The final two arguments have types $L,Y$ as required. All
+later reducts inherit membership by \cref{lem:interfaces}.
+
+\subsection{One fixed receiver}
+
+Let $K=\lambda x y.y$. The singleton construction of~\cite{fixed}
+uses
+\[
+ F=\lambda r.r\,P_3\,P_2\,(r\,P_3\,K),\qquad
+ V=\begin{cases}
+    \lambda p q c.q\,H\,H\,(p\,\Id\,\Id\,\Id) & 2\le n\le3,\\
+    \lambda p q.q\,H\,\Id & n\ge4 .
+   \end{cases}
+\]
+Both are closed normal forms. In the first case the left call
+discards its final argument and reduces to
+$P_2\,H\,H\,(P_3\,\Id\,\Id\,\Id)$, hence to $H\,\Id$.
+In the second case the two calls select $H$ and $\Id$.
+Thus $F\,V\in\T_n$ implies $M\in\T_n$ by \eqref{eq:recover}.
+
+For the converse suppose $H\,\Id$ is typable. Invert the
+application to obtain $H:A\to B$ and $\Id:A$ in one context.
+Put $X=A\to B$. At low orders assign $V$ the type
+\[
+       (A\to J\to J\to A)\to(X\to X\to X)\to W_1(B).
+\]
+Indeed $p\,\Id\,\Id\,\Id:A$ using $\Id:A,J,J$ in turn, and
+$q\,H\,H:X$. Abstract the unused $c$ and generalize its
+fresh domain. Supply $P_3$ at the first domain and either
+selector at the second. With this one assumption for $r$,
+both calls in $F$ have type $W_1(B)$. Open the left one at
+$W_1(B)$ to take the right one and return $B$.
+
+At $n\ge4$ take $Y=J\to J\to J\to J$, a type of $P_3$.
+Assign $V$ the type
+\[
+              Y\to\forall z.((X\to A\to z)\to z)
+\]
+by typing $q\,H\,\Id:z$ with $z$ fresh. The displayed binder
+costs four. Under this assumption for $r$, open the result of
+$r\,P_3$ at $X$ for the call with $P_2$ and at $A$ for the call
+with $K$. This gives $X$ and $A$, so the application works.
+Abstract $r$ and supply $V$ in either case.
+
+Finally $|F|=22$ and $|V|$ is $2|H|+17$ or $|H|+7$,
+respectively. Thus $|F\,V|\le6|M|+50$. Both translations
+are direct traversals with indices bounded by the output size.
+Combining them separately with the graph map proves the two
+polynomial-time reductions.
+
 \section{A different choice of scope}\label{sec:scope}
 
 There is a second way to encode a Boolean choice. It illustrates a
@@ -566,81 +855,165 @@ typability implies that the all-false assignment satisfies them.
 \end{proposition}
 
 \begin{proof}
-Write $B_i$ for the fixed first domain of $p_i$ as in the proof of
-\cref{lem:meet}. In particular every $p_i\,t$ requires $t:B_i$.
-Any use of $b_i$ at a bare arrow must open $B_i$ to that arrow.
-Indeed, replace $o$ at that one input by a fresh variable of type
-$B_i$. This type is the actual domain in the typing of the slot,
-so a name fresh for the slot is fresh for $B_i$ as well. Use the
-supplied projection at the selected head occurrence, keeping the
-other assumptions. Reduction returns the new variable at the
-demanded arrow, proving the assertion by inversion.
+\emph{Reading the fixed domains.}
+Normalize and use \cref{lem:slots}. Write $Q_i$ for the shared
+type of $p_i$ and $B_i$ for its fixed first domain. All these
+types are trimmed. By the proof of \cref{lem:meet}, $B_i$ is an
+actual subexpression of $Q_i$ with no reference to its leading
+binders. In particular every $p_i\,t$ needs $t:B_i$, even
+under additional term binders.
 
-Call an arrow type with possible leading quantifiers \emph{marked}
-if the right spine of its first domain ends at a leaf bound by one
-of those leading quantifiers. If unmarked, opening the leading
-quantifiers preserves the length of that domain and cannot change
-its endpoint. If marked, inversion of a lambda at this type gives
-a parameter ending at a fresh atom before the final generalizations.
-The atom is absent from the surrounding context by the introduction
-rule. Moreover opening a binder outside a nested arrow cannot
-change whether that arrow is marked. An internal reference remains
-bound there, and an outside replacement cannot be captured.
+We need the converse observation about $b_i$. Whenever $b_i$
+has a specified bare arrow as type, $B_i$ opens to that arrow.
+Introduce a fresh term variable $v:B_i$. Any atom fresh for
+the surrounding context is fresh for $B_i$, because the context
+contains $p_i:Q_i$. Replace just the first argument $o$ in
+this occurrence of $b_i$ by $v$, keeping the rest of its proof.
+Replace the head lookup of $p_i$ by the original supplier proof
+$P_n:Q_i$, weakened into the current context. Replay the same
+openings there. The unchanged continuation types
+$P_n\,v\,\Id^k$ at the specified arrow. Contracting gives $v$
+at that arrow, so variable inversion proves the observation.
+This operation leaves other occurrences of the slot in place.
 
-Fix a position and write $B=B_i$. Invert the first entry of
-\eqref{eq:cal} to obtain the generic arrow for $B$ with domain $X$.
-The parameter at $X$ can act on $o$. In fact $X$ has an arrow after
-its prefix. Otherwise a free endpoint could not act as a function,
-and a locally bound endpoint would stay arrowless under the outer
-openings. The latter case contradicts either of the other two entries,
-since the final $\Id$ must have that opened domain. Those two tests
-give bare instances $A\to R$ of $B$ with $\Id:A$, where the
-parameter of type $A$ accepts inputs of lengths $h$ and $h+1$,
-respectively. Here $h\ge n$ is the length of the shared type of
-$p_i$, by the $n$ initial abstractions of $P_n$ and
-\cref{lem:length}.
+\emph{A mark in a type.}
+For a type $S$ with a first arrow after its leading quantifiers,
+follow the result spine of the first domain of that arrow.
+Call $S$ \emph{marked} if the terminal leaf on this path is
+bound by one of those leading quantifiers of $S$. We use three
+facts.
+\begin{enumerate}
+\item If $S$ is unmarked, opening its prefix never changes the length
+of that domain. A free endpoint of the domain stays the same free
+name. An endpoint bound inside the domain stays internally bound.
+Indeed, none of the substitutions targets the terminal leaf.
+\item If $S$ is marked and $\lambda x.t:S$, then just before the
+last generalizations the type assigned to $x$ ends at a free
+atom absent from the surrounding context. This is the atom
+generalized by the binder witnessing the mark. It is free
+beforehand, by inversion, and absent by the introduction rule.
+\item If $S$ occurs inside another type, opening or closing a
+quantifier \emph{outside} $S$ preserves its marked status.
+The first arrow is already present. An internally bound leaf
+remains bound where it was. If an exterior substitution inserts
+a new spine at that leaf, none of its occurrences can be
+captured by a leading binder of $S$. Closing a free name
+outside $S$ likewise cannot bind it inside $S$.
+\end{enumerate}
 
-Set $c_i$ true if $X$ is unmarked. In this case both opened $A$'s
-are unmarked. Their first domains have lengths $h$ and $h+1$,
-respectively. Since $\Id:A$, its parameter at either of these long
-lengths must be returned at the very same length. Consequently the
-two $A$'s have lengths $h+1$ and $h+2$. The first domain of $B$
-has changed length, so $B$ is marked. This requires a leading
-binder reaching through the arrow of $B$ and at least one arrow
-of $X$, hence level at least three. At two every flag is false.
+\emph{Calibrating a flag.}
+Fix a slot, suppress $i$, and use the first entry of
+\eqref{eq:cal}. Invert $L_x(x\,o):B$ before its final
+generalizations. Its generic arrow has domain $X$ and
+$x:X$ can act on $o$. Let $h=\len{Q}$. Since $P_n:Q$,
+$h\ge n$ by the initial abstractions and \cref{lem:length}.
+Hence the slot variable has exactly length $h$ at each use,
+and $\lambda u.p_i$ has length $h+1$.
 
-For a true flag, $x$ in $U_i$ ends at a fresh atom, hence so does
-$x\,o$. For a false flag, the opened parameter type in $V_i$ is
-marked, so $y$ ends at a fresh atom. In each of the first two
-clause tests, a falsifying assignment would require the same type
-at two distinct fresh endpoints. In the last test a true $c_i$
-leaves the parameter of $K_i$ unmarked. The two inputs of $x$
-cannot then end at different free atoms. If both $c_j$ and $c_r$
-were false their nested binders would require just that.
-This proves necessity.
+In each of the next two entries the final $\Id$ exposes a
+common bare arrow $A\to R$ for the two sides of the meet,
+by \cref{lem:interfaces,lem:meet}. Thus $\Id:A$ and $B$ opens
+to $A\to R$ by the observation about $b_i$. Invert $L_x$ at
+this very arrow. In the two entries, respectively, $x:A$ opens
+to arrows accepting inputs of lengths $h$ and $h+1$. Denote
+the two types $A$ by $A_0,A_1$.
 
-Conversely put $o:O$, let $C=O\to O$, and assign the projection
-in slot $i$ the type $B_i\to W_k(B_i)$ with
+In fact $X$ must have an arrow after its prefix. Otherwise its
+endpoint cannot be free, since $x$ acts on $o$ in the first
+entry. It is then bound inside $X$. Closing the generic arrow
+to $B$ and opening $B$ cannot reach this internal leaf. Each
+$A_j$ would be arrowless, contradicting $\Id:A_j$.
+
+Set $c_i$ true precisely when $X$ is unmarked. By the third
+fact this is determined by the first domain of $B$ and persists
+in every instance of that domain. For a true flag the first
+domain of $A_j$ has length $h+j$, by the first fact and
+the indicated input. Invert $\Id:A_j$ before generalization.
+Its parameter has that same length, since generalizing changes
+no arrow count. It must be returned at the same length by
+\cref{lem:length}, since $h+j\ge n$. Hence
+$\len{A_j}=h+j+1$. The two lengths differ, so $B$ itself
+must be marked by the first fact. Such a binder reaches
+through the first arrow of $B$ and at least one arrow of $X$.
+Its level is at least three. At two every flag is false.
+
+\emph{Reading the clauses.}
+When the flag is true the parameter of $U_i$ ends at a fresh
+free atom by the mark on $B_i$. The type of $x\,o$ also ends
+there. Opening $x$ leaves that terminal leaf in place. The
+application removes one arrow, and no later generalization can
+bind the atom while $x$ is in scope. When the flag is false the
+domain at every bare use of $b_i$ is marked. Thus the argument
+abstraction of $V_i$ gives its parameter $y$ a fresh free
+endpoint by the second fact. These names are distinct at nested
+tests because the earlier parameter, containing its name, is in
+scope when the later name is chosen.
+
+If both flags are true in the first row, $x\,o$ and $z\,o$
+must have a common type ending at two different free names.
+If both are false in the second row, the same contradiction
+holds for $y,w$. In the third row let $c_i$ be true and
+$c_j,c_r$ false. As in calibration the final $\Id$ in $K_i$
+forces a common arrow. Its domain, assigned to $x$, is
+unmarked. Hence the two first domains exposed by the two uses
+of $x$ either end at the same free name or both have internal
+endpoints. They cannot accept $y,w$ with distinct free endpoints.
+Here $[x\,y\mid x\,w]$ requires both calls in the same
+context after dropping its unused binder. This proves necessity.
+
+\emph{Building all calls together.}
+Suppose $n\ge3$ and the clauses hold. Take $o:O$, $C=O\to O$
+and $J=\forall a.(a\to a)$. For this direction choose
 \[
- B_i=
+ S_i=
  \begin{cases}
    \forall a.((a\to a)\to C) & c_i\text{ true},\\
-   (\forall a.(a\to a))\to C & c_i\text{ false}.
+   J\to C & c_i\text{ false},
  \end{cases}
+ \qquad p_i:S_i\to W_k(S_i).
 \]
-The outer choice costs three. The inner one costs two.
-Use $o:B_i$ to read $b_i$ at $B_i$. For $U_i$ the parameter
-is a generic $a\to a$ in the true case, and a polymorphic identity
-in the false case. For $V_i$ give $y$ type $O$ in the true case,
-and a fresh generic atom in the false case. In the latter case
-generalize the resulting identity. For the first two clause tests,
-one flexible side suffices to give the other side's result type.
-At $K_i$ use the actual type of its test argument for $a$ in
-the true case. For the ternary test choose a common type for $y,w$,
-possible because at least one of them has type $O$ when $c_i$ is
-true. In the false case the two occurrences of $x$ open independently.
-In either case the final $\Id$ has the required domain. The same
-choices give \eqref{eq:cal}, using $o$ at the requested type.
+The projection has this type by the construction in
+\cref{lem:meet}. The outer choice costs three and the inner one
+costs two. In every context considered, $o$ can have any type
+by opening $O$. In particular $p_i\,o$ can return $W_k(S_i)$,
+so $b_i:S_i$ after $k$ identities.
+
+Here are the types used in each test. In every bracket a
+typing of its checked argument suffices, with no condition on
+the checked result.
+\begin{itemize}
+\item In $U_i$ type the returned $\Id$ at $C$. For a true flag
+assume $x:a\to a$ with $a$ fresh. After checking the body,
+abstract $x$ and generalize $a$. For a false flag assume $x:J$
+and just abstract. This gives $L_x(t):S_i$. In particular $x\,o$
+can return $a$ in the first case and any requested type $T$ in
+the second, by using $x:T\to T$ and $o:T$.
+\item In $V_i$ for a true flag open $S_i$ at $O$ and take $y:O$.
+The argument of $b_i$ then has type $O\to O$. For a false flag
+take $y:a$ fresh, abstract and generalize $a$ to get type $J$.
+Thus in a true slot $y$ can supply any requested type, and in
+a false one it can supply its fresh atom.
+\item In $K_i$ for a true flag choose a single type $T$ for all
+inputs of $x$. Open $S_i$ at $T$. Give $x$ type $T\to T$,
+so both $b_i$ and $L_x(t)$ have type $(T\to T)\to C$.
+For a false flag use $x:J$, obtaining $J\to C$ on both sides.
+In either case use \cref{lem:meet} and supply the final $\Id$
+at the common domain.
+\end{itemize}
+These instructions give the first calibration directly. For
+each of the other two use the actual type of $p_i$ or of
+$\lambda u.p_i$ for $T$ when needed. The two entries may open
+$S_i$ separately. In the first clause at least one $x\,o$ or
+$z\,o$ can take any requested type. Choose the other's type
+or $O$ if both can vary. The same choice works for $y,w$ in
+the second clause. For the third clause a false $c_i$ lets
+$x:J$ open separately at the types of $y$ and $w$. If $c_i$
+is true then at least one of $c_j,c_r$ is true, so at least
+one of $y,w$ has type $O$. Take the other variable's type as
+$T$ and use both at $T$. These choices use only names already
+in scope. Generalizations on leaving a test use atoms chosen
+fresh for all the surrounding assumptions. Apply \cref{lem:slots}
+and abstract $o$.
 \end{proof}
 
 For a vertex with three colour flags $a,b,c$, add a helper $h$ and
@@ -657,7 +1030,9 @@ obstruction.
 The Lean formalization uses de Bruijn indices for variables in the
 term and for bound type variables. Free type atoms have names.
 The translated terms contain no types. The following links point
-to definitions and proofs in a fixed revision. The subscript of
+to the proof revision, fixed before the paper was typeset.
+The source, the axiom inventory and the kernel replay refer to
+that same Lean code. The subscript of
 $H_n$ is represented by the argument $k=n-1$ of
 \code{CopiesChain}{hitTerm}{34}. The graph translation takes $n$
 itself.
@@ -670,9 +1045,11 @@ Statement & Selected declarations\\
 \midrule
 Order and membership &
 \code{Syntax}{level}{56}, \code{Syntax}{Typable}{75}, \code{Normalize}{normalize}{117}\\
+\Cref{lem:interfaces} &
+\code{Capacity}{Reduced.trim}{154}, \code{OverlayProfile}{again}{22}, \code{OverlayProfile}{run}{26}\\
 \Cref{lem:length,lem:jump} &
 \code{CopiesChoice}{longVar}{8}, \code{CopiesJump}{endsTogether}{17}, \code{CopiesJump}{identityJump}{26}\\
-\Cref{lem:meet} and slots &
+\Cref{lem:meet,lem:slots} &
 \code{Return}{firstLocked}{126}, \code{OverlayGate}{gateIff}{74}, \code{OverlapRow}{unpack}{42}\\
 Group and conflict &
 \code{CopiesChain}{chain}{16}, \code{CopiesChainRead}{readChain}{15}, \code{CopiesChainRead}{conflictFree}{65}\\
@@ -682,7 +1059,7 @@ Graph map &
 \code{CopiesThree}{threeTerm}{16}, \code{CopiesThree}{graphHit}{46}, \code{CopiesThree}{threeExact}{66}\\
 Size and controls &
 \code{CopiesChainSize}{threeSize}{63}, \code{CopiesChainClosed}{threeClosed}{39}, \code{CopiesChainChecks}{atTwo}{14}\\
-Certificate criterion & \code{Colouring}{colouring}{79}\\
+\Cref{prop:cert}, equivalence & \code{Colouring}{Colourable}{69}, \code{Colouring}{colouring}{79}\\
 \Cref{cor:short} &
 \code{CopiesShort}{shortGraph}{46}, \code{CopiesShort}{receiverGraph}{56}\\
 Conflict template &
@@ -691,22 +1068,29 @@ Circuit projection &
 \code{CopiesCircuit}{dualGates}{52}, \code{CopiesCircuit}{projectClique}{103}, \code{CopiesMaskChecks}{circuitWorks}{29}\\
 \Cref{prop:clauses} &
 \code{CopiesChoice}{dichotomy}{69}, \code{CopiesExact}{exactClauses}{39}, \code{CopiesTwo}{allInner}{44}\\
+Scope and calibration &
+\code{CopiesTip}{marker}{138}, \code{CopiesChoice}{measureLength}{56}, \code{CopiesCalibrate}{calibrate}{8}\\
 Second graph map &
 \code{CopiesGraph}{graphExact}{98}, \code{CopiesSize}{graphSize}{75}, \code{CopiesTwo}{graphTwo}{61}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Lean checks the equivalences, closure, constructor counts and bounds,
-the reduction promises, and the circuit transformation with shared
-gates. The circuit result holds for arbitrary ordered Boolean
+Lean checks both graph reductions, the independent hitting set and
+clause equivalences, closure, syntax sizes, the two promises and
+the circuit transformation with shared gates. Its certificate theorem
+proves equivalence to the finite colouring condition. The reduction
+proofs do not call that theorem or the auxiliary decision machine. The circuit result holds for arbitrary ordered Boolean
 matrices, requiring distinct vertices and both directions in a clique.
 Restriction to simple graphs, binary encoding costs, the running
 time of the verifier, the simulation of positive rules and the
-external complexity theorems are ordinary mathematics.
+external complexity theorems are ordinary mathematics. Neither
+$\poly$-completeness nor the asymptotic circuit lower bound is claimed
+as a Lean theorem.
 
-Use Lean and Lake 4.33.1 and run \texttt{python3 scripts/check\_formal.py}
-at the \repo{README.md}{repository root}. The check compares
+Use Lean 4.33.1 and its bundled Lake. Run
+\texttt{python3 scripts/check\_formal.py} at the repository root.
+The \repo{scripts/check_formal.py}{script} compares
 \repo{formal/audit.json}{individual axiom inventories} and replays
 the proofs in a fresh kernel. The permitted axioms are propositional
 extensionality, classical choice and quotient soundness. Codex
