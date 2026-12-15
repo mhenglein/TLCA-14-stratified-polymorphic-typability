@@ -40,10 +40,10 @@ theorem validClause (c : Ready (k+1) Γ)
     · exact .inr (.inr (forbidFork c (s a) (s b) (s r) h x y))
     · exact .inr (.inl y)
 
-/-- Necessity needs no lower bound of three. It also applies in
-orders where the reverse implication can fail. -/
-theorem readFlags {cs : List (Clause (Fin m))} (h : Typable (k+1) (program k cs)) :
-    ∃ v, Satisfies v cs := by
+/-- Keep the calibrated types for the lower-order boundary. -/
+theorem readChoices {cs : List (Clause (Fin m))} (h : Typable (k+1) (program k cs)) :
+    ∃ p : Nat → Ty, (∀ i : Fin m, Trim (k+1) (p i.val).input ∧ Choice (p i.val).input) ∧
+      Satisfies (flags p) cs := by
   obtain ⟨Γ,p,_,_,x,w⟩ := Overlap.unpack ((abstractBody (by omega)).mp h)
   have c : Ready (k+1) (Word.env m p Γ) := ⟨x.allClean,x.allTrim⟩
   have all : ∀ t ∈ entries k cs, Present (k+1) (Word.env m p Γ) t :=
@@ -54,6 +54,14 @@ theorem readFlags {cs : List (Clause (Fin m))} (h : Typable (k+1) (program k cs)
     have v := x.supplier i.isLt
     rw [Overlap.lift,firstRen] at v
     exact calibrations c (Word.lookup i.isLt) v (all.1 i (List.mem_finRange _))
-  exact ⟨flags p,fun j hj => validClause c s j (all.2 j hj)⟩
+  refine ⟨p,fun i => ⟨?_,(s i).choice⟩,fun j hj => validClause c s j (all.2 j hj)⟩
+  exact trimInput (c.trim _ (List.mem_of_getElem? (s i).found))
+
+/-- Necessity needs no lower bound of three. It also applies in
+orders where the reverse implication can fail. -/
+theorem readFlags {cs : List (Clause (Fin m))} (h : Typable (k+1) (program k cs)) :
+    ∃ v, Satisfies v cs := by
+  obtain ⟨p,_,h⟩ := readChoices h
+  exact ⟨flags p,h⟩
 
 end FrontierResearch.Copies
